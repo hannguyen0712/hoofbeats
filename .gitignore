@@ -26,3 +26,6 @@ results/part4_results_now.json
 results/part4_followup_case.json
 results/_case_without_images.json
 *.out
+.venv/
+/data/kb/.cache/
+oci_launch.log

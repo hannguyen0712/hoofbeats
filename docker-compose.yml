@@ -1,0 +1,27 @@
+# hoofbeats behind Caddy: HTTPS certificates are fetched and renewed automatically, and a login protects the app
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_DEMO: "1"            # banner: no real patient data
+      SESSION_TTL_HOURS: "12"
+    expose:
+      - "8501"                    # reachable only by caddy, not from the internet
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data            # certificates
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

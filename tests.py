@@ -755,6 +755,74 @@ class TestRareAndCommon(unittest.TestCase):
         db.policy = "open"
 
 
+class TestSymptomProfiles(unittest.TestCase):
+    # common diseases from HPO annotations (file formats, priors, scoring next to lab profiles, grounding)
+    @classmethod
+    def setUpClass(cls):
+        from hoofbeats.common_hpo import load_common_hpo
+        root = Path(tempfile.mkdtemp())
+        kb = build(root)
+        cls.ont = Ontology(kb / "hp.obo")
+        prof = learn_common(write_mixed_mimic(root), {"E833": {"ORPHA:10"}}, min_adm=2, test_frac=0.3)
+        files = root / "common"
+        files.mkdir()
+        (files / "curated.tsv").write_text(
+            "#description: test\ndatabase_id\tdisease_name\tqualifier\thpo_id\treference\tfrequency\tprevalence\n"
+            "MESH:D000001\tTall fever\t\tHP:0000098\tPMID:7\t80%\t0.1\n"
+            "MESH:D000001\tTall fever\t\tHP:0001945\tPMID:7\t60%\t0.1\n"
+            "MESH:D000001\tTall fever\t\tHP:0001166\t\tHP:0040282\t0.1\n"
+            "MESH:D000001\tTall fever\tNOT\tHP:0001250\t\t\t0.1\n"
+            "ORPHA:10\tmust not replace the rare disease\t\tHP:0001945\t\t50%\t\n")
+        (files / "D000002.tab").write_text("Eye fever\tHP:0001083\tEctopia lentis\nEye fever\tHP:0001945\tFever\n"
+                                           "Eye fever\tHP:0000478\tAbnormality of the eye\n")
+        (files / "old.tab").write_text("#Disease ID\tDisease Name\tPhenotype ID\tPhenotype Name\n"
+                                       "D000003\tToo few\tHP:0001945\tFever\n")
+        cls.db = AnnotationDB(kb / "phenotype.hpoa", cls.ont, ("ORPHA",))
+        cls.db.add_common(prof)
+        cls.summary = load_common_hpo(cls.db, files)
+        cls.r = LRRanker(cls.ont, cls.db, rare_mass=0.04)
+
+    def test_formats_and_skips(self):
+        self.assertEqual(self.db.common_hpo["diseases"], {"MESH:D000001", "MESH:D000002"})
+        self.assertEqual(self.db.common_hpo["estimated"], {"MESH:D000002"})       # no frequency column
+        self.assertEqual((self.summary["skipped_existing"], self.summary["skipped_few_terms"]), (1, 1))
+        self.assertNotEqual(self.db.names["ORPHA:10"], "must not replace the rare disease")
+        freqs = {a.hpo_id: a.freq for a in self.db.annos["MESH:D000001"] if not a.negated}
+        self.assertEqual(freqs, {"HP:0000098": 0.8, "HP:0001945": 0.6, "HP:0001166": 0.545})
+        self.assertTrue(any(a.negated and a.hpo_id == "HP:0001250" for a in self.db.annos["MESH:D000001"]))
+        self.assertIn("MESH:D000001", self.db.ref_index["PMID:7"])                # leakage control sees the PMIDs
+
+    def test_priors(self):
+        self.assertAlmostEqual(self.db.prior["MESH:D000001"], 0.1)                 # from the prevalence column
+        self.assertAlmostEqual(self.db.prior["MESH:D000002"], 0.5)                 # even share of the default mass
+
+    def test_scored_with_rare_and_lab_profiles(self):
+        tall = Case("t", [Finding("HP:0000098", Status.PRESENT), Finding("HP:0001945", Status.PRESENT)])
+        self.assertEqual(self.r.score(tall).top(1)[0][0], "MESH:D000001")
+        eye = Case("e", [Finding("HP:0001083", Status.PRESENT), Finding("HP:0001945", Status.PRESENT)])
+        con = {x.hpo_id: x.log_lr for x in self.r.contributions(eye, "MESH:D000002")}
+        self.assertGreater(con["HP:0001083"], 0)                                   # no lab-only scope
+        seiz = Case("s", [Finding("HP:0001250", Status.PRESENT)])
+        con = {x.hpo_id: x.log_lr for x in self.r.contributions(seiz, "MESH:D000001")}
+        self.assertAlmostEqual(con["HP:0001250"], math.log(self.r.lr_floor))      # NOT annotation
+
+    def test_grounding_states_no_estimated_frequency(self):
+        import grounding as g
+        c = Case("e", [Finding("HP:0001083", Status.PRESENT), Finding("HP:0001945", Status.PRESENT)])
+        rk = self.r.score(c)
+        order = [d for d, _, _ in rk.top(20)]
+        i = order.index("MESH:D000002")
+        claims = explain(self.r, c, rk, i + 1, max_claims=8)[i][2]
+        pack = g.build_pack(self.r, c, "MESH:D000002", 0.1, frozenset(), order[i + 1 if i + 1 < len(order) else 0], claims)
+        k = [x for x in pack.values() if x.kind == "knowledge" and x.role in ("for", "against", "missing")]
+        self.assertTrue(k)
+        self.assertFalse(any(re.search(r"~\d+%", x.text) for x in k))
+        self.assertFalse(any(x.role == "missing" for x in k))
+        self.assertTrue(all(x.source == "HPO common-disease annotations" for x in k))
+        self.assertEqual(g.lab_profile(self.r, "MESH:D000002"), "")
+        self.assertTrue(g.lab_profile(self.r, "ICD10:A41"))
+
+
 class Fake:
     def __init__(self, reply, endpoint=None):
         self.reply, self.endpoint = reply, endpoint

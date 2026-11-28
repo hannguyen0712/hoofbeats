@@ -76,6 +76,7 @@ hoofbeats/context.py    Stage A: image context; multimodal and medpix-context
 hoofbeats/train.py      learned evidence weights
 hoofbeats/workup.py     test suggestions (MAxO, LOINC2HPO, GTR) and calibrated probabilities
 hoofbeats/followup.py   follow-up: before and after, confirmation status
+hoofbeats/common_hpo.py symptom-based common-disease profiles (HPO common-disease annotations)
 hoofbeats/grounding.py  Stage 3: evidence packs and sentence checks
 hoofbeats/pubmed.py     PubMed evidence
 hoofbeats/report.py     figures, tables and notes from saved runs
@@ -239,6 +240,31 @@ python -m hoofbeats mimic --mimic data/mimic-iv-demo/2.2 \
 
 `learn-common` holds out patients, not admissions. `mimic` scores the held-out admissions three ways (prior only,
 labs only, labs and prior), against the primary diagnosis and against any diagnosis.
+
+### Common diseases from symptoms (HPO common-disease annotations)
+
+Lab profiles only score labs. Symptom profiles add common diseases scored from any finding, with the same
+likelihood ratios as rare diseases. They come from the HPO common-disease annotations (Groza et al., AJHG 2015:
+3,145 diseases keyed by MeSH, mined from PubMed abstracts). Put the files in `data/kb/common-diseases/`, or a
+single table in `data/kb/common_hpo.tsv`, and every command picks them up unless it runs with `--common none`:
+
+```bash
+python -m hoofbeats --common-hpo data/kb/common-diseases diagnose examples/wilson_labs.json --out results
+COMMON_HPO=data/kb/common-diseases streamlit run review_app.py        # the review screen
+```
+
+- Accepted files: HPOA-style tables (`database_id, disease_name, qualifier, hpo_id, reference, frequency`), the
+  older per-disease `.tab` files with or without a header, and a folder of either. MeSH ids such as `D003924`
+  become `MESH:D003924`. An id that is already a rare disease or lab profile is skipped, never overwritten.
+- The mined annotations give no frequencies, so each counts at `--common-hpo-freq` (default 30%). Explanations
+  for those diseases state no frequency, and list nothing as "usually present". A `frequency` column is used when
+  present, so a curated table can replace the estimates.
+- Priors: a `prevalence` column (0.001, 0.1%, 1/1000) sets a disease's prior. Without one, all symptom-profile
+  diseases share `--common-hpo-mass` (default 0.5) evenly, next to 4% for all rare diseases together.
+- The rare-disease list does not change order in our checks, but adding diseases changes each finding's
+  background frequency, so ranking numbers in this README were measured with `--common none`.
+- Known gaps: diseases with many mined annotations match more findings, so they are favoured; a disease can appear
+  twice when it has both a lab profile (ICD-10) and a symptom profile (MeSH); none of this is evaluated yet.
 
 ### Stage 1 on ASU Sol
 
