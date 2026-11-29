@@ -11,7 +11,7 @@
     images. A model that is not on this computer is only used when PUBLIC_DEMO=1, since the demo holds no real
     patient data; real patients' images go to a local model (Sol, or a hospital machine) only
 """
-import argparse, json, os, re, sys
+import argparse, json, os, re, sys, traceback
 from pathlib import Path
 from types import SimpleNamespace
 from hoofbeats.__main__ import load_kb
@@ -117,7 +117,7 @@ def load(path):
                           note="" if text else "The image model gave no description for these images.")
             return c
         except Exception as e:
-            print(f"[vision] {e}", file=sys.stderr)                     # server log: the full reason
+            print("[vision] " + traceback.format_exc().rstrip().replace("\n", "\n[vision] "), file=sys.stderr)
             IMAGES["note"] = "The images were not described: " + vision_problem(e)
     if raw.get("images"):                                               # no image model here: keep the images
         IMAGES["note"] = IMAGES["note"] or "No image model is running here, so the images are saved but not described."

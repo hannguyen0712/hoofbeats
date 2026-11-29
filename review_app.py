@@ -257,6 +257,9 @@ def run(case, drop=(), with_results=True):
     with st.spinner("Reading the findings and ranking the diseases..."):
         res = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, "LLM_OFFLINE": "1", "VISION_OFFLINE": "0"})
     ss.stale = bool(res.returncode)
+    for line in res.stderr.splitlines():                # image and model problems: server log, even when ranking worked
+        if line.startswith(("[vision]", "[llm]")):
+            print(line, file=sys.stderr)
     if res.returncode:
         st.error("Something went wrong while analysing this record, so the diagnosis was not updated. "
                  "Check the findings and try again.")
