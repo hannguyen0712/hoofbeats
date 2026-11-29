@@ -29,3 +29,4 @@ results/_case_without_images.json
 .venv/
 /data/kb/.cache/
 oci_launch.log
+.env

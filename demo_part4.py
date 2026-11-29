@@ -5,9 +5,13 @@
     --results: test results entered by the clinician, [{"test": ..., "result": "positive"/"negative", "details": ...}]
     model: LLM_ENDPOINT, LLM_MODEL, PROMPT_VERSION (default v3); LLM_OFFLINE=1 uses saved replies only
     images: VISION_MODEL (+ VISION_ENDPOINT) names a local vision model that describes them (Stage A); without one
-    the images are kept with the case but not described
+    the images are kept with the case but not described. VISION_API_KEY, VISION_EXTRA (JSON added to each request)
+    and VISION_IMAGES_PER_CALL (default 2: a case's images go to the model together) configure it.
+    Online demo (PUBLIC_DEMO=1): with GEMINI_API_KEY set and no VISION_MODEL, Gemini (free tier) describes the
+    images. A model that is not on this computer is only used when PUBLIC_DEMO=1, since the demo holds no real
+    patient data; real patients' images go to a local model (Sol, or a hospital machine) only
 """
-import argparse, json, os, re
+import argparse, json, os, re, sys
 from pathlib import Path
 from types import SimpleNamespace
 from hoofbeats.__main__ import load_kb
@@ -47,32 +51,65 @@ llm = MedGemma(os.environ.get("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct"),
                extra={"response_format": {"type": "json_object"}}, offline=os.environ.get("LLM_OFFLINE") == "1")
 from hoofbeats.context import DEFAULT_CONTEXT_MODEL, DEFAULT_CONTEXT_ENDPOINT, VISION_NAMES
 main_model = os.environ.get("LLM_MODEL", "Qwen/Qwen2.5-7B-Instruct")
+GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash")
+public_demo = os.environ.get("PUBLIC_DEMO") == "1"
+vision_key = os.environ.get("VISION_API_KEY") or None
+vision_extra = json.loads(os.environ["VISION_EXTRA"]) if os.environ.get("VISION_EXTRA") else {}
 if os.environ.get("VISION_MODEL"):
     vision_model = os.environ["VISION_MODEL"]
     vision_endpoint = os.environ.get("VISION_ENDPOINT", "http://127.0.0.1:8000/v1/chat/completions")
 elif VISION_NAMES.search(main_model):
     vision_model = main_model
     vision_endpoint = os.environ.get("LLM_ENDPOINT", "http://127.0.0.1:8000/v1/chat/completions")
+elif public_demo and os.environ.get("GEMINI_API_KEY"):           # online demo: Gemini's free tier (public data only)
+    vision_model, vision_endpoint = GEMINI_MODEL, GEMINI_ENDPOINT
+    vision_key = vision_key or os.environ["GEMINI_API_KEY"]
+    vision_extra = vision_extra or {"reasoning_effort": "low"}  # Gemini 3 always thinks; keep it short
 else:
     vision_model, vision_endpoint = DEFAULT_CONTEXT_MODEL, DEFAULT_CONTEXT_ENDPOINT
-describer = MedGemma(vision_model, vision_endpoint, max_new_tokens=1500, timeout=300, vision=True,
-                     cache_dir="results/llm_cache", offline=os.environ.get("VISION_OFFLINE", os.environ.get("LLM_OFFLINE", "")) == "1")
+describer = MedGemma(vision_model, vision_endpoint, max_new_tokens=4096, timeout=300, vision=True, api_key=vision_key,
+                     extra=vision_extra, cache_dir="results/llm_cache",
+                     offline=os.environ.get("VISION_OFFLINE", os.environ.get("LLM_OFFLINE", "")) == "1")
+IMAGES_PER_CALL = int(os.environ.get("VISION_IMAGES_PER_CALL", "2"))
+# images of a real patient never leave this computer: a remote image model is only used in the public demo
+REMOTE_BLOCKED = not describer.is_local and not public_demo
 
 IMAGES = {"described_by": None, "note": ""}
+
+
+def vision_problem(e) -> str:
+    # a short reason for the clinician, without the endpoint's details
+    msg = str(e)
+    if "cannot reach" in msg or "connection" in msg.lower():
+        return ("no image model is running here. In the online demo, the app's GEMINI_API_KEY secret turns on "
+                "Gemini; elsewhere, start a local model (Ollama, or vLLM on Sol).")
+    if "HTTP 401" in msg or "HTTP 403" in msg:
+        return "the image model refused the API key (check the GEMINI_API_KEY secret)."
+    if "HTTP 429" in msg:
+        return "the image model's free limit was reached; try again in a minute."
+    if "no reply within" in msg:
+        return "the image model did not answer in time."
+    return f"the image model gave an error ({type(e).__name__})."
 
 def load(path):
     raw = json.loads(Path(path).read_text()) if Path(path).suffix == ".json" else {}
     if "case_id" not in raw:
         return load_phenopackets(path)[0]                               # phenopacket
-    if raw.get("images") and describer is not None:                     # images described first, then Stage 1
+    if raw.get("images") and describer is not None and REMOTE_BLOCKED:
+        IMAGES["note"] = (f"The image model ({describer.endpoint}) is not on this computer, and images are only sent "
+                          "to an online model in the public demo; the images were not described.")
+    elif raw.get("images") and describer is not None:                   # images described first, then Stage 1
         try:
-            c = load_case(path, r.ont, ext, disease_names=r.db.names, describer=describer)
+            c = load_case(path, r.ont, ext, disease_names=r.db.names, describer=describer,
+                          images_per_call=IMAGES_PER_CALL)
             text = (c.meta.get("described") or {}).get("text")
             IMAGES.update(described_by=describer.model if text else None,
                           note="" if text else "The image model gave no description for these images.")
             return c
         except Exception as e:
-            IMAGES["note"] = f"The image model could not be used ({type(e).__name__}); the images were not described."
+            print(f"[vision] {e}", file=sys.stderr)                     # server log: the full reason
+            IMAGES["note"] = "The images were not described: " + vision_problem(e)
     if raw.get("images"):                                               # no image model here: keep the images
         IMAGES["note"] = IMAGES["note"] or "No image model is running here, so the images are saved but not described."
         tmp = WORK / "_case_without_images.json"

@@ -11,6 +11,10 @@ import streamlit.components.v1 as components
 
 SESSIONS = Path("results/sessions")                  # one private folder per browser session
 SESSION_TTL_HOURS = float(os.environ.get("SESSION_TTL_HOURS", "12"))   # idle sessions older than this are deleted
+try:                                                  # root-level Streamlit secrets (e.g. GEMINI_API_KEY) become
+    dict(st.secrets)                                  # environment variables, which demo_part4.py reads
+except Exception:                                     # no secrets file: nothing to load
+    pass
 PUBLIC_DEMO = os.environ.get("PUBLIC_DEMO") == "1"   # shows the "no real patient data" banner on every page
 EXAMPLES = {"": "(start empty)",
             "examples/marfan_note.json": "Genetics: tall teenager with lens problems",
@@ -363,8 +367,9 @@ def page_clinical():
                     if st.button("Remove", key=f"rm-{im['path']}", width="stretch"):
                         f["images"].remove(im)
                         st.rerun()
-            st.caption("Images are described by a local image model when one is running (on Sol); the description is "
-                       "then read like the report above. On this computer they are kept with the case but not described.")
+            st.caption("Images are described by an image model: Gemini in the online demo, a local model elsewhere "
+                       "(real patients' images never leave the computer). The description is then read like the "
+                       "report above.")
 
     with st.expander("Lab results (optional)" + (" · entered" if f['labs'] else ""), expanded=bool(f['labs'])):
         labs = st.data_editor(f["labs"] or [{"name": None, "value": None, "unit": None, "ref_low": None, "ref_high": None}],
