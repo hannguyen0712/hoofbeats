@@ -9,3 +9,4 @@ results/sessions
 results/cases
 results/uploads
 *.out
+.env

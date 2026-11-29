@@ -133,6 +133,14 @@ streamlit run review_app.py
 
 Without `--llm-endpoint`, `diagnose` runs Stage 1 with rules and numbers only, and says so.
 
+Images in the app. The online demo (`PUBLIC_DEMO=1`) describes uploaded images with Gemini's free tier: add
+`GEMINI_API_KEY = "..."` to the app's Streamlit secrets, or for the Docker setup a line `GEMINI_API_KEY=...` in a
+`.env` file next to `docker-compose.yml` (kept out of git and the image; `GEMINI_MODEL` picks another Gemini model). The demo holds
+no real patient data. Anywhere else, images only go to a model on the same computer (`VISION_MODEL`,
+`VISION_ENDPOINT`, optional `VISION_API_KEY` and `VISION_EXTRA`), e.g. Qwen3.5-9B under vLLM on Sol with
+`VISION_EXTRA='{"chat_template_kwargs": {"enable_thinking": false}}'`. A case's images go to the model together
+(`VISION_IMAGES_PER_CALL`, default 2). When no image model can be used, the app says why and ranks without them.
+
 ### Rare-disease ranking (Phenopacket Store)
 
 ```bash

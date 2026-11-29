@@ -5,6 +5,7 @@ services:
     restart: unless-stopped
     environment:
       PUBLIC_DEMO: "1"            # banner: no real patient data
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}   # describes uploaded images (free tier); put it in a .env file next to this one
       SESSION_TTL_HOURS: "12"
     expose:
       - "8501"                    # reachable only by caddy, not from the internet
