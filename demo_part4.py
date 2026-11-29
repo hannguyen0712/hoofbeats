@@ -68,7 +68,8 @@ elif public_demo and os.environ.get("GEMINI_API_KEY"):           # online demo: 
     vision_extra = vision_extra or {"reasoning_effort": "low"}  # Gemini 3 always thinks; keep it short
 else:
     vision_model, vision_endpoint = DEFAULT_CONTEXT_MODEL, DEFAULT_CONTEXT_ENDPOINT
-describer = MedGemma(vision_model, vision_endpoint, max_new_tokens=4096, timeout=300, vision=True, api_key=vision_key,
+describer = MedGemma(vision_model, vision_endpoint, max_new_tokens=4096, timeout=float(os.environ.get("VISION_TIMEOUT", "300")),
+                     vision=True, api_key=vision_key,
                      extra=vision_extra, cache_dir="results/llm_cache",
                      offline=os.environ.get("VISION_OFFLINE", os.environ.get("LLM_OFFLINE", "")) == "1")
 IMAGES_PER_CALL = int(os.environ.get("VISION_IMAGES_PER_CALL", "2"))
