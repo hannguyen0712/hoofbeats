@@ -96,6 +96,15 @@ def load(path):
     raw = json.loads(Path(path).read_text()) if Path(path).suffix == ".json" else {}
     if "case_id" not in raw:
         return load_phenopackets(path)[0]                               # phenopacket
+    if raw.get("images") and public_demo and describer is not None and not describer.is_local \
+            and r.policy == "open" and raw.get("policy") != "open":
+        # demo cases hold no patient data, so they may go to the online image model; the copy keeps image paths
+        base = Path(path).resolve().parent
+        imgs = [{**x, "path": str(base / x["path"])} if isinstance(x, dict) and x.get("path") else
+                str(base / x) if isinstance(x, str) else x for x in raw["images"]]
+        raw = {**raw, "policy": "open", "images": imgs}
+        path = WORK / "_case_open.json"
+        path.write_text(json.dumps(raw))
     if raw.get("images") and describer is not None and REMOTE_BLOCKED:
         IMAGES["note"] = (f"The image model ({describer.endpoint}) is not on this computer, and images are only sent "
                           "to an online model in the public demo; the images were not described.")
