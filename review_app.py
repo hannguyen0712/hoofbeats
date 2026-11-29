@@ -605,14 +605,14 @@ def page_results():
     with e1.expander(f"Check and correct what was read ({len(data['findings'])} finding{'' if len(data['findings']) == 1 else 's'}"
                      + (f", {len(data['dropped'])} removed by you)" if data["dropped"] else ")")):
         st.caption("If something was read wrongly, remove it and the list of diseases updates.")
-        for f in data["findings"]:
+        for i, f in enumerate(data["findings"]):     # one term can come from the note and an image: keys need i
             a, b = st.columns([7, 1], vertical_alignment="center")
             mark = {"present": "✓", "absent": "✕"}.get(f["status"], "♢")
             label = {"present": "", "absent": "absent", "family": "in the family"}.get(f["status"], f["status"])
             words = f"“{f['words']}”" if f["words"] and f["words"].lower() != f["name"].lower() else ""
             a.markdown(f"{mark} {html.escape(f['name'])} <span class='muted'>{', '.join(x for x in (label, words) if x)}"
                        "</span>", unsafe_allow_html=True)
-            if b.button("Remove", key=f"drop-{f['hpo_id']}", width="stretch"):
+            if b.button("Remove", key=f"drop-{i}-{f['hpo_id']}", width="stretch"):
                 if run(case_key, data["dropped"] + [f["hpo_id"]]):
                     st.rerun()
         if data["dropped"] and st.button("Restore all findings"):
