@@ -91,6 +91,44 @@ Held-out test, all 2,164 cases (%, 95% intervals that resample diseases; chart:
 each disease, next to the ranker's own list. It is optional, for rare diseases only, and shows no probabilities because
 its scores are not calibrated. Evidence and test suggestions still come from the ranker.
 
+## Accuracy by organ system
+
+`eval_systems.py` splits the saved ranks of the 2,164 test cases by organ system; nothing is ranked again. A case belongs
+to the HPO organ system (one of the 23 children of "Phenotypic abnormality") that covers most of its present findings.
+Ties count in each system (293 cases), so the groups overlap. The 16 systems with 30 or more cases are all shown, whatever
+their result. Sources: `results/systems/systems.md`; chart: `results/systems/systems.png`.
+
+Number of systems (of 16) where the combined ranking is higher, the same or lower. Top-1 was chosen as the main measure
+before these results were split by system:
+
+| Measure | Higher | Same | Lower | Higher, interval above 0 |
+|---|---|---|---|---|
+| **Top-1 (main)** | 12 | 1 | 3 | 6 |
+| Top-5 | 13 | 1 | 2 | 8 |
+| Top-10 | 15 | 1 | 0 | 9 |
+
+No system has a difference whose interval is entirely below 0. The six systems where the Top-1 interval is above 0:
+
+| System | Cases | Ranker Top-1 | Combined Top-1 | Difference, points |
+|---|---|---|---|---|
+| Integument | 65 | 40.0 | 55.4 | +15.4 (+1.8 to +30.3) |
+| Digestive system | 47 | 6.4 | 19.1 | +12.8 (+3.7 to +25.6) |
+| Cardiovascular system | 117 | 24.8 | 36.8 | +12.0 (+2.6 to +21.7) |
+| Head or neck | 306 | 15.0 | 21.2 | +6.2 (+1.3 to +11.4) |
+| Immune system | 153 | 24.8 | 29.4 | +4.6 (+0.7 to +8.9) |
+| Nervous system | 865 | 11.9 | 16.3 | +4.4 (+1.6 to +7.2) |
+
+- **Lower Top-1:** neoplasm (30 cases, 23.3 → 3.3; −20.0, −52.6 to +0.0), limbs (47, 31.9 → 23.4; −8.5, −20.0 to +2.1) and
+  metabolism/homeostasis (121, 38.0 → 37.2; −0.8, −9.8 to +8.9). Ear (31 cases) does not change. Only 3% of the
+  neoplasm cases and 13% of the ear cases have an allowed library patient with the true disease, the two lowest shares
+  shown. For limbs the share is 62%, so coverage alone does not explain every drop.
+- **Hardest large group:** the nervous system (865 cases), with a Top-1 of 16.3% with the combined ranking.
+- **Evaluable cases:** Top-1 is higher in 9 of 11 systems (interval above 0 in 5) and lower in 2 (metabolism/homeostasis
+  and limbs).
+- **Limits:** many groups are small. Intervals are not corrected for looking at 16 systems, so the results of single
+  systems only describe these cases. Cases are grouped by findings, not by disease. The other limits of the combined
+  ranking apply.
+
 ## From patient text to diagnosis (PMC case reports)
 
 `eval_text.py` runs the system end to end: Stage 1 reads a published case report, and its findings are ranked. Reading
