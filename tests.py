@@ -3350,5 +3350,50 @@ class TestSimilar(unittest.TestCase):
             e.start_once(self.root / "started.json", {"a": 1})
 
 
+class TestText(unittest.TestCase):
+    # eval_text.py: the four versions of a case, and the protected test split
+
+    def test_inputs_differ_only_in_findings(self):
+        import eval_text as e
+        root = Path(tempfile.mkdtemp())
+        ont = Ontology(build(root) / "hp.obo")
+        gold = Case("g", P("HP:0001250", "HP:0001083") + A("HP:0001945", "HP:0001987"), ["OMIM:1"], ["G"], ["PMID:1"])
+        # the reader finds one present (by its old id) and one absent term, flips one status and adds one finding
+        read = Case("other", P("HP:0099999", "HP:0001987", "HP:0001263") + A("HP:0001945"), ["OMIM:9"], [], ["PMID:9"])
+        v = e.inputs(ont, gold, read)
+        pr, ab, f = Status.PRESENT, Status.ABSENT, {k: e.findings(ont, c) for k, c in v.items()}
+        self.assertEqual(f["curated"], {"HP:0001250": pr, "HP:0001083": pr, "HP:0001945": ab, "HP:0001987": ab})
+        self.assertEqual(f["found only"], {"HP:0001250": pr, "HP:0001945": ab})
+        self.assertEqual(f["curated + extra"], {**f["curated"], "HP:0001263": pr})      # the curated status is kept
+        self.assertEqual(f["text"], {"HP:0001250": pr, "HP:0001987": pr, "HP:0001263": pr, "HP:0001945": ab})
+        for c in v.values():
+            self.assertEqual((c.case_id, c.truth, c.source_pmids), ("g", ["OMIM:1"], ["PMID:1"]))
+
+    def test_the_test_split_needs_permission(self):
+        import eval_text as e
+        from types import SimpleNamespace
+        with self.assertRaises(SystemExit):
+            e.manifest(SimpleNamespace(split="test", allow_test=False))
+
+    def test_the_test_run_needs_the_dev_code_and_every_text_and_starts_once(self):
+        import eval_text as e
+        from unittest import mock
+        out, prints = Path(tempfile.mkdtemp()), {"code": "a", "patients": "b"}
+        (out / "dev.json").write_text(json.dumps({"fingerprint": prints}))
+        started = out / "test_started.json"
+        with mock.patch.object(e, "OUT", out), mock.patch.object(e, "load_case_text") as text:
+            with self.assertRaises(SystemExit):
+                e.check_test_run([{}], {**prints, "code": "changed"})
+            text.side_effect = SystemExit("missing")
+            with self.assertRaises(SystemExit):
+                e.check_test_run([{}], prints)
+            self.assertFalse(started.exists())          # a refused run does not use up the one run
+            text.side_effect = None
+            e.check_test_run([{}], prints)
+            self.assertTrue(started.exists())
+            with self.assertRaises(SystemExit):
+                e.check_test_run([{}], prints)
+
+
 if __name__ == "__main__":
     unittest.main()
