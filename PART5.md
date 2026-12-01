@@ -49,6 +49,48 @@ Source: `results/main/benchmark.csv`, `results/full/benchmark.csv` → `results/
 The all-case run is the one to quote: same method, six times the cases, intervals about half as wide. The 500
 sample is the one the team asked for and lies inside the all-case intervals.
 
+## Combined ranking: ranker + similar patients + disease profiles
+
+`hoofbeats/similar.py` adds two signals to the ranker's score:
+
+- **Similar patients:** the similarity of the disease's most similar published patient (10,345 Phenopacket Store
+  patients). Patients from the case's own paper, the case itself and patients with exactly the same present findings
+  are never used. Case search in DeepRare inspired this part.
+- **Disease profiles:** how closely the findings match everything the disease is annotated with, under the ranker's
+  leakage rule.
+
+Both use simGIC (shared / total information content, with HPO ancestors).
+Score = ranker + 64 x profile + 48 x patient. The weights were chosen by MRR on the dev split (842 cases), and the test
+split (2,164 cases; no disease or paper is in both) was run once with them. Sources: `results/similar/dev.md`,
+`results/similar/test.md`; the rules and how the method was chosen are at the top of `eval_similar.py`.
+
+Held-out test, all 2,164 cases (%, 95% intervals that resample diseases; chart:
+`results/similar/combined_vs_ranker.png`):
+
+| Method | Top-1 | Top-3 | Top-5 | Top-10 | MRR |
+|---|---|---|---|---|---|
+| ranker | 19.3 (16.5–22.3) | 25.5 | 28.3 | 33.3 | 23.9 |
+| + disease profiles | 19.4 (16.6–22.2) | 26.8 | 29.5 | 34.0 | 24.4 |
+| + similar patients | 22.4 (19.3–25.5) | 30.3 | 32.9 | 36.4 | 27.5 |
+| **combined** | **24.5 (21.2–27.9)** | **32.6** | **36.1** | **40.5** | **30.1** |
+| control: favour library diseases | 20.2 (17.3–23.3) | 27.6 | 30.4 | 34.3 | 25.2 |
+| control: favour library diseases + profiles | 21.7 (18.7–24.7) | 29.9 | 33.2 | 37.5 | 27.3 |
+
+- **Combined − ranker:** Top-1 +5.2 points (+3.0 to +7.3), Top-10 +7.2 (+5.2 to +9.1), MRR +6.2 (+4.3 to +8.0).
+  On the 1,435 evaluable cases, Top-1 goes from 29.1% to 36.9% (+7.8, +4.5 to +11.1) and Top-10 from 50.2% to 61.0%.
+- **Controls:** the library covers 778 of 8,465 diseases and every benchmark case has one of those, so simply favouring
+  them raises scores. Combined beats the stronger control by +2.8 points of Top-1 (+1.2 to +4.5) and +2.8 of MRR
+  (+1.6 to +4.0). That part of the gain is the fairer measure of what the patients' findings add.
+- **It depends on coverage.** When the true disease has a usable library patient (1,109 cases), Top-1 goes from 32.9%
+  to 45.4% (+12.5, +9.3 to +16.0). When it has none (1,055 cases), it falls from 5.0% to 2.5% (−2.6, −4.4 to −0.7).
+  The overall gain therefore depends on this benchmark's coverage and may be smaller, or reversed, for other patients.
+- The same knowledge base and leakage rule apply to every method, with the limits listed under "Caveats". Intervals do
+  not include the uncertainty from choosing the weights.
+
+`python -m hoofbeats --common none --combined diagnose <case>` shows this ranking, with the most similar patient for
+each disease, next to the ranker's own list. It is optional, for rare diseases only, and shows no probabilities because
+its scores are not calibrated. Evidence and test suggestions still come from the ranker.
+
 ## Ablations
 
 **Ranker inputs** (all cases, evaluable, n = 1,969; Δ = paired change in Top-1 against the shipped ranker).
