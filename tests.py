@@ -3330,6 +3330,19 @@ class TestSimilar(unittest.TestCase):
             for bad in (flat, {**good, "top1": (-.01, -.02, .0)}):
                 self.assertFalse(e.decide({**all_good, f"combined - {b}": bad})["passed"])
 
+    def test_combined_order_is_the_weighted_sum_and_names_an_allowed_patient(self):
+        from hoofbeats.similar import CombinedRanker, ProfileMatcher
+        comb, ex = CombinedRanker(self.r, self.lib.cases), frozenset(self.q.source_pmids)
+        best, _ = self.lib.disease_scores(self.q)
+        s = (self.r.score(self.q, ex).log_scores + comb.BETA * ProfileMatcher(self.r).scores(self.q, ex)
+             + comb.LAMBDA * best)
+        rows = comb.top(self.q, ex, k=len(self.r.diseases))
+        self.assertEqual([x["id"] for x in rows], [self.r.diseases[i] for i in np.lexsort((np.arange(len(s)), -s))])
+        near = {x["id"]: x["similar_patient"] for x in rows}
+        for d, n in near.items():
+            self.assertAlmostEqual(n["similarity"] if n else 0.0, best[self.r.d_index[d]])
+            self.assertIn(n["case_id"] if n else None, (None, "x3", "x4", "x5"))
+
     def test_the_test_run_can_start_only_once(self):
         import eval_similar as e
         e.start_once(self.root / "started.json", {"a": 1})

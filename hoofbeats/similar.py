@@ -52,6 +52,37 @@ def combined_scores(ranker: np.ndarray, profile: np.ndarray, patient: np.ndarray
     return ranker + beta * profile + lam * patient
 
 
+class CombinedRanker:
+    # ranker + disease profiles + similar patients, for `diagnose --combined`. The weights were chosen on dev
+    # (eval_similar.py) for rare diseases only. The scores are not calibrated, so only the order is shown.
+    BETA, LAMBDA = 64.0, 48.0
+
+    def __init__(self, r: LRRanker, cases: list[Case]):
+        known = [c for c in cases if c.present and any(t in r.db.names for t in c.truth)]
+        self.r, self.profiles, self.library = r, ProfileMatcher(r), CaseLibrary(r, known)
+
+    def order(self, case: Case, exclude: frozenset[str] = frozenset()) -> np.ndarray:
+        patient, _ = self.library.disease_scores(case)
+        s = combined_scores(self.r.score(case, exclude).log_scores, self.profiles.scores(case, exclude), patient,
+                            self.BETA, self.LAMBDA)
+        return np.lexsort((np.arange(len(s)), -s))
+
+    def top(self, case: Case, exclude: frozenset[str] = frozenset(), k: int = 5) -> list[dict]:
+        # the first k diseases, each with its most similar allowed patient (None if it has none)
+        sim, ok, lib, best = self.library.similarity(case), self.library.allowed(case), self.library, {}
+        for i, d in zip(lib.pair_case, lib.pair_disease):
+            if ok[i] and sim[i] > 0 and (d not in best or sim[i] > sim[best[d]]):
+                best[d] = i
+        out = []
+        for j in self.order(case, exclude)[:k]:
+            i, d = best.get(j), self.r.diseases[j]
+            near = None if i is None else {"case_id": lib.cases[i].case_id, "papers": lib.cases[i].source_pmids,
+                                           "similarity": float(sim[i]),
+                                           "shared": sorted(lib.terms[i] & set(self.r._terms(case, Status.PRESENT)))}
+            out.append({"id": d, "name": self.r.db.names[d], "similar_patient": near})
+        return out
+
+
 class CaseLibrary:
     def __init__(self, r: LRRanker, cases: list[Case]):
         self.r, self.cases, self.ic = r, cases, information_content(r)

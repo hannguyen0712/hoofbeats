@@ -411,6 +411,30 @@ def diagnose_setup(a, paths):
     return r, reader, s1, describer, wk
 
 
+def combined_ranking(a, r: LRRanker, c: Case, ex: frozenset[str]) -> list[dict] | None:
+    # --combined: shown next to the ranker's list; the probabilities, evidence and tests still come from the ranker
+    if not getattr(a, "combined", False):
+        return None
+    if r.db.prior:
+        print("\n[combined] not shown: its weights were chosen for rare diseases only (use --common none)")
+        return None
+    if getattr(a, "combined_ranker", None) is None or a.combined_ranker.r is not r:
+        from .similar import CombinedRanker
+        a.combined_ranker = CombinedRanker(r, load_phenopackets(a.library))
+        if not a.combined_ranker.library.cases:
+            raise SystemExit(f"--combined: no published patients found in {a.library} (see `download`, or set --library)")
+    rows = a.combined_ranker.top(c, ex, a.k)
+    print("\nCombined ranking (order only, no probabilities):")
+    for i, x in enumerate(rows, 1):
+        near = x["similar_patient"]
+        print(f"{i}. {x['name']} ({x['id']})")
+        print("   - no similar published patient with this disease" if near is None else
+              f"   - most similar patient: {near['case_id']} ({', '.join(near['papers']) or 'no paper'}), "
+              f"similarity {near['similarity']:.2f}; same findings: "
+              + (", ".join(r.ont.name(t) for t in near["shared"]) or "none exactly, only related ones"))
+    return rows
+
+
 def diagnose_one(a, r: LRRanker, path, reader, s1: dict, out: Path, describer=None, wk=None):
     # one case file: Stage A + Stage 1, ranking, evidence, next checks, re-rank, tests; writes <out>/<case_id>.json.
     # Returns (case, excluded PMIDs, ranking) for callers that compare runs (followup)
@@ -435,7 +459,9 @@ def diagnose_one(a, r: LRRanker, path, reader, s1: dict, out: Path, describer=No
     rank = ranking.rank_of(c.truth)
     print(f"\n{c.case_id}: truth {c.truth}, rank {rank}\n")
     n_ok = n_all = 0
-    top = []
+    top, combined = [], combined_ranking(a, r, c, ex)
+    if combined:
+        print("\nRanker:")
     for i, (d, p, claims) in enumerate(explain(r, c, ranking, a.k, ex), 1):
         print(f"{i}. {label(r, d)} posterior {p:.1%}")
         cl_out = []
@@ -507,7 +533,7 @@ def diagnose_one(a, r: LRRanker, path, reader, s1: dict, out: Path, describer=No
          "llm_reader": reader is not None, "findings": rows, "truth": c.truth, "truth_rank": rank, "top": top,
          "claims_verified": f"{n_ok}/{n_all}", "next_checks": checks,
          "images": c.meta.get("images", []), "image_context": c.meta.get("described"),
-         "rerank": reranked, "tests": tests,
+         "combined": combined, "rerank": reranked, "tests": tests,
          "warnings": c.meta.get("intake_warnings", [])}, indent=1))
     wrote(out / f"{c.case_id}.json")
     return c, ex, ranking
@@ -1487,6 +1513,10 @@ def main(argv=None):
                         "must belong to the organ systems of the images' location, e.g. no ECG terms from a brain MRI)")
     p.add_argument("--absent-min-freq", type=float, default=0.8,
                    help="absent findings only count for features the disease shows this often (0 = old rule)")
+    p.add_argument("--combined", action="store_true",
+                   help="diagnose: also show the combined ranking (ranker + disease profiles + similar patients; "
+                        "rare diseases only, needs --common none)")
+    p.add_argument("--library", default="data/phenopacket-store", help="published patients for --combined")
     p.add_argument("--pubmed", action="store_true", help="add verified PubMed abstract sentences as evidence")
     p.add_argument("--pubmed-cache", default="data/kb/pubmed_cache.json")
     p.add_argument("--pubmed-per-disease", type=int, default=3)
