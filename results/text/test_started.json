@@ -1,0 +1,12 @@
+{
+ "time": "2026-12-01 16:46",
+ "cases": 172,
+ "reader": "rules + numbers",
+ "fingerprint": {
+  "code": "6492173ee8142e6e6da1a4b02e4d2e8714a6221c",
+  "resources": "810609954999008ff3c1d616b8c00eec9572ac76",
+  "knowledge_base": "15e866bf7981f63af2d7facea13ee65f3d2a33c0",
+  "patients": "82c73d2577aff01e5690490c2ed6ead2c4cdb3cb",
+  "split_and_manifest": "c92f90f78dae1c9a79327980c428fd70b3a74aa6"
+ }
+}
