@@ -3395,5 +3395,45 @@ class TestText(unittest.TestCase):
                 e.check_test_run([{}], prints)
 
 
+class TestSystems(unittest.TestCase):
+    # eval_systems.py: which organ systems a case belongs to, and which systems are shown
+
+    def test_main_system_has_most_present_findings_and_ties_count_in_each(self):
+        import eval_systems as e
+        kb = build(Path(tempfile.mkdtemp()))
+        ont = Ontology(kb / "hp.obo")
+        r = LRRanker(ont, AnnotationDB(kb / "phenotype.hpoa", ont, ("OMIM",), kb / "genes_to_disease.txt"))
+        nervous, eye = "HP:0000707", "HP:0000478"
+        self.assertEqual(e.main_systems(r, Case("a", P("HP:0001250", "HP:0001263", "HP:0001083"))), [nervous])
+        self.assertEqual(e.main_systems(r, Case("b", P("HP:0001250", "HP:0001083"))), sorted([nervous, eye]))
+        # absent findings do not count, and an old id of the same term is not counted twice
+        c = Case("c", P("HP:0001083", "HP:0001250", "HP:0099999") + A("HP:0001263"))
+        self.assertEqual(e.main_systems(r, c), sorted([nervous, eye]))
+        self.assertEqual(e.main_systems(r, Case("d", A("HP:0001250"))), [])
+
+    def test_small_systems_are_left_out_and_differences_are_paired(self):
+        import eval_systems as e
+        import pandas as pd
+        n = e.MIN_CASES
+        rows = [("big", f"D{i}", True, 1 if i < 3 else 9, 1 if i < 9 else 9) for i in range(n)]
+        rows += [("small", f"E{i}", True, 1, 1) for i in range(n - 1)]
+        out = e.by_system(pd.DataFrame(rows, columns=["system", "truth", "in_library", "ranker", "combined"]))
+        self.assertEqual(list(out), ["big"])
+        self.assertAlmostEqual(out["big"]["difference"]["top1"][0], 6 / n)
+
+    def test_systems_are_counted_once_for_every_measure(self):
+        import eval_systems as e
+        diff = {"up": (.2, .1, .3), "unclear": (.1, -.1, .3), "flat": (0., 0., 0.), "down": (-.2, -.3, -.1)}
+        out = e.count({n: {"difference": {f"top{k}": d for k in e.TOPS}} for n, d in diff.items()})
+        for k in e.TOPS:
+            self.assertEqual(out[f"top{k}"], {"higher": ["up", "unclear"], "same": ["flat"], "lower": ["down"],
+                                              "higher_clear": ["up"], "lower_clear": ["down"]})
+
+    def test_short_names(self):
+        import eval_systems as e
+        self.assertEqual([e.short(x) for x in ("Abnormality of the eye", "Abnormality of head or neck", "Growth abnormality")],
+                         ["Eye", "Head or neck", "Growth abnormality"])
+
+
 if __name__ == "__main__":
     unittest.main()
