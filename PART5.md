@@ -91,6 +91,44 @@ Held-out test, all 2,164 cases (%, 95% intervals that resample diseases; chart:
 each disease, next to the ranker's own list. It is optional, for rare diseases only, and shows no probabilities because
 its scores are not calibrated. Evidence and test suggestions still come from the ranker.
 
+## From patient text to diagnosis (PMC case reports)
+
+`eval_text.py` runs the system end to end: Stage 1 reads a published case report, and its findings are ranked. Reading
+uses rules + numbers, as on the website; the language-model reader was not used, because its replies from the Stage 1
+run are not available. The cases are Part 1's frozen PMC set, and every text matched its frozen hash. The case's own
+paper is left out of the knowledge base (current rule) and of the patient library. Nothing was tuned here. The test split
+(172 cases; 1 has a disease outside the knowledge base) was run once. The main measure, MRR for combined − ranker on
+text, was fixed after dev and before that run. Sources: `results/text/dev.md`, `results/text/test.md`; rules at the top
+of `eval_text.py`.
+
+Test, all 171 cases (131 diseases; %, 95% intervals that resample diseases; chart:
+`results/text/text_to_diagnosis.png`):
+
+| Input | Ranking | Top-1 | Top-5 | Top-10 | MRR |
+|---|---|---|---|---|---|
+| **text** | ranker | 8.8 (4.7–13.5) | 18.7 | 23.4 | 14.2 |
+| **text** | **combined** | **16.4 (10.3–22.7)** | **28.7** | **33.3** | **23.0** |
+| curated findings | ranker | 29.2 (22.2–37.0) | 40.4 | 46.2 | 35.4 |
+| curated findings | combined | 36.3 (28.5–45.1) | 47.4 | 55.6 | 42.3 |
+
+- **Combined − ranker on text:** MRR +8.8 points (+5.0 to +12.7; main measure), Top-1 +7.6 (+2.9 to +12.5), Top-5 +9.9
+  (+5.1 to +15.2), Top-10 +9.9 (+5.1 to +14.8). Top-1 is gained in 14 cases and lost in 1. Dev (62 cases) agrees: MRR
+  +7.1 (+1.5 to +13.9).
+- **Diseases not used to choose the combined weights (119 cases, computed afterwards from the saved ranks):** Top-1
+  8.4 → 19.3 (+10.9, +5.1 to +17.6), MRR +10.1 (+5.5 to +15.4). On the other 52 cases, Top-1 did not change.
+- **Cost of reading (ranker):** Top-1 falls by 20.5 points (14.0 to 27.4) from curated findings to text. Missed findings
+  alone cost 20.5 and extra findings alone 6.4. These overlap and should not be added. An extra finding is not always
+  wrong, because curated lists are incomplete.
+- **Reading:** 724 of 2,101 curated present findings (34.5%) and 35 of 1,028 absent ones (3.4%) were found with the same
+  term and status. Many curated findings are not in the paragraphs that are read, so this is not recall on stated
+  findings. In 27 cases no present finding was read.
+- **Limits:** this test has no library control. Every case comes from Phenopacket Store, so part of the gain can come from
+  favouring the diseases its library covers. On dev text, combined is not clearly better than the library + profiles
+  control (MRR +2.3, −1.2 to +6.4; Top-1 +1.6, −3.4 to +6.8). The held-out comparison with the controls, on curated
+  findings, is in the section above. Of the 171 patients, 79 are also in that section's test split and 34 in its dev
+  split, so the two tests are not independent. These are published case reports, not clinic notes, and the same leakage
+  limits apply.
+
 ## Ablations
 
 **Ranker inputs** (all cases, evaluable, n = 1,969; Δ = paired change in Top-1 against the shipped ranker).
