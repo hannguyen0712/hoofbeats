@@ -2,7 +2,8 @@
 
     python eval_part5.py data                      # data section: dataset sizes, knowledge base, leakage
     python eval_part5.py tables                    # main results: Top-1/3/5/10 and MRR with 95% intervals
-    python eval_part5.py all                       # both
+    python eval_part5.py figure                    # charts: the causal gene, and the combined ranking
+    python eval_part5.py all                       # all three
 
 Inputs (defaults): results/main/benchmark.csv and results/full/benchmark.csv (`benchmark`), results/main/sequential.csv
 (`sequential`). Outputs: results/part5/{data,main_results}.{md,json} and LaTeX tables next to them.
@@ -184,6 +185,57 @@ def cmd_tables(a):
     print(f"[part5] wrote {out / 'main_results.md'}")
 
 
+# ---------------------------------------------------------------- figure
+
+GENE = "present + absent + gene"
+
+
+def grouped_bars(series: list[tuple], path: Path, ymax: float):
+    # series: (label, color, values, low, high), one value per k in K, as fractions
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    ink, x, width = "#191919", np.arange(len(K)), 0.36
+    plt.rcParams.update({"font.size": 9, "pdf.fonttype": 42})
+    fig, ax = plt.subplots(figsize=(4.8, 2.9))
+    for (label, color, *stats), shift in zip(series, (-0.19, 0.19)):
+        v, lo, hi = (100 * np.array(z) for z in stats)
+        ax.bar(x + shift, v, width, color=color, label=label)
+        ax.errorbar(x + shift, v, yerr=[v - lo, hi - v], fmt="none", ecolor=ink, elinewidth=1, capsize=2)
+        for xx, vv, top in zip(x + shift, v, hi):
+            ax.text(xx, top + ymax / 75, f"{vv:.1f}", ha="center", color=ink, fontsize=8)
+    ax.set_xticks(x, [f"Top-{k}" for k in K], color=ink)
+    ax.set_ylim(0, ymax)
+    ax.set_ylabel("Correct disease found, %", color="#666666")
+    ax.grid(axis="y", color="#e6e6e6", lw=0.8)
+    ax.set_axisbelow(True)
+    ax.tick_params(length=0, labelcolor=ink)
+    for side in ax.spines.values():
+        side.set_visible(False)
+    ax.legend(frameon=False, loc="upper left", ncol=2, labelcolor=ink)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for ext in ("png", "pdf"):
+        fig.savefig(path.with_suffix(f".{ext}"), dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    print(f"[part5] wrote {path.with_suffix('.png')}")
+
+
+def cmd_figure(a):
+    blue, orange = "#257de0", "#f47230"
+    # evaluable cases: findings only against findings plus the reported causal gene
+    t = benchmark_table(Path(a.benchmark[-1]), True)
+    grouped_bars([(label, color, *([t.loc[cond, f"top{k}{e}"] for k in K] for e in ("", "_lo", "_hi")))
+                  for cond, label, color in ((MAIN, "Findings only", blue), (GENE, "Findings + causal gene", orange))],
+                 Path(a.out) / "gene_effect", 92)
+    # held-out test, all cases: the ranker against the combined ranking (eval_similar.py)
+    f = Path("results/similar/test.json")
+    if f.exists():
+        res = json.loads(f.read_text())["results"]["all"]
+        grouped_bars([(label, color, *([res[m][f"top{k}"][i] for k in K] for i in range(3)))
+                      for m, label, color in (("ranker", "Ranker", blue), ("combined", "Combined", orange))],
+                     Path("results/similar/combined_vs_ranker"), 54)
+
+
 # ---------------------------------------------------------------- data section
 
 def cmd_data(a):
@@ -268,7 +320,7 @@ def cmd_data(a):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("what", choices=["data", "tables", "all"])
+    ap.add_argument("what", choices=["data", "tables", "figure", "all"])
     ap.add_argument("--out", default="results/part5")
     ap.add_argument("--benchmark", nargs="*", default=["results/main/benchmark.csv", "results/full/benchmark.csv"])
     ap.add_argument("--sequential", nargs="*", default=["results/main/sequential.csv"])
@@ -281,6 +333,8 @@ def main():
         cmd_data(a)
     if a.what in ("tables", "all"):
         cmd_tables(a)
+    if a.what in ("figure", "all"):
+        cmd_figure(a)
 
 
 if __name__ == "__main__":
