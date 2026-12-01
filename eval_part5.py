@@ -234,6 +234,14 @@ def cmd_figure(a):
         grouped_bars([(label, color, *([res[m][f"top{k}"][i] for k in K] for i in range(3)))
                       for m, label, color in (("ranker", "Ranker", blue), ("combined", "Combined", orange))],
                      Path("results/similar/combined_vs_ranker"), 54)
+    # held-out case reports, findings read from the text (eval_text.py)
+    f = Path("results/text/test_cases.csv")
+    if f.exists():
+        df = pd.read_csv(f)
+        res = {m: summarize(_ranks(df[f"{m} | text"]), df["truth"].tolist()) for m in ("ranker", "combined")}
+        grouped_bars([(label, color, *([res[m][f"top{k}{e}"] for k in K] for e in ("", "_lo", "_hi")))
+                      for m, label, color in (("ranker", "Ranker", blue), ("combined", "Combined", orange))],
+                     Path("results/text/text_to_diagnosis"), 50)
 
 
 # ---------------------------------------------------------------- data section
