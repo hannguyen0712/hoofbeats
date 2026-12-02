@@ -49,6 +49,124 @@ Source: `results/main/benchmark.csv`, `results/full/benchmark.csv` → `results/
 The all-case run is the one to quote: same method, six times the cases, intervals about half as wide. The 500
 sample is the one the team asked for and lies inside the all-case intervals.
 
+## Combined ranking: ranker + similar patients + disease profiles
+
+`hoofbeats/similar.py` adds two signals to the ranker's score:
+
+- **Similar patients:** the similarity of the disease's most similar published patient (10,345 Phenopacket Store
+  patients). Patients from the case's own paper, the case itself and patients with exactly the same present findings
+  are never used. Case search in DeepRare inspired this part.
+- **Disease profiles:** how closely the findings match everything the disease is annotated with, under the ranker's
+  leakage rule.
+
+Both use simGIC (shared / total information content, with HPO ancestors).
+Score = ranker + 64 x profile + 48 x patient. The weights were chosen by MRR on the dev split (842 cases), and the test
+split (2,164 cases; no disease or paper is in both) was run once with them. Sources: `results/similar/dev.md`,
+`results/similar/test.md`; the rules and how the method was chosen are at the top of `eval_similar.py`.
+
+Held-out test, all 2,164 cases (%, 95% intervals that resample diseases; chart:
+`results/similar/combined_vs_ranker.png`):
+
+| Method | Top-1 | Top-3 | Top-5 | Top-10 | MRR |
+|---|---|---|---|---|---|
+| ranker | 19.3 (16.5–22.3) | 25.5 | 28.3 | 33.3 | 23.9 |
+| + disease profiles | 19.4 (16.6–22.2) | 26.8 | 29.5 | 34.0 | 24.4 |
+| + similar patients | 22.4 (19.3–25.5) | 30.3 | 32.9 | 36.4 | 27.5 |
+| **combined** | **24.5 (21.2–27.9)** | **32.6** | **36.1** | **40.5** | **30.1** |
+| control: favour library diseases | 20.2 (17.3–23.3) | 27.6 | 30.4 | 34.3 | 25.2 |
+| control: favour library diseases + profiles | 21.7 (18.7–24.7) | 29.9 | 33.2 | 37.5 | 27.3 |
+
+- **Combined − ranker:** Top-1 +5.2 points (+3.0 to +7.3), Top-10 +7.2 (+5.2 to +9.1), MRR +6.2 (+4.3 to +8.0).
+  On the 1,435 evaluable cases, Top-1 goes from 29.1% to 36.9% (+7.8, +4.5 to +11.1) and Top-10 from 50.2% to 61.0%.
+- **Controls:** the library covers 778 of 8,465 diseases and every benchmark case has one of those, so simply favouring
+  them raises scores. Combined beats the stronger control by +2.8 points of Top-1 (+1.2 to +4.5) and +2.8 of MRR
+  (+1.6 to +4.0). That part of the gain is the fairer measure of what the patients' findings add.
+- **It depends on coverage.** When the true disease has a usable library patient (1,109 cases), Top-1 goes from 32.9%
+  to 45.4% (+12.5, +9.3 to +16.0). When it has none (1,055 cases), it falls from 5.0% to 2.5% (−2.6, −4.4 to −0.7).
+  The overall gain therefore depends on this benchmark's coverage and may be smaller, or reversed, for other patients.
+- The same knowledge base and leakage rule apply to every method, with the limits listed under "Caveats". Intervals do
+  not include the uncertainty from choosing the weights.
+
+`python -m hoofbeats --common none --combined diagnose <case>` shows this ranking, with the most similar patient for
+each disease, next to the ranker's own list. It is optional, for rare diseases only, and shows no probabilities because
+its scores are not calibrated. Evidence and test suggestions still come from the ranker.
+
+## Accuracy by organ system
+
+`eval_systems.py` splits the saved ranks of the 2,164 test cases by organ system; nothing is ranked again. A case belongs
+to the HPO organ system (one of the 23 children of "Phenotypic abnormality") that covers most of its present findings.
+Ties count in each system (293 cases), so the groups overlap. The 16 systems with 30 or more cases are all shown, whatever
+their result. Sources: `results/systems/systems.md`; chart: `results/systems/systems.png`.
+
+Number of systems (of 16) where the combined ranking is higher, the same or lower. Top-1 was chosen as the main measure
+before these results were split by system:
+
+| Measure | Higher | Same | Lower | Higher, interval above 0 |
+|---|---|---|---|---|
+| **Top-1 (main)** | 12 | 1 | 3 | 6 |
+| Top-5 | 13 | 1 | 2 | 8 |
+| Top-10 | 15 | 1 | 0 | 9 |
+
+No system has a difference whose interval is entirely below 0. The six systems where the Top-1 interval is above 0:
+
+| System | Cases | Ranker Top-1 | Combined Top-1 | Difference, points |
+|---|---|---|---|---|
+| Integument | 65 | 40.0 | 55.4 | +15.4 (+1.8 to +30.3) |
+| Digestive system | 47 | 6.4 | 19.1 | +12.8 (+3.7 to +25.6) |
+| Cardiovascular system | 117 | 24.8 | 36.8 | +12.0 (+2.6 to +21.7) |
+| Head or neck | 306 | 15.0 | 21.2 | +6.2 (+1.3 to +11.4) |
+| Immune system | 153 | 24.8 | 29.4 | +4.6 (+0.7 to +8.9) |
+| Nervous system | 865 | 11.9 | 16.3 | +4.4 (+1.6 to +7.2) |
+
+- **Lower Top-1:** neoplasm (30 cases, 23.3 → 3.3; −20.0, −52.6 to +0.0), limbs (47, 31.9 → 23.4; −8.5, −20.0 to +2.1) and
+  metabolism/homeostasis (121, 38.0 → 37.2; −0.8, −9.8 to +8.9). Ear (31 cases) does not change. Only 3% of the
+  neoplasm cases and 13% of the ear cases have an allowed library patient with the true disease, the two lowest shares
+  shown. For limbs the share is 62%, so coverage alone does not explain every drop.
+- **Hardest large group:** the nervous system (865 cases), with a Top-1 of 16.3% with the combined ranking.
+- **Evaluable cases:** Top-1 is higher in 9 of 11 systems (interval above 0 in 5) and lower in 2 (metabolism/homeostasis
+  and limbs).
+- **Limits:** many groups are small. Intervals are not corrected for looking at 16 systems, so the results of single
+  systems only describe these cases. Cases are grouped by findings, not by disease. The other limits of the combined
+  ranking apply.
+
+## From patient text to diagnosis (PMC case reports)
+
+`eval_text.py` runs the system end to end: Stage 1 reads a published case report, and its findings are ranked. Reading
+uses rules + numbers, as on the website; the language-model reader was not used, because its replies from the Stage 1
+run are not available. The cases are Part 1's frozen PMC set, and every text matched its frozen hash. The case's own
+paper is left out of the knowledge base (current rule) and of the patient library. Nothing was tuned here. The test split
+(172 cases; 1 has a disease outside the knowledge base) was run once. The main measure, MRR for combined − ranker on
+text, was fixed after dev and before that run. Sources: `results/text/dev.md`, `results/text/test.md`; rules at the top
+of `eval_text.py`.
+
+Test, all 171 cases (131 diseases; %, 95% intervals that resample diseases; chart:
+`results/text/text_to_diagnosis.png`):
+
+| Input | Ranking | Top-1 | Top-5 | Top-10 | MRR |
+|---|---|---|---|---|---|
+| **text** | ranker | 8.8 (4.7–13.5) | 18.7 | 23.4 | 14.2 |
+| **text** | **combined** | **16.4 (10.3–22.7)** | **28.7** | **33.3** | **23.0** |
+| curated findings | ranker | 29.2 (22.2–37.0) | 40.4 | 46.2 | 35.4 |
+| curated findings | combined | 36.3 (28.5–45.1) | 47.4 | 55.6 | 42.3 |
+
+- **Combined − ranker on text:** MRR +8.8 points (+5.0 to +12.7; main measure), Top-1 +7.6 (+2.9 to +12.5), Top-5 +9.9
+  (+5.1 to +15.2), Top-10 +9.9 (+5.1 to +14.8). Top-1 is gained in 14 cases and lost in 1. Dev (62 cases) agrees: MRR
+  +7.1 (+1.5 to +13.9).
+- **Diseases not used to choose the combined weights (119 cases, computed afterwards from the saved ranks):** Top-1
+  8.4 → 19.3 (+10.9, +5.1 to +17.6), MRR +10.1 (+5.5 to +15.4). On the other 52 cases, Top-1 did not change.
+- **Cost of reading (ranker):** Top-1 falls by 20.5 points (14.0 to 27.4) from curated findings to text. Missed findings
+  alone cost 20.5 and extra findings alone 6.4. These overlap and should not be added. An extra finding is not always
+  wrong, because curated lists are incomplete.
+- **Reading:** 724 of 2,101 curated present findings (34.5%) and 35 of 1,028 absent ones (3.4%) were found with the same
+  term and status. Many curated findings are not in the paragraphs that are read, so this is not recall on stated
+  findings. In 27 cases no present finding was read.
+- **Limits:** this test has no library control. Every case comes from Phenopacket Store, so part of the gain can come from
+  favouring the diseases its library covers. On dev text, combined is not clearly better than the library + profiles
+  control (MRR +2.3, −1.2 to +6.4; Top-1 +1.6, −3.4 to +6.8). The held-out comparison with the controls, on curated
+  findings, is in the section above. Of the 171 patients, 79 are also in that section's test split and 34 in its dev
+  split, so the two tests are not independent. These are published case reports, not clinic notes, and the same leakage
+  limits apply.
+
 ## Ablations
 
 **Ranker inputs** (all cases, evaluable, n = 1,969; Δ = paired change in Top-1 against the shipped ranker).

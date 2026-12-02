@@ -1,0 +1,2585 @@
+case,system,truth,evaluable,in_library,ranker,combined
+PMID_30315159_Patient_5,Head or neck,OMIM:620475,True,True,2024,1455
+PMID_27087320_Subject_9,Nervous system,OMIM:616975,False,True,7367,6696
+PMID_40442284_RNU2_2_Individual_3,Nervous system,OMIM:621304,True,True,9,3
+PMID_23495017_Patient_7,Genitourinary system,OMIM:614332,False,False,6680,6687
+PMID_23495017_Patient_7,Eye,OMIM:614332,False,False,6680,6687
+PMID_23495017_Patient_7,Nervous system,OMIM:614332,False,False,6680,6687
+PMID_23495017_Patient_7,Growth abnormality,OMIM:614332,False,False,6680,6687
+PMID_39013458_individual_VUSM110013,Nervous system,OMIM:610253,True,False,1006,1236
+PMID_39013458_individual_VUSM110013,Musculoskeletal system,OMIM:610253,True,False,1006,1236
+PMID_28575651_Individual_3,Nervous system,OMIM:617560,True,True,48,6
+PMID_37761890_60,Nervous system,OMIM:616362,True,False,451,776
+PMID_36195757_Proband_8,Nervous system,OMIM:621402,False,False,6796,6802
+PMID_33674768_Patient_17_This_study,Nervous system,OMIM:300867,True,True,541,330
+PMID_35143101_Family_WGSI059JH_individual_iw182,Nervous system,OMIM:618428,True,True,1965,1463
+PMID_34338282_GLSP_family_3,Eye,OMIM:206700,True,True,1,2
+PMID_34338282_GLSP_family_3,Nervous system,OMIM:206700,True,True,1,2
+PMID_29333303_proposita,Head or neck,OMIM:269150,True,True,36,23
+PMID_27764983_Family_2_Individual_MZ,Genitourinary system,OMIM:162000,True,True,2,1
+PMID_27764983_Family_2_Individual_MZ,Musculoskeletal system,OMIM:162000,True,True,2,1
+PMID_18669544_FO_08,Eye,OMIM:209900,True,True,1,1
+PMID_30580808_Patient_9,Head or neck,OMIM:618362,False,False,7680,7682
+PMID_31727177_patient_6,Head or neck,OMIM:147920,True,True,1,1
+PMID_18264100_Family_2_patient_II1,Musculoskeletal system,OMIM:231095,True,True,1,1
+PMID_30679813_Individual_22,Head or neck,OMIM:618089,True,True,962,89
+PMID_40576023_Family_6_IV_4,Nervous system,OMIM:621344,True,True,206,145
+PMID_26997095_patient,Integument,OMIM:256500,True,True,1,1
+PMID_41125872_Pathogenic_08,Nervous system,OMIM:621456,False,False,6241,6247
+PMID_35190816_STX_29896790_P3,Nervous system,OMIM:612164,True,False,23,56
+PMID_37183190_Family_7_individual_ind_11,Nervous system,OMIM:610042,True,True,17,5
+PMID_31396399_Family_2individual_10,Nervous system,OMIM:616276,True,True,6,1
+PMID_24321194_II_2,Genitourinary system,OMIM:248250,True,True,1,1
+PMID_24736735_G072_F,Musculoskeletal system,OMIM:146510,True,False,8,29
+PMID_24736735_G072_F,Limbs,OMIM:146510,True,False,8,29
+PMID_36446582_Goldenberg2016_P15,Nervous system,OMIM:148050,True,False,4410,4304
+PMID_39191256_T_30,Eye,OMIM:620996,False,False,3615,3626
+PMID_37183190_Family_10_individual_ind_14,Nervous system,OMIM:610042,True,True,3,1
+PMID_23273567_individual_FII_2,Musculoskeletal system,OMIM:258480,True,False,1174,1182
+PMID_19864201_Case_4,Growth abnormality,OMIM:151100,True,True,9,1
+PMID_19864201_Case_4,Integument,OMIM:151100,True,True,9,1
+PMID_29040572_Family_7_individual,Nervous system,OMIM:620887,True,True,2,9
+PMID_39013458_individual_KS110019_VUSM110007,Nervous system,OMIM:610253,True,False,2493,2721
+PMID_39013458_individual_KS110047,Nervous system,OMIM:610253,True,False,225,249
+PMID_30170160_P5,Immune system,OMIM:620816,True,True,1,1
+PMID_34214472_patient_P3,Integument,OMIM:620901,False,False,5027,5043
+PMID_34214472_patient_P3,Metabolism/homeostasis,OMIM:620901,False,False,5027,5043
+PMID_34214472_patient_P3,Neoplasm,OMIM:620901,False,False,5027,5043
+PMID_34214472_patient_P3,Immune system,OMIM:620901,False,False,5027,5043
+PMID_36067010_Family_1_Patient_1,Nervous system,OMIM:620504,False,False,7446,7449
+PMID_22034507_DIII_1,Genitourinary system,OMIM:162000,True,True,1,1
+PMID_28137957_HSP84_II_1,Nervous system,OMIM:617225,True,True,1260,31
+PMID_37951597_Family_17_Subject_1,Nervous system,OMIM:620785,False,False,6904,6910
+PMID_36316122_case_presentation,Cardiovascular system,OMIM:621079,True,True,1584,462
+PMID_32480058_Case_F7P2,Cardiovascular system,OMIM:618052,False,False,8092,8092
+PMID_21487076_Patient_II_4,Nervous system,OMIM:620607,True,True,62,18
+PMID_21487076_Patient_II_4,Musculoskeletal system,OMIM:620607,True,True,62,18
+PMID_37962958_Individual_11,Head or neck,OMIM:620535,True,True,1401,540
+PMID_28065471_PV_1,Head or neck,OMIM:617403,True,False,3116,2903
+PMID_33674768_Patient_38_This_study,Nervous system,OMIM:300867,True,True,1184,1162
+PMID_21660509_Indian_familye,Ear,OMIM:601869,True,False,142,115
+PMID_30679813_Individual_3,Head or neck,OMIM:618089,True,True,213,65
+PMID_35190816_STX_STXBP1adult_Pt6,Nervous system,OMIM:612164,True,False,35,48
+PMID_18423521_Patient_1b,Head or neck,OMIM:113620,True,True,2,1
+PMID_36586412_Individual_6,Nervous system,OMIM:301111,True,True,1659,159
+PMID_30170160_P7,Immune system,OMIM:620816,True,True,1,1
+PMID_18256394_Patient_12,Head or neck,OMIM:176670,True,False,691,340
+PMID_35190816_STX_26865513_Patient_16,Nervous system,OMIM:612164,True,False,27,28
+PMID_28652255_V_3,Nervous system,OMIM:208920,True,False,39,131
+PMID_37684057_10_yr_old_boy,Nervous system,OMIM:618443,True,True,685,297
+PMID_37761890_29,Cardiovascular system,OMIM:616362,True,False,2591,2195
+PMID_39013458_individual_KS110043_VUSM110019,Nervous system,OMIM:610253,True,False,709,876
+PMID_39306721_Family_6_Individual_7,Nervous system,OMIM:621060,False,False,6478,6487
+PMID_33087723_E4,Immune system,OMIM:619375,False,True,3580,632
+PMID_14531790_F762_individual_IV_3,Genitourinary system,OMIM:162000,True,True,2,2
+PMID_37963460_Family_2_individual_II_1,Nervous system,OMIM:620852,False,False,8029,8030
+PMID_21217753_Fam_1_IV_9,Musculoskeletal system,OMIM:613795,True,True,2,1
+PMID_39013458_individual_KS110005,Nervous system,OMIM:610253,True,False,772,746
+PMID_36446582_Gnazzo_2020_P20,Head or neck,OMIM:148050,True,False,1,78
+PMID_38154379_4_Family_2,Head or neck,OMIM:620767,False,False,7608,7615
+PMID_38950288_Proband_3,Cardiovascular system,OMIM:621251,False,False,2798,2822
+PMID_35190816_STX_Syrbe_10,Nervous system,OMIM:612164,True,False,88,120
+PMID_36446582_KBG10B,Head or neck,OMIM:148050,True,False,102,145
+PMID_34038384_Family_B_III_15,Nervous system,OMIM:620755,False,False,5096,5108
+PMID_30968594_individual_16,Endocrine system,OMIM:201910,True,False,186,145
+PMID_31898322_case_9_index,Cardiovascular system,OMIM:615582,True,True,558,5
+PMID_34363755_Family_1_individual_P1,Immune system,OMIM:620880,False,False,7943,7947
+PMID_36006710_Patient_3,Immune system,OMIM:620430,False,False,3812,3833
+PMID_33674768_Patient_10_Guo_2018_BMC_Med_Genet_19_206,Nervous system,OMIM:300867,True,True,422,99
+PMID_36446582_Ockeloen2015_P2,Nervous system,OMIM:148050,True,False,4,69
+PMID_34655521_Patient_6,Endocrine system,OMIM:620990,False,False,1006,1020
+PMID_15266616_136,Head or neck,OMIM:147791,True,False,798,912
+PMID_40267907_Family_1_1,Nervous system,OMIM:621381,False,False,8039,8040
+PMID_36553465_P3,Eye,OMIM:606574,True,False,25,13
+PMID_28940506_Family_9_Individual_10,Nervous system,OMIM:615471,True,True,1,1
+PMID_28940506_Family_9_Individual_10,Growth abnormality,OMIM:615471,True,True,1,1
+PMID_28940506_Family_9_Individual_10,Musculoskeletal system,OMIM:615471,True,True,1,1
+PMID_28625504_SA1_3,Eye,OMIM:617622,False,False,5802,5810
+PMID_28625504_SA1_3,Nervous system,OMIM:617622,False,False,5802,5810
+PMID_35190816_STX_29896790_P2,Nervous system,OMIM:612164,True,False,15,45
+PMID_37964426_Individual_F2594S_3,Nervous system,OMIM:117360,True,True,7,1
+PMID_40146200_Family3_IV_4_P8,Genitourinary system,OMIM:621209,True,True,2,2
+PMID_29110636_proband_VMFS,Head or neck,OMIM:107480,True,False,15,26
+PMID_39753129_Family_2_II_1,Cardiovascular system,OMIM:621080,False,False,2798,2822
+PMID_34521999_Individual_26,Head or neck,OMIM:617140,True,True,27,9
+PMID_24321194_II_3,Genitourinary system,OMIM:248250,True,True,2,2
+PMID_31449058_Patient_2,Immune system,OMIM:620836,True,True,43,7
+PMID_17273967_III_5,Integument,OMIM:602400,True,True,3,1
+PMID_25851998_Sibling_2,Head or neck,OMIM:616638,True,True,411,227
+PMID_25845469_Patient_2,Nervous system,OMIM:614249,True,True,1050,34
+PMID_36446582_Kutkowska_Kazmierczak2021_P17,Nervous system,OMIM:148050,True,False,3751,3734
+PMID_12203992_Patient_D30,Musculoskeletal system,OMIM:154700,True,True,1,3
+PMID_27087320_Subject_6,Head or neck,OMIM:616975,False,True,7475,6348
+PMID_37660254_Patient_3,Nervous system,OMIM:620669,False,False,7096,7100
+PMID_37962958_Individual_31,Head or neck,OMIM:620535,True,True,1346,645
+PMID_37256937_Patient_4,Head or neck,OMIM:621539,False,False,5931,5939
+PMID_37256937_Patient_4,Nervous system,OMIM:621539,False,False,5931,5939
+PMID_37256937_Patient_10,Nervous system,OMIM:621539,False,False,5931,5939
+PMID_40420380_Participant_2,Nervous system,OMIM:621474,True,True,23,46
+PMID_33450762_P1_Mother,Head or neck,OMIM:621091,False,False,6242,6250
+PMID_33450762_P1_Mother,Integument,OMIM:621091,False,False,6242,6250
+PMID_33450762_P1_Mother,Neoplasm,OMIM:621091,False,False,6242,6250
+PMID_33450762_P1_Mother,Musculoskeletal system,OMIM:621091,False,False,6242,6250
+PMID_21696388_IV_1,Nervous system,OMIM:606693,True,True,33,1
+PMID_15266616_3,Head or neck,OMIM:147791,True,False,454,500
+PMID_39753129_Family_4_I_2,Genitourinary system,OMIM:621080,False,False,4438,4454
+PMID_39753129_Family_4_I_2,Cardiovascular system,OMIM:621080,False,False,4438,4454
+PMID_39753129_Family_4_I_2,Neoplasm,OMIM:621080,False,False,4438,4454
+PMID_34363755_Family_3_individual_P4,Immune system,OMIM:620880,False,False,6748,6757
+PMID_23495017_Patient_5a,Head or neck,OMIM:614332,False,False,6960,6965
+PMID_33576469_Patient_5,Eye,OMIM:129600,True,True,1,1
+PMID_33633439_17413_II_1,Eye,OMIM:620731,True,True,7,1
+PMID_36751037_Family_K_Patient_15,Cardiovascular system,OMIM:621192,True,True,738,583
+PMID_16439204_P1,Immune system,OMIM:611291,True,True,1,1
+PMID_26541327_Pat_11_FX,Metabolism/homeostasis,OMIM:614800,True,True,3000,391
+PMID_38791218_Family_1_Patient_1_I_2,Head or neck,OMIM:621434,False,False,3966,3979
+PMID_36823193_Patient_4_Family_3,Nervous system,OMIM:620451,False,False,7296,7297
+PMID_38740982_Family_5_Individual_5,Nervous system,OMIM:618089,True,True,49,29
+PMID_38566089_Case_presentation,Head or neck,OMIM:617140,True,True,60,16
+PMID_38858457_F8_individual_11,Nervous system,OMIM:620923,True,True,21,3
+PMID_37963460_Family_1_individual_III_1,Nervous system,OMIM:620852,False,False,7002,7008
+PMID_33674768_Patient_32_This_study,Nervous system,OMIM:300867,True,True,38,71
+PMID_40043708_F5,Nervous system,OMIM:621195,False,False,6347,6359
+PMID_40043708_F5,Endocrine system,OMIM:621195,False,False,6347,6359
+PMID_10580070_Family_B_individual_III_11,Cardiovascular system,OMIM:115200,True,True,879,2
+PMID_37962958_Individual_40,Nervous system,OMIM:620535,True,True,1188,649
+PMID_27250695_Family_13_patient_18,Nervous system,OMIM:608716,True,True,5,61
+PMID_36303223_Proband_7_from_PMID_12112661,Nervous system,OMIM:272300,True,False,634,1269
+PMID_20519243_Patient_2,Cardiovascular system,OMIM:142900,True,True,2,1
+PMID_12058348_Patient_5,Eye,OMIM:151100,True,True,1255,2
+PMID_35308163_Patient_2,Metabolism/homeostasis,OMIM:605911,True,True,40,1
+PMID_17245395_Family_K8_individual_II_2,Genitourinary system,OMIM:162000,True,True,1,1
+PMID_17245395_Family_K8_individual_II_2,Metabolism/homeostasis,OMIM:162000,True,True,1,1
+PMID_35344616_A19,Head or neck,OMIM:268310,True,True,4,4
+PMID_33277917_Patient_8,Nervous system,OMIM:616364,True,True,1,1
+PMID_39191256_A_1b,Eye,OMIM:620996,False,False,3615,3626
+PMID_26942287_UMCN9,Nervous system,OMIM:616364,True,True,1,1
+PMID_24736735_G16012,Musculoskeletal system,OMIM:175700,True,False,484,332
+PMID_22693999_family_member_III_2,Nervous system,OMIM:620659,False,False,6230,6239
+PMID_22693999_family_member_III_2,Metabolism/homeostasis,OMIM:620659,False,False,6230,6239
+PMID_22693999_family_member_III_2,Digestive system,OMIM:620659,False,False,6230,6239
+PMID_29707406_A_II_2,Nervous system,OMIM:606854,True,False,9,18
+PMID_25511235_B3_1,Nervous system,OMIM:605911,True,True,1,1
+PMID_25511235_B3_1,Metabolism/homeostasis,OMIM:605911,True,True,1,1
+PMID_38054405_Family_1_individual_P2,Head or neck,OMIM:620746,True,True,227,75
+PMID_38054405_Family_1_individual_P2,Nervous system,OMIM:620746,True,True,227,75
+PMID_38054405_Family_1_individual_P2,Musculoskeletal system,OMIM:620746,True,True,227,75
+PMID_27108797_F2_II1,Nervous system,OMIM:206700,True,True,2,1
+PMID_24443441_P_2,Blood and blood-forming tissues,OMIM:620969,False,False,5564,5576
+PMID_38459354_Family_2_proband,Ear,OMIM:620794,False,False,2285,2310
+PMID_29181157_Patient,Eye,OMIM:618977,True,True,1,1
+PMID_20853184_NAPO_6,Nervous system,OMIM:606693,True,True,1,1
+PMID_34645992_Individual_1,Nervous system,OMIM:616364,True,True,136,14
+PMID_20082460_case_9,Head or neck,OMIM:305400,True,True,10,1
+PMID_30580808_Patient_11,Head or neck,OMIM:618362,False,False,7818,7820
+PMID_37071997_Subject_I17,Nervous system,OMIM:620489,False,False,7462,7464
+PMID_38740982_Family_4_Individual_4_1,Nervous system,OMIM:618089,True,True,30,46
+PMID_40146200_Family1_IV_1_P1,Genitourinary system,OMIM:621209,True,True,23,14
+PMID_39191256_A_5b,Eye,OMIM:620996,False,False,3615,3626
+PMID_22726846_Individual_KS47,Nervous system,OMIM:614608,True,True,915,13
+PMID_22541559_individual_G_013_IV_6,Nervous system,OMIM:611091,True,True,59,78
+PMID_33977139_Patient_5,Head or neck,OMIM:609528,True,True,542,198
+PMID_28940506_Family_8_Individual_9,Nervous system,OMIM:615471,True,True,1,1
+PMID_28940506_Family_8_Individual_9,Cardiovascular system,OMIM:615471,True,True,1,1
+PMID_28940506_Family_8_Individual_9,Metabolism/homeostasis,OMIM:615471,True,True,1,1
+PMID_25511235_A1_4,Metabolism/homeostasis,OMIM:605911,True,True,1,1
+PMID_21683322_AD_Family_27_b,Musculoskeletal system,OMIM:102370,True,False,2,1
+PMID_32154675_Family_7_Patient_16,Musculoskeletal system,OMIM:613795,True,True,1,2
+PMID_38465576_Individual_2,Nervous system,OMIM:621263,False,False,7980,7982
+PMID_34906488_Individual_7,Head or neck,OMIM:621063,True,True,28,2
+PMID_34906488_Individual_7,Ear,OMIM:621063,True,True,28,2
+PMID_35977029_Family_3_individualND,Nervous system,OMIM:620494,True,False,164,564
+PMID_38014483_Family_c_individual_c_4,Nervous system,OMIM:620666,True,True,14,1
+PMID_33534181_patient,Integument,OMIM:256500,True,True,1,1
+PMID_37054711_Family_7_Subject_9,Nervous system,OMIM:620428,False,False,6905,6910
+PMID_32480058_Case_F13P1,Musculoskeletal system,OMIM:618052,False,False,7618,7621
+PMID_39636576_F4_Australia_P6,Nervous system,OMIM:621201,True,True,35,19
+PMID_36996813_Individual_12,Nervous system,OMIM:620371,False,False,6324,6335
+PMID_26706854_Subject_1_1,Head or neck,OMIM:603671,True,True,6,4
+PMID_36047608_Patient_1_F1_II_4,Nervous system,OMIM:620666,True,True,6,2
+PMID_35743164_P11,Nervous system,OMIM:117360,True,True,2,3
+PMID_35911904_III_4,Nervous system,OMIM:610042,True,True,72,8
+PMID_30099644_IV_11,Eye,OMIM:600138,True,False,157,183
+PMID_32480058_Case_F6P1_original_pedigree_II_1,Head or neck,OMIM:618052,False,False,7087,7092
+PMID_32480058_Case_F6P1_original_pedigree_II_1,Musculoskeletal system,OMIM:618052,False,False,7087,7092
+PMID_21217753_Fam_1_III_3,Cardiovascular system,OMIM:613795,True,True,11,40
+PMID_25802881_P72,Nervous system,OMIM:103580,True,False,2,23
+PMID_25802881_P72,Endocrine system,OMIM:103580,True,False,2,23
+PMID_25802881_P72,Growth abnormality,OMIM:103580,True,False,2,23
+PMID_25802881_P72,Metabolism/homeostasis,OMIM:103580,True,False,2,23
+PMID_37895315_Patient_4_HTP964,Cardiovascular system,OMIM:621248,True,True,85,1
+PMID_40146200_Family2_IV_5_P4,Genitourinary system,OMIM:621209,True,True,11,3
+PMID_21358634_Family_8,Integument,OMIM:132800,False,False,3128,3141
+PMID_21358634_Family_8,Neoplasm,OMIM:132800,False,False,3128,3141
+PMID_19683336_Patient_5,Immune system,OMIM:256500,True,True,1,1
+PMID_18669544_FO_06,Eye,OMIM:209900,True,True,2,1
+PMID_29050284_proband_II_5,Eye,OMIM:203200,True,False,20,18
+PMID_40267907_Family_6_1,Nervous system,OMIM:621381,False,False,6479,6487
+PMID_21236492_Individual_P10,Eye,OMIM:614199,True,True,242,1
+PMID_31853710_II_2,Nervous system,OMIM:621095,True,True,20,1
+PMID_37895315_Patient_1_HTP1301,Cardiovascular system,OMIM:621248,True,True,15,1
+PMID_25802881_P43,Metabolism/homeostasis,OMIM:103580,True,False,1,8
+PMID_24736735_G111,Musculoskeletal system,OMIM:175700,True,False,226,417
+PMID_24736735_G111,Limbs,OMIM:175700,True,False,226,417
+PMID_39191256_T_14,Eye,OMIM:620996,False,False,3615,3626
+PMID_32710489_Group_1_Patient_7,Head or neck,OMIM:620155,False,True,8404,8349
+PMID_25704603_Family_M328_individual_IV_1,Nervous system,OMIM:616269,False,False,7105,7112
+PMID_38158856_Patient_4_Family_III,Head or neck,OMIM:621566,False,False,8210,8212
+PMID_38158856_Patient_4_Family_III,Cardiovascular system,OMIM:621566,False,False,8210,8212
+PMID_38158856_Patient_4_Family_III,Musculoskeletal system,OMIM:621566,False,False,8210,8212
+PMID_10077612_Family_A_IV_14,Cardiovascular system,OMIM:142900,True,True,1,1
+PMID_33578420_1_year_old_female,Nervous system,OMIM:620528,True,True,6,6
+PMID_36103875_Individual_1,Nervous system,OMIM:620502,False,False,6149,6155
+PMID_37875108_Patient_3,Immune system,OMIM:301115,False,False,5643,5652
+PMID_41125872_Pathogenic_06,Nervous system,OMIM:621457,False,False,7067,7072
+PMID_37768732_Family_2_Patient_2,Eye,OMIM:621280,True,True,27,2
+PMID_25802881_M10,Nervous system,OMIM:612463,True,False,150,30
+PMID_25802881_M10,Growth abnormality,OMIM:612463,True,False,150,30
+PMID_25802881_M10,Musculoskeletal system,OMIM:612463,True,False,150,30
+PMID_25802881_M10,Limbs,OMIM:612463,True,False,150,30
+PMID_12632326_subject_1,Cardiovascular system,OMIM:606217,False,False,2798,2822
+PMID_32765928_Case_3,Eye,OMIM:151100,True,True,1,1
+PMID_32765928_Case_3,Ear,OMIM:151100,True,True,1,1
+PMID_32765928_Case_3,Integument,OMIM:151100,True,True,1,1
+PMID_40856104_Participant_2_1,Nervous system,OMIM:621382,False,False,6905,6910
+PMID_31239556_individual_34,Nervous system,OMIM:615502,True,False,495,402
+PMID_10939567_Patient_EMD5_III_3,Musculoskeletal system,OMIM:181350,True,False,6,12
+PMID_24259288_III_10,Nervous system,OMIM:300868,True,True,2,1
+PMID_36256512_F10_II_2,Nervous system,OMIM:620938,True,True,240,24
+PMID_38404363_Family_1_II_3,Genitourinary system,OMIM:621164,True,True,1,1
+PMID_28611345_case_report,Metabolism/homeostasis,OMIM:614800,True,True,8465,1520
+PMID_21367767_F39_II_3,Nervous system,OMIM:606658,True,True,3,1
+PMID_30558828_Patient,Metabolism/homeostasis,OMIM:614800,True,True,4136,1431
+PMID_39500882_Patient_3,Head or neck,OMIM:621212,False,False,8180,8182
+PMID_24736735_G109_Father,Musculoskeletal system,OMIM:175700,True,False,17,174
+PMID_24736735_G109_Father,Limbs,OMIM:175700,True,False,17,174
+PMID_38430071_F1_II_2,Nervous system,OMIM:621313,True,True,332,110
+PMID_32631816_Patient_IV_2_1,Head or neck,OMIM:620703,True,True,2,1
+PMID_32631816_Patient_IV_2_1,Nervous system,OMIM:620703,True,True,2,1
+PMID_32631816_Patient_IV_2_1,Limbs,OMIM:620703,True,True,2,1
+PMID_30881852_index_case,Musculoskeletal system,OMIM:161200,True,False,1,5
+PMID_38503300_Individual_4,Immune system,OMIM:620807,False,False,6469,6477
+PMID_37541189_Individual_12,Nervous system,OMIM:620688,False,False,7184,7187
+PMID_36586412_Individual_5,Nervous system,OMIM:301111,True,True,1941,177
+PMID_14569098_F1_individual_4,Genitourinary system,OMIM:162000,True,True,2,1
+PMID_14569098_F1_individual_4,Musculoskeletal system,OMIM:162000,True,True,2,1
+PMID_34521999_Individual_18,Head or neck,OMIM:617140,True,True,25,17
+PMID_25477417_F5_1,Genitourinary system,OMIM:248250,True,True,1,1
+PMID_36331550_Family_20_Patient_25,Nervous system,OMIM:620540,True,True,52,1
+PMID_38740982_Family_4_Individual_4,Nervous system,OMIM:618089,True,True,152,45
+PMID_36074124_1_01687,Cardiovascular system,OMIM:620570,False,False,4878,4894
+PMID_28782633_Family_1_11_year_old_son_P9,Immune system,OMIM:620670,False,False,5204,5224
+PMID_21660509_PKDF1258b,Ear,OMIM:601869,True,False,142,115
+PMID_36929019_F2_II4,Nervous system,OMIM:621331,False,False,6043,6054
+PMID_36303223_Proband_6_from_PMID_12112661,Nervous system,OMIM:272300,True,False,634,1269
+PMID_39390489_Patient_1,Nervous system,OMIM:620401,True,True,37,4
+PMID_37951597_Family_3_Subject_2,Head or neck,OMIM:620785,False,False,7296,7301
+PMID_37951597_Family_3_Subject_2,Nervous system,OMIM:620785,False,False,7296,7301
+PMID_30622725_patient,Metabolism/homeostasis,OMIM:614800,True,True,2480,451
+PMID_22305531_IV_2,Head or neck,OMIM:300868,True,True,1,1
+PMID_36351433_F1_IV_1,Head or neck,OMIM:620908,False,False,7922,7926
+PMID_25477417_F3_1,Genitourinary system,OMIM:248250,True,True,1,1
+PMID_37951597_Family_23_Subject_1,Nervous system,OMIM:620785,False,False,6149,6155
+PMID_35142290_III_3,Head or neck,OMIM:620999,False,False,4300,4312
+PMID_35142290_III_3,Neoplasm,OMIM:620999,False,False,4300,4312
+PMID_23714749_Family_5_patient_7,Metabolism/homeostasis,OMIM:256810,True,True,10,1
+PMID_35618278_IX,Respiratory system,OMIM:621248,True,True,1,1
+PMID_36001342_Patient_III_3,Nervous system,OMIM:618428,True,True,470,281
+PMID_34421895_P1,Immune system,OMIM:619375,True,True,317,6
+PMID_15976030_kindred_A_patient_8,Eye,OMIM:609549,False,False,3615,3629
+PMID_22541559_individual_M_192_V_3,Nervous system,OMIM:611091,True,True,14,98
+PMID_22541559_individual_M_192_V_3,Musculoskeletal system,OMIM:611091,True,True,14,98
+PMID_37943617_Patient_4_IV_5,Nervous system,OMIM:621068,False,False,7881,7883
+PMID_37584719_Patient_P10,Immune system,OMIM:620815,True,True,344,106
+PMID_36695497_Individual_6,Eye,OMIM:620731,True,True,5,1
+PMID_36135717_Patient_1,Genitourinary system,OMIM:621194,False,False,2589,2611
+PMID_32980981_Individual_III_2,Nervous system,OMIM:621295,True,True,1,1
+PMID_31527767_III_12,Eye,OMIM:129600,True,True,4,3
+PMID_24721225_Patient_III_1,Nervous system,OMIM:301111,True,True,116,5
+PMID_38508705_Case_8,Nervous system,OMIM:621500,False,False,5096,5108
+PMID_24736735_G070,Musculoskeletal system,OMIM:175700,True,False,337,526
+PMID_37071997_Subject_I12,Nervous system,OMIM:620489,False,False,5536,5546
+PMID_34890546_M120_Mayo_R1097,Genitourinary system,OMIM:621164,True,True,1,1
+PMID_37256937_Patient_5,Nervous system,OMIM:621539,False,False,5931,5939
+PMID_38404363_Family_1_III_1,Genitourinary system,OMIM:621164,True,True,1,1
+PMID_36553465_P10,Eye,OMIM:606574,True,False,19,10
+PMID_31643139_Patient_3,Nervous system,OMIM:616831,True,True,6,1
+PMID_39069253_individual_10_Weiss_et_al,Nervous system,OMIM:618619,True,False,27,9
+PMID_34521999_Individual_13,Nervous system,OMIM:617140,True,True,45,49
+PMID_36067010_Family_3_Patient_5,Nervous system,OMIM:620504,False,False,7433,7441
+PMID_24164096_patient,Nervous system,OMIM:159950,True,True,279,94
+PMID_37154409_BII_2,Nervous system,OMIM:606658,True,True,5,1
+PMID_7517574_EFA,Respiratory system,OMIM:620813,True,True,4,1
+PMID_7517574_EFA,Immune system,OMIM:620813,True,True,4,1
+PMID_20799361_Patient_2,Blood and blood-forming tissues,OMIM:611590,True,True,67,1
+PMID_23714749_Family_7_patient_10,Metabolism/homeostasis,OMIM:256810,True,True,23,1
+PMID_23714749_Family_7_patient_10,Digestive system,OMIM:256810,True,True,23,1
+PMID_23714749_Family_7_patient_10,Musculoskeletal system,OMIM:256810,True,True,23,1
+PMID_39306721_Family_10_Individual_15,Nervous system,OMIM:621060,False,False,7357,7359
+PMID_37947183_Family_F7_individual_P10,Head or neck,OMIM:620771,False,False,7706,7706
+PMID_38430071_F1_II_1,Nervous system,OMIM:621313,True,True,120,42
+PMID_25835445_2_II_4,Head or neck,OMIM:615582,True,True,24,18
+PMID_25835445_2_II_4,Musculoskeletal system,OMIM:615582,True,True,24,18
+PMID_19800048_UW87,Nervous system,OMIM:300804,True,True,3739,2483
+PMID_19800048_UW87,Musculoskeletal system,OMIM:300804,True,True,3739,2483
+PMID_30612693_Individual_13,Head or neck,OMIM:618443,True,True,1980,960
+PMID_39191256_A_9,Eye,OMIM:620996,False,False,3615,3629
+PMID_21358634_Family_13,Integument,OMIM:132800,False,False,3128,3141
+PMID_21358634_Family_13,Neoplasm,OMIM:132800,False,False,3128,3141
+PMID_23222957_Family_7_7_1,Nervous system,OMIM:242840,True,True,1,1
+PMID_38626355_UNC_186_II1,Respiratory system,OMIM:620984,False,False,6417,6427
+PMID_25477417_F8_1,Genitourinary system,OMIM:248250,True,True,1,1
+PMID_30580808_Patient_8,Nervous system,OMIM:618362,False,False,7439,7442
+PMID_30580808_Patient_8,Musculoskeletal system,OMIM:618362,False,False,7439,7442
+PMID_16571880_cohort,Nervous system,OMIM:610042,True,True,1,1
+PMID_21217753_Fam_1_III_8,Musculoskeletal system,OMIM:613795,True,True,2,5
+PMID_28103835_proband_IV_3,Head or neck,OMIM:305400,True,True,10,1
+PMID_24355708_IHG25357_individual_1,Nervous system,OMIM:215470,True,True,2,1
+PMID_40442284_RNU5B_1_Individual_1,Nervous system,OMIM:621302,True,True,31,22
+PMID_27939640_individual_P6,Nervous system,OMIM:617333,True,False,5328,4651
+PMID_37963460_Family_4_individual_III_2,Nervous system,OMIM:620852,False,False,7907,7909
+PMID_28065471_PIII_1,Nervous system,OMIM:617403,True,False,5470,5175
+PMID_25480986_individual_B_1,Endocrine system,OMIM:275400,True,True,1,1
+PMID_34890546_M1629_Mayo_II_1,Genitourinary system,OMIM:621164,True,True,1,1
+PMID_23335590_Subject_3269,Musculoskeletal system,OMIM:304110,True,False,1,1
+PMID_38950322_P1,Musculoskeletal system,OMIM:620960,False,False,7195,7199
+PMID_41716553_Patient_1,Nervous system,OMIM:613670,True,False,152,185
+PMID_11950863_Individual_I_3,Head or neck,OMIM:311200,True,True,1,1
+PMID_39480921_Patient_11,Nervous system,OMIM:621034,False,False,6286,6290
+PMID_15266616_138,Head or neck,OMIM:147791,True,False,499,590
+PMID_16021330_LDJP1_1,Nervous system,OMIM:620681,True,True,3,1
+PMID_24498630_ISR1,Genitourinary system,OMIM:246200,True,False,686,599
+PMID_24498630_ISR1,Metabolism/homeostasis,OMIM:246200,True,False,686,599
+PMID_36331550_Family_19_Patient_24,Nervous system,OMIM:620540,True,True,324,113
+PMID_23714749_Family_9_patient_13,Digestive system,OMIM:256810,True,True,10,1
+PMID_37947183_Family_F6_individual_P9,Nervous system,OMIM:620771,False,False,7183,7186
+PMID_38579670_Individual_8,Nervous system,OMIM:620806,False,False,6150,6156
+PMID_36965478_Individual_6,Nervous system,OMIM:620515,False,False,6591,6600
+PMID_28984260_child,Metabolism/homeostasis,OMIM:232700,True,False,16,8
+PMID_19768645_Patient_2,Eye,OMIM:151100,True,True,2,1
+PMID_19768645_Patient_2,Integument,OMIM:151100,True,True,2,1
+PMID_19768645_Patient_2,Cardiovascular system,OMIM:151100,True,True,2,1
+PMID_37761890_35,Nervous system,OMIM:616362,True,False,782,570
+PMID_37349293_Patient_1,Immune system,OMIM:620565,False,False,7456,7463
+PMID_40267907_Family_10,Nervous system,OMIM:621381,False,False,6905,6910
+PMID_19896112_P2,Nervous system,OMIM:610042,True,True,2,1
+PMID_41125872_Pathogenic_19,Nervous system,OMIM:621456,False,False,5097,5108
+PMID_40856104_Participant_10_8,Nervous system,OMIM:621382,False,False,7122,7128
+PMID_35618278_XIII,Cardiovascular system,OMIM:621248,True,True,1,1
+PMID_35618278_XIII,Respiratory system,OMIM:621248,True,True,1,1
+PMID_36549593_Id5,Nervous system,OMIM:621421,True,True,258,104
+PMID_33674768_Patient_59_This_study,Musculoskeletal system,OMIM:300867,True,True,419,319
+PMID_34521999_Individual_38,Nervous system,OMIM:617140,True,True,95,48
+PMID_30968594_individual_25,Endocrine system,OMIM:201910,True,False,601,625
+PMID_28007989_F1_II_3,Nervous system,OMIM:616457,True,True,4,1
+PMID_28007989_F1_II_3,Blood and blood-forming tissues,OMIM:616457,True,True,4,1
+PMID_32480058_Case_F1P1_original_pedigree_A_IX_2,Prenatal development or birth,OMIM:618052,False,False,4386,4412
+PMID_32480058_Case_F1P1_original_pedigree_A_IX_2,Cardiovascular system,OMIM:618052,False,False,4386,4412
+PMID_32480058_Case_F1P1_original_pedigree_A_IX_2,Metabolism/homeostasis,OMIM:618052,False,False,4386,4412
+PMID_39209701_Patient_2,Prenatal development or birth,OMIM:621232,False,False,2896,2921
+PMID_37660254_Patient_4,Nervous system,OMIM:620669,False,False,6810,6817
+PMID_36303223_Proband_15_from_PMID_12001203,Genitourinary system,OMIM:272300,True,False,1,10
+PMID_36303223_Proband_15_from_PMID_12001203,Nervous system,OMIM:272300,True,False,1,10
+PMID_36303223_Proband_15_from_PMID_12001203,Metabolism/homeostasis,OMIM:272300,True,False,1,10
+PMID_19776401_Patient_1_1,Immune system,OMIM:243700,True,True,13,12
+PMID_36662884_P7,Immune system,OMIM:621097,True,True,10,15
+PMID_39480921_Patient_12,Nervous system,OMIM:621034,False,False,7453,7456
+PMID_39306721_Family_15_Individual_21,Nervous system,OMIM:621060,False,False,5093,5108
+PMID_17110937_Patient_7,Integument,OMIM:610842,True,True,1,1
+PMID_39721588_Individual_16,Nervous system,OMIM:621372,False,False,5931,5939
+PMID_23495017_Patient_8,Nervous system,OMIM:614332,False,False,6591,6600
+PMID_38858457_F5_individual_5,Nervous system,OMIM:620923,True,True,3,2
+PMID_21696388_IV_6,Nervous system,OMIM:606693,True,True,37,11
+PMID_19818506_Patient_3,Eye,OMIM:608415,True,True,1,1
+PMID_29050398_P1,Nervous system,OMIM:620540,True,True,5,4
+PMID_10077612_Family_A_IV_20,Cardiovascular system,OMIM:142900,True,True,1,1
+PMID_10077612_Family_A_IV_20,Musculoskeletal system,OMIM:142900,True,True,1,1
+PMID_10077612_Family_A_IV_20,Limbs,OMIM:142900,True,True,1,1
+PMID_26805781_Family_6_Subject_6_II_1,Metabolism/homeostasis,OMIM:616878,True,True,1,1
+PMID_32765928_Case_2,Genitourinary system,OMIM:151100,True,True,1,1
+PMID_32765928_Case_2,Eye,OMIM:151100,True,True,1,1
+PMID_32765928_Case_2,Ear,OMIM:151100,True,True,1,1
+PMID_32765928_Case_2,Integument,OMIM:151100,True,True,1,1
+PMID_32765928_Case_2,Musculoskeletal system,OMIM:151100,True,True,1,1
+PMID_36253531_Family_2_probed,Cardiovascular system,OMIM:621237,False,False,4968,4990
+PMID_25802881_M39,Musculoskeletal system,OMIM:612463,True,False,71,13
+PMID_17968484_Patient_4,Nervous system,OMIM:210200,True,True,62,9
+PMID_39306721_Family_21_Individual_28,Nervous system,OMIM:621060,False,False,6150,6156
+PMID_19683336_Patient_8,Integument,OMIM:256500,True,True,1,1
+PMID_19683336_Patient_8,Immune system,OMIM:256500,True,True,1,1
+PMID_41130203_F1_II_1,Nervous system,OMIM:621460,False,False,6479,6487
+PMID_37148315_Family_2_Proband_II_1,Prenatal development or birth,OMIM:621471,False,False,2896,2921
+PMID_39978342_P22,Head or neck,OMIM:621185,False,False,5800,5807
+PMID_39978342_P22,Eye,OMIM:621185,False,False,5800,5807
+PMID_39978342_P22,Digestive system,OMIM:621185,False,False,5800,5807
+PMID_23913798_Patient_1,Head or neck,OMIM:620458,True,True,5,1
+PMID_26833330_F1_II3,Metabolism/homeostasis,OMIM:616829,True,True,1,1
+PMID_25168959_Patient_L43,Head or neck,OMIM:614608,True,True,5,1
+PMID_29379883_Family_1_patient_1,Nervous system,OMIM:616907,True,True,1,1
+PMID_21358634_Family_4,Integument,OMIM:132800,False,False,3128,3141
+PMID_21358634_Family_4,Neoplasm,OMIM:132800,False,False,3128,3141
+PMID_38411716_Case_2,Head or neck,OMIM:305400,True,True,1,1
+PMID_41130203_F5_II_3,Head or neck,OMIM:621460,False,False,5359,5373
+PMID_41130203_F5_II_3,Prenatal development or birth,OMIM:621460,False,False,5359,5373
+PMID_41130203_F5_II_3,Metabolism/homeostasis,OMIM:621460,False,False,5359,5373
+PMID_27536553_Patient_4,Metabolism/homeostasis,OMIM:256810,True,True,1,1
+PMID_27536553_Patient_4,Digestive system,OMIM:256810,True,True,1,1
+PMID_4045952_IV_13,Nervous system,OMIM:301310,True,True,1,1
+PMID_31898322_case_20_son_of_19,Head or neck,OMIM:615582,True,True,54,1
+PMID_39721588_Individual_25,Nervous system,OMIM:621372,False,False,7015,7020
+PMID_30580808_Patient_12,Nervous system,OMIM:618362,False,False,7477,7481
+PMID_28488678_V_2,Nervous system,OMIM:117360,True,True,1,2
+PMID_40890458_Family_1_IV_7,Nervous system,OMIM:621386,True,True,474,40
+PMID_39069253_individual_12_Weiss_et_al,Nervous system,OMIM:618619,True,False,11,179
+PMID_38489591_Family_C_individual_11,Nervous system,OMIM:621214,False,False,5298,5313
+PMID_34673285_man,Nervous system,OMIM:117360,True,True,1,1
+PMID_33275657_Family_A_I_4,Blood and blood-forming tissues,OMIM:301071,True,True,5,3
+PMID_33539324_C_II_4,Nervous system,OMIM:620456,False,False,6478,6487
+PMID_21358634_Family_12,Integument,OMIM:132800,False,False,3128,3141
+PMID_21358634_Family_12,Neoplasm,OMIM:132800,False,False,3128,3141
+PMID_35388608_Case_3_Family_1,Head or neck,OMIM:305400,True,True,11,1
+PMID_37598857_Family_8_individual,Genitourinary system,OMIM:620903,True,True,5,2
+PMID_12789647_K16_II_1,Cardiovascular system,OMIM:142900,True,True,1,2
+PMID_12789647_K16_II_1,Musculoskeletal system,OMIM:142900,True,True,1,2
+PMID_12789647_K16_II_1,Limbs,OMIM:142900,True,True,1,2
+PMID_28413018_A_IV_1,Nervous system,OMIM:617527,True,True,299,58
+PMID_37964426_Individual_T267A_1,Nervous system,OMIM:117360,True,True,64,3
+PMID_32219868_F6_II_1,Eye,OMIM:618977,True,True,176,6
+PMID_32219868_F6_II_1,Nervous system,OMIM:618977,True,True,176,6
+PMID_12920062_Family_A_individual_III_15,Cardiovascular system,OMIM:115200,True,True,58,2
+PMID_30968594_individual_15,Integument,OMIM:201910,True,False,8465,8465
+PMID_35600075_Family_2_individual_III_1,Nervous system,OMIM:620465,True,True,668,2
+PMID_24934387_patient,Limbs,OMIM:140000,True,True,1,1
+PMID_34490705_III_2,Cardiovascular system,OMIM:142900,True,True,1,1
+PMID_18256394_Patient_9,Integument,OMIM:176670,True,False,427,98
+PMID_35977029_Family_9_individualND,Nervous system,OMIM:620494,True,False,13,101
+PMID_12189163_Sib_3,Genitourinary system,OMIM:219100,True,True,27,1
+PMID_12189163_Sib_3,Integument,OMIM:219100,True,True,27,1
+PMID_12189163_Sib_3,Respiratory system,OMIM:219100,True,True,27,1
+PMID_12189163_Sib_3,Digestive system,OMIM:219100,True,True,27,1
+PMID_12189163_Sib_3,Musculoskeletal system,OMIM:219100,True,True,27,1
+PMID_39191170_Family_F3_patient_P9,Nervous system,OMIM:621295,True,True,1,2
+PMID_32811249_Sibling_1,Musculoskeletal system,OMIM:615983,True,True,1,3
+PMID_32811249_Sibling_1,Limbs,OMIM:615983,True,True,1,3
+PMID_39220787_Case_presentation,Blood and blood-forming tissues,OMIM:231095,True,True,1,1
+PMID_39220787_Case_presentation,Musculoskeletal system,OMIM:231095,True,True,1,1
+PMID_31969900_S2,Metabolism/homeostasis,OMIM:615471,True,True,1,1
+PMID_24736735_G14331,Musculoskeletal system,OMIM:175700,True,False,442,182
+PMID_35344616_A22,Head or neck,OMIM:268310,True,True,45,13
+PMID_16505000_III_1_affected_girl,Integument,OMIM:620707,True,True,10,1
+PMID_15385446_Family_A_III_1,Musculoskeletal system,OMIM:140000,True,True,1,1
+PMID_15385446_Family_A_III_1,Limbs,OMIM:140000,True,True,1,1
+PMID_35344616_A11,Head or neck,OMIM:268310,True,True,6,4
+PMID_36586412_Individual_8,Nervous system,OMIM:301111,True,True,3439,1319
+PMID_39531736_Family_SPA1_individual_P2,Musculoskeletal system,OMIM:621433,False,False,6435,6441
+PMID_37951597_Family_22_Subject_1,Nervous system,OMIM:620785,False,False,5095,5107
+PMID_16917947_8,Musculoskeletal system,OMIM:621314,True,True,225,1
+PMID_27108799_Individual_10,Nervous system,OMIM:616973,False,True,7183,7173
+PMID_15911822_Patient_11,Nervous system,OMIM:234200,True,True,2,1
+PMID_39306721_Family_19_Individual_25,Nervous system,OMIM:621060,False,False,6479,6487
+PMID_15781812_individual_147_4,Nervous system,OMIM:620681,True,True,8,1
+PMID_37352860_Individual_1A,Musculoskeletal system,OMIM:620663,False,False,7517,7523
+PMID_21217753_Fam_1_III_2,Musculoskeletal system,OMIM:613795,True,True,1,2
+PMID_25802881_P52,Metabolism/homeostasis,OMIM:103580,True,False,1,3
+PMID_19185281_Family_1_individual_15,Digestive system,OMIM:270420,True,True,2139,861
+PMID_16601895_Case_1,Metabolism/homeostasis,OMIM:605911,True,True,1,1
+PMID_30368668_Individual_NS808,Head or neck,OMIM:616564,True,False,805,581
+PMID_38503300_Individual_1,Immune system,OMIM:620807,False,False,6802,6813
+PMID_34906488_Individual_1,Musculoskeletal system,OMIM:621063,True,True,9,1
+PMID_33190975_patient,Nervous system,OMIM:620465,True,True,9,1
+PMID_39191170_Family_F2_patient_P2,Nervous system,OMIM:621295,True,True,2,3
+PMID_23643385_CHP_162,Eye,OMIM:608908,True,True,9,21
+PMID_26706854_Subject_3,Head or neck,OMIM:603671,True,True,1,3
+PMID_25802881_P69,Nervous system,OMIM:103580,True,False,2,6
+PMID_25802881_P69,Growth abnormality,OMIM:103580,True,False,2,6
+PMID_25802881_P69,Metabolism/homeostasis,OMIM:103580,True,False,2,6
+PMID_25802881_P69,Musculoskeletal system,OMIM:103580,True,False,2,6
+PMID_25802881_P69,Limbs,OMIM:103580,True,False,2,6
+PMID_36751037_Family_I_individual_13,Head or neck,OMIM:621192,True,True,1,48
+PMID_36695497_Individual_5,Eye,OMIM:620731,True,True,5,1
+PMID_27743463_S1,Nervous system,OMIM:615471,True,True,1,1
+PMID_35052493_individual_S01,Head or neck,OMIM:616364,True,True,1,1
+PMID_31239556_individual_21_twin_2,Head or neck,OMIM:615502,True,False,189,150
+PMID_31239556_individual_21_twin_2,Nervous system,OMIM:615502,True,False,189,150
+PMID_24932600_Patient_1,Musculoskeletal system,OMIM:268310,True,True,1,1
+PMID_38592547_affected_individual_II_1,Head or neck,OMIM:621130,False,False,8241,8241
+PMID_30359777_Clinical_report,Immune system,OMIM:616395,True,False,2419,2286
+PMID_25835445_1_IV_2,Head or neck,OMIM:615582,True,True,9,1
+PMID_25835445_1_IV_2,Growth abnormality,OMIM:615582,True,True,9,1
+PMID_25835445_1_IV_2,Cardiovascular system,OMIM:615582,True,True,9,1
+PMID_25835445_1_IV_2,Musculoskeletal system,OMIM:615582,True,True,9,1
+PMID_22284829_Family_2_II_1,Eye,OMIM:309300,True,True,645,1
+PMID_29967133_Family_5_II_5,Musculoskeletal system,OMIM:619656,True,True,4,2
+PMID_15781812_individual_148,Nervous system,OMIM:620681,True,True,8,1
+PMID_40931063_Patient_2,Immune system,OMIM:621369,False,False,7628,7635
+PMID_21131976_EsM42160,Head or neck,OMIM:613717,True,True,583,2
+PMID_22219643_II_5,Eye,OMIM:129600,True,True,1,2
+PMID_33248444_Case_Description,Growth abnormality,OMIM:616831,True,True,1,1
+PMID_28132691_Subject_3,Nervous system,OMIM:617516,True,True,149,241
+PMID_37951597_Family_1_Subject_1,Nervous system,OMIM:620785,False,False,7357,7359
+PMID_20577567_Family_2_III_4,Neoplasm,OMIM:156250,True,False,1,5
+PMID_20577567_Family_2_III_4,Musculoskeletal system,OMIM:156250,True,False,1,5
+PMID_25802881_P64,Growth abnormality,OMIM:103580,True,False,3,11
+PMID_25802881_P64,Metabolism/homeostasis,OMIM:103580,True,False,3,11
+PMID_25802881_P64,Musculoskeletal system,OMIM:103580,True,False,3,11
+PMID_25802881_P64,Limbs,OMIM:103580,True,False,3,11
+PMID_33275657_Family_B_III_1,Blood and blood-forming tissues,OMIM:301071,True,True,1,5
+PMID_32980981_Individual_III_3,Nervous system,OMIM:621295,True,True,1,1
+PMID_15266616_152,Head or neck,OMIM:147791,True,False,433,617
+PMID_31407851_Patient_1_BAB5065,Head or neck,OMIM:621528,True,True,11,3
+PMID_40210679_I2,Head or neck,OMIM:621304,True,True,255,78
+PMID_27148570_Patient_7,Nervous system,OMIM:616364,True,True,3,1
+PMID_27843126_B_III_4,Musculoskeletal system,OMIM:617146,True,True,1246,144
+PMID_37875108_Patient_4,Immune system,OMIM:301115,False,False,4611,4631
+PMID_25658047_Subject_4_II_3_family_3,Metabolism/homeostasis,OMIM:616276,True,True,1,1
+PMID_41125872_Pathogenic_01,Nervous system,OMIM:621455,True,True,25,91
+PMID_25835445_7_III_4,Musculoskeletal system,OMIM:615582,True,True,17,19
+PMID_38436102_proband,Cardiovascular system,OMIM:620894,True,True,24,1
+PMID_19830075_Case_presentation,Immune system,OMIM:603554,True,True,1,1
+PMID_33529166_P2,Blood and blood-forming tissues,OMIM:620983,False,False,3812,3833
+PMID_33529166_P2,Immune system,OMIM:620983,False,False,3812,3833
+PMID_39069253_individual_17_Kruszka_et_al,Nervous system,OMIM:618619,True,False,191,93
+PMID_40610405_COL005_1,Eye,OMIM:621277,False,False,7469,7472
+PMID_31944623_Patient_A,Nervous system,OMIM:617225,True,True,12,2
+PMID_39132680_Family_4_23DG1307,Digestive system,OMIM:620962,False,False,7121,7128
+PMID_35142290_IV_5,Head or neck,OMIM:620999,False,False,4300,4312
+PMID_35142290_IV_5,Neoplasm,OMIM:620999,False,False,4300,4312
+PMID_39978342_P2,Head or neck,OMIM:621185,False,False,7001,7008
+PMID_39978342_P2,Nervous system,OMIM:621185,False,False,7001,7008
+PMID_28698159_P2,Nervous system,OMIM:206700,True,True,3,1
+PMID_31969900_S1,Nervous system,OMIM:615471,True,True,1,1
+PMID_37943620_patient_788,Ear,OMIM:620714,False,False,2285,2310
+PMID_34363755_Family_2_individual_P3,Immune system,OMIM:620880,False,False,8131,8131
+PMID_41716553_Patient_4,Head or neck,OMIM:613670,True,False,246,259
+PMID_37421948_Individual_9,Nervous system,OMIM:621250,False,False,6619,6627
+PMID_32083401_Patient_2,Head or neck,OMIM:147920,True,True,1,1
+PMID_32083401_Patient_2,Ear,OMIM:147920,True,True,1,1
+PMID_26805781_Family_1_Subject_1_II_1,Nervous system,OMIM:616878,True,True,1,1
+PMID_21533187_family_B,Neoplasm,OMIM:156250,True,False,1,5
+PMID_21533187_family_B,Musculoskeletal system,OMIM:156250,True,False,1,5
+PMID_35198730_proband_s_mother,Nervous system,OMIM:301142,True,True,279,17
+PMID_29196670_Patient_5,Neoplasm,OMIM:613254,True,True,1,1
+PMID_34159722_patient,Blood and blood-forming tissues,OMIM:620776,True,True,2,1
+PMID_37761890_48,Nervous system,OMIM:616362,True,False,210,538
+PMID_26002053_proband,Nervous system,OMIM:620772,True,True,2,1
+PMID_39256359_Family_F_Patient_1,Nervous system,OMIM:621415,False,False,5097,5108
+PMID_18669544_FO_03,Eye,OMIM:209900,True,True,1,2
+PMID_9621512_Patient_KM03,Nervous system,OMIM:620699,False,False,6150,6156
+PMID_34890546_M199_Mayo_II_2a,Genitourinary system,OMIM:621164,True,True,127,6
+PMID_20371544_patient,Musculoskeletal system,OMIM:616325,True,True,1,1
+PMID_28629372_Patient_2,Digestive system,OMIM:614800,True,True,4405,224
+PMID_18000979_OX2877_I_1,Musculoskeletal system,OMIM:174200,True,True,1,9
+PMID_18000979_OX2877_I_1,Limbs,OMIM:174200,True,True,1,9
+PMID_11410597_proband,Cardiovascular system,OMIM:601144,True,True,84,3
+PMID_24355708_IHG25190_individual_3,Nervous system,OMIM:215470,True,True,3,2
+PMID_37943610_Patient_1,Nervous system,OMIM:621067,False,False,7550,7553
+PMID_40081376_Individual_19,Head or neck,OMIM:621220,False,False,6909,6919
+PMID_27392076_1_III_7,Genitourinary system,OMIM:617056,True,True,1,2
+PMID_27392076_1_III_7,Growth abnormality,OMIM:617056,True,True,1,2
+PMID_27392076_1_III_7,Blood and blood-forming tissues,OMIM:617056,True,True,1,2
+PMID_27392076_1_III_7,Metabolism/homeostasis,OMIM:617056,True,True,1,2
+PMID_32480058_Case_F4P1_original_pedigree_IV_1,Cardiovascular system,OMIM:618052,False,False,6249,6261
+PMID_39419027_P7,Nervous system,OMIM:621285,False,False,5608,5621
+PMID_37964426_Individual_G2554R_3,Nervous system,OMIM:206700,True,True,2,1
+PMID_39500882_Patient_1,Head or neck,OMIM:621212,False,False,7566,7567
+PMID_39500882_Patient_1,Nervous system,OMIM:621212,False,False,7566,7567
+PMID_36751037_Family_H_individual_12,Head or neck,OMIM:621192,True,True,106,28
+PMID_31332438_Individual_B_II_2,Musculoskeletal system,OMIM:620528,True,True,25,8
+PMID_31332438_Individual_B_II_2,Limbs,OMIM:620528,True,True,25,8
+PMID_30398675_Proband_III_1,Nervous system,OMIM:620747,True,True,1,2
+PMID_36331550_Family_2_Patient_3,Musculoskeletal system,OMIM:620538,True,True,35,1
+PMID_17661815_Patient_A_III_3,Eye,OMIM:214800,True,False,8,74
+PMID_17661815_Patient_A_III_3,Nervous system,OMIM:214800,True,False,8,74
+PMID_41092193_Patient_16110,Nervous system,OMIM:621535,True,True,1,1
+PMID_28754666_75553_0112,Nervous system,OMIM:621095,True,True,1,1
+PMID_17056636_Patient_No_5,Head or neck,OMIM:609942,True,False,12,72
+PMID_17056636_Patient_No_5,Musculoskeletal system,OMIM:609942,True,False,12,72
+PMID_21683322_GD_Family_12,Head or neck,OMIM:614185,False,False,6489,6496
+PMID_38489591_Family_B_individual_6,Nervous system,OMIM:621214,False,False,5096,5108
+PMID_37133451_Individual_P3,Nervous system,OMIM:620646,False,False,7424,7429
+PMID_37133451_Individual_P3,Metabolism/homeostasis,OMIM:620646,False,False,7424,7429
+PMID_41125872_Pathogenic_11,Nervous system,OMIM:621456,False,False,5536,5546
+PMID_36322151_KDM2B_23,Nervous system,OMIM:621474,True,True,2,1
+PMID_30016041_Case_report,Integument,OMIM:256500,True,True,1,1
+PMID_36751037_Family_L_Patient_16,Nervous system,OMIM:621192,True,True,101,63
+PMID_37179472_Family_2II_6,Head or neck,OMIM:620641,False,False,7667,7670
+PMID_36303223_Proband_14_from_PMID_11825068,Nervous system,OMIM:272300,True,False,1,3
+PMID_28007986_B_IV2,Nervous system,OMIM:617527,True,True,7,1
+PMID_10498624_Case_1_LC,Immune system,OMIM:233710,True,True,1,1
+PMID_37256937_Patient_21,Nervous system,OMIM:621539,False,False,6591,6600
+PMID_24852293_Proband_2,Head or neck,OMIM:616831,True,True,163,1
+PMID_21660509_DEM4322b,Ear,OMIM:601869,True,False,142,115
+PMID_12203992_Patient_D26,Cardiovascular system,OMIM:154700,True,True,6,5
+PMID_18264100_Family_4_patient_II2,Musculoskeletal system,OMIM:231095,True,True,1,1
+PMID_16962354_second_mutation,Head or neck,OMIM:142946,True,False,6620,6629
+PMID_16962354_second_mutation,Nervous system,OMIM:142946,True,False,6620,6629
+PMID_30612693_Individual_10,Nervous system,OMIM:618443,True,True,3244,156
+PMID_25849362_P1,Immune system,OMIM:603554,True,True,1,1
+PMID_27153400_Family_B_IV_2,Nervous system,OMIM:616907,True,True,13,1
+PMID_12203992_Patient_D2,Musculoskeletal system,OMIM:154700,True,True,1,1
+PMID_30356099_Patient_13,Nervous system,OMIM:616211,True,True,3,1
+PMID_40420380_Participant_7,Nervous system,OMIM:621474,True,True,53,13
+PMID_32128574_Family_B_III_4,Immune system,OMIM:609296,True,True,1,1
+PMID_28754666_75767_0001,Nervous system,OMIM:621095,True,True,4,1
+PMID_30643655_F1_IV_3,Nervous system,OMIM:613115,True,False,2529,2828
+PMID_40081376_Individual_5,Nervous system,OMIM:621220,False,False,6649,6655
+PMID_27247962_USB1_patient,Respiratory system,OMIM:604173,True,False,26,38
+PMID_33633439_13706_I_1,Eye,OMIM:620731,True,True,1154,35
+PMID_25142838_P11,Head or neck,OMIM:147920,True,True,1,2
+PMID_19800048_III_9,Nervous system,OMIM:300804,True,True,2926,1312
+PMID_36996813_Individual_5,Nervous system,OMIM:620371,False,False,7794,7796
+PMID_36576126_Family_1_Patient_1,Nervous system,OMIM:621150,True,True,70,14
+PMID_37584719_P15,Immune system,OMIM:620817,True,True,149,8
+PMID_24029078_Patient_1,Nervous system,OMIM:614959,True,True,13,2
+PMID_31239556_individual_24,Nervous system,OMIM:615502,True,False,395,241
+PMID_37154409_A_III_6,Nervous system,OMIM:606658,True,True,2,1
+PMID_40244696_Subject_A,Musculoskeletal system,OMIM:621258,True,True,1796,1657
+PMID_12203992_Patient_D10,Eye,OMIM:154700,True,True,1,1
+PMID_12203992_Patient_D10,Musculoskeletal system,OMIM:154700,True,True,1,1
+PMID_25142838_P3,Head or neck,OMIM:147920,True,True,1,3
+PMID_25142838_P3,Musculoskeletal system,OMIM:147920,True,True,1,3
+PMID_37880421_Family_1_II_3,Head or neck,OMIM:620653,False,False,6704,6712
+PMID_36074901_Patient_20,Nervous system,OMIM:620465,False,True,5097,4382
+PMID_37761890_8,Nervous system,OMIM:616362,True,False,734,586
+PMID_30681580_proband,Musculoskeletal system,OMIM:146000,True,False,2,3
+PMID_35618278_VI,Cardiovascular system,OMIM:621248,True,True,1,1
+PMID_27250695_Family_2_patient_2,Nervous system,OMIM:608716,True,True,5,61
+PMID_25411445_Patient_3,Nervous system,OMIM:616211,True,True,2,1
+PMID_36303223_Proband_12_from_PMID_12112661,Nervous system,OMIM:272300,True,False,634,1269
+PMID_38411716_Case_1,Head or neck,OMIM:305400,True,True,6,1
+PMID_38411716_Case_1,Musculoskeletal system,OMIM:305400,True,True,6,1
+PMID_39753129_Family_7_II_1,Growth abnormality,OMIM:621080,False,False,3902,3916
+PMID_39753129_Family_7_II_1,Digestive system,OMIM:621080,False,False,3902,3916
+PMID_27153400_Family_B_IV_4,Nervous system,OMIM:616907,True,True,14,1
+PMID_34038384_Family_A_III_3,Nervous system,OMIM:620755,False,False,5096,5108
+PMID_39183344_Patient_2,Cardiovascular system,OMIM:621261,True,True,8,4
+PMID_40374945_Patient_4,Nervous system,OMIM:621552,False,False,7551,7557
+PMID_36586412_Individual_21,Nervous system,OMIM:301111,True,True,201,3
+PMID_11555793_sister_BV,Nervous system,OMIM:612718,True,False,36,7
+PMID_35962790_Family_C_Individual_4_II_1,Musculoskeletal system,OMIM:620545,False,False,6586,6593
+PMID_23273567_individual_DII_1,Musculoskeletal system,OMIM:258480,True,False,1455,1618
+PMID_36695497_Individual_2,Eye,OMIM:620731,True,True,11,2
+PMID_17056636_Patient_No_4,Head or neck,OMIM:609942,True,False,4,9
+PMID_17056636_Patient_No_4,Musculoskeletal system,OMIM:609942,True,False,4,9
+PMID_35470444_P1,Head or neck,OMIM:620568,True,True,47,2
+PMID_15781812_individual_137_4,Nervous system,OMIM:620681,True,True,8,1
+PMID_37962958_Individual_27,Head or neck,OMIM:620535,True,True,1077,750
+PMID_37580330_P1_VI_11,Eye,OMIM:620968,False,False,5802,5810
+PMID_37580330_P1_VI_11,Nervous system,OMIM:620968,False,False,5802,5810
+PMID_7726174_propositus,Head or neck,OMIM:148820,True,True,1,1
+PMID_7726174_propositus,Integument,OMIM:148820,True,True,1,1
+PMID_36074124_1_VII_5,Respiratory system,OMIM:620570,False,False,3953,3970
+PMID_36074124_1_VII_5,Immune system,OMIM:620570,False,False,3953,3970
+PMID_40192014_sEOPD_3_II_3,Nervous system,OMIM:621506,True,True,550,418
+PMID_27573763_patient,Head or neck,OMIM:147920,True,True,1,1
+PMID_33890291_Proband_2,Nervous system,OMIM:620423,True,True,1,6
+PMID_36322151_KDM2B_8,Cardiovascular system,OMIM:621474,True,True,26,8
+PMID_25411445_Patient_1,Nervous system,OMIM:616211,True,True,1,1
+PMID_36331550_Family_4_Patient_6,Musculoskeletal system,OMIM:620538,True,True,29,1
+PMID_37256937_Patient_6,Nervous system,OMIM:621539,False,False,6316,6322
+PMID_30398675_Proband_III_2,Nervous system,OMIM:620747,True,True,1,6
+PMID_15266616_154,Head or neck,OMIM:147791,True,False,610,722
+PMID_37352860_Individual_2,Musculoskeletal system,OMIM:620663,False,False,6151,6163
+PMID_36355422_IV_1,Head or neck,OMIM:620745,False,False,5905,5918
+PMID_36355422_IV_1,Ear,OMIM:620745,False,False,5905,5918
+PMID_36355422_IV_1,Musculoskeletal system,OMIM:620745,False,False,5905,5918
+PMID_32404357_II_3,Eye,OMIM:129600,True,True,29,8
+PMID_37055165_Individual_F7_1,Eye,OMIM:620819,False,False,7748,7752
+PMID_30968594_individual_22,Endocrine system,OMIM:201910,True,False,362,423
+PMID_27081516_patient,Genitourinary system,OMIM:231680,True,False,1,1
+PMID_27081516_patient,Metabolism/homeostasis,OMIM:231680,True,False,1,1
+PMID_8282779_II_1,Blood and blood-forming tissues,OMIM:612653,True,True,3,1
+PMID_15911822_Patient_2,Nervous system,OMIM:234200,True,True,1,1
+PMID_23495017_Patient_32,Head or neck,OMIM:614332,False,False,7094,7101
+PMID_39414788_IV_4,Musculoskeletal system,OMIM:621099,False,False,7005,7009
+PMID_40814755_Ind_A2,Nervous system,OMIM:621485,False,False,6150,6156
+PMID_39642330_Patient_2,Immune system,OMIM:621439,False,False,8083,8084
+PMID_26008899_patient,Immune system,OMIM:620632,True,True,1,1
+PMID_37962958_Individual_42,Head or neck,OMIM:620535,True,True,368,81
+PMID_39978342_P1,Nervous system,OMIM:621185,False,False,7031,7038
+PMID_35979925_Case_8,Nervous system,OMIM:620782,False,False,5095,5108
+PMID_37071997_Subject_I13,Nervous system,OMIM:620489,False,False,7014,7018
+PMID_23378224_Patient_2_family_A,Musculoskeletal system,OMIM:609285,True,False,43,17
+PMID_38753057_Family_D_individual,Nervous system,OMIM:621377,False,False,7121,7128
+PMID_28652255_V_5,Nervous system,OMIM:208920,True,False,39,131
+PMID_37481223_SRF_F4,Eye,OMIM:620887,True,True,1,1
+PMID_37349293_Patient_2,Immune system,OMIM:620565,False,False,7665,7669
+PMID_39471804_Family_4_Ethiopian_Proband_1,Head or neck,OMIM:621016,False,False,7334,7336
+PMID_39471804_Family_4_Ethiopian_Proband_1,Nervous system,OMIM:621016,False,False,7334,7336
+PMID_28625504_SA2_4,Nervous system,OMIM:617622,False,False,5802,5810
+PMID_25511235_B6_1,Nervous system,OMIM:605911,True,True,1,1
+PMID_25511235_B6_1,Metabolism/homeostasis,OMIM:605911,True,True,1,1
+PMID_38821050_Patient_1,Digestive system,OMIM:301133,False,False,7868,7872
+PMID_37833060_Family_F_II_3,Nervous system,OMIM:620401,True,True,1621,7
+PMID_38141607_Individuals_1_P1_DDD_304967,Eye,OMIM:620712,False,False,7347,7350
+PMID_38141607_Individuals_1_P1_DDD_304967,Musculoskeletal system,OMIM:620712,False,False,7347,7350
+PMID_34722527_individual_MOL1403_1,Eye,OMIM:608194,True,True,3,1
+PMID_28686853_Individual_8,Head or neck,OMIM:617616,True,False,5304,5236
+PMID_30787422_E11_206,Nervous system,OMIM:621150,True,True,8,2
+PMID_37459438_Family_3_II_2,Nervous system,OMIM:620746,True,True,2471,1028
+PMID_37584719_Patient_P2,Immune system,OMIM:620815,True,True,327,47
+PMID_39636576_F4_Australia_P7,Nervous system,OMIM:621201,True,True,23,11
+PMID_34421895_P3,Immune system,OMIM:619375,True,True,594,3
+PMID_30968594_individual_47,Endocrine system,OMIM:201910,True,False,261,179
+PMID_19781681_Proband_P1_2,Musculoskeletal system,OMIM:259440,True,True,1,3
+PMID_28851325_Case_2,Nervous system,OMIM:613454,True,False,7,12
+PMID_40420380_Participant_10,Nervous system,OMIM:621474,True,True,31,11
+PMID_34355836_Patient_1,Cardiovascular system,OMIM:619656,True,True,20,11
+PMID_38489591_Family_C_individual_9,Nervous system,OMIM:621214,False,False,5096,5108
+PMID_37710961_Patient_1,Head or neck,OMIM:620748,True,True,38,2
+PMID_37055165_Individual_F6_1,Head or neck,OMIM:620819,False,False,7684,7688
+PMID_41130203_F4_II_1,Nervous system,OMIM:621460,False,False,6479,6487
+PMID_33704555_Patient_2,Nervous system,OMIM:616276,True,True,28,32
+PMID_25411445_Abdel_Salam_et_al_II_4,Nervous system,OMIM:616211,True,True,12,1
+PMID_38614108_GER1_II_1,Nervous system,OMIM:620923,True,True,1,1
+PMID_38614108_FRA1_II_1,Nervous system,OMIM:620923,True,True,1,1
+PMID_27108799_Individual_11,Nervous system,OMIM:616973,False,True,7518,7496
+PMID_29175559_Patient_1_FitzPatrick_1998,Musculoskeletal system,OMIM:602398,True,False,100,68
+PMID_34509675_Patient_2,Nervous system,OMIM:621344,True,True,15,10
+PMID_15031030_Family_234_individual_II_3,Cardiovascular system,OMIM:175050,False,False,7610,7615
+PMID_38489591_Family_A_individual_2,Nervous system,OMIM:621214,False,False,5096,5108
+PMID_38503300_Individual_2,Immune system,OMIM:620807,False,False,7090,7098
+PMID_37467750_Individual_6,Nervous system,OMIM:620988,True,True,754,85
+PMID_39636576_F4_Australia_P8,Nervous system,OMIM:621201,True,True,113,33
+PMID_38128568_Patient_FI_1,Nervous system,OMIM:620987,False,False,8085,8085
+PMID_36593121_YT698_II_1,Genitourinary system,OMIM:621124,False,False,2589,2611
+PMID_37541189_Individual_5,Nervous system,OMIM:620688,False,False,6905,6910
+PMID_26453364_Patient_2,Nervous system,OMIM:608776,True,True,10,1
+PMID_8188302_III_4,Eye,OMIM:129600,True,True,8,1
+PMID_8188302_III_4,Musculoskeletal system,OMIM:129600,True,True,8,1
+PMID_36996813_Individual_4,Nervous system,OMIM:620371,False,False,7831,7832
+PMID_38177974_IV_3,Genitourinary system,OMIM:621093,True,True,1,1
+PMID_25480986_individual_C_1,Endocrine system,OMIM:275400,True,True,1,1
+PMID_36553465_P1,Eye,OMIM:606574,True,False,24,11
+PMID_40215970_F7_II_1,Head or neck,OMIM:621184,False,False,7611,7613
+PMID_38579670_Individual_9,Nervous system,OMIM:620806,False,False,7080,7085
+PMID_20461149_index,Eye,OMIM:113620,True,True,1,1
+PMID_31024343_Proband_3,Nervous system,OMIM:618428,True,True,302,41
+PMID_39270020_Patient_2,Immune system,OMIM:621254,True,True,1,1
+PMID_10939567_Patient_EMD3_IV_7,Musculoskeletal system,OMIM:181350,True,False,6,11
+PMID_40442284_RNU5B_1_Individual_3,Nervous system,OMIM:621302,True,True,55,39
+PMID_16546111_A_IV_5,Eye,OMIM:248200,True,False,95,383
+PMID_16855267_Patient2,Digestive system,OMIM:610370,False,False,4489,4507
+PMID_41570816_Family_3_patient_P3A,Nervous system,OMIM:621608,False,False,7820,7823
+PMID_36074901_Patient_8,Nervous system,OMIM:620465,False,True,5097,5080
+PMID_40215970_F11_II_2,Head or neck,OMIM:621184,False,False,7626,7629
+PMID_30356099_Patient_9,Nervous system,OMIM:616211,True,True,1,1
+PMID_36351433_F2_IV_3,Head or neck,OMIM:620908,False,False,7784,7788
+PMID_36351433_F2_IV_3,Cardiovascular system,OMIM:620908,False,False,7784,7788
+PMID_40210679_M2,Head or neck,OMIM:621304,True,True,354,218
+PMID_11050011_II_1,Nervous system,OMIM:301310,True,True,1,1
+PMID_23714749_Family_12_patient_17,Digestive system,OMIM:256810,True,True,1227,3
+PMID_39978342_P9,Nervous system,OMIM:621185,False,False,5096,5108
+PMID_22284829_Family_6_V_2,Eye,OMIM:309300,True,True,432,35
+PMID_37768732_Family_1_Patient_1,Eye,OMIM:621280,True,True,15,1
+PMID_16429406_first_patient,Growth abnormality,OMIM:227645,True,True,3,6
+PMID_16429406_first_patient,Metabolism/homeostasis,OMIM:227645,True,True,3,6
+PMID_16429406_first_patient,Abnormal cellular phenotype,OMIM:227645,True,True,3,6
+PMID_16429406_first_patient,Musculoskeletal system,OMIM:227645,True,True,3,6
+PMID_16429406_first_patient,Limbs,OMIM:227645,True,True,3,6
+PMID_39191170_Family_F3_patient_P7,Nervous system,OMIM:621295,True,True,9,2
+PMID_22388936_II_8,Nervous system,OMIM:606693,True,True,9,1
+PMID_27374306_Case_2,Cardiovascular system,OMIM:616247,True,True,1,2
+PMID_37156989_P1,Immune system,OMIM:619375,True,True,1315,186
+PMID_34722527_individual_MOL0597_2,Eye,OMIM:608194,True,True,4,2
+PMID_27939640_individual_P2,Nervous system,OMIM:617333,True,False,5142,4503
+PMID_29050398_P3,Nervous system,OMIM:620540,True,True,928,47
+PMID_33912663_Sister,Nervous system,OMIM:621414,True,True,504,94
+PMID_12203992_Patient_D63,Musculoskeletal system,OMIM:154700,True,True,1,2
+PMID_39256359_Pedigree_Q_case_9,Nervous system,OMIM:621415,False,False,6543,6551
+PMID_10939567_Patient_EMD6_II_3,Musculoskeletal system,OMIM:181350,True,False,3,7
+PMID_32433956_patient,Head or neck,OMIM:621570,True,True,6,1
+PMID_24736735_G121,Musculoskeletal system,OMIM:146510,True,False,174,537
+PMID_24736735_G121,Limbs,OMIM:146510,True,False,174,537
+PMID_25876182_Patient_VI_5,Blood and blood-forming tissues,OMIM:273900,True,True,5,1
+PMID_31239556_individual_23,Head or neck,OMIM:615502,True,False,317,104
+PMID_38858457_F3_individual_7,Nervous system,OMIM:620923,True,True,1,3
+PMID_38858457_F3_individual_7,Musculoskeletal system,OMIM:620923,True,True,1,3
+PMID_30580808_Patient_7,Nervous system,OMIM:618362,False,False,8030,8032
+PMID_37156989_P2,Head or neck,OMIM:619375,True,True,1470,302
+PMID_37156989_P2,Immune system,OMIM:619375,True,True,1470,302
+PMID_11412303_Patient,Immune system,OMIM:269840,True,True,1,2
+PMID_39270020_Patient_3,Immune system,OMIM:621254,True,True,3,1
+PMID_32219868_F9_II_1,Eye,OMIM:618977,True,True,20,15
+PMID_22428873_P1,Musculoskeletal system,OMIM:174200,True,True,4,2
+PMID_22428873_P1,Limbs,OMIM:174200,True,True,4,2
+PMID_33450762_P2_son,Head or neck,OMIM:621091,False,False,6242,6250
+PMID_33450762_P2_son,Integument,OMIM:621091,False,False,6242,6250
+PMID_33450762_P2_son,Neoplasm,OMIM:621091,False,False,6242,6250
+PMID_33450762_P2_son,Musculoskeletal system,OMIM:621091,False,False,6242,6250
+PMID_26805781_Family_9_Subject_12_II_3,Cardiovascular system,OMIM:616878,True,True,1,1
+PMID_26805781_Family_9_Subject_12_II_3,Metabolism/homeostasis,OMIM:616878,True,True,1,1
+PMID_10580070_Family_A_individual_III_14,Cardiovascular system,OMIM:115200,True,True,87,2
+PMID_23086397_Patient_3,Nervous system,OMIM:614959,True,True,1,1
+PMID_18256394_Patient_8,Integument,OMIM:176670,True,False,687,204
+PMID_37584719_Patient_P12,Nervous system,OMIM:620815,True,True,1117,12
+PMID_37584719_Patient_P12,Growth abnormality,OMIM:620815,True,True,1117,12
+PMID_37584719_Patient_P12,Respiratory system,OMIM:620815,True,True,1117,12
+PMID_37584719_Patient_P12,Immune system,OMIM:620815,True,True,1117,12
+PMID_37584719_Patient_P12,Digestive system,OMIM:620815,True,True,1117,12
+PMID_21683322_GD_Family_3,Head or neck,OMIM:614185,False,False,6784,6789
+PMID_37421948_Individual_3,Nervous system,OMIM:621250,False,False,5802,5810
+PMID_40215970_F7_II_3,Head or neck,OMIM:621184,False,False,7923,7925
+PMID_29385733_Proband_32666,Eye,OMIM:621371,True,True,1,1
+PMID_10939567_Patient_EMD2_III_7,Musculoskeletal system,OMIM:181350,True,False,20,31
+PMID_22258533_FSP546_Individual_9,Nervous system,OMIM:620607,True,True,46,5
+PMID_37833060_Family_D_II_2,Nervous system,OMIM:620401,True,True,1660,281
+PMID_38054405_Family_1_individual_P1,Nervous system,OMIM:620746,True,True,344,59
+PMID_28007986_A_VI10,Nervous system,OMIM:617527,True,True,11,2
+PMID_24997722_proband_A_III_19,Cardiovascular system,OMIM:301163,True,True,3,1
+PMID_27108799_Individual_2,Nervous system,OMIM:616973,False,True,7014,7013
+PMID_31509304_F6_II_5,Nervous system,OMIM:617560,True,True,6,1
+PMID_29058101_Patient_1,Immune system,OMIM:243700,True,True,22,22
+PMID_36355422_IV_9,Ear,OMIM:620745,False,False,2285,2305
+PMID_39069253_individual_9_Weiss_et_al,Head or neck,OMIM:618619,True,False,2,25
+PMID_41492970_Individual_T_II_7,Nervous system,OMIM:621535,True,True,3,1
+PMID_25480986_individual_A_1,Endocrine system,OMIM:275400,True,True,1,1
+PMID_33348459_F1_subject_1,Nervous system,OMIM:620887,True,True,2,3
+PMID_30787422_E11_207,Nervous system,OMIM:621150,True,True,26,5
+PMID_39753129_Family_8_II_4,Digestive system,OMIM:621080,False,False,4878,4894
+PMID_26247899_P3_1,Musculoskeletal system,OMIM:619656,True,True,1,1
+PMID_40856104_Participant_6_4,Nervous system,OMIM:621382,False,False,6478,6487
+PMID_22428873_P6,Musculoskeletal system,OMIM:174200,True,True,4,2
+PMID_22428873_P6,Limbs,OMIM:174200,True,True,4,2
+PMID_30099644_IV_7,Eye,OMIM:600138,True,False,66,75
+PMID_26421390_a_male_patient,Nervous system,OMIM:606693,True,True,1,1
+PMID_37352860_Individual_4,Musculoskeletal system,OMIM:620663,False,False,7292,7301
+PMID_27807076_Patient_II_5,Musculoskeletal system,OMIM:617232,True,False,5524,5413
+PMID_36553465_P7,Eye,OMIM:606574,True,False,16,9
+PMID_36074901_Patient_9,Nervous system,OMIM:620465,False,True,6534,5094
+PMID_26805781_Family_8_Subject_9_II_2,Metabolism/homeostasis,OMIM:616878,True,True,1,1
+PMID_10662742_Individual_II_5,Cardiovascular system,OMIM:115200,True,True,30,1
+PMID_12149238_Individual_SM,Immune system,OMIM:620814,False,False,3627,3643
+PMID_33776626_fetus,Musculoskeletal system,OMIM:603671,True,True,1,1
+PMID_36917008_P1,Immune system,OMIM:621097,True,True,14,11
+PMID_29967133_Family_2_III_1,Musculoskeletal system,OMIM:619656,True,True,1,2
+PMID_36929019_F3_II1,Nervous system,OMIM:621331,False,False,6043,6054
+PMID_18412284_Patient_II_6,Eye,OMIM:601414,True,False,47,55
+PMID_35217805_IV3,Nervous system,OMIM:620978,False,False,5802,5810
+PMID_21236492_Individual_P6,Genitourinary system,OMIM:614199,True,True,65,4
+PMID_29388673_Fam_1_III_3,Nervous system,OMIM:617560,True,True,5,1
+PMID_20082166_Family_6947_individual_II_1,Nervous system,OMIM:606658,True,True,27,6
+PMID_28782633_Family_1_P1_father,Immune system,OMIM:620670,False,False,4746,4767
+PMID_28754666_75553_0111,Nervous system,OMIM:621095,True,True,2,1
+PMID_19185281_Family_1_individual_671,Metabolism/homeostasis,OMIM:270420,True,True,2083,713
+PMID_19185281_Family_1_individual_671,Digestive system,OMIM:270420,True,True,2083,713
+PMID_29330883_Subject_9,Nervous system,OMIM:616975,True,True,389,81
+PMID_39753114_F2_II_7,Nervous system,OMIM:621102,False,False,6905,6910
+PMID_29175559_Patient_5_Zolotushko_2011_V7,Nervous system,OMIM:602398,True,False,2139,1806
+PMID_39560673_P2,Immune system,OMIM:621254,True,True,1,1
+PMID_24706016_individual_IV_2,Nervous system,OMIM:300868,True,True,1,1
+PMID_36214804_P9,Nervous system,OMIM:621390,True,True,787,378
+PMID_35142290_II_8,Head or neck,OMIM:620999,False,False,4300,4312
+PMID_35142290_II_8,Neoplasm,OMIM:620999,False,False,4300,4312
+PMID_36751037_Family_E_individual_9,Head or neck,OMIM:621192,True,True,8,4
+PMID_40814755_Ind_B2,Nervous system,OMIM:621485,False,False,6233,6240
+PMID_27672653_Individual_1,Nervous system,OMIM:231670,True,False,6,2
+PMID_10580070_Family_A_individual_III_15,Cardiovascular system,OMIM:115200,True,True,87,1
+PMID_10939567_Patient_EMD1_IV_13,Musculoskeletal system,OMIM:181350,True,False,16,33
+PMID_32730804_Individual_7,Nervous system,OMIM:620511,True,True,63,177
+PMID_36553465_P29,Eye,OMIM:606574,True,False,30,13
+PMID_19185281_Family_7_individual_S5AA_2,Digestive system,OMIM:270420,True,True,2085,866
+PMID_27087320_Subject_3,Nervous system,OMIM:616975,False,True,8186,7508
+PMID_38013626_Patient_2,Nervous system,OMIM:620666,True,True,94,2
+PMID_15031030_Family_236_individual_II_1,Blood and blood-forming tissues,OMIM:175050,False,False,6280,6290
+PMID_15534187_proband,Nervous system,OMIM:620704,True,True,1,1
+PMID_37947183_Family_F11_individual_P15,Nervous system,OMIM:620771,False,False,6533,6541
+PMID_31239556_individual_2_Gregor_et_al,Nervous system,OMIM:615502,True,False,6,113
+PMID_15031030_Individual_2616,Digestive system,OMIM:175050,False,False,7436,7443
+PMID_23326516_12_year_old_boy,Musculoskeletal system,OMIM:616325,True,True,2,1
+PMID_28285769_Individual_1_II_3,Head or neck,OMIM:250410,True,False,4378,4224
+PMID_30104866_Patient,Nervous system,OMIM:606889,True,True,1,1
+PMID_37372360_P7,Head or neck,OMIM:616831,True,True,32,3
+PMID_37372360_P7,Nervous system,OMIM:616831,True,True,32,3
+PMID_21358634_Family_6,Integument,OMIM:132800,False,False,3128,3141
+PMID_21358634_Family_6,Neoplasm,OMIM:132800,False,False,3128,3141
+PMID_14702087_Patient_4_of_PMID_1790747,Eye,OMIM:608415,True,False,1,2
+PMID_37580330_P2_II_1,Eye,OMIM:620968,False,False,3615,3629
+PMID_41492970_Individual_T_I_2,Nervous system,OMIM:621535,True,True,7,25
+PMID_23222957_Family_12_12_1,Nervous system,OMIM:242840,True,True,1,1
+PMID_36447687_Case_presentation,Nervous system,OMIM:621455,True,True,11,3
+PMID_36447687_Case_presentation,Musculoskeletal system,OMIM:621455,True,True,11,3
+PMID_22939636_Family_1_Individual_1,Nervous system,OMIM:614833,True,True,938,1
+PMID_39419027_P8,Nervous system,OMIM:621285,False,False,6172,6183
+PMID_23099195_Patient_3,Metabolism/homeostasis,OMIM:215700,True,False,2,2
+PMID_37582359_F1_II_1,Musculoskeletal system,OMIM:620558,False,False,7347,7350
+PMID_25802881_M22,Growth abnormality,OMIM:612463,True,False,117,40
+PMID_25802881_M22,Musculoskeletal system,OMIM:612463,True,False,117,40
+PMID_25802881_M22,Limbs,OMIM:612463,True,False,117,40
+PMID_29644084_patient,Nervous system,OMIM:608716,True,True,313,53
+PMID_38791218_Family_1_Patient_4_II_3,Head or neck,OMIM:621434,False,False,3966,3979
+PMID_27108799_Individual_13,Nervous system,OMIM:616973,False,True,7282,7275
+PMID_30364145_proband,Head or neck,OMIM:617452,True,False,435,215
+PMID_38489591_Family_A_individual_1,Nervous system,OMIM:621214,False,False,6374,6378
+PMID_27108799_Individual_12,Nervous system,OMIM:616973,False,True,7645,7642
+PMID_37628605_Proband_3,Musculoskeletal system,OMIM:621180,True,True,1,1
+PMID_40442284_RNU2_2_Individual_2,Nervous system,OMIM:621304,True,True,8,2
+PMID_41570816_Family_5_patient_P5B,Nervous system,OMIM:621608,False,False,7173,7179
+PMID_40890458_Family_1_IV_13,Nervous system,OMIM:621386,True,True,34,2
+PMID_29321044_Patient_2,Metabolism/homeostasis,OMIM:616829,True,True,1,1
+PMID_38527963_F5_Case_9,Musculoskeletal system,OMIM:620854,False,False,6241,6247
+PMID_28285769_Individual_6_II_1,Head or neck,OMIM:250410,True,False,3509,3382
+PMID_17056636_Patient_No_6,Head or neck,OMIM:609942,True,False,42,52
+PMID_17056636_Patient_No_6,Eye,OMIM:609942,True,False,42,52
+PMID_17056636_Patient_No_6,Ear,OMIM:609942,True,False,42,52
+PMID_17056636_Patient_No_6,Nervous system,OMIM:609942,True,False,42,52
+PMID_17056636_Patient_No_6,Growth abnormality,OMIM:609942,True,False,42,52
+PMID_36355422_IV_7,Ear,OMIM:620745,False,False,2285,2305
+PMID_38181735_Patient_1,Nervous system,OMIM:621122,False,False,7711,7713
+PMID_37833060_Family_H_proband,Nervous system,OMIM:620401,True,True,2472,977
+PMID_40610405_COL005_10,Eye,OMIM:621277,False,False,4326,4341
+PMID_31332438_Individual_B_IV_1,Musculoskeletal system,OMIM:620528,True,True,43,6
+PMID_31332438_Individual_B_IV_1,Limbs,OMIM:620528,True,True,43,6
+PMID_40166812_F3_II_2,Nervous system,OMIM:621535,True,True,1,2
+PMID_32816001_III_1,Nervous system,OMIM:301116,False,False,5097,5108
+PMID_39256359_Family_C,Nervous system,OMIM:621415,False,False,5097,5108
+PMID_36929019_F2_II3,Nervous system,OMIM:621331,False,False,6043,6054
+PMID_28686853_Individual_9,Head or neck,OMIM:617616,True,False,5113,5184
+PMID_37052235_II_1_in_Family_4,Genitourinary system,OMIM:621093,True,True,1,1
+PMID_19776401_Patient_5_1,Immune system,OMIM:243700,True,True,6,5
+PMID_18423521_Patient_4,Head or neck,OMIM:113620,True,True,2,1
+PMID_30372688_patient,Musculoskeletal system,OMIM:621270,True,True,4,4
+PMID_39419027_P2,Nervous system,OMIM:621285,False,False,6885,6892
+PMID_28886341_Individual_F4_II_1,Head or neck,OMIM:617694,True,False,3520,3304
+PMID_36256512_F7_II_1,Nervous system,OMIM:620938,True,True,2,1
+PMID_24355708_IHG25353_individual_2,Nervous system,OMIM:215470,True,True,2,2
+PMID_32431071_Family_1_IV_10,Head or neck,OMIM:620655,True,True,367,71
+PMID_32431071_Family_1_IV_10,Nervous system,OMIM:620655,True,True,367,71
+PMID_8825048_index_case,Cardiovascular system,OMIM:613254,True,True,1,1
+PMID_39069253_individual_19_Kruszka_et_al,Head or neck,OMIM:618619,True,False,3,18
+PMID_34038384_Family_G_II_1,Nervous system,OMIM:620755,False,False,5096,5108
+PMID_39978342_P18,Nervous system,OMIM:621185,False,False,6782,6789
+PMID_27108798_SW,Nervous system,OMIM:206700,True,True,1,1
+PMID_29742735_proband,Respiratory system,OMIM:613990,True,False,2,5
+PMID_39256359_Family_B,Nervous system,OMIM:621415,False,False,6715,6719
+PMID_24259288_Patient_III_10,Nervous system,OMIM:301072,True,True,1,1
+PMID_41133935_Individual_5,Nervous system,OMIM:621468,True,True,32,1
+PMID_37958557_proband_II_1,Musculoskeletal system,OMIM:621421,True,True,519,97
+PMID_21683322_GD_Family_8,Head or neck,OMIM:614185,False,False,7587,7590
+PMID_28969374_Family_3LD_1061_0B_Pt5,Nervous system,OMIM:617560,True,True,63,1
+PMID_37421948_Individual_12,Nervous system,OMIM:621250,False,False,5702,5713
+PMID_39256359_Family_A,Nervous system,OMIM:621415,False,False,7015,7020
+PMID_40166812_F4_II_3,Nervous system,OMIM:621535,True,True,3,3
+PMID_32219868_F3_II_3,Eye,OMIM:618977,True,True,5,1
+PMID_40215970_F12_II_4,Head or neck,OMIM:621184,False,False,8141,8142
+PMID_40215970_F12_II_4,Nervous system,OMIM:621184,False,False,8141,8142
+PMID_35150594_A_II_3,Nervous system,OMIM:620538,True,True,791,117
+PMID_28742248_Patient_2,Nervous system,OMIM:618343,True,True,7,1
+PMID_23273567_individual_AII_2,Musculoskeletal system,OMIM:258480,True,False,1790,1858
+PMID_19818506_Patient_4,Eye,OMIM:620344,True,True,2,2
+PMID_25168959_Patient_L37,Head or neck,OMIM:614608,True,True,17,1
+PMID_35637269_patient,Nervous system,OMIM:621140,True,True,1586,1813
+PMID_40215970_F1_II_1,Nervous system,OMIM:621184,False,False,6143,6152
+PMID_40576023_Family_4_IV_2,Head or neck,OMIM:621344,True,True,39,3
+PMID_40576023_Family_4_IV_2,Nervous system,OMIM:621344,True,True,39,3
+PMID_39753129_Family_4_II_6,Digestive system,OMIM:621080,False,False,5199,5214
+PMID_27392076_2_II_2,Genitourinary system,OMIM:617056,True,True,1,1
+PMID_27392076_2_II_2,Blood and blood-forming tissues,OMIM:617056,True,True,1,1
+PMID_27392076_2_II_2,Immune system,OMIM:617056,True,True,1,1
+PMID_35470444_P11,Head or neck,OMIM:620568,True,True,198,23
+PMID_41130203_F7_II_2,Nervous system,OMIM:621460,False,False,6479,6487
+PMID_18266676_proband_V_2,Cardiovascular system,OMIM:301163,True,True,2,7
+PMID_35670808_Family_3_A4,Head or neck,OMIM:621123,False,False,7737,7739
+PMID_35670808_Family_3_A4,Eye,OMIM:621123,False,False,7737,7739
+PMID_27392076_2_III_1,Metabolism/homeostasis,OMIM:617056,True,True,1,1
+PMID_10560675_P1,Head or neck,OMIM:620813,True,True,4,1
+PMID_10560675_P1,Respiratory system,OMIM:620813,True,True,4,1
+PMID_21660509_DEM4197b,Ear,OMIM:601869,True,False,142,115
+PMID_40210679_S3,Nervous system,OMIM:621304,True,True,54,27
+PMID_21533187_family_H,Neoplasm,OMIM:156250,True,False,1,5
+PMID_21533187_family_H,Musculoskeletal system,OMIM:156250,True,False,1,5
+PMID_40267907_Family_4_1,Nervous system,OMIM:621381,False,False,6968,6975
+PMID_35047834_Individual_6_1,Nervous system,OMIM:620700,False,False,6241,6247
+PMID_35047834_Individual_6_1,Musculoskeletal system,OMIM:620700,False,False,6241,6247
+PMID_35047834_Individual_6_1,Limbs,OMIM:620700,False,False,6241,6247
+PMID_35670808_Family_1_A2,Musculoskeletal system,OMIM:621123,False,False,7685,7688
+PMID_36047608_Patient_6_F4_II_1,Nervous system,OMIM:620666,True,True,119,13
+PMID_35266227_Patient_2,Musculoskeletal system,OMIM:621345,False,False,5833,5844
+PMID_37107710_F1_II_1,Eye,OMIM:620887,True,True,1,2
+PMID_31409799_Family_2_Hoffman_et_al_proband,Immune system,OMIM:609296,True,True,1,1
+PMID_28569194_Case_presentation,Genitourinary system,OMIM:260000,True,False,2,3
+PMID_29388673_Fam_3_III_2,Nervous system,OMIM:617560,True,True,12,2
+PMID_29681085_Case_2,Head or neck,OMIM:616831,True,True,24,1
+PMID_40890458_Family_1_IV_1_proband,Nervous system,OMIM:621386,True,True,412,41
+PMID_20082166_Family_6947_individual_IV_8,Nervous system,OMIM:606658,True,True,23,1
+PMID_23546041_Patient_2,Head or neck,OMIM:101200,True,True,6,2
+PMID_39132680_Family_4_23DG1306,Digestive system,OMIM:620962,False,False,5328,5347
+PMID_37468577_proband,Nervous system,OMIM:621487,False,False,7610,7616
+PMID_37468577_proband,Metabolism/homeostasis,OMIM:621487,False,False,7610,7616
+PMID_37468577_proband,Musculoskeletal system,OMIM:621487,False,False,7610,7616
+PMID_9854053_Male_proband_II_2,Genitourinary system,OMIM:611590,True,True,1,1
+PMID_9854053_Male_proband_II_2,Blood and blood-forming tissues,OMIM:611590,True,True,1,1
+PMID_9854053_Male_proband_II_2,Metabolism/homeostasis,OMIM:611590,True,True,1,1
+PMID_38465576_Individual_4,Nervous system,OMIM:621263,False,False,8079,8080
+PMID_38465576_Individual_4,Musculoskeletal system,OMIM:621263,False,False,8079,8080
+PMID_35150594_K_III_9,Nervous system,OMIM:620538,True,True,20,1
+PMID_17935235_affected_daughter_III_1,Limbs,OMIM:140000,True,True,1,1
+PMID_37052235_II_1_in_Family_3,Genitourinary system,OMIM:621093,True,True,1,1
+PMID_8202713_Case_1,Immune system,OMIM:269840,True,True,8,1
+PMID_36351433_F3_III_1,Head or neck,OMIM:620908,False,False,7793,7795
+PMID_33499149_III_3,Genitourinary system,OMIM:105120,True,True,2878,1861
+PMID_33499149_III_3,Head or neck,OMIM:105120,True,True,2878,1861
+PMID_33499149_III_3,Integument,OMIM:105120,True,True,2878,1861
+PMID_38014483_Family_c_individual_c_3,Nervous system,OMIM:620666,True,True,14,1
+PMID_35880319_Family_2,Nervous system,OMIM:620732,True,True,1,1
+PMID_35285020_proband_IV_3,Genitourinary system,OMIM:621001,True,True,19,1
+PMID_35979925_Case_9,Nervous system,OMIM:620782,False,False,7269,7275
+PMID_22353940_cousin_V_3,Head or neck,OMIM:300804,True,True,63,5
+PMID_22353940_cousin_V_3,Nervous system,OMIM:300804,True,True,63,5
+PMID_16103912_child,Respiratory system,OMIM:610187,True,True,1,1
+PMID_10942416_Patient,Metabolism/homeostasis,OMIM:611590,True,True,8,1
+PMID_23434115_Exome_2_brother,Blood and blood-forming tissues,OMIM:615193,False,True,4586,46
+PMID_24259288_IV_3,Nervous system,OMIM:300868,True,True,4,3
+PMID_30247636_kindred_AH_proband_IV_1,Blood and blood-forming tissues,OMIM:620776,True,True,1,1
+PMID_29408330_case_report,Integument,OMIM:621097,True,True,14,7
+PMID_34655521_Patient_13,Endocrine system,OMIM:620990,False,False,1006,1020
+PMID_36074124_1_VII_8,Ear,OMIM:620570,False,False,4560,4581
+PMID_36074124_1_VII_8,Cardiovascular system,OMIM:620570,False,False,4560,4581
+PMID_36074124_1_VII_8,Immune system,OMIM:620570,False,False,4560,4581
+PMID_12632326_subject_3,Cardiovascular system,OMIM:606217,False,False,2798,2822
+PMID_36440963_III_2,Neoplasm,OMIM:620459,False,False,6047,6054
+PMID_12920066_IV_1_Family_4CRD,Eye,OMIM:608194,True,True,1,1
+PMID_38158856_Patient_3_Family_III,Head or neck,OMIM:621566,False,False,7797,7800
+PMID_36208065_7_year_old_female,Eye,OMIM:620662,True,True,362,455
+PMID_36208065_7_year_old_female,Nervous system,OMIM:620662,True,True,362,455
+PMID_28065471_PI_2,Head or neck,OMIM:617402,True,True,2,6
+PMID_28321562_index_patient,Nervous system,OMIM:616907,True,True,1,1
+PMID_30850397_II_1,Eye,OMIM:615983,True,True,37,87
+PMID_37584719_Patient_P7,Growth abnormality,OMIM:620815,True,True,458,6
+PMID_37584719_Patient_P7,Respiratory system,OMIM:620815,True,True,458,6
+PMID_37584719_Patient_P7,Immune system,OMIM:620815,True,True,458,6
+PMID_37584719_Patient_P7,Digestive system,OMIM:620815,True,True,458,6
+PMID_20034086_Patient_1,Eye,OMIM:259770,True,False,1,1
+PMID_37226891_Individual_1,Nervous system,OMIM:620779,False,False,6834,6843
+PMID_31784481_P1,Head or neck,OMIM:621528,True,True,1,2
+PMID_31784481_P1,Musculoskeletal system,OMIM:621528,True,True,1,2
+PMID_19800048_III_10,Eye,OMIM:300804,True,True,4593,3480
+PMID_19800048_III_10,Nervous system,OMIM:300804,True,True,4593,3480
+PMID_19800048_III_10,Immune system,OMIM:300804,True,True,4593,3480
+PMID_31629014_Patient_P3,Immune system,OMIM:620836,True,True,1,1
+PMID_37973953_Individual_2,Digestive system,OMIM:620991,False,False,5082,5097
+PMID_32128574_Family_B_III_2,Musculoskeletal system,OMIM:609296,True,True,1,1
+PMID_33275657_Family_A_III_2,Blood and blood-forming tissues,OMIM:301071,True,True,1,5
+PMID_23559858_Family_B_IV_5,Eye,OMIM:209900,True,True,1,2
+PMID_30850397_proband_II_2,Eye,OMIM:615983,True,True,23,5
+PMID_32677760_case_report,Integument,OMIM:311200,True,True,1,1
+PMID_21217109_patient_32666,Eye,OMIM:621371,True,True,1,1
+PMID_19949040_Patient_5,Musculoskeletal system,OMIM:616325,True,True,1,2
+PMID_34826260_Patient_1,Immune system,OMIM:621233,True,True,23,9
+PMID_38158857_Family_6_PATIENT_8,Head or neck,OMIM:301132,False,False,7949,7950
+PMID_38158857_Family_6_PATIENT_8,Nervous system,OMIM:301132,False,False,7949,7950
+PMID_33768696_Patient_4,Musculoskeletal system,OMIM:614608,True,True,69,5
+PMID_33688495_IV_3,Musculoskeletal system,OMIM:615981,True,True,1,1
+PMID_38508705_Case_5,Nervous system,OMIM:621500,False,False,5096,5108
+PMID_27753167_proband_II_I,Nervous system,OMIM:620747,True,True,1,1
+PMID_32007091_Patient_2,Musculoskeletal system,OMIM:621180,True,True,2,1
+PMID_24623842_T23532,Nervous system,OMIM:615744,True,True,110,49
+PMID_32219868_F5_III_5,Eye,OMIM:618977,True,True,7,3
+PMID_36229627_Case_Description,Immune system,OMIM:620813,True,True,114,11
+PMID_11118249_PATIENT_III_3,Nervous system,OMIM:301310,True,True,1,1
+PMID_35344616_A4,Head or neck,OMIM:268310,True,True,14,5
+PMID_31024343_Proband_1,Nervous system,OMIM:618428,True,True,1474,1231
+PMID_35142290_III_2,Head or neck,OMIM:620999,False,False,4300,4312
+PMID_35142290_III_2,Neoplasm,OMIM:620999,False,False,4300,4312
+PMID_41912533_Individual_7,Head or neck,OMIM:621570,True,True,70,17
+PMID_40040844_F1_P2,Head or neck,OMIM:621201,True,True,157,30
+PMID_29196670_Patient_10,Nervous system,OMIM:191100,True,False,3,13
+PMID_36331550_Family_23_Patient_28,Nervous system,OMIM:613477,True,True,160,47
+PMID_34875027_Patient_3,Metabolism/homeostasis,OMIM:301072,True,True,1,1
+PMID_32666529_Family_2_II_2,Cardiovascular system,OMIM:620519,True,True,1,1
+PMID_38701783_P1,Immune system,OMIM:620926,False,False,7053,7057
+PMID_31000419_III_11,Genitourinary system,OMIM:620686,True,True,1,1
+PMID_24706016_individual_1,Nervous system,OMIM:300868,True,True,1,2
+PMID_41912533_Individual_2,Head or neck,OMIM:621570,True,True,17,4
+PMID_26162006_Individual_II_7,Eye,OMIM:611276,True,False,1420,370
+PMID_28081210_FAMILY_1_XII_9,Head or neck,OMIM:621063,True,True,1,1
+PMID_40615527_Patient_4,Musculoskeletal system,OMIM:621337,False,False,8199,8199
+PMID_39753114_F6_II_1,Nervous system,OMIM:621102,False,False,7872,7874
+PMID_37055165_Individual_F1_1,Musculoskeletal system,OMIM:620819,False,False,7748,7752
+PMID_28757203_Individual_2_P2,Nervous system,OMIM:617668,True,False,5719,5755
+PMID_17928598_Patient_1,Cardiovascular system,OMIM:611556,True,True,71,84
+PMID_25704603_Family_W10_3099_individual_II_5,Nervous system,OMIM:616269,False,False,7375,7381
+PMID_40856104_Participant_9_7,Nervous system,OMIM:621382,False,False,6533,6542
+PMID_37421948_Individual_1,Nervous system,OMIM:621250,False,False,7407,7410
+PMID_23273567_individual_AII_1,Head or neck,OMIM:258480,True,False,1962,2036
+PMID_23273567_individual_AII_1,Musculoskeletal system,OMIM:258480,True,False,1962,2036
+PMID_37660254_Patient_1,Nervous system,OMIM:620669,False,False,6745,6749
+PMID_36752199_Family_2_P4,Genitourinary system,OMIM:620917,False,False,2589,2611
+PMID_22693999_family_member_II_1,Nervous system,OMIM:620659,False,False,6814,6821
+PMID_22693999_family_member_II_1,Metabolism/homeostasis,OMIM:620659,False,False,6814,6821
+PMID_35150594_I_II_3,Nervous system,OMIM:620538,True,True,9,1
+PMID_30612693_Individual_9,Nervous system,OMIM:618443,True,True,3012,1172
+PMID_40576023_Family_6_IV_5,Nervous system,OMIM:621344,True,True,244,67
+PMID_35166435_second_pregnancy_IV_6,Prenatal development or birth,OMIM:621261,True,True,1,1
+PMID_23913798_Patient_2,Digestive system,OMIM:620458,True,True,4,1
+PMID_38433265_sister_III_2,Musculoskeletal system,OMIM:620865,False,False,6641,6652
+PMID_40043708_F3,Nervous system,OMIM:621195,False,False,8044,8046
+PMID_37913506_II_6,Cardiovascular system,OMIM:620734,False,False,4220,4246
+PMID_20089953_Patient_III_4,Musculoskeletal system,OMIM:259440,True,True,4,1
+PMID_35962790_Family_A_Individual_1_II_1,Musculoskeletal system,OMIM:620545,False,False,7551,7557
+PMID_11849445_Proband,Genitourinary system,OMIM:620658,True,True,1,1
+PMID_11849445_Proband,Head or neck,OMIM:620658,True,True,1,1
+PMID_11849445_Proband,Eye,OMIM:620658,True,True,1,1
+PMID_11849445_Proband,Cardiovascular system,OMIM:620658,True,True,1,1
+PMID_11849445_Proband,Metabolism/homeostasis,OMIM:620658,True,True,1,1
+PMID_11849445_Proband,Immune system,OMIM:620658,True,True,1,1
+PMID_11849445_Proband,Digestive system,OMIM:620658,True,True,1,1
+PMID_21533187_family_A,Neoplasm,OMIM:156250,True,False,1,5
+PMID_21533187_family_A,Musculoskeletal system,OMIM:156250,True,False,1,5
+PMID_38177974_IV_4,Genitourinary system,OMIM:621093,True,True,1,1
+PMID_32710489_Group_1_Patient_3,Nervous system,OMIM:620155,False,True,7932,7916
+PMID_32710489_Group_1_Patient_3,Respiratory system,OMIM:620155,False,True,7932,7916
+PMID_19776401_Patient_4_1,Immune system,OMIM:243700,True,True,8,4
+PMID_36247900_IV_2,Nervous system,OMIM:617225,True,True,23,4
+PMID_29175559_Patient_3_Zolotushko_2011_V1,Nervous system,OMIM:602398,True,False,1648,1056
+PMID_29040572_Family_1_individual_II_3,Nervous system,OMIM:620887,True,True,1,4
+PMID_23495017_Patient_30,Head or neck,OMIM:614332,False,False,7124,7128
+PMID_28886341_Individual_F2_II_5,Head or neck,OMIM:617694,True,False,3285,3022
+PMID_21660509_W98_042e,Ear,OMIM:601869,True,False,142,115
+PMID_29967133_Family_3_II_2,Integument,OMIM:619656,True,True,4,1
+PMID_29967133_Family_3_II_2,Cardiovascular system,OMIM:619656,True,True,4,1
+PMID_29967133_Family_3_II_2,Musculoskeletal system,OMIM:619656,True,True,4,1
+PMID_28069640_R_VI12_older_sister,Cardiovascular system,OMIM:620519,True,True,3,1
+PMID_38054405_Family_2_individual_P3,Nervous system,OMIM:620746,True,True,157,42
+PMID_16882747_proband,Endocrine system,OMIM:241850,True,True,4,1
+PMID_36331550_Family_18_Patient_23,Nervous system,OMIM:620540,True,True,2141,375
+PMID_36745799_Individual_V_12,Musculoskeletal system,OMIM:620375,True,True,50,9
+PMID_18423521_Patient_3,Head or neck,OMIM:113620,True,True,2,2
+PMID_40931063_Patient_4,Immune system,OMIM:621369,False,False,6842,6853
+PMID_37875108_Patient_5,Immune system,OMIM:301115,False,False,1863,1877
+PMID_36195757_Proband_6,Head or neck,OMIM:621402,False,False,7153,7159
+PMID_36195757_Proband_6,Nervous system,OMIM:621402,False,False,7153,7159
+PMID_36195757_Proband_6,Musculoskeletal system,OMIM:621402,False,False,7153,7159
+PMID_23388215_Proband_1,Cardiovascular system,OMIM:616247,True,True,3,1
+PMID_34038384_Family_E_II_1,Nervous system,OMIM:620755,False,False,5096,5108
+PMID_41130203_F2_II_5,Nervous system,OMIM:621460,False,False,6479,6487
+PMID_15200511_individual_II_6,Musculoskeletal system,OMIM:277300,True,False,2,2
+PMID_22560515_Patient_2,Musculoskeletal system,OMIM:610687,True,True,199,13
+PMID_36190515_Patient_1,Nervous system,OMIM:620423,True,True,56,2
+PMID_34920454_Family_D_Patient_D1_P6,Immune system,OMIM:621233,True,True,72,29
+PMID_34038384_Family_A_I_7,Nervous system,OMIM:620755,False,False,5096,5108
+PMID_22693999_proband_II_7,Digestive system,OMIM:620659,False,False,6230,6239
+PMID_37947183_Family_F4_individual_P5,Nervous system,OMIM:620771,False,False,7688,7690
+PMID_23602711_II_1_from_CZE1,Head or neck,OMIM:230740,True,True,25,2
+PMID_36420349_patient,Nervous system,OMIM:611091,True,True,2336,600
+PMID_23335590_Subject_1330,Musculoskeletal system,OMIM:304110,True,False,1,1
+PMID_25802881_M64,Nervous system,OMIM:612463,True,False,115,38
+PMID_25802881_M64,Musculoskeletal system,OMIM:612463,True,False,115,38
+PMID_25802881_M64,Limbs,OMIM:612463,True,False,115,38
+PMID_29491316_12_year_old_boy,Metabolism/homeostasis,OMIM:137920,True,True,6,4
+PMID_30315159_Patient_6,Head or neck,OMIM:620475,True,True,1209,726
+PMID_16439204_P3,Immune system,OMIM:611291,True,True,1,1
+PMID_37598857_Family_6_individual,Genitourinary system,OMIM:620903,True,True,21,6
+PMID_16075202_propositus,Musculoskeletal system,OMIM:620727,True,True,1,1
+PMID_38441556_Patient_08IF039,Genitourinary system,OMIM:620850,False,False,2589,2611
+PMID_37584719_Patient_P9,Growth abnormality,OMIM:620815,True,True,458,6
+PMID_37584719_Patient_P9,Respiratory system,OMIM:620815,True,True,458,6
+PMID_37584719_Patient_P9,Immune system,OMIM:620815,True,True,458,6
+PMID_37584719_Patient_P9,Digestive system,OMIM:620815,True,True,458,6
+PMID_35285020_sister_IV_2,Genitourinary system,OMIM:621002,False,False,5959,5970
+PMID_36256512_F2_II_1,Nervous system,OMIM:620938,True,True,1,2
+PMID_8005589_patient_A,Nervous system,OMIM:620398,True,True,1410,1270
+PMID_23993195_Patient_4,Nervous system,OMIM:615473,False,False,6150,6156
+PMID_15148656_female_patient,Nervous system,OMIM:608776,True,True,34,7
+PMID_35047834_Individual_1_1,Head or neck,OMIM:620700,False,False,7134,7138
+PMID_40610405_Individual_13,Nervous system,OMIM:620455,True,False,1,5
+PMID_21131976_EsM5850,Head or neck,OMIM:613717,True,True,102,2
+PMID_18669544_FO_02,Eye,OMIM:209900,True,True,2,2
+PMID_38441556_Patient_09IF026,Genitourinary system,OMIM:620850,False,False,2589,2611
+PMID_26185144_Family_1_Sibling_of_Proband_1,Digestive system,OMIM:616276,True,True,1,1
+PMID_28686853_Individual_3,Head or neck,OMIM:617616,True,False,4944,4750
+PMID_26153216_Patient_1,Nervous system,OMIM:616977,True,True,63,37
+PMID_30564627_Subject_II_9,Nervous system,OMIM:620732,True,True,1,1
+PMID_28413018_C_III_1,Nervous system,OMIM:617527,True,True,939,112
+PMID_34655521_Patient_1,Endocrine system,OMIM:620990,False,False,1006,1020
+PMID_31409799_Family_1_Proband_IV_1,Immune system,OMIM:609296,True,True,1,1
+PMID_27250695_Family_10_patient_12,Nervous system,OMIM:608716,True,True,8,46
+PMID_27250695_Family_10_patient_12,Growth abnormality,OMIM:608716,True,True,8,46
+PMID_32747156_patient,Nervous system,OMIM:620938,True,True,51,22
+PMID_30847826_index_case,Nervous system,OMIM:616276,True,True,193,97
+PMID_27807076_Patient_II_1,Musculoskeletal system,OMIM:617232,True,False,5360,5281
+PMID_23222957_Family_8_8_1,Nervous system,OMIM:242840,True,True,1,1
+PMID_23086397_Patient_4,Nervous system,OMIM:614959,True,True,2,1
+PMID_19800048_IV_6,Musculoskeletal system,OMIM:300804,True,True,3562,2478
+PMID_19800048_IV_6,Limbs,OMIM:300804,True,True,3562,2478
+PMID_39471804_Family_3_Moroccan_Proband_1,Nervous system,OMIM:621016,False,False,7314,7316
+PMID_39471804_Family_3_Moroccan_Proband_1,Integument,OMIM:621016,False,False,7314,7316
+PMID_36073542_individual_1,Nervous system,OMIM:620774,False,False,7656,7659
+PMID_30099644_III_9,Eye,OMIM:600138,True,False,71,66
+PMID_39560673_P4,Immune system,OMIM:621254,True,True,1,1
+PMID_15945070_7_month_old_girl,Nervous system,OMIM:608776,True,True,2,1
+PMID_7795241_patient_KA,Immune system,OMIM:233710,True,True,1,1
+PMID_27843126_B_III_1,Musculoskeletal system,OMIM:617146,True,True,1973,689
+PMID_27376152_FPLD_122_8,Metabolism/homeostasis,OMIM:620679,False,False,6934,6941
+PMID_38054405_Family_4_individual_P7,Nervous system,OMIM:620746,True,True,74,71
+PMID_24331334_DM_patient,Endocrine system,OMIM:171400,True,False,2,6
+PMID_25802881_P79,Growth abnormality,OMIM:612463,True,False,433,23
+PMID_25802881_P79,Metabolism/homeostasis,OMIM:612463,True,False,433,23
+PMID_25802881_P79,Musculoskeletal system,OMIM:612463,True,False,433,23
+PMID_25802881_P79,Limbs,OMIM:612463,True,False,433,23
+PMID_16917947_29,Metabolism/homeostasis,OMIM:621314,True,True,164,3
+PMID_17110937_Patient_5,Blood and blood-forming tissues,OMIM:610842,True,True,1,1
+PMID_25168959_Patient_Y11,Head or neck,OMIM:614608,True,True,1,1
+PMID_36752199_Family_3_P6,Genitourinary system,OMIM:620917,False,False,2589,2611
+PMID_36410285_patient_11,Nervous system,OMIM:621506,True,True,1098,327
+PMID_29678961_proband,Nervous system,OMIM:616907,True,True,1,1
+PMID_39721588_Individual_11,Head or neck,OMIM:621372,False,False,5930,5939
+PMID_39721588_Individual_11,Nervous system,OMIM:621372,False,False,5930,5939
+PMID_36001342_Patient_III_4,Nervous system,OMIM:618428,True,True,163,135
+PMID_21683322_AD_Family_23,Musculoskeletal system,OMIM:102370,True,False,2,1
+PMID_21683322_GD_Family_2,Head or neck,OMIM:614185,False,False,7194,7198
+PMID_4045952_IV_5,Nervous system,OMIM:301310,True,True,1,1
+PMID_24736735_G040,Musculoskeletal system,OMIM:146510,True,False,1081,1132
+PMID_24736735_G040,Limbs,OMIM:146510,True,False,1081,1132
+PMID_40081376_Individual_7,Nervous system,OMIM:621220,False,False,6914,6922
+PMID_40081376_Individual_7,Musculoskeletal system,OMIM:621220,False,False,6914,6922
+PMID_34722527_individual_MOL0597_1,Eye,OMIM:608194,True,True,18,9
+PMID_27250695_Family_4_patient_5,Nervous system,OMIM:608716,True,True,9,70
+PMID_29707406_C_II_6,Nervous system,OMIM:606854,True,False,26,48
+PMID_38177974_IV_2,Genitourinary system,OMIM:621093,True,True,1,1
+PMID_38753057_Family_H_individual,Nervous system,OMIM:621377,False,False,6979,6984
+PMID_38753057_Family_H_individual,Immune system,OMIM:621377,False,False,6979,6984
+PMID_36190515_Patient_2,Nervous system,OMIM:620423,True,True,39,2
+PMID_37054711_Family_5_Subject_7,Nervous system,OMIM:620428,False,False,6732,6741
+PMID_25845469_Patient_1,Nervous system,OMIM:614249,True,True,1364,18
+PMID_40081376_Individual_13,Nervous system,OMIM:621220,False,False,7269,7275
+PMID_28686853_Individual_6,Head or neck,OMIM:617616,True,False,4747,4767
+PMID_17160903_younger_sister,Musculoskeletal system,OMIM:610687,True,True,61,7
+PMID_36965478_Individual_1,Nervous system,OMIM:620515,False,False,6591,6600
+PMID_36410285_patient_7,Nervous system,OMIM:621506,True,True,1363,569
+PMID_37598857_Family_11_11_individual_IV_3,Genitourinary system,OMIM:620903,True,True,355,149
+PMID_27843126_C_II_3,Musculoskeletal system,OMIM:617146,True,True,1501,242
+PMID_36351433_F4_II_2,Cardiovascular system,OMIM:620908,False,False,6390,6406
+PMID_21683322_GD_Family_18,Head or neck,OMIM:614185,False,False,6489,6496
+PMID_36929019_F2II2,Nervous system,OMIM:621331,False,False,6043,6054
+PMID_36996813_Individual_7,Nervous system,OMIM:620371,False,False,6796,6802
+PMID_28289718_Higgins_Patient_1,Cardiovascular system,OMIM:618499,True,True,38,1
+PMID_15200511_individual_II_5,Musculoskeletal system,OMIM:277300,True,False,1,1
+PMID_36860166_B_III_1,Nervous system,OMIM:621502,False,False,5096,5108
+PMID_37768732_Family_3_Patient_3,Eye,OMIM:621280,True,True,6,1
+PMID_21683322_AD_Family_26,Musculoskeletal system,OMIM:102370,True,False,2,1
+PMID_30315159_Patient_N,Nervous system,OMIM:620475,True,True,4320,4794
+PMID_30315159_Patient_N,Blood and blood-forming tissues,OMIM:620475,True,True,4320,4794
+PMID_27057656_patient,Musculoskeletal system,OMIM:231050,True,False,66,71
+PMID_25007886_Subject_1,Eye,OMIM:613268,True,False,18,8
+PMID_27957444_Patient_2_III_III,Head or neck,OMIM:311200,True,True,2,2
+PMID_16917947_18,Musculoskeletal system,OMIM:621314,True,True,496,19
+PMID_39419027_P19,Nervous system,OMIM:621285,False,False,6715,6719
+PMID_36745799_Individual_V_13,Metabolism/homeostasis,OMIM:620375,True,True,106,55
+PMID_36745799_Individual_V_13,Musculoskeletal system,OMIM:620375,True,True,106,55
+PMID_38158857_Family_5_PATIENT_7,Endocrine system,OMIM:301132,False,False,7721,7723
+PMID_27392076_1_III_5,Genitourinary system,OMIM:617056,True,True,2,1
+PMID_28132690_Family_B_II_1,Musculoskeletal system,OMIM:617425,True,True,1,1
+PMID_33807164_proband,Head or neck,OMIM:620780,True,True,1,1
+PMID_25105228_Individual_1,Nervous system,OMIM:603671,True,True,1,1
+PMID_29196670_Patient_14,Neoplasm,OMIM:191100,True,False,1,8
+PMID_40043708_F7,Nervous system,OMIM:621195,False,False,6393,6404
+PMID_8923000_Family_A_proband,Integument,OMIM:130000,True,True,6,6
+PMID_22258533_FSP1079_Individual_3,Nervous system,OMIM:620607,True,True,94,5
+PMID_40081376_Individual_12,Head or neck,OMIM:621220,False,False,7804,7808
+PMID_39088281_II_2,Musculoskeletal system,OMIM:621262,False,False,6251,6262
+PMID_40267907_Family_7,Nervous system,OMIM:621381,False,False,7015,7020
+PMID_20577567_Family_1_III_1,Neoplasm,OMIM:156250,True,False,1,5
+PMID_20577567_Family_1_III_1,Musculoskeletal system,OMIM:156250,True,False,1,5
+PMID_36053530_Case_3,Eye,OMIM:616975,True,True,463,84
+PMID_36053530_Case_3,Nervous system,OMIM:616975,True,True,463,84
+PMID_17160903_elder_sister,Musculoskeletal system,OMIM:610687,True,True,346,248
+PMID_39471804_Family_8_Saudi_Proband_1,Nervous system,OMIM:621016,False,False,7643,7645
+PMID_38272031_Individual_1_1,Eye,OMIM:620762,False,False,3615,3629
+PMID_37421948_Individual_6,Nervous system,OMIM:621250,False,False,7686,7688
+PMID_23273567_individual_GII_2,Musculoskeletal system,OMIM:258480,True,False,1983,1755
+PMID_18412284_Patient_III_8,Eye,OMIM:601414,True,False,21,35
+PMID_37973953_Individual_10,Metabolism/homeostasis,OMIM:620991,False,False,5544,5557
+PMID_37973953_Individual_10,Digestive system,OMIM:620991,False,False,5544,5557
+PMID_28782633_Family_1_20_year_old_son_P6,Immune system,OMIM:620670,False,False,6665,6673
+PMID_35977029_Family_5_individualNA127,Nervous system,OMIM:620494,True,False,100,265
+PMID_39135939_patient,Genitourinary system,OMIM:617056,True,True,1,1
+PMID_20799361_Patient_1,Genitourinary system,OMIM:611590,True,True,7,1
+PMID_30612693_Individual_8,Nervous system,OMIM:618443,True,True,1983,126
+PMID_40856104_Participant_5_3,Nervous system,OMIM:621382,False,False,6150,6156
+PMID_16783569_V_1,Head or neck,OMIM:300209,False,False,7223,7229
+PMID_16783569_V_1,Musculoskeletal system,OMIM:300209,False,False,7223,7229
+PMID_25525168_HM640,Eye,OMIM:608908,True,True,175,14
+PMID_22284829_Family_4_II_1,Eye,OMIM:309300,True,True,517,6
+PMID_20493457_Subject_3,Nervous system,OMIM:613477,True,True,1881,13
+PMID_31853710_III_2,Nervous system,OMIM:621095,True,True,101,9
+PMID_38459354_Family_1_proband,Ear,OMIM:620794,False,False,2285,2301
+PMID_36745799_Individual_V_5,Musculoskeletal system,OMIM:620375,True,True,116,18
+PMID_40146200_P10,Genitourinary system,OMIM:621209,True,True,1,2
+PMID_22693999_family_member_II_9,Nervous system,OMIM:620659,False,False,6395,6401
+PMID_22693999_family_member_II_9,Growth abnormality,OMIM:620659,False,False,6395,6401
+PMID_22693999_family_member_II_9,Metabolism/homeostasis,OMIM:620659,False,False,6395,6401
+PMID_22693999_family_member_II_9,Digestive system,OMIM:620659,False,False,6395,6401
+PMID_38128568_Patient_FII_1,Nervous system,OMIM:620987,False,False,7983,7983
+PMID_40119724_Proband_A,Eye,OMIM:301148,False,False,5966,5972
+PMID_36256512_F5_II_1,Nervous system,OMIM:620938,True,True,108,12
+PMID_24069336_proband_V_02,Blood and blood-forming tissues,OMIM:615193,True,True,1,1
+PMID_24736735_G104_F,Musculoskeletal system,OMIM:146510,True,False,937,997
+PMID_24736735_G104_F,Limbs,OMIM:146510,True,False,937,997
+PMID_31173466_Suzuki_Patient_1,Head or neck,OMIM:618499,True,True,393,7
+PMID_22258533_FSP1079_Individual_5,Nervous system,OMIM:620607,True,True,160,11
+PMID_24465259_Patient_2,Musculoskeletal system,OMIM:160150,True,False,10,48
+PMID_38753057_Family_B_individual,Nervous system,OMIM:621377,False,False,7507,7509
+PMID_38465576_Individual_3,Nervous system,OMIM:621263,False,False,7883,7885
+PMID_38091523_IV_1,Genitourinary system,OMIM:620848,True,True,3,5
+PMID_40576023_Family_2_IV_4,Nervous system,OMIM:621344,True,True,124,60
+PMID_37030525_proband_IV_6,Immune system,OMIM:620869,True,True,2,1
+PMID_34155512_III_5,Genitourinary system,OMIM:620849,False,False,2589,2611
+PMID_36662884_P4,Immune system,OMIM:621097,True,True,5,7
+PMID_28782633_Family_1_P3_26_year_old_son,Immune system,OMIM:620670,False,False,5204,5224
+PMID_15031030_Family_25_individual_II_2,Blood and blood-forming tissues,OMIM:175050,False,False,6280,6290
+PMID_38158856_Patient_6_Family_IV,Head or neck,OMIM:621566,False,False,7222,7233
+PMID_17056636_Patient_No_3,Head or neck,OMIM:615278,True,False,675,336
+PMID_24736735_G081,Nervous system,OMIM:146510,True,False,689,540
+PMID_33275657_Family_B_II_1_proband,Blood and blood-forming tissues,OMIM:301071,True,True,3,3
+PMID_34906488_Individual_3,Head or neck,OMIM:621063,True,True,43,7
+PMID_34906488_Individual_3,Eye,OMIM:621063,True,True,43,7
+PMID_38272031_Individual_6_1,Eye,OMIM:620762,False,False,3615,3629
+PMID_35979925_Case_3,Head or neck,OMIM:620782,False,False,7105,7113
+PMID_35979925_Case_3,Nervous system,OMIM:620782,False,False,7105,7113
+PMID_27672653_Individual_5,Nervous system,OMIM:231670,True,False,1,5
+PMID_27672653_Individual_5,Metabolism/homeostasis,OMIM:231670,True,False,1,5
+PMID_40890458_Family_1_V_1,Nervous system,OMIM:621386,True,True,245,14
+PMID_31332438_Individual_A_III_1,Nervous system,OMIM:620528,True,True,28,15
+PMID_31332438_Individual_A_III_1,Musculoskeletal system,OMIM:620528,True,True,28,15
+PMID_39419027_P28,Nervous system,OMIM:621285,False,False,5096,5108
+PMID_29050398_Patient_9,Nervous system,OMIM:613477,True,True,37,1
+PMID_32710489_Group_1_Patient_12,Head or neck,OMIM:620155,False,True,7919,7760
+PMID_32710489_Group_1_Patient_12,Nervous system,OMIM:620155,False,True,7919,7760
+PMID_32710489_Group_1_Patient_12,Musculoskeletal system,OMIM:620155,False,True,7919,7760
+PMID_21683322_AD_Family_22_a,Musculoskeletal system,OMIM:102370,True,False,3,1
+PMID_32730804_Individual_2,Nervous system,OMIM:620511,True,True,1434,333
+PMID_32730804_Individual_2,Musculoskeletal system,OMIM:620511,True,True,1434,333
+PMID_34655521_Patient_10,Endocrine system,OMIM:620990,False,False,1006,1020
+PMID_21739261_Patient_2,Integument,OMIM:203290,True,False,2,2
+PMID_31332438_Individual_A_II_2,Limbs,OMIM:620528,True,True,115,23
+PMID_36067010_Family_2_Patient_4,Head or neck,OMIM:620504,False,False,7897,7900
+PMID_36067010_Family_2_Patient_4,Nervous system,OMIM:620504,False,False,7897,7900
+PMID_28285769_Individual_4_II_3,Head or neck,OMIM:250410,True,False,4196,4136
+PMID_30247636_PMID_12930321_Patient_3_IV_6,Blood and blood-forming tissues,OMIM:620776,True,True,1,1
+PMID_38950288_proband_IV_5,Cardiovascular system,OMIM:621251,False,False,2798,2822
+PMID_10874631_II_2,Eye,OMIM:601718,True,False,37,19
+PMID_28069640_Patient_Y_M_VI4,Integument,OMIM:620519,True,True,1,1
+PMID_27003583_Patient_5,Nervous system,OMIM:616977,True,True,55,24
+PMID_36253531_Family_4_proband,Cardiovascular system,OMIM:621237,False,False,2798,2822
+PMID_41570816_Family_1_patient_P1,Nervous system,OMIM:621608,False,False,7172,7179
+PMID_34722527_individual_TB33_R74,Eye,OMIM:608194,True,True,3,1
+PMID_16276422_P1,Immune system,OMIM:609889,False,False,2332,2349
+PMID_22284829_Family_3_II_2,Eye,OMIM:309300,True,True,311,1
+PMID_37467750_Individual_2,Nervous system,OMIM:620988,True,True,528,263
+PMID_31619542_K50226_father,Nervous system,OMIM:621336,False,False,5096,5108
+PMID_37071997_Subject_I4,Musculoskeletal system,OMIM:620489,False,False,6379,6385
+PMID_39420558_case,Nervous system,OMIM:621191,True,True,1441,615
+PMID_26423925_Patient_IV_6,Nervous system,OMIM:621129,False,False,7433,7435
+PMID_9916936_propositus_IV_8,Cardiovascular system,OMIM:620657,True,True,1,1
+PMID_34655521_Patient_7,Endocrine system,OMIM:620990,False,False,1006,1020
+PMID_38465576_Individual_1,Nervous system,OMIM:621263,False,False,7882,7885
+PMID_32710489_Group_1_Patient_8,Nervous system,OMIM:620155,False,True,8214,7580
+PMID_24355708_ARCA_05_individual_1,Nervous system,OMIM:215470,True,True,42,13
+PMID_38753057_Family_A_individual,Head or neck,OMIM:621377,False,False,7707,7710
+PMID_32591345_NAD_07_individual_IV_4,Musculoskeletal system,OMIM:619598,True,True,1,1
+PMID_37226891_Individual_3,Nervous system,OMIM:620779,False,False,5537,5546
+PMID_36195757_Proband_4,Nervous system,OMIM:621402,False,False,7417,7420
+PMID_38626355_OP_2147_II1,Respiratory system,OMIM:620984,False,False,6417,6427
+PMID_32710489_Group_1_Patient_1,Musculoskeletal system,OMIM:620155,False,True,8318,8205
+PMID_26805781_Family_5_Subject_5_II_1,Metabolism/homeostasis,OMIM:616878,True,True,1,1
+PMID_35470444_P10,Head or neck,OMIM:620568,True,True,9,1
+PMID_35470444_P10,Nervous system,OMIM:620568,True,True,9,1
+PMID_28468610_8_year_old_boy,Metabolism/homeostasis,OMIM:603553,True,True,3,1
+PMID_17056636_Patient_No_8,Head or neck,OMIM:615278,True,False,1210,720
+PMID_32730804_Individual_5,Nervous system,OMIM:620511,True,True,1098,123
+PMID_23222957_Family_10_10_1,Nervous system,OMIM:242840,True,True,1,1
+PMID_18264100_Family_3_patient_II6,Musculoskeletal system,OMIM:231095,True,True,1,1
+PMID_37598857_Family_11_individual_III_1,Genitourinary system,OMIM:620903,True,True,40,11
+PMID_37598857_Family_11_individual_III_1,Digestive system,OMIM:620903,True,True,40,11
+PMID_32591345_NAD_07_individual_IV_1,Musculoskeletal system,OMIM:619598,True,True,1,1
+PMID_32591345_NAD_07_individual_IV_1,Limbs,OMIM:619598,True,True,1,1
+PMID_37598857_Family_11_individual_III_3,Genitourinary system,OMIM:620903,True,True,263,55
+PMID_37833060_Family_B_B_II_4,Nervous system,OMIM:620401,True,True,1517,186
+PMID_39471804_Family_9_Saudi_Proband_1,Head or neck,OMIM:621016,False,False,7912,7914
+PMID_39471804_Family_9_Saudi_Proband_1,Nervous system,OMIM:621016,False,False,7912,7914
+PMID_39414788_I_2,Musculoskeletal system,OMIM:621099,False,False,6790,6793
+PMID_40610405_Individual_1,Nervous system,OMIM:620455,True,False,8,113
+PMID_20493457_Subject_2,Nervous system,OMIM:613477,True,True,1873,14
+PMID_41133935_Individual_3,Nervous system,OMIM:621468,True,True,225,29
+PMID_39414788_II_10,Musculoskeletal system,OMIM:621099,False,False,6790,6793
+PMID_23222957_Family_5_5_1,Nervous system,OMIM:242840,True,True,1,1
+PMID_31997314_proband,Nervous system,OMIM:620790,True,True,1,1
+PMID_18264100_Family_4_patient_II1,Musculoskeletal system,OMIM:231095,True,True,1,1
+PMID_10487826_proband,Metabolism/homeostasis,OMIM:620657,True,True,96,23
+PMID_37582359_F3_III_1,Musculoskeletal system,OMIM:620558,False,False,6959,6965
+PMID_35285020_brother_IV_4,Genitourinary system,OMIM:621001,True,False,7,1
+PMID_37973953_Individual_9,Digestive system,OMIM:620991,False,False,5013,5027
+PMID_36996813_Individual_10,Nervous system,OMIM:620371,False,False,7543,7549
+PMID_38579670_Individual_5,Nervous system,OMIM:620806,False,False,6150,6156
+PMID_36662884_P1,Immune system,OMIM:621097,True,True,4,4
+PMID_28686853_Individual_11,Head or neck,OMIM:617616,True,False,4872,4805
+PMID_23602711_III_1_from_SRI1,Head or neck,OMIM:230740,True,True,35,5
+PMID_27843126_A_III_1,Musculoskeletal system,OMIM:617146,True,True,772,307
+PMID_40930097_Family_E_II_3,Nervous system,OMIM:621393,False,False,7343,7345
+PMID_39721588_Individual_3,Eye,OMIM:621372,False,False,7014,7020
+PMID_39721588_Individual_3,Nervous system,OMIM:621372,False,False,7014,7020
+PMID_36410285_patient_1,Nervous system,OMIM:621506,True,True,1494,1091
+PMID_36410285_patient_1,Musculoskeletal system,OMIM:621506,True,True,1494,1091
+PMID_40610405_Individual_6,Nervous system,OMIM:620455,True,False,6,169
+PMID_31775018_patient,Blood and blood-forming tissues,OMIM:621140,True,True,63,55
+PMID_31775018_patient,Immune system,OMIM:621140,True,True,63,55
+PMID_36190515_Patient_3,Nervous system,OMIM:620423,True,True,285,301
+PMID_41125872_Pathogenic_20,Nervous system,OMIM:621456,False,False,6150,6156
+PMID_15911822_Patient_7,Nervous system,OMIM:234200,True,True,1,1
+PMID_39721588_Individual_12,Nervous system,OMIM:621372,False,False,5822,5833
+PMID_30208878_proband,Musculoskeletal system,OMIM:252600,True,False,512,512
+PMID_40244696_Subject_B,Musculoskeletal system,OMIM:621258,True,True,1540,1347
+PMID_37947183_Family_F4_individual_P6,Nervous system,OMIM:620771,False,False,7460,7462
+PMID_38181735_Patient_2,Nervous system,OMIM:621122,False,False,7616,7620
+PMID_15911822_Patient_5,Nervous system,OMIM:234200,True,True,1,1
+PMID_36195757_Proband_3,Musculoskeletal system,OMIM:621402,False,False,7685,7689
+PMID_25516138_IV_3,Blood and blood-forming tissues,OMIM:273900,True,True,3,1
+PMID_22701786_proband,Growth abnormality,OMIM:227645,True,True,4,2
+PMID_31705625_index_case_II_4,Nervous system,OMIM:621313,True,True,1017,183
+PMID_11950863_Individual_II_3,Head or neck,OMIM:311200,True,True,1,1
+PMID_27738187_Patient_5,Musculoskeletal system,OMIM:617180,True,True,2,1
+PMID_40499538_Subject_1,Nervous system,OMIM:621431,False,False,7559,7560
+PMID_38158857_Family_1_PATIENT_1,Head or neck,OMIM:301132,False,False,7267,7271
+PMID_38091523_IV_2,Genitourinary system,OMIM:620848,True,True,10,5
+PMID_36517554_patient_2,Nervous system,OMIM:620603,True,True,1,1
+PMID_37467750_Individual_1,Nervous system,OMIM:620988,True,True,1471,379
+PMID_21236492_Individual_P7,Genitourinary system,OMIM:614199,True,True,48,1
+PMID_21236492_Individual_P7,Eye,OMIM:614199,True,True,48,1
+PMID_37584719_P14,Immune system,OMIM:620817,True,True,112,10
+PMID_27003583_Patient_4,Nervous system,OMIM:616977,True,True,105,20
+PMID_36190515_Patient_6,Nervous system,OMIM:620423,True,True,1,2
+PMID_40890458_Family_1_IV_5,Nervous system,OMIM:621386,True,True,1032,57
+PMID_31784481_P2,Head or neck,OMIM:621528,True,True,1,4
+PMID_31784481_P2,Nervous system,OMIM:621528,True,True,1,4
+PMID_31784481_P2,Musculoskeletal system,OMIM:621528,True,True,1,4
+PMID_31784481_P2,Limbs,OMIM:621528,True,True,1,4
+PMID_25105228_Individual_3,Musculoskeletal system,OMIM:603671,True,True,1,1
+PMID_35266227_Patient_1,Musculoskeletal system,OMIM:621345,False,False,6681,6689
+PMID_37973953_Individual_6,Endocrine system,OMIM:620991,False,False,5013,5027
+PMID_37973953_Individual_6,Growth abnormality,OMIM:620991,False,False,5013,5027
+PMID_37973953_Individual_6,Metabolism/homeostasis,OMIM:620991,False,False,5013,5027
+PMID_37973953_Individual_6,Digestive system,OMIM:620991,False,False,5013,5027
+PMID_28851325_Case_4,Nervous system,OMIM:613454,True,False,8,27
+PMID_37541189_Individual_1,Nervous system,OMIM:620688,False,False,7184,7187
+PMID_8900230_Wang_et_al_1996_Patient_CS961588,Musculoskeletal system,OMIM:121050,True,True,1,1
+PMID_28413018_B_III_1,Nervous system,OMIM:617527,True,True,1692,368
+PMID_29175035_female,Integument,OMIM:610842,True,True,1,1
+PMID_37269334_patient,Immune system,OMIM:603554,True,True,1,1
+PMID_33949776_Second_patient,Cardiovascular system,OMIM:621261,True,True,1,1
+PMID_9737771_Babcock_1998,Musculoskeletal system,OMIM:121050,True,True,1,1
+PMID_41912533_Individual_4,Head or neck,OMIM:621570,True,True,31,3
+PMID_23378224_Patient_1_family_A,Musculoskeletal system,OMIM:609285,True,False,96,58
+PMID_28289718_Higgins_Patient_2,Cardiovascular system,OMIM:618499,True,True,610,211
+PMID_28289718_Higgins_Patient_2,Musculoskeletal system,OMIM:618499,True,True,610,211
+PMID_35321494_Subject_1,Metabolism/homeostasis,OMIM:620139,False,False,7574,7575
+PMID_24465259_Patient_3,Musculoskeletal system,OMIM:160150,True,False,15,29
+PMID_36214804_P12,Nervous system,OMIM:621390,True,True,1675,979
+PMID_33499149_II_3,Cardiovascular system,OMIM:105120,True,True,995,536
+PMID_16546111_B_V_2,Eye,OMIM:248200,True,False,65,117
+PMID_34183838_patient,Immune system,OMIM:621004,False,False,7575,7582
+PMID_17056636_Patient_No_7,Head or neck,OMIM:609942,True,False,35,34
+PMID_24355708_IHG25190_individual_1,Nervous system,OMIM:215470,True,True,3,2
+PMID_37054711_Family_2_Subject_3,Nervous system,OMIM:620428,False,False,6905,6910
+PMID_37054711_Family_6_Subject_8,Nervous system,OMIM:620428,False,False,6592,6600
+PMID_38791218_Family_1_Patient_6_II_5,Head or neck,OMIM:621434,False,False,3966,3979
+PMID_22428873_P3,Musculoskeletal system,OMIM:174200,True,True,4,2
+PMID_22428873_P3,Limbs,OMIM:174200,True,True,4,2
+PMID_31792352_proband,Musculoskeletal system,OMIM:620780,True,True,1,1
+PMID_40615527_Patient_3,Head or neck,OMIM:621337,False,False,8244,8244
+PMID_12949970_proposita,Head or neck,OMIM:148820,True,True,1,1
+PMID_35979925_Case_4,Nervous system,OMIM:620782,False,False,7786,7789
+PMID_19776401_Patient_7_1,Immune system,OMIM:243700,True,True,102,53
+PMID_19185281_Family_1_individual_209,Metabolism/homeostasis,OMIM:270420,True,True,2654,676
+PMID_19185281_Family_1_individual_209,Digestive system,OMIM:270420,True,True,2654,676
+PMID_30787422_E11_205,Nervous system,OMIM:621150,True,True,44,13
+PMID_30569521_proband,Head or neck,OMIM:617180,True,True,1,1
+PMID_30569521_proband,Musculoskeletal system,OMIM:617180,True,True,1,1
+PMID_21683322_AD_Family_21,Musculoskeletal system,OMIM:102370,True,False,2,1
+PMID_11603379_Patient_1,Nervous system,OMIM:606777,True,False,2696,2240
+PMID_27330822_proband_II_1,Musculoskeletal system,OMIM:177170,True,True,6,3
+PMID_38158857_Family_4_PATIENT_5,Nervous system,OMIM:301132,False,False,5096,5108
+PMID_32666529_Family_I_II_1,Cardiovascular system,OMIM:620519,True,True,1,1
+PMID_24665001_Patient_1,Musculoskeletal system,OMIM:616914,True,True,1,1
+PMID_1577472_sister,Nervous system,OMIM:620704,True,True,1,1
+PMID_38509369_P1_2,Immune system,OMIM:621405,False,False,6462,6475
+PMID_38272031_Individual_2_1,Eye,OMIM:620762,False,False,3615,3629
+PMID_35979925_Case_10,Nervous system,OMIM:620782,False,False,6645,6653
+PMID_39641441_F1p2,Nervous system,OMIM:617516,True,True,893,409
+PMID_12189163_Sib_2,Respiratory system,OMIM:219100,True,True,351,7
+PMID_28132690_Family_E_II_2,Immune system,OMIM:617425,True,True,2,3
+PMID_40610405_Individual_12,Nervous system,OMIM:620455,True,False,51,211
+PMID_38791218_Family_2_Patient_7_I_1,Head or neck,OMIM:621434,False,False,3966,3979
+PMID_35047835_second_individual,Head or neck,OMIM:621191,True,True,1240,1737
+PMID_24465259_Patient_1,Musculoskeletal system,OMIM:160150,True,False,1,11
+PMID_33539324_C_II_1,Nervous system,OMIM:620456,False,False,5096,5108
+PMID_24702427_Subject_1_II_6,Respiratory system,OMIM:610187,True,True,7,1
+PMID_39636576_F1_Germany_P1,Nervous system,OMIM:621201,True,True,23,2
+PMID_37963460_Family_7_individual_II_1,Nervous system,OMIM:620852,False,False,7461,7463
+PMID_39183344_Patient_1,Cardiovascular system,OMIM:621261,True,True,2,2
+PMID_32007091_Patient_1,Musculoskeletal system,OMIM:621180,True,True,2,2
+PMID_28132691_Subject_4,Nervous system,OMIM:617516,True,True,131,80
+PMID_37179472_Family_3_II_7,Head or neck,OMIM:620641,False,False,7364,7369
+PMID_37880421_Family_2_II_1,Nervous system,OMIM:620653,False,False,6151,6156
+PMID_36214804_P11,Nervous system,OMIM:621390,True,True,3737,3608
+PMID_28292286_Affected_brother,Immune system,OMIM:222470,True,False,6,34
+PMID_32006683_patients_IV_1,Head or neck,OMIM:620780,True,True,1,1
+PMID_29385733_Proband_32594,Eye,OMIM:621371,True,True,34,17
+PMID_38527963_F6_Case_12,Musculoskeletal system,OMIM:620854,False,False,6241,6247
+PMID_37467750_Individual_12,Nervous system,OMIM:620988,True,True,853,133
+PMID_22428873_P4,Musculoskeletal system,OMIM:174200,True,True,4,2
+PMID_22428873_P4,Limbs,OMIM:174200,True,True,4,2
+PMID_30568144_Case_Report,Metabolism/homeostasis,OMIM:277700,True,True,1,1
+PMID_29382611_proband_II_5,Head or neck,OMIM:613849,True,False,1,1
+PMID_29382611_proband_II_5,Musculoskeletal system,OMIM:613849,True,False,1,1
+PMID_32431071_Family_2_IV_4,Nervous system,OMIM:620655,True,True,1238,472
+PMID_29321044_Patient_3,Metabolism/homeostasis,OMIM:616829,True,True,1,1
+PMID_15781812_individual_175,Nervous system,OMIM:620681,True,True,220,4
+PMID_37541189_Individual_9,Nervous system,OMIM:620688,False,False,6478,6487
+PMID_41125872_Pathogenic_07,Musculoskeletal system,OMIM:621455,True,True,6,1
+PMID_25007886_Subject_2,Eye,OMIM:613268,True,False,82,14
+PMID_38508705_Case_7,Nervous system,OMIM:621500,False,False,5096,5108
+PMID_32627184_Case_1,Head or neck,OMIM:620654,True,True,42,3
+PMID_18423521_Patient_2,Head or neck,OMIM:113620,True,True,14,2
+PMID_22390233_Case_report,Immune system,OMIM:620817,True,True,33,5
+PMID_14742428_WA,Metabolism/homeostasis,OMIM:620698,True,True,5,1
+PMID_38181735_Patient_11,Head or neck,OMIM:621122,False,False,6704,6712
+PMID_38181735_Patient_11,Nervous system,OMIM:621122,False,False,6704,6712
+PMID_37541189_Individual_10,Nervous system,OMIM:620688,False,False,6316,6322
+PMID_22956686_18_IV_1,Nervous system,OMIM:614923,True,False,1,2
+PMID_24702427_Patient_2_II_3,Respiratory system,OMIM:610187,True,True,4,1
+PMID_27939640_individual_P3,Head or neck,OMIM:617333,True,False,4244,3747
+PMID_24443441_P_7,Blood and blood-forming tissues,OMIM:620969,False,False,5972,5989
+PMID_24443441_P_7,Metabolism/homeostasis,OMIM:620969,False,False,5972,5989
+PMID_17273969_Patient_2P,Head or neck,OMIM:610759,True,True,2,1
+PMID_30643655_F1_IV_1,Nervous system,OMIM:613115,True,False,2529,2828
+PMID_23434115_Sanger_1_father,Blood and blood-forming tissues,OMIM:615193,False,False,1368,1383
+PMID_30099644_III_3,Eye,OMIM:600138,True,False,190,216
+PMID_11950863_Individual_III,Head or neck,OMIM:311200,True,True,1,1
+PMID_27753167_proband_II_2,Nervous system,OMIM:620747,True,True,1,1
+PMID_35638551_Patient_PM9,Cardiovascular system,OMIM:620715,False,False,5957,5971
+PMID_36410285_patient_5,Nervous system,OMIM:621506,True,True,1181,296
+PMID_23726037_patient,Nervous system,OMIM:604804,True,True,565,213
+PMID_27939640_individual_P7,Nervous system,OMIM:617333,True,False,5491,5074
+PMID_38158856_Patient_2_Family_II,Nervous system,OMIM:621566,False,False,8271,8272
+PMID_38821050_Patient_4,Ear,OMIM:301133,False,False,7564,7568
+PMID_38821050_Patient_4,Musculoskeletal system,OMIM:301133,False,False,7564,7568
+PMID_34906488_Individual_8,Eye,OMIM:621063,True,True,9,11
+PMID_19185281_Family_1_individual_343,Metabolism/homeostasis,OMIM:270420,True,True,2240,875
+PMID_19185281_Family_1_individual_343,Digestive system,OMIM:270420,True,True,2240,875
+PMID_27003583_Patient_3,Nervous system,OMIM:616977,True,True,40,14
+PMID_12073020_affected_son_V2,Musculoskeletal system,OMIM:140000,True,True,1,1
+PMID_12073020_affected_son_V2,Limbs,OMIM:140000,True,True,1,1
+PMID_40610405_Individual_14,Nervous system,OMIM:620455,True,False,1,1
+PMID_38154379_1_Family_1,Head or neck,OMIM:620767,False,False,7174,7180
+PMID_36253531_Family_5_probed,Cardiovascular system,OMIM:621237,False,False,7443,7449
+PMID_37973953_Individual_13b,Digestive system,OMIM:620991,False,False,5013,5027
+PMID_26667307_III_2,Nervous system,OMIM:236200,True,True,2,1
+PMID_41059649_Case_D_II_1,Ear,OMIM:621452,False,False,6448,6456
+PMID_41059649_Case_D_II_1,Nervous system,OMIM:621452,False,False,6448,6456
+PMID_41059649_Case_D_II_1,Musculoskeletal system,OMIM:621452,False,False,6448,6456
+PMID_32710489_Group_2_Patient_2,Nervous system,OMIM:620157,False,False,6630,6634
+PMID_32710489_Group_2_Patient_2,Musculoskeletal system,OMIM:620157,False,False,6630,6634
+PMID_41570816_Family_4_patient_P4,Nervous system,OMIM:621608,False,False,7958,7960
+PMID_26908613_SRF1105,Eye,OMIM:617123,False,False,3615,3629
+PMID_28065471_PI_1,Head or neck,OMIM:617402,True,True,4,1
+PMID_35470444_P2,Nervous system,OMIM:620568,True,True,169,17
+PMID_23643385_CHP_84,Eye,OMIM:608908,True,True,9,21
+PMID_33529166_P1,Blood and blood-forming tissues,OMIM:620983,False,False,3812,3833
+PMID_33529166_P1,Immune system,OMIM:620983,False,False,3812,3833
+PMID_19949040_Patient_4,Eye,OMIM:616325,True,True,1,1
+PMID_19949040_Patient_4,Musculoskeletal system,OMIM:616325,True,True,1,1
+PMID_36067010_Family_4_Patient_7,Head or neck,OMIM:620504,False,False,6868,6875
+PMID_35977029_Family_6_individualND,Nervous system,OMIM:620494,True,False,1,87
+PMID_36395340_Pedigree_A_II_4,Blood and blood-forming tissues,OMIM:620776,True,True,1,1
+PMID_36860166_A_II_2,Nervous system,OMIM:621502,False,False,5096,5108
+PMID_21131976_EsM5513,Head or neck,OMIM:613717,True,True,46,3
+PMID_37880421_Family_5_II_1,Nervous system,OMIM:620653,False,False,6630,6634
+PMID_26423925_Patient_IV_1,Nervous system,OMIM:621129,False,False,6959,6964
+PMID_26423925_Patient_IV_1,Musculoskeletal system,OMIM:621129,False,False,6959,6964
+PMID_26423925_Patient_IV_1,Limbs,OMIM:621129,False,False,6959,6964
+PMID_26647175_Case_1,Nervous system,OMIM:613721,True,True,301,21
+PMID_39500882_Patient_2,Head or neck,OMIM:621212,False,False,7806,7808
+PMID_22541559_individual_G_013_IV_5,Nervous system,OMIM:611091,True,True,12,80
+PMID_29050398_Patient_12,Nervous system,OMIM:613477,True,True,56,1
+PMID_22398176_proband,Nervous system,OMIM:301310,True,True,1,1
+PMID_22398176_proband,Blood and blood-forming tissues,OMIM:301310,True,True,1,1
+PMID_30368668_Individual_NS562,Head or neck,OMIM:616564,True,False,278,100
+PMID_33499149_III_1,Nervous system,OMIM:105120,True,True,4604,3972
+PMID_28782633_Family_1_24_year_old_son_P4,Immune system,OMIM:620670,False,False,5481,5497
+PMID_9012405_sister_TTD4VI,Integument,OMIM:616390,False,False,2818,2833
+PMID_31590245_proband,Cardiovascular system,OMIM:601144,True,True,73,6
+PMID_22258533_FSP1079_Individual_8,Nervous system,OMIM:620607,True,True,94,5
+PMID_36351433_F1_IV_2,Head or neck,OMIM:620908,False,False,7715,7717
+PMID_7493032_Putnam_1995_p260,Musculoskeletal system,OMIM:121050,True,True,1,1
+PMID_24498630_ISR3,Metabolism/homeostasis,OMIM:246200,True,False,1118,992
+PMID_18256394_Patient_7,Integument,OMIM:176670,True,False,311,98
+PMID_21958591_Case_report,Musculoskeletal system,OMIM:611556,True,True,3,1
+PMID_39471804_Family_9_Saudi_Proband_2,Head or neck,OMIM:621016,False,False,7541,7543
+PMID_25516138_IV_5,Blood and blood-forming tissues,OMIM:273900,True,True,3,1
+PMID_36214804_P8,Nervous system,OMIM:621390,True,True,1235,948
+PMID_38821050_Patient_3,Nervous system,OMIM:301133,False,False,7672,7674
+PMID_16917947_13,Respiratory system,OMIM:621314,True,True,792,117
+PMID_16917947_13,Constitutional symptom,OMIM:621314,True,True,792,117
+PMID_16917947_13,Musculoskeletal system,OMIM:621314,True,True,792,117
+PMID_25480986_individual_E_1,Nervous system,OMIM:275400,True,True,1,1
+PMID_36736301_P2,Immune system,OMIM:620668,False,False,7063,7070
+PMID_38791218_Family_1_Patient_2_2_II_1,Head or neck,OMIM:621434,False,False,3966,3979
+PMID_35840178_brother_of_proband_II_2,Cardiovascular system,OMIM:620894,True,True,44,2
+PMID_37725231_F1_proband,Genitourinary system,OMIM:621125,False,False,3523,3543
+PMID_37725231_F1_proband,Respiratory system,OMIM:621125,False,False,3523,3543
+PMID_36965478_Individual_9,Nervous system,OMIM:620515,False,False,6591,6600
+PMID_28886341_Individual_F1_II_1,Head or neck,OMIM:617694,True,False,3421,3337
+PMID_36965478_Individual_4,Nervous system,OMIM:620515,False,False,6591,6600
+PMID_33977139_Patient_4,Eye,OMIM:609528,True,True,647,71
+PMID_36823193_Patient_5_Family_4,Head or neck,OMIM:620451,False,False,6578,6587
+PMID_29175559_Patient_7_Schaaf_2011,Nervous system,OMIM:602398,True,False,197,114
+PMID_28132690_Family_C_II_1,Musculoskeletal system,OMIM:617425,True,True,71,83
+PMID_33688495_Case_I_IV_2,Head or neck,OMIM:615981,True,True,1,1
+PMID_33688495_Case_I_IV_2,Nervous system,OMIM:615981,True,True,1,1
+PMID_33688495_Case_I_IV_2,Musculoskeletal system,OMIM:615981,True,True,1,1
+PMID_21594993_patient,Head or neck,OMIM:616914,True,True,7,1
+PMID_36253531_Family_3,Cardiovascular system,OMIM:621237,False,False,4690,4707
+PMID_37055165_Individual_F2_1,Eye,OMIM:620819,False,False,7432,7437
+PMID_40174224_sib_pair_sister,Digestive system,OMIM:621160,False,False,2813,2835
+PMID_30398675_half_aunt_II_3,Nervous system,OMIM:620747,True,True,1,4
+PMID_41912533_Individual_6,Head or neck,OMIM:621570,True,True,31,43
+PMID_33977139_Patient_2,Eye,OMIM:609528,True,True,64,1
+PMID_33977139_Patient_2,Nervous system,OMIM:609528,True,True,64,1
+PMID_37703920_Family_1_Patient_2,Blood and blood-forming tissues,OMIM:611291,True,True,9,1
+PMID_37703920_Family_1_Patient_2,Immune system,OMIM:611291,True,True,9,1
+PMID_24039054_propositus,Musculoskeletal system,OMIM:616914,True,True,1,1
+PMID_35047834_Individual_3_2,Nervous system,OMIM:620700,False,False,7238,7242
+PMID_33977139_Patient_1,Nervous system,OMIM:609528,True,True,438,41
+PMID_40930097_Family_C_II_2,Nervous system,OMIM:621393,False,False,7240,7243
+PMID_23434115_Sanger_1_proband,Blood and blood-forming tissues,OMIM:615193,False,False,1368,1383
+PMID_36718090_Patient_3,Nervous system,OMIM:620417,False,False,6817,6823
+PMID_11555793_sister_BA,Nervous system,OMIM:612718,True,False,5,2
+PMID_28392951_Patient_2,Metabolism/homeostasis,OMIM:256300,True,False,67,56
+PMID_38950288_Proband_2,Cardiovascular system,OMIM:621251,False,False,2798,2822
+PMID_27738187_Patient_2,Respiratory system,OMIM:617180,True,True,1,1
+PMID_27738187_Patient_2,Musculoskeletal system,OMIM:617180,True,True,1,1
+PMID_23099195_Patient_1,Nervous system,OMIM:215700,True,False,1,3
+PMID_23099195_Patient_1,Metabolism/homeostasis,OMIM:215700,True,False,1,3
+PMID_2544998_proband,Metabolism/homeostasis,OMIM:610549,True,True,1,1
+PMID_10498624_Case_4_IP,Immune system,OMIM:233710,True,True,7,1
+PMID_17273967_III_8,Integument,OMIM:602400,True,True,7,1
+PMID_29784638_Patient_VI_2,Head or neck,OMIM:620939,False,False,8336,8336
+PMID_29784638_Patient_VI_2,Blood and blood-forming tissues,OMIM:620939,False,False,8336,8336
+PMID_37703920_Family_2_Patient_3,Blood and blood-forming tissues,OMIM:611291,True,True,35,8
+PMID_33791923_Patient_7,Nervous system,OMIM:620398,True,True,144,2
+PMID_39480921_Patient_4,Nervous system,OMIM:621021,False,False,6478,6487
+PMID_16546111_A_IV_6,Eye,OMIM:248200,True,False,14,294
+PMID_8675681_male_proband,Metabolism/homeostasis,OMIM:620657,True,True,1,3
+PMID_30808312_patient,Musculoskeletal system,OMIM:158810,True,True,93,18
+PMID_23602711_VI_4_from_EGY2,Head or neck,OMIM:230740,True,True,41,12
+PMID_39468830_III_6,Nervous system,OMIM:500018,False,False,6241,6247
+PMID_32730804_Individual_9,Nervous system,OMIM:620511,True,True,532,6
+PMID_33381903_Patient,Nervous system,OMIM:620790,True,True,1,1
+PMID_23434115_Exome_1_proband,Blood and blood-forming tissues,OMIM:615193,False,False,1368,1383
+PMID_28625504_UW335_3,Nervous system,OMIM:617622,False,False,6187,6193
+PMID_28625504_UW335_3,Respiratory system,OMIM:617622,False,False,6187,6193
+PMID_32666529_Family_3_II_1,Cardiovascular system,OMIM:620519,True,True,4,2
+PMID_28781842_patient_1,Head or neck,OMIM:610759,True,True,1,1
+PMID_40610405_COL005_4,Eye,OMIM:621277,False,False,5901,5908
+PMID_40610405_COL005_4,Musculoskeletal system,OMIM:621277,False,False,5901,5908
+PMID_38158857_Family_3_PATIENT_4,Nervous system,OMIM:301132,False,False,7328,7333
+PMID_38158857_Family_3_PATIENT_4,Endocrine system,OMIM:301132,False,False,7328,7333
+PMID_21131976_Man33,Head or neck,OMIM:613717,True,True,27,2
+PMID_9714438_Park_p253,Musculoskeletal system,OMIM:121050,True,True,1,1
+PMID_39209426_F2_II_1,Musculoskeletal system,OMIM:620964,False,False,7375,7378
+PMID_34805998_Proband_1_2,Head or neck,OMIM:620830,False,False,7694,7697
+PMID_30243293_case_report,Musculoskeletal system,OMIM:160800,True,False,94,69
+PMID_27180139_case_1,Nervous system,OMIM:604213,True,False,775,240
+PMID_26915616_case_report,Nervous system,OMIM:105120,True,True,502,245
+PMID_41928123_Case_presentation,Blood and blood-forming tissues,OMIM:301000,True,True,1,4
+PMID_41133935_Individual_2,Nervous system,OMIM:621468,True,True,68,7
+PMID_41570816_Family_6_patient_P6,Nervous system,OMIM:621608,False,False,5096,5108
+PMID_35142290_IV_1,Head or neck,OMIM:620999,False,False,4300,4312
+PMID_35142290_IV_1,Neoplasm,OMIM:620999,False,False,4300,4312
+PMID_25480986_individual_D_1,Endocrine system,OMIM:275400,True,True,1,1
+PMID_38513146_Patient,Head or neck,OMIM:621390,True,True,122,36
+PMID_21989597_Proband_1,Endocrine system,OMIM:621196,True,True,1,5
+PMID_21989597_Proband_1,Blood and blood-forming tissues,OMIM:621196,True,True,1,5
+PMID_21989597_Proband_1,Metabolism/homeostasis,OMIM:621196,True,True,1,5
+PMID_30249733_Case_presentation,Head or neck,OMIM:601776,True,False,1,1
+PMID_15911822_Patient_13,Nervous system,OMIM:234200,True,True,1,1
+PMID_37985816_proband,Nervous system,OMIM:620772,True,True,1,1
+PMID_37582359_F4_III_3,Musculoskeletal system,OMIM:620558,False,False,6959,6965
+PMID_22284829_Family_1_II_3,Eye,OMIM:309300,True,True,352,4
+PMID_36073542_individual_4,Nervous system,OMIM:620774,False,False,7270,7275
+PMID_38083972_patient,Nervous system,OMIM:621150,True,True,565,78
+PMID_36006710_Patient_2,Immune system,OMIM:620430,False,False,4101,4119
+PMID_31407851_Patient_2_BAB9258,Head or neck,OMIM:621528,True,True,80,34
+PMID_38527963_F4_Case_8,Musculoskeletal system,OMIM:620854,False,False,6782,6786
+PMID_37071997_Subject_I16,Nervous system,OMIM:620489,False,False,6491,6496
+PMID_37467750_Individual_11,Nervous system,OMIM:620988,True,True,77,293
+PMID_38508705_Case_6,Nervous system,OMIM:621500,False,False,5096,5108
+PMID_30368668_Individual_NS130,Head or neck,OMIM:616564,True,False,517,277
+PMID_22956686_558_IV_3,Nervous system,OMIM:614923,True,False,1,2
+PMID_25516138_IV_6,Blood and blood-forming tissues,OMIM:273900,True,True,6,1
+PMID_38099988_patient,Immune system,OMIM:620869,True,True,3,1
+PMID_27843126_C_I_7,Nervous system,OMIM:617146,True,True,1682,234
+PMID_27843126_C_I_7,Musculoskeletal system,OMIM:617146,True,True,1682,234
+PMID_37167966_Individual_F4_II_1,Musculoskeletal system,OMIM:620375,True,True,23,5
+PMID_37963460_Family_5_individual_II_6,Nervous system,OMIM:620852,False,False,7655,7658
+PMID_16505000_III_2_affected_boy,Integument,OMIM:620707,True,True,8,1
+PMID_37725231_Proband_F2,Respiratory system,OMIM:621125,False,False,2675,2687
+PMID_34214472_patient_P2,Immune system,OMIM:620901,False,False,5675,5690
+PMID_30296944_Case_presentation,Cardiovascular system,OMIM:604772,True,False,17,28
+PMID_16917947_35,Metabolism/homeostasis,OMIM:621314,True,True,455,7
+PMID_24369382_Family_1_II_1,Nervous system,OMIM:614322,True,False,3,3
+PMID_8825048_father,Head or neck,OMIM:613254,True,True,146,48
+PMID_36752199_Family_3_P7,Genitourinary system,OMIM:620917,False,False,2589,2611
+PMID_40374945_Patient_1,Nervous system,OMIM:621552,False,False,8019,8020
+PMID_39414788_III_2,Musculoskeletal system,OMIM:621099,False,False,6868,6871
+PMID_18256394_Patient_6,Integument,OMIM:176670,True,False,226,43
+PMID_38105698_girl,Endocrine system,OMIM:620897,True,True,13,1
+PMID_38527963_F6_Case_11,Musculoskeletal system,OMIM:620854,False,False,6241,6247
+PMID_21236492_Individual_P3,Genitourinary system,OMIM:614199,True,True,23,1
+PMID_39088281_II_4,Musculoskeletal system,OMIM:621262,False,False,6251,6262
+PMID_27939640_individual_P5,Head or neck,OMIM:617333,True,False,4136,3873
+PMID_27939640_individual_P5,Nervous system,OMIM:617333,True,False,4136,3873
+PMID_37148315_Family_3_Proband_II_1,Prenatal development or birth,OMIM:621471,False,False,2896,2921
+PMID_35904593_Patient_2,Nervous system,OMIM:621394,False,False,7593,7597
+PMID_1680289_patient,Immune system,OMIM:102700,True,True,8,6
+PMID_35470444_P3,Nervous system,OMIM:620568,True,True,43,64
+PMID_41059649_Case_C_II_1,Nervous system,OMIM:621452,False,False,6448,6456
+PMID_24369382_Family_2_II_2,Nervous system,OMIM:614322,True,False,15,60
+PMID_24259288_propositus_III_9,Nervous system,OMIM:301072,True,True,1,1
+PMID_22541559_individual_Khan_II_5,Nervous system,OMIM:611091,True,True,35,220
+PMID_22541559_individual_Khan_II_5,Musculoskeletal system,OMIM:611091,True,True,35,220
+PMID_29483676_proband,Head or neck,OMIM:616224,True,False,556,409
+PMID_29483676_proband,Musculoskeletal system,OMIM:616224,True,False,556,409
+PMID_38821050_Patient_2,Nervous system,OMIM:301133,False,False,7567,7571
+PMID_38821050_Patient_2,Digestive system,OMIM:301133,False,False,7567,7571
+PMID_37352860_Individual_3,Limbs,OMIM:620663,False,False,6283,6292
+PMID_37584719_P17,Immune system,OMIM:620816,True,True,1,1
+PMID_38527963_F1_Case_2,Musculoskeletal system,OMIM:620854,False,False,6241,6247
+PMID_24443441_P_6,Blood and blood-forming tissues,OMIM:620969,False,False,6433,6447
+PMID_34014594_Index_patient,Metabolism/homeostasis,OMIM:621196,True,True,743,8
+PMID_36718090_Patient_2,Nervous system,OMIM:620416,False,False,7095,7099
+PMID_38753057_Family_F_individual,Head or neck,OMIM:621377,False,False,7474,7480
+PMID_17661815_Patient_A_II_2,Eye,OMIM:214800,True,False,4,74
+PMID_29175559_Present_patient,Head or neck,OMIM:602398,True,False,1325,907
+PMID_29175559_Present_patient,Nervous system,OMIM:602398,True,False,1325,907
+PMID_29175559_Present_patient,Musculoskeletal system,OMIM:602398,True,False,1325,907
+PMID_33897766_Case_Description,Nervous system,OMIM:621373,True,True,1651,971
+PMID_35977029_Family_2_individualA43,Nervous system,OMIM:620494,True,False,208,598
+PMID_21739261_Patient_1,Integument,OMIM:203290,True,False,26,1
+PMID_40119724_Proband_D,Eye,OMIM:301148,False,False,3615,3629
+PMID_37710961_Patient_2,Nervous system,OMIM:620748,True,True,1,1
+PMID_39623139_Patient_2,Nervous system,OMIM:621056,False,False,8218,8219
+PMID_37943617_Patient_5_IV_6,Nervous system,OMIM:621068,False,False,8406,8406
+PMID_36752199_Family_1_P2,Genitourinary system,OMIM:620917,False,False,2589,2611
+PMID_15523648_A_four_year_old_female,Nervous system,OMIM:252650,True,True,10,1
+PMID_37660254_Patient_2,Nervous system,OMIM:620669,False,False,7096,7100
+PMID_28150585_patient_P62,Nervous system,OMIM:611431,True,False,4,40
+PMID_28150585_patient_P62,Integument,OMIM:611431,True,False,4,40
+PMID_28544736_PID_0577877,Nervous system,OMIM:621373,True,True,1799,1456
+PMID_28544736_PID_0577877,Musculoskeletal system,OMIM:621373,True,True,1799,1456
+PMID_40174224_sib_pair_brother,Digestive system,OMIM:621160,False,False,2813,2835
+PMID_39088281_III_6,Musculoskeletal system,OMIM:621262,False,False,6056,6068
+PMID_29385733_Proband_32595,Eye,OMIM:621371,True,True,34,17
+PMID_37804054_proband_AC027,Genitourinary system,OMIM:620848,True,True,74,11
+PMID_38181735_Patient_19,Nervous system,OMIM:621122,False,False,6534,6542
+PMID_27977582_male_child,Musculoskeletal system,OMIM:150250,True,True,1,1
+PMID_27977582_male_child,Limbs,OMIM:150250,True,True,1,1
+PMID_19541485_patient,Nervous system,OMIM:601098,True,False,1339,742
+PMID_15976030_kindred_A_patient_7,Eye,OMIM:609549,False,False,3615,3629
+PMID_38701954_Patient_II_2,Integument,OMIM:621400,False,False,6466,6480
+PMID_32755394_Patient_Family_1,Cardiovascular system,OMIM:301163,True,True,1,1
+PMID_37943610_Patient_5,Nervous system,OMIM:621067,False,False,6592,6600
+PMID_38430071_F4_II_1,Nervous system,OMIM:621313,True,True,968,205
+PMID_33275657_Family_A_II_6,Blood and blood-forming tissues,OMIM:301071,True,True,1,2
+PMID_20932317_SMS324,Head or neck,OMIM:182290,True,False,2,2
+PMID_20932317_SMS324,Nervous system,OMIM:182290,True,False,2,2
+PMID_38459354_Family_3_proband,Ear,OMIM:620794,False,False,2285,2310
+PMID_35652444_proband_II_1,Head or neck,OMIM:620937,True,True,629,470
+PMID_39414788_II_7,Musculoskeletal system,OMIM:621099,False,False,6868,6871
+PMID_39270020_Patient_4,Immune system,OMIM:621254,True,True,1,1
+PMID_38637313_Family_2_Patient_2A,Musculoskeletal system,OMIM:621343,False,False,6702,6706
+PMID_16546111_B_V_4,Eye,OMIM:248200,True,False,65,117
+PMID_33964205_individual_V_6,Ear,OMIM:620877,False,False,5608,5621
+PMID_33964205_individual_V_6,Nervous system,OMIM:620877,False,False,5608,5621
+PMID_38272031_Individual_4_2,Eye,OMIM:620762,False,False,3615,3629
+PMID_30400883_proband,Nervous system,OMIM:300352,True,False,1,7
+PMID_40043708_F6,Genitourinary system,OMIM:621195,False,False,6128,6138
+PMID_40043708_F6,Nervous system,OMIM:621195,False,False,6128,6138
+PMID_40043708_F6,Growth abnormality,OMIM:621195,False,False,6128,6138
+PMID_20618352_Patient_1,Genitourinary system,OMIM:615981,True,True,1,1
+PMID_20618352_Patient_1,Head or neck,OMIM:615981,True,True,1,1
+PMID_20618352_Patient_1,Eye,OMIM:615981,True,True,1,1
+PMID_38579670_Individual_2,Nervous system,OMIM:620806,False,False,7080,7085
+PMID_40379786_Patient_152,Nervous system,OMIM:621302,True,True,29,27
+PMID_25851998_Sibling_3,Nervous system,OMIM:616638,True,True,1183,735
+PMID_25851998_Sibling_3,Musculoskeletal system,OMIM:616638,True,True,1183,735
+PMID_41125872_Pathogenic_09,Nervous system,OMIM:621456,False,False,6151,6156
+PMID_37850357_Case_2,Musculoskeletal system,OMIM:620654,True,True,2,3
+PMID_28285769_Individual_5_II_1,Head or neck,OMIM:250410,True,False,4791,4666
+PMID_28285769_Individual_5_II_1,Nervous system,OMIM:250410,True,False,4791,4666
+PMID_37580330_P1_VI_2,Eye,OMIM:620968,False,False,3615,3629
+PMID_37584719_P18,Immune system,OMIM:620816,True,True,1,1
+PMID_28403827_IV_3,Integument,OMIM:614931,True,True,1,1
+PMID_36549593_Id3,Nervous system,OMIM:621421,True,True,1177,621
+PMID_35840178_proband_II_1,Cardiovascular system,OMIM:620894,True,True,13,1
+PMID_30315159_Patient_2_Father_of_Patient_1,Head or neck,OMIM:620475,True,True,1366,356
+PMID_36195757_Proband_2,Head or neck,OMIM:621402,False,False,7611,7613
+PMID_36195757_Proband_2,Nervous system,OMIM:621402,False,False,7611,7613
+PMID_38128568_Patient_FIII_1,Nervous system,OMIM:620987,False,False,8429,8429
+PMID_18456719_Patient_7,Head or neck,OMIM:115150,True,True,1,1
+PMID_25876182_Patient_VI_2,Blood and blood-forming tissues,OMIM:273900,True,True,22,1
+PMID_37054711_Family_10_Subject_13,Nervous system,OMIM:620428,False,False,6479,6487
+PMID_31944623_Patient_C,Nervous system,OMIM:617225,True,True,14,2
+PMID_39088281_III_5,Musculoskeletal system,OMIM:621262,False,False,6253,6262
+PMID_40610405_COL005_8,Musculoskeletal system,OMIM:621277,False,False,5073,5081
+PMID_37875108_Patient_1,Immune system,OMIM:301115,False,False,6744,6751
+PMID_31629014_Patient_P1,Immune system,OMIM:620836,True,True,2,1
+PMID_39701103_Proband_F2,Nervous system,OMIM:621101,False,False,6807,6816
+PMID_27023906_10DG0257_Individual_1,Head or neck,OMIM:617402,True,True,1,1
+PMID_28132690_Family_D_III_1,Musculoskeletal system,OMIM:617425,True,True,29,55
+PMID_27672653_Individual_6,Nervous system,OMIM:231670,True,False,7,2
+PMID_11181649_proband_011,Nervous system,OMIM:210200,True,True,1,1
+PMID_25851998_Smith_et_al_2013,Head or neck,OMIM:616638,True,True,344,36
+PMID_39468830_IV_2,Nervous system,OMIM:500018,False,False,6241,6246
+PMID_28886341_Individual_F1_II_3,Head or neck,OMIM:617694,True,False,3489,3395
+PMID_27003583_Patient_6,Nervous system,OMIM:616977,True,True,33,11
+PMID_27807076_Patient_II_2,Musculoskeletal system,OMIM:617232,True,False,5360,5281
+PMID_35991565_Family_I_3,Genitourinary system,OMIM:620686,True,True,1,1
+PMID_34155512_III_6,Genitourinary system,OMIM:620849,False,False,2589,2611
+PMID_28488351_male_patient,Head or neck,OMIM:620662,True,True,29,9
+PMID_10534505_proband,Genitourinary system,OMIM:620658,True,True,1,1
+PMID_10534505_proband,Metabolism/homeostasis,OMIM:620658,True,True,1,1
+PMID_28886341_Individual_F3_II_2,Head or neck,OMIM:617694,True,False,3212,3012
+PMID_15031030_Family_25_individual_I_1,Cardiovascular system,OMIM:175050,False,False,6354,6363
+PMID_37167966_Individual_F1_II_2,Musculoskeletal system,OMIM:620375,True,True,400,308
+PMID_36097642_subject,Musculoskeletal system,OMIM:619598,True,True,16,1
+PMID_29196670_Patient_6,Nervous system,OMIM:191100,True,False,2,9
+PMID_8704215_proband,Blood and blood-forming tissues,OMIM:612653,True,True,34,3
+PMID_38572164_Case_report,Cardiovascular system,OMIM:130000,True,True,52,12
+PMID_38572164_Case_report,Musculoskeletal system,OMIM:130000,True,True,52,12
+PMID_27132592_Subject_2,Metabolism/homeostasis,OMIM:616974,False,False,7477,7482
+PMID_23378224_Patient_3_family_B,Musculoskeletal system,OMIM:609285,True,False,583,271
+PMID_17928598_Patient_2,Musculoskeletal system,OMIM:611556,True,True,1,1
+PMID_37580330_P1_VI_3,Eye,OMIM:620968,False,False,3615,3629
+PMID_30791088_female,Genitourinary system,OMIM:620703,True,True,1,1
+PMID_36595822_Case_presentation,Metabolism/homeostasis,OMIM:612225,True,False,625,254
+PMID_37875108_Patient_2,Metabolism/homeostasis,OMIM:301115,False,False,3531,3551
+PMID_37875108_Patient_2,Immune system,OMIM:301115,False,False,3531,3551
+PMID_30643655_F1_IV_2,Nervous system,OMIM:613115,True,False,2190,2513
+PMID_30643655_F1_IV_2,Musculoskeletal system,OMIM:613115,True,False,2190,2513
+PMID_38503300_Individual_5,Immune system,OMIM:620807,False,False,6325,6339
+PMID_40442284_RNU5B_1_Individual_4,Nervous system,OMIM:621302,True,True,108,73
+PMID_37133451_Individual_P1,Nervous system,OMIM:620646,False,False,7286,7288
+PMID_37133451_Individual_P1,Metabolism/homeostasis,OMIM:620646,False,False,7286,7288
+PMID_29707406_C_II_5,Nervous system,OMIM:606854,True,False,26,48
+PMID_30099644_IV_19,Eye,OMIM:600138,True,False,61,70
+PMID_35534203_Family_R0036_II_1,Genitourinary system,OMIM:620744,False,False,2589,2611
+PMID_24800029_boy,Head or neck,OMIM:115150,True,True,1,1
+PMID_27558376_Patient_3,Nervous system,OMIM:620711,True,True,1609,6
+PMID_32710489_Group_2_Patient_3,Eye,OMIM:620157,False,False,6630,6634
+PMID_32710489_Group_2_Patient_3,Nervous system,OMIM:620157,False,False,6630,6634
+PMID_32710489_Group_2_Patient_3,Musculoskeletal system,OMIM:620157,False,False,6630,6634
+PMID_9697705_proband,Endocrine system,OMIM:241850,True,True,1,1
+PMID_39753114_F5_II_1,Nervous system,OMIM:621102,False,False,7345,7349
+PMID_38508705_Case_3,Nervous system,OMIM:621500,False,False,5096,5108
+PMID_12165566_IV_11,Endocrine system,OMIM:241850,True,True,1,1
+PMID_35321494_Subject_3,Nervous system,OMIM:620139,False,False,7376,7377
+PMID_35321494_Subject_3,Metabolism/homeostasis,OMIM:620139,False,False,7376,7377
+PMID_35321494_Subject_3,Abnormal cellular phenotype,OMIM:620139,False,False,7376,7377
+PMID_24269551_patient_IV_2,Musculoskeletal system,OMIM:605282,True,False,4,3
+PMID_24269551_patient_IV_2,Limbs,OMIM:605282,True,False,4,3
+PMID_11506412_family,Musculoskeletal system,OMIM:620727,True,True,1,1
+PMID_26044242_24_year_old_Caucasian_male,Immune system,OMIM:212050,True,True,1,1
+PMID_17968484_Patient_1,Metabolism/homeostasis,OMIM:210200,True,True,1,1
+PMID_31705625_brother_II_5,Nervous system,OMIM:621313,True,True,1850,220
+PMID_23335372_Case_report,Nervous system,OMIM:212050,True,True,261,1
+PMID_40065010_individual_V_31,Cardiovascular system,OMIM:301163,True,True,7,9
+PMID_12360495_Case_report,Metabolism/homeostasis,OMIM:620658,True,True,5,4
+PMID_39468830_IV_3,Nervous system,OMIM:500018,False,False,6241,6247
+PMID_27343064_Patient,Genitourinary system,OMIM:621567,False,False,8042,8042
+PMID_27343064_Patient,Nervous system,OMIM:621567,False,False,8042,8042
+PMID_27343064_Patient,Growth abnormality,OMIM:621567,False,False,8042,8042
+PMID_38950288_Proband_1,Cardiovascular system,OMIM:621251,False,False,2798,2822
+PMID_16429406_second_patient,Blood and blood-forming tissues,OMIM:227645,True,True,1,2
+PMID_32627184_Case_2,Nervous system,OMIM:620654,True,True,1,1
+PMID_30157302_Patient_1,Head or neck,OMIM:619657,True,True,953,410
+PMID_36823193_Patient_7_Family_5,Nervous system,OMIM:620451,False,False,7555,7557
+PMID_40814755_Ind_C1,Nervous system,OMIM:621485,False,False,6151,6156
+PMID_36549593_Id9,Nervous system,OMIM:621421,True,True,1897,1394
+PMID_17886299_patient_BM20,Musculoskeletal system,OMIM:158810,True,True,36,60
+PMID_24443441_P_4,Blood and blood-forming tissues,OMIM:620969,False,False,5946,5961
+PMID_41694855_Case_presentation,Nervous system,OMIM:231000,True,False,105,22
+PMID_33258289_Case_4,Head or neck,OMIM:273750,True,False,354,359
+PMID_36073542_individual_2,Nervous system,OMIM:620774,False,False,6151,6156
+PMID_24369382_Family_1_II_3,Nervous system,OMIM:614322,True,False,8,2
+PMID_22939636_Family_1_Individual_2,Nervous system,OMIM:614833,True,True,1047,4
+PMID_24443441_P_5,Metabolism/homeostasis,OMIM:620969,False,False,5506,5520
+PMID_28403827_IV_1,Integument,OMIM:614931,True,True,1,1
+PMID_11754102_patient_GD889,Musculoskeletal system,OMIM:121050,True,True,1,1
+PMID_23246288_CCF03121_01_001DG,Neoplasm,OMIM:615109,False,False,1696,1712
+PMID_33977139_Patient_6,Head or neck,OMIM:609528,True,True,77,1
+PMID_38701783_P2,Immune system,OMIM:620926,False,False,7403,7405
+PMID_23086397_Patient_2,Nervous system,OMIM:614959,True,True,1,1
+PMID_17886299_patient_BM14,Musculoskeletal system,OMIM:158810,True,True,3,10
+PMID_38272031_Individual_5_1,Eye,OMIM:620762,False,False,3615,3629
+PMID_16783569_IV_3,Head or neck,OMIM:300209,False,False,6940,6947
+PMID_16783569_IV_3,Respiratory system,OMIM:300209,False,False,6940,6947
+PMID_16783569_IV_3,Immune system,OMIM:300209,False,False,6940,6947
+PMID_16783569_IV_3,Musculoskeletal system,OMIM:300209,False,False,6940,6947
+PMID_27558376_Patient_2,Nervous system,OMIM:620711,True,True,1628,5
+PMID_28285769_Individual_4_II_4,Head or neck,OMIM:250410,True,False,4495,4445
+PMID_40379786_Patient_157,Nervous system,OMIM:621302,True,True,42,94
+PMID_37880421_Family_3_II1,Nervous system,OMIM:620653,False,False,5097,5108
+PMID_18456719_Patient_2,Head or neck,OMIM:115150,True,True,1,1
+PMID_27738187_Patient_4,Musculoskeletal system,OMIM:617180,True,True,1,1
+PMID_32730804_Individual_6,Nervous system,OMIM:620511,True,True,13,25
+PMID_28392951_Patient_1,Metabolism/homeostasis,OMIM:256300,True,False,67,56
+PMID_36823193_Patient_1_Family_1,Musculoskeletal system,OMIM:620451,False,False,7156,7158
+PMID_37913506_II_3,Cardiovascular system,OMIM:620734,False,False,2798,2822
+PMID_40499538_Subject_2,Nervous system,OMIM:621431,False,False,7819,7819
+PMID_16855267_Patient1,Digestive system,OMIM:610370,False,False,4099,4121
+PMID_25007886_Subject_4,Eye,OMIM:613268,True,False,82,14
+PMID_23246288_CCF04333_01_001LM,Neoplasm,OMIM:615109,False,False,4675,4686
+PMID_24769157_II_2,Musculoskeletal system,OMIM:610187,True,True,1,4
+PMID_40930097_Family_B_II_3,Nervous system,OMIM:621393,False,False,7240,7243
+PMID_33791923_Patient_6,Nervous system,OMIM:620398,True,True,1331,4
+PMID_36006710_Patient_1,Immune system,OMIM:620430,False,False,6394,6408
+PMID_17295247_Individual_III_3,Cardiovascular system,OMIM:306955,True,False,1,11
+PMID_37711075_Family_2_R176_01,Nervous system,OMIM:620546,False,False,7122,7128
+PMID_39209426_F4_III_1,Musculoskeletal system,OMIM:620964,False,False,7566,7569
+PMID_39480921_Patient_5,Nervous system,OMIM:621021,False,False,6089,6095
+PMID_33964205_individual_V_5,Ear,OMIM:620877,False,False,5608,5621
+PMID_33964205_individual_V_5,Nervous system,OMIM:620877,False,False,5608,5621
+PMID_24889630_Proband_1,Metabolism/homeostasis,OMIM:620680,False,False,6322,6327
+PMID_39810750_Proband_1,Nervous system,OMIM:301142,True,True,28,8
+PMID_33912663_son,Nervous system,OMIM:621414,True,True,461,20
+PMID_39531736_Family_ITA1_individual_P4,Musculoskeletal system,OMIM:621433,False,False,6148,6154
+PMID_33258289_Case_1,Musculoskeletal system,OMIM:273750,True,False,231,232
+PMID_38637313_Family_2_Patient_2B,Musculoskeletal system,OMIM:621343,False,False,6702,6706
+PMID_39071892_AY0749,Genitourinary system,OMIM:621209,True,True,1,3
+PMID_20034086_Patient_2,Eye,OMIM:259770,True,False,1,1
+PMID_34155512_III_1,Genitourinary system,OMIM:620849,False,False,2589,2611
+PMID_39132680_Family_2_24DG0114,Genitourinary system,OMIM:620962,False,False,5125,5140
+PMID_39132680_Family_2_24DG0114,Digestive system,OMIM:620962,False,False,5125,5140
+PMID_29707406_C_II_4,Nervous system,OMIM:606854,True,False,26,48
+PMID_24702427_Patient_2_II_2,Cardiovascular system,OMIM:610187,True,True,937,1
+PMID_24702427_Patient_2_II_2,Respiratory system,OMIM:610187,True,True,937,1
+PMID_24702427_Patient_2_II_2,Digestive system,OMIM:610187,True,True,937,1
+PMID_24702427_Patient_2_II_2,Musculoskeletal system,OMIM:610187,True,True,937,1
+PMID_21236492_Individual_P5,Eye,OMIM:614199,True,True,853,10
+PMID_11603379_Patient_3,Nervous system,OMIM:606777,True,False,3744,3332
+PMID_36549593_Id2,Nervous system,OMIM:621421,True,True,1648,1048
+PMID_39480921_Patient_9,Nervous system,OMIM:621034,False,False,6905,6910
+PMID_36440963_IV_1,Neoplasm,OMIM:620459,False,False,6047,6054
+PMID_37628605_Proband_1,Head or neck,OMIM:621180,True,True,1,1
+PMID_37628605_Proband_1,Musculoskeletal system,OMIM:621180,True,True,1,1
+PMID_10571775_KSN_II_1,Metabolism/homeostasis,OMIM:611590,True,True,5,2
+PMID_39132680_Family_1_16DG0991,Genitourinary system,OMIM:620962,False,False,6675,6688
+PMID_20015879_Patient,Blood and blood-forming tissues,OMIM:185020,True,False,154,18
+PMID_38637313_Family_1_Patient_1,Metabolism/homeostasis,OMIM:621343,False,False,6910,6912
+PMID_23665959_Patient_1_02621,Cardiovascular system,OMIM:619657,True,True,1,1
+PMID_29037160_Case_3_family_III,Cardiovascular system,OMIM:220400,True,False,1,1
+PMID_23099195_Patient_5,Metabolism/homeostasis,OMIM:215700,True,False,1,1
+PMID_40610405_COL034_2,Eye,OMIM:621277,False,False,5802,5810
+PMID_28132690_Family_E_II_1,Musculoskeletal system,OMIM:617425,True,True,16,19
+PMID_41125872_Pathogenic_05,Nervous system,OMIM:621455,True,True,50,22
+PMID_12229880_Case_1,Metabolism/homeostasis,OMIM:603553,True,True,1,1
+PMID_12229880_Case_1,Immune system,OMIM:603553,True,True,1,1
+PMID_39641441_F1p1,Musculoskeletal system,OMIM:617516,True,True,568,285
+PMID_12632326_subject_2,Cardiovascular system,OMIM:606217,False,False,2798,2822
+PMID_33450762_P3_son,Head or neck,OMIM:621091,False,False,6242,6250
+PMID_33450762_P3_son,Integument,OMIM:621091,False,False,6242,6250
+PMID_33450762_P3_son,Neoplasm,OMIM:621091,False,False,6242,6250
+PMID_33450762_P3_son,Musculoskeletal system,OMIM:621091,False,False,6242,6250
+PMID_37943617_Patient_1_IV_1,Nervous system,OMIM:621068,False,False,8118,8118
+PMID_19864672_Patient_2B1,Immune system,OMIM:212050,True,True,74,2
+PMID_20729548_UCMD21,Musculoskeletal system,OMIM:620727,True,True,1,1
+PMID_30315159_Patient_4_Mother_of_Patient_3,Head or neck,OMIM:620475,True,True,1274,643
+PMID_30847200_patient_IV_8,Nervous system,OMIM:614249,True,True,23,7
+PMID_28652255_V_4,Nervous system,OMIM:208920,True,False,2,10
+PMID_37582359_F4_III_4,Head or neck,OMIM:620558,False,False,7303,7306
+PMID_37582359_F4_III_4,Cardiovascular system,OMIM:620558,False,False,7303,7306
+PMID_37582359_F4_III_4,Musculoskeletal system,OMIM:620558,False,False,7303,7306
+PMID_33459963_patient,Immune system,OMIM:609296,True,True,1,1
+PMID_39623139_Patient_1,Eye,OMIM:621056,False,False,7927,7927
+PMID_39468830_II_2,Nervous system,OMIM:500018,False,False,6241,6247
+PMID_26908613_MOGL2063,Eye,OMIM:617123,False,False,4928,4939
+PMID_26911354_Family_2_Patient_3,Musculoskeletal system,OMIM:615066,True,False,560,66
+PMID_39642330_Patient_1,Immune system,OMIM:621439,False,False,7723,7727
+PMID_27587992_sibling_2,Head or neck,OMIM:230740,True,True,4,1
+PMID_28625504_UW116_3,Nervous system,OMIM:617622,False,False,6187,6193
+PMID_28371217_brother,Head or neck,OMIM:301040,True,False,72,102
+PMID_28371217_brother,Nervous system,OMIM:301040,True,False,72,102
+PMID_28371217_brother,Cardiovascular system,OMIM:301040,True,False,72,102
+PMID_28371217_brother,Musculoskeletal system,OMIM:301040,True,False,72,102
+PMID_39468830_IV_1,Nervous system,OMIM:500018,False,False,6241,6246
+PMID_35047834_Individual_2_1,Growth abnormality,OMIM:620700,False,False,2553,2565
+PMID_16855267_Patient3,Metabolism/homeostasis,OMIM:610370,False,False,6382,6388
+PMID_16855267_Patient3,Digestive system,OMIM:610370,False,False,6382,6388
+PMID_40615527_Patient_2,Musculoskeletal system,OMIM:621337,False,False,8240,8240
+PMID_25851998_Sibling_1,Head or neck,OMIM:616638,True,True,995,876
+PMID_23665959_Patient_1_02020,Cardiovascular system,OMIM:619657,True,True,1,2
+PMID_9398836_Family_J2_20_III_3,Endocrine system,OMIM:137920,True,True,6,27
+PMID_9398836_Family_J2_20_III_3,Metabolism/homeostasis,OMIM:137920,True,True,6,27
+PMID_19864672_Patient_1M,Immune system,OMIM:212050,True,True,1,8
+PMID_25145518_patient_VI_1,Cardiovascular system,OMIM:163800,True,True,1,1
+PMID_18800149_proband_III_3,Blood and blood-forming tissues,OMIM:610842,True,True,1,1
+PMID_30170160_P6,Immune system,OMIM:620816,True,True,1,1
+PMID_28625504_UW348_3,Eye,OMIM:617622,False,False,5802,5810
+PMID_28625504_UW348_3,Nervous system,OMIM:617622,False,False,5802,5810
+PMID_32047208_affected_individual,Nervous system,OMIM:615744,True,True,2781,1019
+PMID_36745868_Patient_2,Blood and blood-forming tissues,OMIM:620603,True,True,6,1
+PMID_36745868_Patient_2,Immune system,OMIM:620603,True,True,6,1
+PMID_39701103_Proband_F1,Genitourinary system,OMIM:621101,False,False,6556,6565
+PMID_30247636_PMID_12930321_Patient_4_IV_13,Blood and blood-forming tissues,OMIM:620776,True,True,1,1
+PMID_14702087_Patient_2_of_PMID_1790747,Eye,OMIM:608415,True,True,1,2
+PMID_22939636_Family_2_Individual_1,Nervous system,OMIM:614833,True,True,671,6
+PMID_16439204_P2,Immune system,OMIM:611291,True,True,3,4
+PMID_36745868_Patient_1,Immune system,OMIM:620603,True,True,26,9
+PMID_8005589_patient_B,Nervous system,OMIM:620398,True,True,930,725
+PMID_40065010_individual_V_29,Cardiovascular system,OMIM:301163,True,True,4,1
+PMID_26453364_Patient_4,Head or neck,OMIM:608776,True,True,818,281
+PMID_32591345_NAD_07_individual_IV_6,Musculoskeletal system,OMIM:619598,True,True,1,1
+PMID_32591345_NAD_07_individual_IV_6,Limbs,OMIM:619598,True,True,1,1
+PMID_28292286_index_patient,Integument,OMIM:222470,True,False,108,110
+PMID_28292286_index_patient,Metabolism/homeostasis,OMIM:222470,True,False,108,110
+PMID_28292286_index_patient,Immune system,OMIM:222470,True,False,108,110
+PMID_37352860_Individual_5,Integument,OMIM:620662,True,True,1,1
+PMID_37352860_Individual_5,Musculoskeletal system,OMIM:620662,True,True,1,1
+PMID_8282779_I_1,Blood and blood-forming tissues,OMIM:612653,True,True,3,1
+PMID_29784638_Patient_VI_4,Blood and blood-forming tissues,OMIM:620939,False,False,8105,8105
+PMID_14764528_Pedigree_of_FET,Blood and blood-forming tissues,OMIM:601977,False,False,1368,1383
+PMID_16546111_A_IV_1,Eye,OMIM:248200,True,False,65,117
+PMID_36440963_IV_2,Neoplasm,OMIM:620459,False,False,6047,6054
+PMID_16783569_IV_11,Musculoskeletal system,OMIM:300209,False,False,6581,6587
+PMID_36067010_Family_1_Patient_3,Nervous system,OMIM:620504,False,False,7032,7041
+PMID_23378224_Patient_5_family_C,Musculoskeletal system,OMIM:609285,True,False,82,32
+PMID_34819510_Patient_2,Immune system,OMIM:620796,True,True,1,1
+PMID_28327087_Patient_II_1,Nervous system,OMIM:613162,True,False,1072,468
+PMID_28781842_patient_2,Head or neck,OMIM:610759,True,True,2,1
+PMID_27672653_Individual_4,Nervous system,OMIM:231670,True,False,1,3
+PMID_27132592_Subject_1,Metabolism/homeostasis,OMIM:616974,False,False,7211,7214
+PMID_24769197_patient,Head or neck,OMIM:256540,True,False,697,702
+PMID_36440963_III_4,Neoplasm,OMIM:620459,False,False,5993,6000
+PMID_28258187_Patient_4,Musculoskeletal system,OMIM:618343,True,True,1,1
+PMID_35170830_patient_23,Musculoskeletal system,OMIM:620458,True,True,1,1
+PMID_23063621_individual_V3,Integument,OMIM:614931,True,True,1,1
+PMID_31619542_K50226_son,Nervous system,OMIM:621336,False,False,5096,5108
+PMID_17056636_Patient_No_9,Head or neck,OMIM:609942,True,False,9,26
+PMID_35451551_proband,Nervous system,OMIM:620654,True,True,1,1
+PMID_27807076_Patient_II_4,Musculoskeletal system,OMIM:617232,True,False,5201,5208
+PMID_12925374_Proband_III_3,Nervous system,OMIM:606889,True,True,1,1
+PMID_24369382_Family_1_II_2,Nervous system,OMIM:614322,True,False,8,2
+PMID_38626355_OP_4281_II1,Respiratory system,OMIM:620984,False,False,6106,6116
+PMID_36517554_patient_1,Immune system,OMIM:620603,True,True,2,2
+PMID_27587992_sibling_1,Head or neck,OMIM:230740,True,True,4,1
+PMID_21131976_Lei1,Head or neck,OMIM:613717,True,True,8,1
+PMID_34155512_III_3,Genitourinary system,OMIM:620849,False,False,2589,2611
+PMID_36965478_Individual_8,Nervous system,OMIM:620515,False,False,6591,6600
+PMID_25525168_HM789,Eye,OMIM:608908,True,True,175,14
+PMID_39480921_Patient_2,Nervous system,OMIM:621021,False,False,5803,5810
+PMID_19781681_Proband_P2_2,Musculoskeletal system,OMIM:259440,True,True,1,1
+PMID_40615527_Patient_1,Musculoskeletal system,OMIM:621337,False,False,8251,8251
+PMID_19208399_Patient_II_3,Musculoskeletal system,OMIM:167320,True,False,3,5
+PMID_10198255_proband_IV_17,Integument,OMIM:620657,True,True,1,1
+PMID_10198255_proband_IV_17,Cardiovascular system,OMIM:620657,True,True,1,1
+PMID_10198255_proband_IV_17,Metabolism/homeostasis,OMIM:620657,True,True,1,1
+PMID_23335590_Subject_3301,Head or neck,OMIM:304110,True,False,256,260
+PMID_23335590_Subject_3301,Musculoskeletal system,OMIM:304110,True,False,256,260
+PMID_38626355_CSU_150_II2,Respiratory system,OMIM:620984,False,False,6106,6116
+PMID_35198730_proband_s_youngest_sister,Nervous system,OMIM:301142,True,True,11,1
+PMID_35198730_proband_s_youngest_sister,Musculoskeletal system,OMIM:301142,True,True,11,1
+PMID_24112114_patient_2,Integument,OMIM:214500,True,True,1,1
+PMID_17935235_father_II_2,Limbs,OMIM:140000,True,True,1,1
+PMID_22956686_558_IV_2,Nervous system,OMIM:614923,True,False,1,1
+PMID_34089223_Individual_3,Nervous system,OMIM:620711,True,True,1,1
+PMID_35420632_patient_1_V_1,Digestive system,OMIM:620367,False,False,6716,6724
+PMID_27023906_10DG0257_Individual_2,Head or neck,OMIM:617402,True,True,3,1
+PMID_38579670_Individual_1,Nervous system,OMIM:620806,False,False,7080,7085
+PMID_39701103_Proband_F3,Genitourinary system,OMIM:621101,False,False,6225,6235
+PMID_39701103_Proband_F3,Nervous system,OMIM:621101,False,False,6225,6235
+PMID_19864672_Patient_2B2,Head or neck,OMIM:212050,True,True,149,8
+PMID_19864672_Patient_2B2,Integument,OMIM:212050,True,True,149,8
+PMID_19864672_Patient_2B2,Immune system,OMIM:212050,True,True,149,8
+PMID_30368668_Individual_NS535,Head or neck,OMIM:616564,True,False,478,338
+PMID_8282779_III_I,Blood and blood-forming tissues,OMIM:612653,True,True,4,1
+PMID_35652444_brother_II_2,Head or neck,OMIM:620937,True,True,636,496
+PMID_28132693_individual_2_GC3626,Eye,OMIM:617433,False,False,3615,3629
+PMID_38503300_Individual_3,Immune system,OMIM:620807,False,False,6469,6477
+PMID_40930097_Family_A_II_1,Nervous system,OMIM:621393,False,False,6241,6247
+PMID_15591106_family_7080_brother,Eye,OMIM:621371,True,True,8,2
+PMID_22939636_Family_1_Individual_3,Nervous system,OMIM:614833,True,True,3078,278
+PMID_31044565_proband,Blood and blood-forming tissues,OMIM:227645,True,True,3,1
+PMID_2022752_proband_EK,Nervous system,OMIM:620698,True,True,10,1
+PMID_2022752_proband_EK,Metabolism/homeostasis,OMIM:620698,True,True,10,1
+PMID_2022752_proband_EK,Digestive system,OMIM:620698,True,True,10,1
+PMID_2022752_proband_EK,Musculoskeletal system,OMIM:620698,True,True,10,1
+PMID_33688495_IV_2,Musculoskeletal system,OMIM:615981,True,True,1,1
+PMID_17886299_patient_BM2,Musculoskeletal system,OMIM:620726,False,True,6002,5236
+PMID_29883675_first_family_patient_1,Nervous system,OMIM:614833,True,True,55,3
+PMID_15654695_Patient_2,Musculoskeletal system,OMIM:615982,True,True,592,4
+PMID_15654695_Patient_2,Limbs,OMIM:615982,True,True,592,4
+PMID_31784481_P3,Musculoskeletal system,OMIM:621528,True,True,1,8
+PMID_15654695_Patient_1,Eye,OMIM:615982,True,True,225,2
+PMID_28757203_Individual_3_P3,Nervous system,OMIM:617668,True,False,5718,5753
+PMID_40814755_Ind_A1,Nervous system,OMIM:621485,False,False,6150,6156
+PMID_35904593_Patient_1,Nervous system,OMIM:621394,False,False,5608,5621
+PMID_39531736_Family_USA1_individual_P5,Musculoskeletal system,OMIM:621433,False,False,6813,6817
+PMID_36593121_XH008_II_1,Genitourinary system,OMIM:621124,False,False,2589,2611
+PMID_36074124_2_IV_1,Cardiovascular system,OMIM:620570,False,False,5071,5086
+PMID_28137957_HIH22132_II_1,Nervous system,OMIM:617225,True,True,411,31
+PMID_41059649_Case_A_II_2,Nervous system,OMIM:621452,False,False,6904,6910
+PMID_39480921_Patient_1,Nervous system,OMIM:621021,False,False,5096,5107
+PMID_23063621_individual_IV10,Integument,OMIM:614931,True,True,1,1
+PMID_34392356_PK_INF_586_patient_IV_3,Genitourinary system,OMIM:621001,True,True,7,1
+PMID_36718090_Patient_1,Nervous system,OMIM:620416,False,False,7318,7322
+PMID_39480921_Patient_8,Nervous system,OMIM:621021,False,False,6479,6486
+PMID_33539324_C_II_3,Nervous system,OMIM:620456,False,False,6478,6487
+PMID_36929019_F4_II2,Nervous system,OMIM:621331,False,False,6733,6741
+PMID_28742248_Patient_3,Nervous system,OMIM:618343,True,True,15,1
+PMID_35427807_individual,Musculoskeletal system,OMIM:619598,True,True,1,1
+PMID_26667307_III_3,Nervous system,OMIM:236200,True,True,1,1
+PMID_24112114_patient_1,Blood and blood-forming tissues,OMIM:214500,True,True,2,1
+PMID_39209701_Patient_1,Prenatal development or birth,OMIM:621232,False,False,2896,2921
+PMID_10534505_III4,Genitourinary system,OMIM:620658,True,True,8,4
+PMID_10534505_III4,Cardiovascular system,OMIM:620658,True,True,8,4
+PMID_22647861_41_year_old_woman,Musculoskeletal system,OMIM:118600,True,False,1325,346
+PMID_38158856_Patient_5_Family_IV,Head or neck,OMIM:621566,False,False,7698,7706
+PMID_37580330_P2_II_2,Eye,OMIM:620968,False,False,3615,3629
+PMID_26162006_Individual_II_10,Eye,OMIM:611276,True,False,1420,370
+PMID_24623842_T16706,Nervous system,OMIM:615744,True,True,179,58
+PMID_39753114_F7_II_1,Nervous system,OMIM:621102,False,False,6762,6768
+PMID_12229880_Case_2,Blood and blood-forming tissues,OMIM:603553,True,True,1,2
+PMID_19474805_affected_girl,Integument,OMIM:620707,True,True,1,1
+PMID_36860166_A_III_2,Nervous system,OMIM:621502,False,False,5096,5108
+PMID_18219278_proband,Integument,OMIM:620707,True,True,1,1
+PMID_36736301_P1,Immune system,OMIM:620668,False,False,7302,7310
+PMID_35047835_first_affected_individual,Nervous system,OMIM:621191,True,True,46,2
+PMID_37055165_Individual_F4_1,Musculoskeletal system,OMIM:620819,False,False,7432,7437
+PMID_14702087_the_fourth_Dutch_index_patient,Eye,OMIM:608415,True,False,1,2
+PMID_11381124_Family_B_proband,Musculoskeletal system,OMIM:620727,True,True,1,1
+PMID_37943610_Patient_3,Nervous system,OMIM:621067,False,False,5948,5958
+PMID_28327087_Patient_II_3,Nervous system,OMIM:613162,True,False,1206,415
+PMID_23643385_CHP_150,Eye,OMIM:608908,True,True,9,21
+PMID_41125872_Pathogenic_02,Nervous system,OMIM:621455,True,True,874,993
+PMID_29707406_B_III_2,Nervous system,OMIM:606854,True,False,159,153
+PMID_7803799_proband,Blood and blood-forming tissues,OMIM:612690,False,False,5417,5433
+PMID_28652255_V_8,Nervous system,OMIM:208920,True,False,39,131
+PMID_26453364_Patient_3,Nervous system,OMIM:608776,True,True,10,1
+PMID_29196670_Patient_9,Nervous system,OMIM:613254,True,True,1,2
+PMID_36440963_III_3,Neoplasm,OMIM:620459,False,False,5993,6000
+PMID_38433265_mother_II_1,Cardiovascular system,OMIM:620865,False,False,6641,6652
+PMID_38433265_mother_II_1,Musculoskeletal system,OMIM:620865,False,False,6641,6652
+PMID_25007886_Subject_3,Eye,OMIM:613268,True,False,82,14
+PMID_37660254_Patient_5,Nervous system,OMIM:620669,False,False,7229,7233
+PMID_37943610_Patient_4,Nervous system,OMIM:621067,False,False,6592,6600
+PMID_29196670_Patient_19,Nervous system,OMIM:613254,True,True,1,1
+PMID_41059649_Case_C_II_2,Nervous system,OMIM:621452,False,False,6150,6156
+PMID_31000419_III_10,Genitourinary system,OMIM:620686,True,True,1,1
+PMID_21300488_girl_II_4,Nervous system,OMIM:312750,True,True,6,2
+PMID_38609546_patient_P2,Metabolism/homeostasis,OMIM:620795,False,False,4731,4751
+PMID_38609546_patient_P2,Immune system,OMIM:620795,False,False,4731,4751
+PMID_37352860_Individual_6,Limbs,OMIM:620662,True,True,44,10
+PMID_23086397_Patient_5,Nervous system,OMIM:614959,True,True,1,1
+PMID_10498624_Case_3_AA,Immune system,OMIM:233710,True,True,1,1
+PMID_39314582_Case_presentation,Blood and blood-forming tissues,OMIM:301000,True,True,37,15
+PMID_10498624_Case_6_NS,Immune system,OMIM:233710,True,True,4,2
+PMID_39641441_F1p3,Head or neck,OMIM:617516,True,True,2170,1365
+PMID_39641441_F1p3,Musculoskeletal system,OMIM:617516,True,True,2170,1365
+PMID_26833330_F2_II2,Metabolism/homeostasis,OMIM:616829,True,True,1,1
+PMID_26162006_Individual_II_4,Eye,OMIM:611276,True,False,953,170
+PMID_36074124_1_VII_1,Ear,OMIM:620570,False,False,4560,4581
+PMID_36074124_1_VII_1,Cardiovascular system,OMIM:620570,False,False,4560,4581
+PMID_36074124_1_VII_1,Immune system,OMIM:620570,False,False,4560,4581
+PMID_40043708_F8,Nervous system,OMIM:621195,False,False,7322,7325
+PMID_8288049_proband,Integument,OMIM:610549,True,True,25,1
+PMID_8288049_proband,Metabolism/homeostasis,OMIM:610549,True,True,25,1
+PMID_35420632_patient21_IV_2,Respiratory system,OMIM:620367,False,False,6115,6122
+PMID_37148315_Family_5_Proband_II_1,Prenatal development or birth,OMIM:621471,False,False,2896,2921
+PMID_28061825_proband,Integument,OMIM:601553,True,True,1,1
+PMID_38181735_Patient_17,Nervous system,OMIM:621122,False,False,6960,6965
+PMID_38181735_Patient_17,Musculoskeletal system,OMIM:621122,False,False,6960,6965
+PMID_35047834_Individual_4_1,Musculoskeletal system,OMIM:620700,False,False,7240,7246
+PMID_41133935_Individual_6,Nervous system,OMIM:621468,True,True,3,2
+PMID_35962790_Family_A_Individual_2_II_4,Musculoskeletal system,OMIM:620545,False,False,7104,7113
+PMID_9621512_Patient_KM05,Metabolism/homeostasis,OMIM:620699,False,False,2723,2749
+PMID_9012405_index_case_TTD6VI,Integument,OMIM:616390,False,False,6858,6866
+PMID_41716553_Patient_3,Nervous system,OMIM:613670,True,False,296,238
+PMID_28065471_PII_1,Head or neck,OMIM:617402,True,True,16,2
+PMID_9916936_brother_of_IV_3_IV_1,Cardiovascular system,OMIM:620657,True,True,1,1
+PMID_9916936_brother_of_IV_3_IV_1,Metabolism/homeostasis,OMIM:620657,True,True,1,1
+PMID_39088281_IV_2,Head or neck,OMIM:621262,False,False,6849,6857
+PMID_29196670_Patient_7,Nervous system,OMIM:191100,True,False,8,94
+PMID_37711075_Family_1_BAB13337,Nervous system,OMIM:620546,False,False,6904,6910
+PMID_41059649_Case_B_II_1,Nervous system,OMIM:621452,False,False,6569,6575
+PMID_36103875_Individual_4,Nervous system,OMIM:620502,False,False,6734,6741
+PMID_17886299_patient_BM5,Musculoskeletal system,OMIM:158810,True,True,5,7
+PMID_15976030_kindred_A_patient_6,Eye,OMIM:609549,False,False,3615,3629
+PMID_16276422_P4,Immune system,OMIM:609889,False,False,2332,2349
+PMID_38436102_sister,Cardiovascular system,OMIM:620894,True,True,2,1
+PMID_12189163_V_6,Respiratory system,OMIM:219100,True,True,1,1
+PMID_35534203_R0036_II_3_P2,Genitourinary system,OMIM:620744,False,False,2589,2611
+PMID_40557693_Case_Description,Musculoskeletal system,OMIM:101200,True,True,1,2
+PMID_19818506_Patient_1A,Eye,OMIM:620344,True,True,2,2
+PMID_24300288_second_patient,Musculoskeletal system,OMIM:223800,True,False,286,264
+PMID_39753114_F4_II_1,Nervous system,OMIM:621102,False,False,7119,7124
+PMID_14702087_Guatemalan_patient,Eye,OMIM:620344,True,True,2,1
+PMID_36779064_patient,Musculoskeletal system,OMIM:620726,True,True,1077,277
+PMID_11381124_Family_A_son,Musculoskeletal system,OMIM:620727,True,True,1,1
+PMID_35670808_Family_4_A5,Head or neck,OMIM:621123,False,False,8065,8065
+PMID_40931063_Patient_1,Genitourinary system,OMIM:621369,False,False,6207,6219
+PMID_40931063_Patient_1,Metabolism/homeostasis,OMIM:621369,False,False,6207,6219
+PMID_40931063_Patient_1,Immune system,OMIM:621369,False,False,6207,6219
+PMID_33875846_patient_23,Head or neck,OMIM:620655,True,True,2476,808
+PMID_33875846_patient_23,Musculoskeletal system,OMIM:620655,True,True,2476,808
+PMID_27656288_patient,Musculoskeletal system,OMIM:130010,True,False,695,486
+PMID_40232843_III_2_ID_no_1176,Nervous system,OMIM:621258,True,True,14,6
+PMID_40232843_III_2_ID_no_1176,Growth abnormality,OMIM:621258,True,True,14,6
+PMID_40232843_III_2_ID_no_1176,Cardiovascular system,OMIM:621258,True,True,14,6
+PMID_40232843_III_2_ID_no_1176,Metabolism/homeostasis,OMIM:621258,True,True,14,6
+PMID_40232843_III_2_ID_no_1176,Digestive system,OMIM:621258,True,True,14,6
+PMID_40232843_III_2_ID_no_1176,Abnormal cellular phenotype,OMIM:621258,True,True,14,6
+PMID_40232843_III_2_ID_no_1176,Musculoskeletal system,OMIM:621258,True,True,14,6
+PMID_40232843_III_2_ID_no_1176,Limbs,OMIM:621258,True,True,14,6
+PMID_33529166_P3,Blood and blood-forming tissues,OMIM:620983,False,False,3812,3833
+PMID_33529166_P3,Immune system,OMIM:620983,False,False,3812,3833
+PMID_40119724_Proband_C,Eye,OMIM:301148,False,False,3615,3629
+PMID_40930097_Family_C_II_3,Nervous system,OMIM:621393,False,False,7034,7039
+PMID_30642278_individual_II_5,Head or neck,OMIM:302350,True,False,1,1
+PMID_15028761_Patient,Nervous system,OMIM:613721,True,True,2809,83
+PMID_15976030_kindred_A_patient_5,Eye,OMIM:609549,False,False,3615,3629
+PMID_29196670_Patient_4,Nervous system,OMIM:191100,True,False,2,4
+PMID_29196670_Patient_4,Neoplasm,OMIM:191100,True,False,2,4
+PMID_34707299_Patient7,Endocrine system,OMIM:620897,True,True,20,4
+PMID_34214472_patient_P1,Immune system,OMIM:620901,False,False,5177,5192
+PMID_30157302_Patient_2,Cardiovascular system,OMIM:619657,True,True,411,2
+PMID_28258187_Patient_1,Nervous system,OMIM:618343,True,True,52,2
+PMID_36355422_IV_2,Ear,OMIM:620745,False,False,2285,2305
+PMID_28449119_patient,Nervous system,OMIM:620940,False,False,6973,6981
+PMID_11603379_Patient_2,Nervous system,OMIM:606777,True,False,1438,1208
+PMID_35638551_Patient_PM4,Blood and blood-forming tissues,OMIM:620715,False,False,6080,6094
+PMID_37711075_Family_1_BAB13340,Nervous system,OMIM:620546,False,False,7555,7557
+PMID_38626355_UNC_186_II2,Respiratory system,OMIM:620984,False,False,6417,6427
+PMID_35670808_Family_2_A3,Musculoskeletal system,OMIM:621123,False,False,7685,7688
+PMID_39132680_Family_2_21DG0840,Genitourinary system,OMIM:620962,False,False,7062,7067
+PMID_27435956_case_report,Nervous system,OMIM:191900,True,False,39,21
+PMID_27435956_case_report,Integument,OMIM:191900,True,False,39,21
+PMID_27435956_case_report,Metabolism/homeostasis,OMIM:191900,True,False,39,21
+PMID_27435956_case_report,Immune system,OMIM:191900,True,False,39,21
+PMID_37133451_Individual_P2,Nervous system,OMIM:620646,False,False,7014,7018
+PMID_36355422_IV_5,Ear,OMIM:620745,False,False,2285,2305
+PMID_35321494_Subject_2,Musculoskeletal system,OMIM:620139,False,False,7143,7145
+PMID_35652444_youngest_brother_II_3,Head or neck,OMIM:620937,True,True,546,295
+PMID_27761245_BRC081,Nervous system,OMIM:604804,True,True,3653,2745
+PMID_36823193_Patient_2_Family_1,Nervous system,OMIM:620451,False,False,7369,7371
+PMID_36823193_Patient_2_Family_1,Musculoskeletal system,OMIM:620451,False,False,7369,7371
+PMID_24331334_father,Endocrine system,OMIM:171400,True,False,3,13
+PMID_34826260_Patient_2,Immune system,OMIM:621233,True,True,44,31
+PMID_23993195_Individual_1,Nervous system,OMIM:615473,False,False,6150,6156
+PMID_28823388_3_month_old_girl,Immune system,OMIM:102700,True,True,16,5
+PMID_27672653_Individual_3,Nervous system,OMIM:231670,True,False,3,3
+PMID_37768732_Family_3_Patient_2,Eye,OMIM:621280,True,True,3,1
+PMID_26078953_proband_II_2,Eye,OMIM:615981,True,True,1,1
+PMID_26908613_SRF1630,Eye,OMIM:617123,False,False,3615,3629
+PMID_23388215_Proband_2,Cardiovascular system,OMIM:616249,True,True,4,2
+PMID_41133935_Individual_1,Nervous system,OMIM:621468,True,True,64,6
+PMID_22560515_Patient_1,Musculoskeletal system,OMIM:610687,True,True,461,425
+PMID_37179472_Family_1_II_1,Head or neck,OMIM:620641,False,False,7364,7369
+PMID_12165566_IV_5,Endocrine system,OMIM:241850,True,True,30,1
+PMID_17110937_Patient_6,Integument,OMIM:610842,True,True,1,1
+PMID_17110937_Patient_6,Blood and blood-forming tissues,OMIM:610842,True,True,1,1
+PMID_23378224_Patient_7_family_D,Musculoskeletal system,OMIM:609285,True,False,10,10
+PMID_26833330_F3_II1,Metabolism/homeostasis,OMIM:616829,True,True,1,1
+PMID_24465259_Patient_4,Musculoskeletal system,OMIM:160150,True,False,2,4
+PMID_30012084_older_sister,Musculoskeletal system,OMIM:615220,True,False,47,4
+PMID_41810194_proband,Nervous system,OMIM:312750,True,True,4,1
+PMID_23063621_individual_V2,Integument,OMIM:614931,True,True,1,1
+PMID_23388215_Proband_4,Cardiovascular system,OMIM:616247,True,True,2,1
+PMID_15976030_kindred_A_patient_14,Eye,OMIM:609549,False,False,3615,3629
+PMID_29037160_Case_1_family_I,Cardiovascular system,OMIM:220400,True,False,1,3
+PMID_36282599_21_year_old_man,Head or neck,OMIM:620601,True,True,584,522
+PMID_30564627_Subject_II_8,Nervous system,OMIM:620732,True,True,1,1
+PMID_15123648_index_patient,Cardiovascular system,OMIM:163800,True,True,7,4
+PMID_37734847_Patient_1,Eye,OMIM:620629,False,False,6172,6183
+PMID_24623842_T20744,Nervous system,OMIM:615744,True,True,59,54
+PMID_37880421_Family_3_II_2,Nervous system,OMIM:620653,False,False,5097,5108
+PMID_23546041_Patient_1,Head or neck,OMIM:101200,True,True,62,15
+PMID_36860166_A_II_3,Nervous system,OMIM:621502,False,False,5096,5108
+PMID_14702087_Patient_3_of_PMID_1790747,Eye,OMIM:608415,True,False,1,2
+PMID_40931063_Patient_3,Genitourinary system,OMIM:621369,False,False,7549,7557
+PMID_23562786_patient,Musculoskeletal system,OMIM:177170,True,True,1,1
+PMID_24498630_ISR2,Cardiovascular system,OMIM:246200,True,False,1220,1176
+PMID_24498630_ISR2,Metabolism/homeostasis,OMIM:246200,True,False,1220,1176
+PMID_35962790_Family_D_Individual_5_II_2,Musculoskeletal system,OMIM:620545,False,False,6844,6853
+PMID_28007989_F2_II_2,Nervous system,OMIM:616457,True,True,423,119
+PMID_38128568_Patient_FII_2,Nervous system,OMIM:620987,False,False,7795,7795
+PMID_38141607_Individuals_3_P3,Musculoskeletal system,OMIM:620712,False,False,6567,6577
+PMID_30643655_F2_IV_1,Nervous system,OMIM:613115,True,False,1979,2025
+PMID_31629014_Patient_P2,Immune system,OMIM:620836,True,True,1,1
+PMID_37734847_Patient_2,Eye,OMIM:620629,False,False,6172,6183
+PMID_40119724_Proband_B,Eye,OMIM:301148,False,False,3615,3629
+PMID_15654695_Patient_3,Genitourinary system,OMIM:615982,True,True,523,1
+PMID_30113454_index,Musculoskeletal system,OMIM:133540,True,False,1,6
+PMID_36752199_Family_1_P3,Genitourinary system,OMIM:620917,False,False,2589,2611
+PMID_17661815_Patient_A_III_2,Head or neck,OMIM:214800,True,False,1,2
+PMID_26956144_patient,Nervous system,OMIM:609260,True,False,20,19
+PMID_26956144_patient,Limbs,OMIM:609260,True,False,20,19
+PMID_24219130_boy,Head or neck,OMIM:241850,True,True,1,1
+PMID_24219130_boy,Endocrine system,OMIM:241850,True,True,1,1
+PMID_24259288_Patient_IV_3,Nervous system,OMIM:301072,True,True,1,1
+PMID_38059363_Case_30_1,Cardiovascular system,OMIM:621261,True,True,8,21
+PMID_29037160_Case_2_family_II,Ear,OMIM:220400,True,False,1,1
+PMID_29037160_Case_2_family_II,Cardiovascular system,OMIM:220400,True,False,1,1
+PMID_17661815_Patient_B_III_1,Nervous system,OMIM:214800,True,False,12,43
+PMID_26667307_III_4,Nervous system,OMIM:236200,True,True,1,1
+PMID_35217805_IV5,Nervous system,OMIM:620978,False,False,6715,6719
+PMID_27374306_Case_1,Cardiovascular system,OMIM:616249,True,True,2,1
+PMID_28757203_Individual_1_P1,Nervous system,OMIM:617668,True,False,5899,5951
+PMID_38609546_patient_P1,Digestive system,OMIM:620795,False,False,7326,7336
+PMID_37582359_F2_III_2,Musculoskeletal system,OMIM:620558,False,False,7451,7454
+PMID_35883096_Case_presentation,Nervous system,OMIM:257200,True,False,12,2
+PMID_38950322_P3,Musculoskeletal system,OMIM:620960,False,False,7117,7122
+PMID_38950322_P2,Musculoskeletal system,OMIM:620960,False,False,7367,7372
+PMID_37584719_P16,Immune system,OMIM:620817,True,True,105,9
+PMID_35670808_Family_1_A1,Musculoskeletal system,OMIM:621123,False,False,7685,7688
+PMID_24962763_4_year_old_Burmese_girl,Head or neck,OMIM:219100,True,True,5,1
+PMID_24962763_4_year_old_Burmese_girl,Respiratory system,OMIM:219100,True,True,5,1
+PMID_24962763_4_year_old_Burmese_girl,Musculoskeletal system,OMIM:219100,True,True,5,1
+PMID_28007989_F1_II_2,Nervous system,OMIM:616457,True,True,94,29
+PMID_38465576_Individual_5,Nervous system,OMIM:621263,False,False,7956,7959
+PMID_8282779_III_2,Blood and blood-forming tissues,OMIM:612653,True,True,4,1
+PMID_9600239_propositus_VII_7,Nervous system,OMIM:620398,True,True,110,2
+PMID_28392951_Patient_3,Metabolism/homeostasis,OMIM:256300,True,False,94,101
+PMID_37943617_Patient_3_IV_3,Nervous system,OMIM:621068,False,False,8389,8389
+PMID_36147795_Case_Presentation,Nervous system,OMIM:312750,True,True,246,46
+PMID_15731174_Patient,Immune system,OMIM:603554,True,True,1,1
+PMID_24369382_Family_2_II_1,Nervous system,OMIM:614322,True,False,15,60
+PMID_30095615_proband,Eye,OMIM:120970,True,False,10,32
+PMID_35285020_IV_2_IV_1,Genitourinary system,OMIM:621002,False,False,5959,5970
+PMID_41716553_Patient_2,Head or neck,OMIM:613670,True,False,229,174
+PMID_41716553_Patient_2,Nervous system,OMIM:613670,True,False,229,174
+PMID_24889630_Proband_2,Metabolism/homeostasis,OMIM:620680,False,False,6322,6327
+PMID_39930170_Proband_OGI1343_2516,Eye,OMIM:621280,True,True,1,1
+PMID_17295247_Individual_III_2,Cardiovascular system,OMIM:306955,True,False,1,11
+PMID_40931063_Patient_5,Metabolism/homeostasis,OMIM:621369,False,False,6554,6568
+PMID_40931063_Patient_5,Immune system,OMIM:621369,False,False,6554,6568
+PMID_20089953_Patient_III_1,Musculoskeletal system,OMIM:259440,True,True,33,4
+PMID_26162006_Individual_II_5,Eye,OMIM:611276,True,False,953,170
+PMID_12750403_66_year_old_woman,Cardiovascular system,OMIM:163800,True,True,1,1
+PMID_19949040_Patient_3,Musculoskeletal system,OMIM:616325,True,True,1,2
+PMID_36267862_5_month_old_boy,Head or neck,OMIM:150250,True,True,2,1
+PMID_36267862_5_month_old_boy,Musculoskeletal system,OMIM:150250,True,True,2,1
+PMID_12925374_III_1,Nervous system,OMIM:606889,True,True,4,8
+PMID_26911354_Family_2_Patient_2,Musculoskeletal system,OMIM:615066,True,False,1822,522
+PMID_36603335_Case_report,Nervous system,OMIM:621414,True,True,56,4
+PMID_38701783_P3,Immune system,OMIM:620926,False,False,7629,7636
+PMID_28132693_individual_1_GC18203,Eye,OMIM:617433,False,False,4928,4939
+PMID_27376152_FPLD_122_3,Metabolism/homeostasis,OMIM:620679,False,False,7505,7509
+PMID_26908613_MOGL2064,Eye,OMIM:617123,False,False,4928,4939
+PMID_37943610_Patient_2,Nervous system,OMIM:621067,False,False,6380,6385
+PMID_28620732_6_y_old_boy,Nervous system,OMIM:252650,True,True,16,9
+PMID_25704603_Family_M328_individual_IV_3,Nervous system,OMIM:616269,False,False,7105,7112
+PMID_35420632_Patient_4_IV_4,Respiratory system,OMIM:620367,False,False,5585,5593
+PMID_17273967_III_1,Integument,OMIM:602400,True,True,4,1
+PMID_18702659_proband,Head or neck,OMIM:305100,True,False,1,2
+PMID_20979188_patient,Musculoskeletal system,OMIM:616914,True,True,11,1
+PMID_40499538_Subject_3,Head or neck,OMIM:621431,False,False,7037,7041
+PMID_12675840_daughter_III_2,Genitourinary system,OMIM:620658,True,True,2,1
+PMID_38141607_Individuals_2_P2_DDD_303133,Musculoskeletal system,OMIM:620712,False,False,7212,7216
+PMID_21371013_Case_2,Head or neck,OMIM:269150,True,True,23,4
+PMID_35638551_Patient_PM6,Blood and blood-forming tissues,OMIM:620715,False,False,5264,5281
+PMID_33499149_II_1,Eye,OMIM:105120,True,True,3967,3469
+PMID_33727065_boy,Metabolism/homeostasis,OMIM:620796,True,True,1,1
+PMID_23388215_Proband_3,Cardiovascular system,OMIM:616247,True,True,3,1
+PMID_40615527_Patient_5,Head or neck,OMIM:621337,False,False,8385,8385
+PMID_17698770_19_year_old_Chinese_man,Eye,OMIM:620344,True,True,2,2
+PMID_34363755_Family_1_individual_P2,Nervous system,OMIM:620880,False,False,7646,7650
+PMID_34363755_Family_1_individual_P2,Cardiovascular system,OMIM:620880,False,False,7646,7650
+PMID_38622837_Case_presentation,Blood and blood-forming tissues,OMIM:621140,True,True,25,19
+PMID_38622837_Case_presentation,Metabolism/homeostasis,OMIM:621140,True,True,25,19
+PMID_15200509_Case_report,Head or neck,OMIM:175200,True,False,1,2
+PMID_31774634_XH601,Musculoskeletal system,OMIM:616914,True,True,1,1
+PMID_18322662_patient,Musculoskeletal system,OMIM:150250,True,True,13,1
+PMID_30368668_Individual_NS269,Head or neck,OMIM:616564,True,False,598,397
+PMID_40374945_Patient_3,Nervous system,OMIM:621552,False,False,7173,7179
+PMID_16962354_first_mutation,Head or neck,OMIM:142946,True,False,6620,6629
+PMID_30046498_proband,Metabolism/homeostasis,OMIM:118450,True,False,1,1
+PMID_20932317_SMS335,Nervous system,OMIM:182290,True,False,3,4
+PMID_32811249_Sibling_2,Musculoskeletal system,OMIM:615983,True,True,1,3
+PMID_32811249_Sibling_2,Limbs,OMIM:615983,True,True,1,3
+PMID_20034086_Patient_4,Eye,OMIM:259770,True,False,1,1
+PMID_25678555_UDP4003,Nervous system,OMIM:616457,True,True,117,5
+PMID_25678555_UDP4003,Blood and blood-forming tissues,OMIM:616457,True,True,117,5
+PMID_30157302_Patient_3,Cardiovascular system,OMIM:619657,True,True,7,2
+PMID_35638551_Patient_PM11,Blood and blood-forming tissues,OMIM:620715,False,False,4586,4601
+PMID_30642278_proband_III_1,Head or neck,OMIM:302350,True,False,1,1
+PMID_35873489_Patient_2,Musculoskeletal system,OMIM:621180,True,True,1,1
+PMID_23099195_Patient_2,Metabolism/homeostasis,OMIM:215700,True,False,3,17
+PMID_33529166_P5,Blood and blood-forming tissues,OMIM:620983,False,False,2332,2349
+PMID_33529166_P5,Immune system,OMIM:620983,False,False,2332,2349
+PMID_17661815_Patient_B_II_2,Ear,OMIM:214800,True,False,58,352
+PMID_34920454_Patient_P1,Immune system,OMIM:621233,True,True,62,73
+PMID_37148315_Family_4_Proband_II_1,Genitourinary system,OMIM:621471,False,False,2896,2921
+PMID_37148315_Family_4_Proband_II_1,Prenatal development or birth,OMIM:621471,False,False,2896,2921
+PMID_23993195_Individual_3,Nervous system,OMIM:615473,False,False,6150,6156
+PMID_16636245_Case_report,Nervous system,OMIM:201300,True,False,4,4
+PMID_30573562_Patient_1,Head or neck,OMIM:620748,True,True,5,1
+PMID_28065471_PIV_1,Head or neck,OMIM:617403,True,False,4481,4490
+PMID_14970743_patient_MA,Metabolism/homeostasis,OMIM:620704,True,True,1,1
+PMID_39531736_Family_SPA1_individual_P1,Musculoskeletal system,OMIM:621433,False,False,6148,6154
+PMID_21371013_Case_1,Musculoskeletal system,OMIM:269150,True,True,64,33
+PMID_15200511_individual_I_1,Growth abnormality,OMIM:277300,True,False,28,30
+PMID_15200511_individual_I_1,Musculoskeletal system,OMIM:277300,True,False,28,30
+PMID_34826259_index_patient,Immune system,OMIM:621233,True,True,8,10
+PMID_35880319_Family_1,Nervous system,OMIM:620732,True,True,1,1
+PMID_28371217_proband,Head or neck,OMIM:301040,True,False,17,44
+PMID_37711075_Family_2_MR176_0,Nervous system,OMIM:620546,False,False,6151,6156
+PMID_30855487_infant_girl,Nervous system,OMIM:609637,True,True,88,22
+PMID_39642330_Patient_3,Immune system,OMIM:621439,False,False,6286,6295
+PMID_23315542_case_8,Head or neck,OMIM:620458,True,True,1,1
+PMID_36103875_Individual_3,Nervous system,OMIM:620502,False,False,5832,5842
+PMID_9398836_Family_J2_20_III_2,Metabolism/homeostasis,OMIM:137920,True,True,1,11
+PMID_38433265_index_case_patient_III_1,Musculoskeletal system,OMIM:620865,False,False,6641,6652
+PMID_25533820_proband,Eye,OMIM:615982,True,True,27,5
+PMID_21989597_Proband_2,Endocrine system,OMIM:621196,True,True,1,5
+PMID_21989597_Proband_2,Blood and blood-forming tissues,OMIM:621196,True,True,1,5
+PMID_21989597_Proband_2,Metabolism/homeostasis,OMIM:621196,True,True,1,5
+PMID_32710489_Group_2_Patient_1,Musculoskeletal system,OMIM:620157,False,False,7145,7152
+PMID_28258187_Patient_3,Nervous system,OMIM:618343,True,True,1,1
+PMID_40174224_male_infant,Digestive system,OMIM:621179,False,False,2813,2835
+PMID_23335590_Subject_4271,Musculoskeletal system,OMIM:304110,True,False,2,6
+PMID_37352860_Individual_7,Musculoskeletal system,OMIM:620662,True,True,30,8
+PMID_28966590_patient,Nervous system,OMIM:610031,True,False,379,320
+PMID_31068971_proband,Blood and blood-forming tissues,OMIM:612840,True,False,362,86
+PMID_37226891_Individual_2,Nervous system,OMIM:620779,False,False,5097,5108
+PMID_40244696_Subject_C,Musculoskeletal system,OMIM:621258,True,True,1358,317
+PMID_40244696_Subject_C,Limbs,OMIM:621258,True,True,1358,317
+PMID_19781681_Proband_P2_1,Musculoskeletal system,OMIM:259440,True,True,1,1
+PMID_39480921_Patient_10,Nervous system,OMIM:621034,False,False,7474,7481
+PMID_27007857_proband,Head or neck,OMIM:620458,True,True,363,23
+PMID_33875846_patient_22,Nervous system,OMIM:620655,True,True,926,579
+PMID_36299998_affected_individual,Musculoskeletal system,OMIM:620601,True,True,1526,1130
+PMID_31213928_patient,Nervous system,OMIM:159950,True,True,1,1
+PMID_25704603_Family_W10_3099_individual_II_4,Nervous system,OMIM:616269,False,False,6783,6792
+PMID_28652255_V_6,Nervous system,OMIM:208920,True,False,39,131
+PMID_22956686_18_IV_2,Nervous system,OMIM:614923,True,False,1,2
+PMID_37943620_patient_595,Ear,OMIM:620714,False,False,2285,2310
+PMID_34215651_Proband_16,Cardiovascular system,OMIM:621079,True,True,4,4
+PMID_23335590_Subject_4354,Head or neck,OMIM:304110,True,False,1,1
+PMID_10560675_P3,Head or neck,OMIM:620813,True,True,1,1
+PMID_36253531_Family_1,Cardiovascular system,OMIM:621237,False,False,4507,4531
+PMID_40119724_Proband_E,Eye,OMIM:301148,False,False,3615,3629
+PMID_36135717_patient_2,Genitourinary system,OMIM:621194,False,False,2589,2611
+PMID_32325141_index_patient,Immune system,OMIM:620674,False,False,7817,7824
+PMID_28183707_Case_presentation,Immune system,OMIM:214500,True,True,6,5
+PMID_41757399_Case_Presentation,Immune system,OMIM:301000,True,True,1,1
+PMID_38509369_P1_1,Immune system,OMIM:621405,False,False,6462,6475
+PMID_28482824_proband,Head or neck,OMIM:601088,True,False,110,42
+PMID_39531736_Family_JPN1_individual_P3,Musculoskeletal system,OMIM:621433,False,False,6435,6441
+PMID_24403049_Proband_1,Nervous system,OMIM:266265,True,False,2381,2337
+PMID_25704603_Family_W10_3099_individual_II_6,Nervous system,OMIM:616269,False,False,6783,6792
+PMID_35198730_proband,Nervous system,OMIM:301142,True,True,571,9
+PMID_36136249_II_2_of_family_B,Nervous system,OMIM:620636,False,False,6150,6156
+PMID_36103875_Individual_2,Nervous system,OMIM:620502,False,False,6960,6965
+PMID_27738187_Patient_1,Head or neck,OMIM:617180,True,True,1,1
+PMID_24623842_Co05,Nervous system,OMIM:615744,True,True,119,76
+PMID_35420632_Patient_3_III_3,Respiratory system,OMIM:620367,False,False,2714,2732
+PMID_33529166_P4,Blood and blood-forming tissues,OMIM:620983,False,False,3812,3833
+PMID_33529166_P4,Immune system,OMIM:620983,False,False,3812,3833
+PMID_27376152_FPLD_122_2,Metabolism/homeostasis,OMIM:620679,False,False,6934,6941
+PMID_26162006_Individual_I_1,Eye,OMIM:611276,True,False,953,170
+PMID_8755636_patient,Nervous system,OMIM:236200,True,True,1,1
+PMID_8755636_patient,Growth abnormality,OMIM:236200,True,True,1,1
+PMID_8755636_patient,Metabolism/homeostasis,OMIM:236200,True,True,1,1
+PMID_8755636_patient,Musculoskeletal system,OMIM:236200,True,True,1,1
+PMID_8755636_patient,Limbs,OMIM:236200,True,True,1,1
+PMID_12445216_affected_13_y_old_patient,Eye,OMIM:601553,True,True,1,2
+PMID_12445216_affected_13_y_old_patient,Integument,OMIM:601553,True,True,1,2
+PMID_35534203_Family_W0031_II_1_P3,Genitourinary system,OMIM:620744,False,False,2589,2611
+PMID_29784638_Patient_VI_3,Nervous system,OMIM:620939,False,False,8344,8344
+PMID_32816001_II_2,Nervous system,OMIM:301116,False,False,5097,5108
+PMID_32431071_Family_1_IV_9,Nervous system,OMIM:620655,True,True,851,253
+PMID_28007989_F3_II_4,Nervous system,OMIM:616457,True,True,79,21
+PMID_40374945_Patient_5,Nervous system,OMIM:621552,False,False,7761,7763
+PMID_31636267_patient,Immune system,OMIM:618998,False,False,7344,7351
+PMID_30055078_index_patient,Nervous system,OMIM:616521,True,False,112,69
+PMID_36136249_II_3_of_family_A,Nervous system,OMIM:620636,False,False,6491,6497
+PMID_25145518_patient_III_2,Cardiovascular system,OMIM:163800,True,True,1,1
+PMID_25233840_Proband,Musculoskeletal system,OMIM:620937,True,True,1090,588
+PMID_22956686_1435_IV_8,Nervous system,OMIM:614923,True,False,1,2
+PMID_34875027_Patient_1,Metabolism/homeostasis,OMIM:301072,True,True,1,1
+PMID_16276422_P3,Immune system,OMIM:609889,False,False,5452,5471
+PMID_34819510_Patient_1,Immune system,OMIM:620796,True,True,1,1
+PMID_25145518_patient_VI_2,Cardiovascular system,OMIM:163800,True,True,1,1
+PMID_28132693_individual_3_GC17880,Eye,OMIM:617433,False,False,3615,3629
+PMID_34392356_PK_INF_602,Genitourinary system,OMIM:620686,True,True,6,30
+PMID_35991565_Family_II_IV3,Genitourinary system,OMIM:620686,True,True,1,1
+PMID_35991565_Family_II_IV3,Endocrine system,OMIM:620686,True,True,1,1
+PMID_36927955_proband,Head or neck,OMIM:301114,False,False,7894,7896
+PMID_36073542_individual_3,Nervous system,OMIM:620774,False,False,6151,6156
+PMID_26911354_Family_1_Patient_1,Musculoskeletal system,OMIM:615066,True,False,33,1
+PMID_33964205_individual_V_7,Ear,OMIM:620877,False,False,5608,5621
+PMID_33964205_individual_V_7,Nervous system,OMIM:620877,False,False,5608,5621
+PMID_37943617_Patient_2_IV_2,Nervous system,OMIM:621068,False,False,6151,6156
+PMID_32816001_II_1,Nervous system,OMIM:301116,False,False,5097,5108
+PMID_19011808_Case_report,Immune system,OMIM:603554,True,True,1,1
+PMID_38154379_3_Family_2,Head or neck,OMIM:620767,False,False,7644,7651
+PMID_28851325_Case_3,Nervous system,OMIM:613454,True,False,3,7
+PMID_14742428_DM,Metabolism/homeostasis,OMIM:620698,True,True,5,1
+PMID_24403049_Proband_2,Nervous system,OMIM:266265,True,False,2289,2261
+PMID_23993195_Individual_2,Nervous system,OMIM:615473,False,False,5096,5108
+PMID_38128568_Patient_FI_2,Nervous system,OMIM:620987,False,False,8171,8171
+PMID_27180139_case_2,Nervous system,OMIM:604213,True,False,479,74
+PMID_30891318_case,Integument,OMIM:277700,True,True,1,1
+PMID_17928598_Patient_3,Musculoskeletal system,OMIM:611556,True,True,1,1
+PMID_39917307_Proband,Blood and blood-forming tissues,OMIM:301000,True,True,1,1
+PMID_12189163_Sib_1,Respiratory system,OMIM:219100,True,True,23,5
+PMID_39209426_F3_II_1,Musculoskeletal system,OMIM:620964,False,False,7375,7378
+PMID_19818506_Patient_1B,Eye,OMIM:620344,True,True,2,2
+PMID_18477167_III_4,Integument,OMIM:144200,True,False,1,6
+PMID_30658709_patient,Metabolism/homeostasis,OMIM:615878,True,False,4563,4085
+PMID_24269551_patient_IV_1,Head or neck,OMIM:605282,True,False,6,7
+PMID_24269551_patient_IV_1,Musculoskeletal system,OMIM:605282,True,False,6,7
+PMID_24269551_patient_IV_1,Limbs,OMIM:605282,True,False,6,7
+PMID_26423925_Patient_IV_5,Nervous system,OMIM:621129,False,False,6958,6964
+PMID_30936877_8_year_old_girl,Immune system,OMIM:620632,True,True,1,1
+PMID_33964205_individual_V_2,Ear,OMIM:620877,False,False,5608,5621
+PMID_33964205_individual_V_2,Nervous system,OMIM:620877,False,False,5608,5621
+PMID_35962790_Family_B_Individual_3_II_6,Musculoskeletal system,OMIM:620545,False,False,7882,7885
+PMID_37850357_Case_1,Head or neck,OMIM:620654,True,True,1,1
+PMID_36593121_YT558_II_1,Genitourinary system,OMIM:621124,False,False,2589,2611
+PMID_37179472_Family_1_II_2,Head or neck,OMIM:620641,False,False,7364,7369
+PMID_18445049_patient,Integument,OMIM:602400,True,True,2,1
+PMID_38509369_P2,Immune system,OMIM:621405,False,False,5541,5559
+PMID_34805998_Proband_1_4,Head or neck,OMIM:620830,False,False,7654,7658
+PMID_39209426_F1_II_1,Musculoskeletal system,OMIM:620964,False,False,7335,7339
+PMID_23099195_Patient_4,Metabolism/homeostasis,OMIM:215700,True,False,7,19
+PMID_37352860_Individual_1B,Musculoskeletal system,OMIM:620663,False,False,7517,7523
+PMID_38459354_Family_4_proband,Ear,OMIM:620794,False,False,2285,2310
+PMID_11479728_patient_13,Head or neck,OMIM:609637,True,True,3,9
+PMID_11479728_patient_13,Nervous system,OMIM:609637,True,True,3,9
+PMID_11479728_patient_13,Musculoskeletal system,OMIM:609637,True,True,3,9
+PMID_40814755_Ind_B1,Musculoskeletal system,OMIM:621485,False,False,6241,6247
+PMID_38105698_proband,Endocrine system,OMIM:620897,True,True,13,1
+PMID_32006683_patients_IV_3,Head or neck,OMIM:620780,True,True,1,1
+PMID_20034086_Patient_3,Eye,OMIM:259770,True,False,1,2
+PMID_20034086_Patient_3,Musculoskeletal system,OMIM:259770,True,False,1,2
+PMID_38701954_Patient_II_1,Integument,OMIM:621400,False,False,6259,6272
+PMID_25801283_proband_III_4,Cardiovascular system,OMIM:621270,True,True,18,9
+PMID_25801283_proband_III_4,Musculoskeletal system,OMIM:621270,True,True,18,9
+PMID_27558376_Patient_1,Nervous system,OMIM:620711,True,True,60,1
+PMID_38154379_2_Family_2,Head or neck,OMIM:620767,False,False,7645,7651
+PMID_24300288_first_patient,Musculoskeletal system,OMIM:223800,True,False,86,89
+PMID_38950288_Proband_4,Cardiovascular system,OMIM:621251,False,False,2798,2822
+PMID_40374945_Patient_2,Nervous system,OMIM:621552,False,False,7775,7777
+PMID_16276422_P2,Immune system,OMIM:609889,False,False,4892,4910
+PMID_40412389_case_report,Genitourinary system,OMIM:621409,False,False,7522,7529
+PMID_28851325_Case_1,Nervous system,OMIM:613454,True,False,6,16
+PMID_27753196_index_patient,Musculoskeletal system,OMIM:616638,True,True,2,1
+PMID_38950322_P4,Musculoskeletal system,OMIM:620960,False,False,7309,7312
+PMID_40244696_Subject_D,Genitourinary system,OMIM:621258,True,True,2872,2139
+PMID_40244696_Subject_D,Head or neck,OMIM:621258,True,True,2872,2139
+PMID_40244696_Subject_D,Nervous system,OMIM:621258,True,True,2872,2139
+PMID_40244696_Subject_D,Respiratory system,OMIM:621258,True,True,2872,2139
+PMID_40244696_Subject_D,Musculoskeletal system,OMIM:621258,True,True,2872,2139

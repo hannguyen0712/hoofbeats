@@ -3257,5 +3257,183 @@ class TestEvaluate(unittest.TestCase):
         with self.assertRaises(SystemExit):
             E.end2end()
 
+class TestSimilar(unittest.TestCase):
+    # hoofbeats/similar.py and eval_similar.py: who may be compared, the similarity, disease scores, the decision rule
+
+    def setUp(self):
+        from hoofbeats.similar import CaseLibrary
+        self.root = Path(tempfile.mkdtemp())
+        kb = build(self.root)
+        ont = Ontology(kb / "hp.obo")
+        self.r = LRRanker(ont, AnnotationDB(kb / "phenotype.hpoa", ont, ("OMIM",), kb / "genes_to_disease.txt"))
+        self.d1, self.d2 = self.r.diseases[:2]
+        self.t = [t for t in sorted(self.r.t_index) if t != "HP:0000118" and ont.resolve(t) == t
+                  and not ont.descendants(t) - {t}][:4]
+        mk = lambda i, terms, d, pm: Case(i, P(*terms), [d], source_pmids=[pm])
+        a, b, c, e = self.t
+        self.q = mk("q", [a, b], self.d1, "PMID:1")
+        self.lib = CaseLibrary(self.r, [
+            self.q,                                  # 0: the case itself
+            mk("x1", [a, b, c], self.d1, "PMID:1"),  # 1: same paper
+            mk("x2", [b, a], self.d2, "PMID:2"),     # 2: other paper, exactly the same findings
+            mk("x3", [a, c], self.d1, "PMID:3"),     # 3: allowed
+            mk("x4", [a], self.d1, "PMID:4"),        # 4: allowed
+            mk("x5", [e], self.d2, "PMID:5")])       # 5: allowed
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.root, ignore_errors=True)
+
+    def test_same_paper_itself_and_identical_patients_are_left_out(self):
+        self.assertEqual(self.lib.allowed(self.q).tolist(), [False, False, False, True, True, True])
+        self.assertTrue({c.case_id for c, _ in self.lib.neighbours(self.q)} <= {"x3", "x4", "x5"})
+
+    def test_similarity_matches_the_definition(self):
+        sim = self.lib.similarity(self.q)
+        self.assertAlmostEqual(sim[0], 1.0)
+        w = lambda terms: {u for t in terms for u in self.r.ont.ancestors(t) if u in self.r.t_index}
+        ic = lambda s: sum(self.lib.ic[self.r.t_index[u]] for u in s)
+        A, B = w(self.t[:2]), w([self.t[0], self.t[2]])
+        self.assertAlmostEqual(sim[3], ic(A & B) / ic(A | B))
+
+    def test_disease_scores_use_only_allowed_patients(self):
+        sim, (best, member) = self.lib.similarity(self.q), self.lib.disease_scores(self.q)
+        i, j = self.r.d_index[self.d1], self.r.d_index[self.d2]
+        self.assertAlmostEqual(best[i], max(sim[3], sim[4]))
+        self.assertAlmostEqual(best[j], sim[5])
+        self.assertEqual(set(np.flatnonzero(member)), {i, j})
+
+    def test_profile_similarity_follows_the_leakage_rule(self):
+        from hoofbeats.similar import ProfileMatcher, information_content
+        ic, r = information_content(self.r), self.r
+        refs = sorted(x for x, ds in r.db.ref_index.items() if ds)
+        for ex in [frozenset()] + [frozenset({x}) for x in refs]:
+            got = ProfileMatcher(r).scores(self.q, ex)
+            q = {u for t in self.t[:2] for u in r.ont.ancestors(t) if u in r.t_index}
+            w = lambda S: sum(ic[r.t_index[u]] for u in S)
+            for d in r.diseases:                 # every disease, recomputed from the annotations that are left
+                have = {u for u, f in r.implied(d, ex)[0].items() if f > 0 and u in r.t_index}
+                self.assertAlmostEqual(got[r.d_index[d]], w(q & have) / w(q | have), places=5)
+
+    def test_ranks_count_ties_against_the_truth_and_can_be_restricted(self):
+        import eval_similar as e
+        s, gold = np.array([3.0, 2.0, 2.0, 5.0]), np.array([False, True, False, False])
+        self.assertEqual(e.rank(s, gold), 4)
+        self.assertEqual(e.rank(s, gold, np.array([True, True, False, False])), 2)
+
+    def test_decision_needs_every_comparison(self):
+        import eval_similar as e
+        good, flat = {"mrr": (.02, .01, .03), "top1": (.01, -.01, .03)}, {"mrr": (.01, -.01, .03), "top1": (.01, -.01, .03)}
+        all_good = {f"combined - {b}": good for b in e.MUST_BEAT}
+        self.assertTrue(e.decide(all_good)["passed"])
+        for b in e.MUST_BEAT:
+            for bad in (flat, {**good, "top1": (-.01, -.02, .0)}):
+                self.assertFalse(e.decide({**all_good, f"combined - {b}": bad})["passed"])
+
+    def test_combined_order_is_the_weighted_sum_and_names_an_allowed_patient(self):
+        from hoofbeats.similar import CombinedRanker, ProfileMatcher
+        comb, ex = CombinedRanker(self.r, self.lib.cases), frozenset(self.q.source_pmids)
+        best, _ = self.lib.disease_scores(self.q)
+        s = (self.r.score(self.q, ex).log_scores + comb.BETA * ProfileMatcher(self.r).scores(self.q, ex)
+             + comb.LAMBDA * best)
+        rows = comb.top(self.q, ex, k=len(self.r.diseases))
+        self.assertEqual([x["id"] for x in rows], [self.r.diseases[i] for i in np.lexsort((np.arange(len(s)), -s))])
+        near = {x["id"]: x["similar_patient"] for x in rows}
+        for d, n in near.items():
+            self.assertAlmostEqual(n["similarity"] if n else 0.0, best[self.r.d_index[d]])
+            self.assertIn(n["case_id"] if n else None, (None, "x3", "x4", "x5"))
+
+    def test_the_test_run_can_start_only_once(self):
+        import eval_similar as e
+        e.start_once(self.root / "started.json", {"a": 1})
+        with self.assertRaises(SystemExit):
+            e.start_once(self.root / "started.json", {"a": 1})
+
+
+class TestText(unittest.TestCase):
+    # eval_text.py: the four versions of a case, and the protected test split
+
+    def test_inputs_differ_only_in_findings(self):
+        import eval_text as e
+        root = Path(tempfile.mkdtemp())
+        ont = Ontology(build(root) / "hp.obo")
+        gold = Case("g", P("HP:0001250", "HP:0001083") + A("HP:0001945", "HP:0001987"), ["OMIM:1"], ["G"], ["PMID:1"])
+        # the reader finds one present (by its old id) and one absent term, flips one status and adds one finding
+        read = Case("other", P("HP:0099999", "HP:0001987", "HP:0001263") + A("HP:0001945"), ["OMIM:9"], [], ["PMID:9"])
+        v = e.inputs(ont, gold, read)
+        pr, ab, f = Status.PRESENT, Status.ABSENT, {k: e.findings(ont, c) for k, c in v.items()}
+        self.assertEqual(f["curated"], {"HP:0001250": pr, "HP:0001083": pr, "HP:0001945": ab, "HP:0001987": ab})
+        self.assertEqual(f["found only"], {"HP:0001250": pr, "HP:0001945": ab})
+        self.assertEqual(f["curated + extra"], {**f["curated"], "HP:0001263": pr})      # the curated status is kept
+        self.assertEqual(f["text"], {"HP:0001250": pr, "HP:0001987": pr, "HP:0001263": pr, "HP:0001945": ab})
+        for c in v.values():
+            self.assertEqual((c.case_id, c.truth, c.source_pmids), ("g", ["OMIM:1"], ["PMID:1"]))
+
+    def test_the_test_split_needs_permission(self):
+        import eval_text as e
+        from types import SimpleNamespace
+        with self.assertRaises(SystemExit):
+            e.manifest(SimpleNamespace(split="test", allow_test=False))
+
+    def test_the_test_run_needs_the_dev_code_and_every_text_and_starts_once(self):
+        import eval_text as e
+        from unittest import mock
+        out, prints = Path(tempfile.mkdtemp()), {"code": "a", "patients": "b"}
+        (out / "dev.json").write_text(json.dumps({"fingerprint": prints}))
+        started = out / "test_started.json"
+        with mock.patch.object(e, "OUT", out), mock.patch.object(e, "load_case_text") as text:
+            with self.assertRaises(SystemExit):
+                e.check_test_run([{}], {**prints, "code": "changed"})
+            text.side_effect = SystemExit("missing")
+            with self.assertRaises(SystemExit):
+                e.check_test_run([{}], prints)
+            self.assertFalse(started.exists())          # a refused run does not use up the one run
+            text.side_effect = None
+            e.check_test_run([{}], prints)
+            self.assertTrue(started.exists())
+            with self.assertRaises(SystemExit):
+                e.check_test_run([{}], prints)
+
+
+class TestSystems(unittest.TestCase):
+    # eval_systems.py: which organ systems a case belongs to, and which systems are shown
+
+    def test_main_system_has_most_present_findings_and_ties_count_in_each(self):
+        import eval_systems as e
+        kb = build(Path(tempfile.mkdtemp()))
+        ont = Ontology(kb / "hp.obo")
+        r = LRRanker(ont, AnnotationDB(kb / "phenotype.hpoa", ont, ("OMIM",), kb / "genes_to_disease.txt"))
+        nervous, eye = "HP:0000707", "HP:0000478"
+        self.assertEqual(e.main_systems(r, Case("a", P("HP:0001250", "HP:0001263", "HP:0001083"))), [nervous])
+        self.assertEqual(e.main_systems(r, Case("b", P("HP:0001250", "HP:0001083"))), sorted([nervous, eye]))
+        # absent findings do not count, and an old id of the same term is not counted twice
+        c = Case("c", P("HP:0001083", "HP:0001250", "HP:0099999") + A("HP:0001263"))
+        self.assertEqual(e.main_systems(r, c), sorted([nervous, eye]))
+        self.assertEqual(e.main_systems(r, Case("d", A("HP:0001250"))), [])
+
+    def test_small_systems_are_left_out_and_differences_are_paired(self):
+        import eval_systems as e
+        import pandas as pd
+        n = e.MIN_CASES
+        rows = [("big", f"D{i}", True, 1 if i < 3 else 9, 1 if i < 9 else 9) for i in range(n)]
+        rows += [("small", f"E{i}", True, 1, 1) for i in range(n - 1)]
+        out = e.by_system(pd.DataFrame(rows, columns=["system", "truth", "in_library", "ranker", "combined"]))
+        self.assertEqual(list(out), ["big"])
+        self.assertAlmostEqual(out["big"]["difference"]["top1"][0], 6 / n)
+
+    def test_systems_are_counted_once_for_every_measure(self):
+        import eval_systems as e
+        diff = {"up": (.2, .1, .3), "unclear": (.1, -.1, .3), "flat": (0., 0., 0.), "down": (-.2, -.3, -.1)}
+        out = e.count({n: {"difference": {f"top{k}": d for k in e.TOPS}} for n, d in diff.items()})
+        for k in e.TOPS:
+            self.assertEqual(out[f"top{k}"], {"higher": ["up", "unclear"], "same": ["flat"], "lower": ["down"],
+                                              "higher_clear": ["up"], "lower_clear": ["down"]})
+
+    def test_short_names(self):
+        import eval_systems as e
+        self.assertEqual([e.short(x) for x in ("Abnormality of the eye", "Abnormality of head or neck", "Growth abnormality")],
+                         ["Eye", "Head or neck", "Growth abnormality"])
+
+
 if __name__ == "__main__":
     unittest.main()
