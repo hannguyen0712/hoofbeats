@@ -14,7 +14,7 @@ from collections import defaultdict
 import numpy as np
 from scipy import sparse
 
-from .model import Case, LRRanker, Status
+from .model import Case, LRRanker, Ranking, Status
 
 
 def information_content(r: LRRanker) -> np.ndarray:
@@ -58,6 +58,10 @@ class CombinedRanker:
     # (eval_similar.py) for rare diseases only. The scores are not calibrated, so only the order is shown.
     BETA, LAMBDA, SERIES, GENE_LR = 48.0, 48.0, "8,0.2", 1e10
     RANKER = {"partial_weight": 0.25, "lr_floor": 0.2, "relevance": 1.0, "most_specific": False}   # as tuned
+    # website %: softmax temperature and the share of the top 20 (workup.ranker_probs), fitted like workup.CALIB_T on
+    # the same 400 cases. On the next 1000: top disease shown at 35.2% on average and right in 37.4%, NLL 4.05 (ranker
+    # 5.10); shown 60-70% is right 88% of the time, so high values understate
+    CALIB = (5.18, 0.667)
 
     def __init__(self, r: LRRanker, cases: list[Case]):
         known = [c for c in cases if c.present and any(t in r.db.names for t in c.truth)]
@@ -68,14 +72,38 @@ class CombinedRanker:
         with using(self.r, **self.RANKER):
             return self.r.score(case, exclude).log_scores
 
-    def order(self, case: Case, exclude: frozenset[str] = frozenset()) -> np.ndarray:
+    def scores(self, case: Case, exclude: frozenset[str] = frozenset()) -> np.ndarray:
         patient, _ = self.library.disease_scores(case)
         s = combined_scores(self.base(case, exclude), self.profiles.scores(case, exclude), patient,
                             self.BETA, self.LAMBDA)
         for d, genes in self.r.db.disease_genes.items():
             if d in self.r.d_index and genes & set(case.genes):
                 s[self.r.d_index[d]] += math.log(self.GENE_LR)
+        return s
+
+    def order(self, case: Case, exclude: frozenset[str] = frozenset()) -> np.ndarray:
+        s = self.scores(case, exclude)
         return np.lexsort((np.arange(len(s)), -s))
+
+    def ranking(self, case: Case, exclude: frozenset[str] = frozenset()) -> Ranking:
+        # the combined scores as a Ranking, with calibrated probabilities (CALIB), for the website
+        from .workup import ranker_probs
+        s = self.scores(case, exclude)
+        out = Ranking(self.r.diseases, s, np.zeros(len(s)), np.lexsort((np.arange(len(s)), -s)))
+        out.probs = ranker_probs(out, self.CALIB)
+        return out
+
+    def similar_patient(self, case: Case, disease: str) -> dict | None:
+        # the published patient with this disease most like the case (None if no allowed one shares a finding)
+        lib, j = self.library, self.r.d_index.get(disease)
+        sim, ok = lib.similarity(case), lib.allowed(case)
+        rows = [i for i, d in zip(lib.pair_case, lib.pair_disease) if d == j and ok[i] and sim[i] > 0]
+        if not rows:
+            return None
+        i = max(rows, key=lambda i: (sim[i], -i))
+        mine = set(self.r._terms(case, Status.PRESENT))
+        return {"case_id": lib.cases[i].case_id, "papers": list(lib.cases[i].source_pmids), "similarity": float(sim[i]),
+                "shared": sorted(lib.terms[i] & mine), "n_findings": len(lib.terms[i])}
 
     def top(self, case: Case, exclude: frozenset[str] = frozenset(), k: int = 5) -> list[dict]:
         # the first k diseases, each with its most similar allowed patient (None if it has none)

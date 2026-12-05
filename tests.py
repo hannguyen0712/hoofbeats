@@ -3435,6 +3435,24 @@ class TestSimilar(unittest.TestCase):
             self.assertAlmostEqual(n["similarity"] if n else 0.0, best[self.r.d_index[d]])
             self.assertIn(n["case_id"] if n else None, (None, "x3", "x4", "x5"))
 
+    def test_website_ranking_follows_the_combined_order_with_calibrated_probabilities(self):
+        from hoofbeats.similar import CombinedRanker
+        from hoofbeats.workup import ranker_probs
+        comb, ex = CombinedRanker(self.r, self.lib.cases), frozenset(self.q.source_pmids)
+        rk = comb.ranking(self.q, ex)
+        self.assertEqual(rk.order.tolist(), comb.order(self.q, ex).tolist())
+        self.assertTrue(np.allclose(rk.log_scores, comb.scores(self.q, ex)))
+        self.assertTrue(np.allclose(rk.probs, ranker_probs(rk, comb.CALIB)))
+        self.assertAlmostEqual(float(rk.probs.sum()), 1.0)
+        self.assertEqual([d for d, _, _ in rk.top(3)], [self.r.diseases[i] for i in rk.order[:3]])
+        best, _ = self.lib.disease_scores(self.q)
+        for d in self.r.diseases:              # the patient shown is the one the score used; never the same paper
+            near = comb.similar_patient(self.q, d)
+            self.assertAlmostEqual(near["similarity"] if near else 0.0, best[self.r.d_index[d]])
+            if near:
+                self.assertIn(near["case_id"], ("x3", "x4", "x5"))
+                self.assertTrue(set(near["shared"]) <= set(self.t[:2]))
+
     def test_the_test_run_can_start_only_once(self):
         import eval_similar as e
         e.start_once(self.root / "started.json", {"a": 1})
