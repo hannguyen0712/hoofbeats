@@ -1,0 +1,50 @@
+{
+ "time": "2026-12-05 21:42",
+ "features": [
+  "share",
+  "share_nontumour",
+  "top_cps_prob",
+  "first_cps_rank",
+  "n_tumour",
+  "n_present",
+  "child",
+  "age_known"
+ ],
+ "mean": [
+  -2.933854018038393,
+  -6.386928329395119,
+  -4.212039957344586,
+  1.676030898797651,
+  1.406993006993007,
+  1.8265797307006728,
+  0.16503496503496504,
+  0.9531468531468531
+ ],
+ "sd": [
+  5.133713702269284,
+  4.527768974114385,
+  4.642803925157255,
+  1.1454418572922316,
+  1.1710762706433295,
+  0.636066574965164,
+  0.3712121039153954,
+  0.211324229339073
+ ],
+ "coef": [
+  1.6627724666454753,
+  -0.11063553788140092,
+  -0.9314032312247105,
+  -0.2858500555777673,
+  -0.14809767951372454,
+  0.8419059549843432,
+  0.3395013592792523,
+  -0.14308801672148563
+ ],
+ "intercept": 0.08814404863416904,
+ "flag": 0.528733058790508,
+ "low": 0.32385376891702766,
+ "high": 0.6349492624782779,
+ "tune_cv_auc": 0.6950197183556456,
+ "tune_share_auc": 0.6041507087839636,
+ "rule": "logistic model on the features, fitted on the tune half; flag at the best sensitivity + specificity of its 5-fold cross-validated scores (grouped by paper); bands at 90% sensitivity and 90% specificity. Adopt if the flag's balanced accuracy on test beats the current 0.014 share threshold with a paper-bootstrap interval above 0."
+}

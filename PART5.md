@@ -277,6 +277,26 @@ From the curated findings the ranker reaches Top-10 58.2% and MRR 45.8, so readi
 rewording rules read 43 more findings (754 against 711) in 28 notes, and moved the true disease up in 20 notes and
 down in 9. Only syndrome names are masked here, so other diseases' names in the note may help the ranks.
 
+## Referral flag for notes (`eval_cancer_sets.py flag`)
+
+The 1.4% share threshold flags too many ordinary tumour notes. The 2,936 notes above were split by paper: on the
+tune half (1,430) the share alone separates syndrome from other tumour notes weakly (AUC 0.60), so no threshold fixes
+it. A logistic model was fitted there instead, on the share, the share from non-tumour findings only, the top
+syndrome's probability, the first syndrome's rank in the combined list, the number of tumour and other findings, and
+age under 18. Its cut-offs were fixed on the tune half (cross-validated by paper), with the rule to adopt it if its
+balanced accuracy on the test half beat the current flag with an interval above 0. Test half, run once (1,506 notes:
+897 syndrome, 609 other tumour; intervals over papers; `results/cancer_sets/flag.md`):
+
+| referral rule | sensitivity | specificity |
+|---|---|---|
+| current flag (share ≥ 1.4%) | 74.4 (71.4 to 77.5) | 40.6 (36.8 to 44.6) |
+| model: possible | 90.5 (88.6 to 92.3) | 16.4 (13.5 to 19.5) |
+| **model: germline review suggested** | **54.5** (51.0 to 58.1) | **74.5** (71.3 to 77.9) |
+| model: likely | 37.1 (33.7 to 40.4) | 91.3 (89.0 to 93.5) |
+
+AUC 0.69 (share alone 0.63); balanced accuracy +7.1 points (+3.7 to +10.1). Adopted: `diagnose --oncology` now
+reports these four levels. The flag still misses about half of syndrome notes, so "low" does not rule a syndrome out.
+
 ## Accuracy by organ system
 
 `eval_systems.py` splits the saved ranks of the 2,164 test cases by organ system; nothing is ranked again. A case belongs

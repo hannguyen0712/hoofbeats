@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import math
 import re
+from dataclasses import replace
 
 import numpy as np
 
@@ -18,6 +20,11 @@ NAME = re.compile(r"cancer|tumou?r|neoplas|polyposis|carcinoma|leuk(a)?emia|lymp
 ALWAYS = re.compile(r"fanconi anemia", re.I)
 NEOPLASM = "HP:0002664"
 FLAG = 0.014
+REFERRAL = {"mean": [-2.93385, -6.38693, -4.21204, 1.67603, 1.40699, 1.82658, 0.165035, 0.953147],
+            "sd": [5.13371, 4.52777, 4.6428, 1.14544, 1.17108, 0.636067, 0.371212, 0.211324],
+            "coef": [1.66277, -0.110636, -0.931403, -0.28585, -0.148098, 0.841906, 0.339501, -0.143088],
+            "intercept": 0.088144, "possible": 0.323854, "suggested": 0.528733, "likely": 0.634949}
+LEVELS = (("likely", "likely"), ("suggested", "germline review suggested"), ("possible", "possible"))
 
 
 def neoplasm_terms(r) -> frozenset[str]:
@@ -63,17 +70,43 @@ def spectrum(r, d: str, c, exclude: frozenset[str] = frozenset(), n: int = 6) ->
     return [{"hpo_id": t, "term": r.ont.name(t), "freq": float(f), "present": t in has, "absent": t in absent} for t, f in rows[:n]]
 
 
+def _age(c):
+    try:
+        return float(c.meta.get("age"))
+    except (TypeError, ValueError):
+        return math.nan
+
+
+def referral(r, c, probs, order: list[str], exclude: frozenset[str] = frozenset()) -> dict:
+    cps = predisposition_diseases(r)
+    tum = set(tumour_findings(r, c))
+    rest = replace(c, findings=[f for f in c.findings if r.ont.resolve(f.hpo_id) not in tum], genes=[])
+    share = cps_share(r, probs)
+    rest_share = cps_share(r, r.score(rest, exclude).probs) if rest.present else 0.0
+    top = max((p for d, p in zip(r.diseases, probs) if d in cps), default=0.0)
+    first = next((i for i, d in enumerate(order, 1) if d in cps), len(order))
+    lg = lambda v: math.log(min(max(v, 1e-6), 1 - 1e-6) / (1 - min(max(v, 1e-6), 1 - 1e-6)))
+    age = _age(c)
+    x = [lg(share), lg(rest_share), lg(top), math.log1p(first), len(tum), math.log1p(len(c.present)),
+         float(age < 18), float(age == age)]
+    z = REFERRAL["intercept"] + sum(w * (v - m) / sd for w, v, m, sd in zip(REFERRAL["coef"], x, REFERRAL["mean"], REFERRAL["sd"]))
+    score = 1 / (1 + math.exp(-z))
+    level = next((name for key, name in LEVELS if score >= REFERRAL[key]), "low")
+    return {"score": score, "level": level, "refer": score >= REFERRAL["suggested"], "share": share}
+
+
 def check(r, c, probs, order: list[str], exclude: frozenset[str] = frozenset(), k: int = 10) -> dict:
-    cps, share = predisposition_diseases(r), cps_share(r, probs)
-    return {"cps_share": share, "flag": share >= FLAG, "tumours": tumour_findings(r, c),
+    cps, ref = predisposition_diseases(r), referral(r, c, probs, order, exclude)
+    return {"cps_share": ref["share"], "flag": ref["refer"], "referral": ref, "tumours": tumour_findings(r, c),
             "diseases": [{"id": d, "name": r.db.names[d], "genes": sorted(genes(r, d)),
                           "spectrum": spectrum(r, d, c, exclude)} for d in order[:k] if d in cps],
             "panel": panel(r, order, k)}
 
 
 def print_check(r, x: dict):
-    print(f"\nCancer predisposition check: {x['cps_share']:.0%} of the ranker's probability is on cancer predisposition "
-          f"syndromes ({'consider germline testing' if x['flag'] else 'below the referral threshold'} at {FLAG:.1%})")
+    ref = x["referral"]
+    print(f"\nCancer predisposition check: {ref['level']} (referral score {ref['score']:.2f}; "
+          f"{x['cps_share']:.0%} of the ranker's probability is on cancer predisposition syndromes)")
     print("   tumours reported: " + (", ".join(r.ont.name(t) for t in x["tumours"]) or "none"))
     print("   syndromes in the top list, with tumour types annotated in HPO (not lifetime risks):")
     for d in x["diseases"]:

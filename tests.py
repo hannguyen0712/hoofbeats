@@ -325,7 +325,9 @@ class Tests(unittest.TestCase):
             c = Case("x", P("HP:0000098"))
             x = on.check(r, c, r.score(c).probs, ["OMIM:4", "OMIM:1"], k=2)
             self.assertEqual((x["panel"], x["tumours"], [d["id"] for d in x["diseases"]]), (["FBN1"], ["HP:0000098"], ["OMIM:1"]))
-            self.assertTrue(x["flag"] and x["diseases"][0]["spectrum"][0]["present"])
+            self.assertTrue(x["diseases"][0]["spectrum"][0]["present"])
+            self.assertIn(x["referral"]["level"], ("low", "possible", "germline review suggested", "likely"))
+            self.assertEqual(x["flag"], x["referral"]["score"] >= on.REFERRAL["suggested"])
         finally:
             on.CPS_GENES = old
 

@@ -40,6 +40,11 @@ class Engine:
         only = [d for d in order if d in self.cps]
         share = on.cps_share(self.r, p.probs)
         panel = on.panel(self.r, order)
+        tum = set(on.tumour_findings(self.r, c))
+        rest = replace(bare, findings=[f for f in bare.findings if self.r.ont.resolve(f.hpo_id) not in tum])
+        share_rest = on.cps_share(self.r, self.r.score(rest, ex).probs) if rest.present else 0.0
+        mask = np.array([d in self.cps for d in self.r.diseases])
+        first_cps = next((i for i, d in enumerate(order, 1) if d in self.cps), len(order))
         truth_genes = set().union(*(on.genes(self.r, d) for d in c.truth)) if c.truth else set()
         return {"ranker": p.rank_of(c.truth) if c.truth else math.nan,
                 "ranker + gene": pg.rank_of(c.truth) if c.truth else math.nan,
@@ -47,7 +52,9 @@ class Engine:
                 "cps_share": share, "flag": share >= on.FLAG, "panel_size": len(panel),
                 "panel_hit": bool(set(panel) & truth_genes) if truth_genes else math.nan,
                 "evaluable": any(self.r.db.annotations(t, ex) for t in c.truth if t in self.r.db.names) if c.truth else math.nan,
-                "n_present": len(c.present), "genes": ";".join(c.genes)}
+                "n_present": len(c.present), "genes": ";".join(c.genes), "share_nontumour": share_rest,
+                "n_tumour": len(tum), "top_cps_prob": float(p.probs[mask].max()), "first_cps_rank": first_cps,
+                "age": c.meta.get("age") if isinstance(c.meta.get("age"), (int, float)) else math.nan}
 
 
 def rank_rows(df, groups, methods=("ranker", "combined", "among syndromes", "ranker + gene", "combined + gene")):
@@ -226,6 +233,107 @@ def cmd_pairs(a):
     print("\n\n".join(parts))
 
 
+def _half(paper) -> str:
+    import hashlib
+    return "tune" if int(hashlib.md5(str(paper).encode()).hexdigest(), 16) % 2 == 0 else "test"
+
+
+FEATURES = ["share", "share_nontumour", "top_cps_prob", "first_cps_rank", "n_tumour", "n_present", "child", "age_known"]
+
+
+def flag_features(df) -> np.ndarray:
+    lg = lambda v: np.log(np.clip(v, 1e-6, 1 - 1e-6) / (1 - np.clip(v, 1e-6, 1 - 1e-6)))
+    age = pd.to_numeric(df.get("age"), errors="coerce")
+    return np.column_stack([lg(df.cps_share), lg(df.share_nontumour), lg(df.top_cps_prob), np.log1p(df.first_cps_rank),
+                            df.n_tumour, np.log1p(df.n_present), (age < 18).astype(float), age.notna().astype(float)])
+
+
+def _rates(y, flag):
+    y, flag = np.asarray(y, bool), np.asarray(flag, bool)
+    return float(flag[y].mean()), float((~flag[~y]).mean())
+
+
+def _boot_papers(papers, f, n=2000, seed=0):
+    papers = np.asarray(papers).astype(str)
+    uniq, inv = np.unique(papers, return_inverse=True)
+    rows = [np.flatnonzero(inv == i) for i in range(len(uniq))]
+    rng, vals = np.random.default_rng(seed), []
+    for _ in range(n):
+        idx = np.concatenate([rows[i] for i in rng.integers(0, len(uniq), len(uniq))])
+        vals.append(f(idx))
+    return float(f(np.arange(len(papers)))), float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))
+
+
+def cmd_flag(a):
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import GroupKFold
+    df = pd.read_csv(OUT / "notes_cases.csv")
+    df["half"] = [_half(p) for p in df.paper]
+    model_path, guard = OUT / "flag_model.json", OUT / "flag_test_started.json"
+    y_all = (df.group == "syndrome").values
+    if a.step == "tune":
+        if guard.exists():
+            raise SystemExit("the test half has been used; the flag model is frozen")
+        t = df[df.half == "tune"].reset_index(drop=True)
+        X, y, g = flag_features(t), (t.group == "syndrome").values, t.paper.astype(str).values
+        mu, sd = X.mean(0), X.std(0) + 1e-9
+        cv = np.zeros(len(t))
+        for tr, te in GroupKFold(5).split(X, y, g):
+            m = LogisticRegression(C=1.0, class_weight="balanced", max_iter=2000).fit((X[tr] - mu) / sd, y[tr])
+            cv[te] = m.predict_proba((X[te] - mu) / sd)[:, 1]
+        grid = np.unique(cv)
+        cut = float(max(grid, key=lambda c: sum(_rates(y, cv >= c))))
+        pos, neg = np.sort(cv[y]), np.sort(cv[~y])
+        low, high = float(pos[int(math.floor(0.1 * len(pos)))]), float(neg[int(math.ceil(0.9 * len(neg))) - 1]) + 1e-12
+        m = LogisticRegression(C=1.0, class_weight="balanced", max_iter=2000).fit((X - mu) / sd, y)
+        auc = lambda s: float(((s[y][:, None] > s[~y][None]).mean() + 0.5 * (s[y][:, None] == s[~y][None]).mean()))
+        out = {"time": time.strftime("%Y-%m-%d %H:%M"), "features": FEATURES, "mean": mu.tolist(), "sd": sd.tolist(),
+               "coef": m.coef_[0].tolist(), "intercept": float(m.intercept_[0]), "flag": cut, "low": low, "high": high,
+               "tune_cv_auc": auc(cv), "tune_share_auc": auc(t.cps_share.values),
+               "rule": "logistic model on the features, fitted on the tune half; flag at the best sensitivity + "
+                       "specificity of its 5-fold cross-validated scores (grouped by paper); bands at 90% sensitivity "
+                       "and 90% specificity. Adopt if the flag's balanced accuracy on test beats the current "
+                       f"{on.FLAG} share threshold with a paper-bootstrap interval above 0."}
+        model_path.write_text(json.dumps(out, indent=1))
+        print(json.dumps({k: v for k, v in out.items() if k not in ("mean", "sd")}, indent=1))
+        for name, s_, c_ in (("current 1.4% share", t.cps_share.values, on.FLAG), ("model flag (cv)", cv, cut),
+                             ("model possible (cv)", cv, low), ("model likely (cv)", cv, high)):
+            se, sp = _rates(y, s_ >= c_)
+            print(f"  tune {name:22s}: sensitivity {se:.1%}, specificity {sp:.1%}")
+        return
+    mdl = json.loads(model_path.read_text())
+    if not guard.exists():
+        guard.write_text(json.dumps({"time": time.strftime("%Y-%m-%d %H:%M"), "model": mdl}, indent=1))
+    t = df[df.half == "test"].reset_index(drop=True)
+    y = (t.group == "syndrome").values
+    z = ((flag_features(t) - np.array(mdl["mean"])) / np.array(mdl["sd"])) @ np.array(mdl["coef"]) + mdl["intercept"]
+    score = 1 / (1 + np.exp(-z))
+    cur = t.cps_share.values >= on.FLAG
+    rows, js = [], {}
+    for name, flag in (("current flag (share ≥ 1.4%)", cur), ("model: possible (low band)", score >= mdl["low"]),
+                       ("model: flag", score >= mdl["flag"]), ("model: likely (high band)", score >= mdl["high"])):
+        se = _boot_papers(t.paper, lambda i: _rates(y[i], flag[i])[0])
+        sp = _boot_papers(t.paper, lambda i: _rates(y[i], flag[i])[1])
+        js[name] = {"sensitivity": se, "specificity": sp}
+        rows.append([name, pct(se), pct(sp)])
+    new = score >= mdl["flag"]
+    gain = _boot_papers(t.paper, lambda i: (sum(_rates(y[i], new[i])) - sum(_rates(y[i], cur[i]))) / 2)
+    auc = lambda s: float(((s[y][:, None] > s[~y][None]).mean() + 0.5 * (s[y][:, None] == s[~y][None]).mean()))
+    adopt = gain[1] > 0
+    js.update(balanced_accuracy_gain=gain, auc_model=auc(score), auc_share=auc(t.cps_share.values), adopted=adopt)
+    parts = [f"# Referral flag for notes ({time.strftime('%Y-%m-%d')})",
+             f"Notes from `notes_cases.csv`, split by paper (md5 parity). The model and its thresholds were fixed on the "
+             f"tune half ({int((df.half == 'tune').sum())} notes) and run once on the test half ({len(t)} notes: "
+             f"{int(y.sum())} syndrome, {int((~y).sum())} other tumour). Features: {', '.join(FEATURES)}. Rule: "
+             f"{mdl['rule']} Intervals: bootstrap over papers.",
+             table(["referral rule", "sensitivity", "specificity"], rows),
+             f"AUC on test: model {auc(score):.2f}, syndrome share alone {auc(t.cps_share.values):.2f}. Balanced "
+             f"accuracy, model flag − current flag: {pct(gain, True)}. **{'Adopted' if adopt else 'Not adopted'}.**"]
+    (OUT / "flag.md").write_text("\n\n".join(parts) + "\n")
+    (OUT / "flag.json").write_text(json.dumps(js, indent=1))
+    print("\n\n".join(parts))
+
+
 def main():
     p = argparse.ArgumentParser(description="TP53 database, PMC-Patients and MultiCaRe evaluations")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -242,8 +350,10 @@ def main():
     s = sub.add_parser("pairs")
     s.add_argument("file", nargs="?", default=str(DATA / "pmc_phenopacket_pairs.jsonl"))
     s.add_argument("--no-rewrites", action="store_true", help="turn off the reader's rewording rules")
+    s = sub.add_parser("flag")
+    s.add_argument("step", choices=["tune", "test"])
     a = p.parse_args()
-    {"tp53": cmd_tp53, "filter": cmd_filter, "notes": cmd_notes, "pairs": cmd_pairs}[a.cmd](a)
+    {"tp53": cmd_tp53, "filter": cmd_filter, "notes": cmd_notes, "pairs": cmd_pairs, "flag": cmd_flag}[a.cmd](a)
 
 
 if __name__ == "__main__":
