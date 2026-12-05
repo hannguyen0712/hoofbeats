@@ -3623,9 +3623,17 @@ class TestFhir(unittest.TestCase):
 
     def test_backend_assertion_and_state(self):
         import base64 as b64, json as js
-        from cryptography.hazmat.primitives import hashes, serialization
-        from cryptography.hazmat.primitives.asymmetric import padding, rsa
         from hoofbeats import fhir
+        store = fhir.StateStore(tempfile.mkdtemp())
+        s = store.put({"iss": "x"})
+        self.assertEqual(store.pop(s)["iss"], "x")
+        self.assertIsNone(store.pop(s))
+        self.assertIsNone(store.pop("../../etc/passwd"))
+        try:
+            from cryptography.hazmat.primitives import hashes, serialization
+            from cryptography.hazmat.primitives.asymmetric import padding, rsa
+        except ImportError:
+            self.skipTest("cryptography is not installed")
         key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
         pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
         jwt = fhir.client_assertion("cid", "https://a/token", pem, "k1", now=1000)
@@ -3635,11 +3643,6 @@ class TestFhir(unittest.TestCase):
         claims = js.loads(b64.urlsafe_b64decode(pad(b)))
         self.assertEqual((claims["iss"], claims["aud"], claims["exp"]), ("cid", "https://a/token", 1240))
         self.assertEqual(js.loads(b64.urlsafe_b64decode(pad(h)))["alg"], "RS384")
-        store = fhir.StateStore(tempfile.mkdtemp())
-        s = store.put({"iss": "x"})
-        self.assertEqual(store.pop(s)["iss"], "x")
-        self.assertIsNone(store.pop(s))
-        self.assertIsNone(store.pop("../../etc/passwd"))
 
 
 if __name__ == "__main__":

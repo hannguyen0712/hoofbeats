@@ -108,8 +108,11 @@ def _b64(x: bytes) -> str:
 
 
 def client_assertion(client_id, token_url, key_pem: bytes, kid=None, now=None) -> str:
-    from cryptography.hazmat.primitives import hashes, serialization
-    from cryptography.hazmat.primitives.asymmetric import padding
+    try:
+        from cryptography.hazmat.primitives import hashes, serialization
+        from cryptography.hazmat.primitives.asymmetric import padding
+    except ImportError:
+        raise FhirError("--backend-key needs the cryptography package (pip install cryptography)")
     now = int(now or time.time())
     head = {"alg": "RS384", "typ": "JWT", **({"kid": kid} if kid else {})}
     body = {"iss": client_id, "sub": client_id, "aud": token_url, "jti": secrets.token_hex(16), "iat": now, "nbf": now,
