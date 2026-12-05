@@ -63,14 +63,14 @@ a { color: var(--accent); }
 <body>
 <header>
   <h1>hoofbeats results</h1>
-  <p class="sub">Review benchmark, next-test, MIMIC and MedGemma outputs. Files you open here stay in your browser.</p>
+  <p class="sub">Review benchmark, next-test, MIMIC and LLM outputs. Files you open here stay in your browser.</p>
 </header>
 <main>
   <section class="panel">
     <div class="drop" id="drop">
       Drop result CSVs here, or <button id="pick">choose files</button>
       <input type="file" id="file" accept=".csv" multiple class="hidden">
-      <div class="note" style="margin-top:6px">benchmark.csv · sequential.csv · mimic.csv · medgemma_rerank.csv · medpix.csv</div>
+      <div class="note" style="margin-top:6px">benchmark.csv · sequential.csv · mimic.csv · llm_rerank_*.csv · medpix*.csv</div>
     </div>
     <div class="controls" style="margin:10px 0 0"><button class="btn" id="rescan">Reload results</button></div>
     <div class="loaded" id="loaded">Looking for results… (start the server from the project folder so <code>results/</code> is visible)</div>
@@ -81,7 +81,7 @@ a { color: var(--accent); }
     <button class="tab" role="tab" data-tab="benchmark" disabled>Ranking benchmark</button>
     <button class="tab" role="tab" data-tab="sequential" disabled>Next-test</button>
     <button class="tab" role="tab" data-tab="mimic" disabled>MIMIC rare + common</button>
-    <button class="tab" role="tab" data-tab="medgemma" disabled>MedGemma</button>
+    <button class="tab" role="tab" data-tab="medgemma" disabled>LLM re-rank</button>
     <button class="tab" role="tab" data-tab="medpix" disabled>MedPix multimodal</button>
   </nav>
 
@@ -121,7 +121,7 @@ function kind(rows) {
   if (h.has("rank_text") && h.has("rank_radiologist")) return "medpix";
   if (h.has("condition") && h.has("rank")) return "benchmark";
   if (h.has("policy") && h.has("round")) return "sequential";
-  if (h.has("ranker") && h.has("medgemma")) return "medgemma";
+  if (h.has("ranker") && (h.has("medgemma") || h.has("rerank"))) return "medgemma";
   if (h.has("rare_truth") || (h.has("truth") && h.has("delabel_residual"))) return "mimic";
   return null;
 }
@@ -300,29 +300,31 @@ function renderMimic(rows) {
 }
 
 function renderMedgemma(rows) {
-  rows.forEach(r => { r.ranker = num(r.ranker); r.medgemma = num(r.medgemma); r.faithfulness = num(r.faithfulness);
+  rows.forEach(r => { r.ranker = num(r.ranker); r.medgemma = num(r.medgemma ?? r.rerank); r.direct = num(r.direct); r.faithfulness = num(r.faithfulness);
     r.change = (r.ranker && r.medgemma) ? r.ranker - r.medgemma : null; });
-  const a = topk(rows.map(r => r.ranker)), b = topk(rows.map(r => r.medgemma));
+  const a = topk(rows.map(r => r.ranker)), b = topk(rows.map(r => r.medgemma)), hasDirect = "direct" in rows[0], c = topk(rows.map(r => r.direct));
   const f = rows.filter(r => r.faithfulness != null), faith = f.reduce((s, r) => s + r.faithfulness, 0) / Math.max(1, f.length);
   const up = rows.filter(r => r.change > 0).length, down = rows.filter(r => r.change < 0).length;
   const v = document.getElementById("view-medgemma");
   v.innerHTML = `
-    <div class="panel"><h2>MedGemma re-ranking of the top 10</h2>
+    <div class="panel"><h2>LLM re-ranking of the top 10</h2>
       <div class="tiles">${tile(rows.length, "cases")}${tile(pct(faith), "claim-level faithfulness")}${tile(`<span class="up">${up}</span> / <span class="down">${down}</span>`, "cases where truth moved up / down")}${tile(rows.filter(r => r.ranker == null).length, "truth not in top 10 (cannot be fixed by re-ranking)")}</div>
       <div id="gchart" style="margin-top:12px"></div>
-      <p class="note">MedGemma may have seen published case reports during training. Compare on cases published after its training data before claiming a gain.</p></div>
+      <p class="note">The model may have seen published case reports during training. Compare on cases published after its training data before claiming a gain.</p></div>
     <div class="panel"><h2>Cases</h2><div id="gcases"></div></div>`;
-  v.querySelector("#gchart").innerHTML = barChart([{ name: "Top-1", values: [a.top1, b.top1] }, { name: "Top-3", values: [a.top3, b.top3] }, { name: "Top-10", values: [a.top10, b.top10] }], ["ranker", "MedGemma"]);
+  const sel = x => hasDirect ? [a[x], b[x], c[x]] : [a[x], b[x]];
+  v.querySelector("#gchart").innerHTML = barChart([{ name: "Top-1", values: sel("top1") }, { name: "Top-3", values: sel("top3") }, { name: "Top-10", values: sel("top10") }], hasDirect ? ["ranker", "ranker + LLM", "LLM alone"] : ["ranker", "ranker + LLM"]);
   caseTable(v.querySelector("#gcases"), rows, [
     { key: "case", label: "case" }, { key: "ranker", label: "ranker", num: true, render: r => rankCell(r.ranker) },
-    { key: "medgemma", label: "MedGemma", num: true, render: r => rankCell(r.medgemma) },
+    { key: "medgemma", label: "ranker + LLM", num: true, render: r => rankCell(r.medgemma) },
+    ...(hasDirect ? [{ key: "direct", label: "LLM alone", num: true, render: r => rankCell(r.direct) }] : []),
     { key: "change", label: "places gained", num: true, render: r => `<td class="num ${r.change > 0 ? "up" : r.change < 0 ? "down" : ""}">${r.change ?? "–"}</td>` },
     { key: "faithfulness", label: "faithfulness", num: true, render: r => `<td class="num">${pct(r.faithfulness)}</td>` }], { sort: "change", dir: -1 });
 }
 
 function renderMedpix(rows) {
   const cols = [["rank_text", "history + exam text"], ["rank_radiologist", "text + radiologist findings (upper bound)"],
-                ["rank_image", "MedGemma images only"], ["rank_multimodal", "text + MedGemma images"]].filter(([k]) => k in rows[0]);
+                ["rank_image", "LLM images only"], ["rank_multimodal", "text + LLM images"]].filter(([k]) => k in rows[0]);
   rows.forEach(r => { cols.forEach(([k]) => r[k] = num(r[k])); ["n_text", "n_radiologist", "n_image", "image_precision", "image_recall"].forEach(k => r[k] = num(r[k]));
     r.gain = (r.rank_text && r.rank_multimodal) ? r.rank_text - r.rank_multimodal : null; r.labeled = r.truth ? "yes" : "no"; });
   const lab = rows.filter(r => r.truth), hasImg = cols.some(([k]) => k === "rank_multimodal");
@@ -333,10 +335,10 @@ function renderMedpix(rows) {
     <div class="panel"><h2>Does reading the images help?</h2>
       <div class="tiles">${tile(rows.length, "MedPix cases")}${tile(lab.length, "with a diagnosis the ranker knows")}
         ${tile(median("n_text"), "median findings from history/exam")}${tile(median("n_radiologist"), "median findings from radiologist report")}
-        ${hasImg ? tile(median("n_image"), "median findings from MedGemma") + tile(`${pct(mean("image_precision"))} / ${pct(mean("image_recall"))}`, "MedGemma vs radiologist: precision / recall") : ""}</div>
+        ${hasImg ? tile(median("n_image"), "median findings from the LLM") + tile(`${pct(mean("image_precision"))} / ${pct(mean("image_recall"))}`, "LLM vs radiologist: precision / recall") : ""}</div>
       <div id="pchart" style="margin-top:12px"></div>
-      ${hasImg ? "" : `<p class="note">Run with --llm to add MedGemma image findings.</p>`}
-      <p class="note">MedPix cases are public teaching files; MedGemma may have seen them in training. Treat image-only gains as an upper bound.</p></div>
+      ${hasImg ? "" : `<p class="note">Run with --llm to add LLM image findings.</p>`}
+      <p class="note">MedPix cases are public teaching files; the model may have seen them in training. Treat image-only gains as an upper bound.</p></div>
     <div class="panel"><h2>Cases</h2><div id="pcases"></div></div>`;
   v.querySelector("#pchart").innerHTML = barChart(cols.map(([k, n]) => { const m = topk(lab.map(r => r[k])); return { name: n, values: [m.top1, m.top3, m.top10] }; }), ["Top-1", "Top-3", "Top-10"]);
   caseTable(v.querySelector("#pcases"), rows, [
@@ -346,7 +348,7 @@ function renderMedpix(rows) {
     { key: "labeled", label: "mapped", filter: true },
     ...cols.map(([k, n]) => ({ key: k, label: n.replace(" (upper bound)", ""), num: true, render: r => rankCell(r[k]) })),
     ...(hasImg ? [{ key: "gain", label: "places gained", num: true, render: r => `<td class="num ${r.gain > 0 ? "up" : r.gain < 0 ? "down" : ""}">${r.gain ?? "–"}</td>` },
-                  { key: "report", label: "MedGemma report", render: r => `<td style="white-space:normal;min-width:320px">${esc(r.report)}</td>` }] : [])],
+                  { key: "report", label: "LLM report", render: r => `<td style="white-space:normal;min-width:320px">${esc(r.report)}</td>` }] : [])],
     { sort: hasImg ? "gain" : "rank_text", dir: hasImg ? -1 : 1, filters: { labeled: "yes" } });
 }
 
@@ -425,7 +427,7 @@ async function listing(url) {
 async function walk(base, depth, out) {
   for (const h of await listing(base)) {
     if (h.endsWith("/")) { if (depth > 0) await walk(base + h, depth - 1, out); }
-    else if (NAMES.includes(h)) out.push(base + h);
+    else if (NAMES.includes(h) || /^(llm_rerank_.+|medpix_.+)\.csv$/.test(h)) out.push(base + h);
   }
 }
 async function discover() {
