@@ -220,6 +220,18 @@ is a family history, 1 a study's inclusion criteria and 1 a related but differen
 pointers for the clinician to check; the checks do not use them. Since Nov 26 a mention after "family history" no
 longer counts (the parkinsonism error above); the 77% was measured before this change.
 
+**Disease names in the checks (Dec 5).** Two gaps in how the checks read disease names are closed. (1) V6 caught
+another disease only by its exact knowledge-base name, so a general name ("Loeys-Dietz syndrome",
+"Ehlers-Danlos syndrome") passed; it now also matches each name without its subtype, when that still ends in a disease
+word and is not an HPO term, and this disease's and the runner-up's general names stay allowed. (2) A misspelt name
+of this disease or the runner-up ("autosmal dominant 73") was not recognised, so V4 read its number as unsupported;
+a stretch with the same words and numbers and at most two letters different, that is not itself another disease's
+name, now counts as the name. On the saved model sentences (re-checked on the code of Nov 28, the ranking they were
+written for), the only change is that the one wrongly removed sentence in each set is now kept: test set 293 -> 294
+kept (unsupported among them still 1), fresh set 308 -> 309 kept (still 0). The adversarial set, rebuilt with the
+current ranking (`python adversarial_part4.py 200`), scores the same before and after: 756 of 756 wrong sentences
+removed, 455 of 462 correct kept (98.5%).
+
 ## Limitations
 
 - "Evidence-linked" means the sentence names the cited finding and its numbers and adds nothing the checks recognise
@@ -227,7 +239,11 @@ longer counts (the parkinsonism error above); the 77% was measured before this c
   A general-domain NLI model did worse than the checks on the adversarial set (see Results); a medical NLI
   model is untested.
 - V3 matches finding names and their HPO synonyms, so a correct paraphrase in other words is removed.
-- V6's word lists (certainty, causal, other diseases, other findings) are fixed lists: wording outside them passes.
+- V6's word lists (certainty, causal, other diseases, other findings) are fixed lists: wording outside them passes,
+  including diseases that are not in the knowledge base (e.g. "Turner syndrome").
+- The saved model sentences and the adversarial set were built on the ranking of late November. The ranking has
+  since changed, so `recheck_part4.py` now skips those cases as changed evidence, and the adversarial set must be
+  rebuilt before it is re-scored; the reported numbers belong to the code they were measured on.
 - Asking the model to keep broader terms made it add broader-term wording where there is none (4 of 314 sentences).
 - The prompt-development table was measured with the original checks and the scoring before Nov 9; the final run
   uses the current scoring and checks.

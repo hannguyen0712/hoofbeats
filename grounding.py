@@ -442,19 +442,37 @@ def _extractor(r):
     return _EXT[id(r)]
 
 
+DISEASE_WORD = re.compile(r"(syndrome|disease|disorder|dystrophy|ataxia|atrophy|dysplasia|deficiency|an(a)?emia|myopathy|"
+                          r"neuropathy|encephalopathy|epilepsy|carcinoma|sarcoma|tumou?r|cancer|lymphoma|leuk(a)?emia|"
+                          r"osis|uria|itis)$")
+
+
+def base_name(name):
+    # a disease name without its subtype ("Loeys-Dietz syndrome 3" -> "loeys-dietz syndrome",
+    # "Ehlers-Danlos syndrome, classic type, 1" -> "ehlers-danlos syndrome"): the general name a sentence may use.
+    # Only a name that still ends in a disease word counts ("Neurodevelopmental, jaw, eye, ..." gives none)
+    low = re.split(r"[,;(]", name.lower())[0].strip()
+    low = re.sub(r"(\s+(type\s+)?([0-9]+[a-z]?|[ivx]+))+$", "", low).strip()
+    return low if DISEASE_WORD.search(low) else name.lower()
+
+
 def _disease_index(r):
-    # knowledge-base disease names (8+ letters), indexed by first word, to spot a disease the evidence doesn't name
+    # knowledge-base disease names (8+ letters), and their general names without the subtype, indexed by first
+    # word, to spot a disease the evidence doesn't name; a general name that is also an HPO term ("deafness",
+    # "obesity") is a finding, which the finding checks handle
     if id(r) not in _NAMES:
+        hpo = {x.lower() for t in r.ont.terms.values() for x in [t.name, *t.synonyms, *(e for e, _ in t.extra_synonyms)]}
         idx = {}
         for name in set(r.db.names.values()):
-            low = name.lower()
-            if len(low) >= 8:
-                idx.setdefault(re.split(r"\W+", low)[0], []).append(low)
+            for low in {name.lower(), base_name(name)}:
+                if len(low) >= 8 and (low == name.lower() or low not in hpo):
+                    idx.setdefault(re.split(r"\W+", low)[0], set()).add(low)
         _NAMES[id(r)] = idx
     return _NAMES[id(r)]
 
 
 def other_diseases(body, r, allowed):
+    allowed = set(allowed) | {base_name(n) for n in allowed}
     idx, found = _disease_index(r), set()
     for m in re.finditer(r"\w+", body):
         for name in idx.get(m.group(0), ()):
@@ -463,6 +481,38 @@ def other_diseases(body, r, allowed):
                 if end == len(body) or not body[end].isalnum():
                     found.add(name)
     return {x for x in found if not any(x != y and x in y for y in found | allowed)}     # longest names only
+
+
+def _edits(a, b):
+    # number of single-letter insertions, deletions and substitutions between two strings
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        prev, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            prev, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, prev + (x != y))
+    return row[-1]
+
+
+def misspelt_names(body, names, r=None, max_edits=2):
+    # stretches of the sentence that are this disease's or the runner-up's name with a small typo ("autosmal
+    # dominant"), so a number inside the name is not read as a claim. Only the names the sentence may use are
+    # matched, with the same number of words and the same numbers, at most two letters different, and never a
+    # stretch that is itself a knowledge-base disease name (another subtype, "type 2KK" for "type 2MM")
+    words = list(re.finditer(r"[\w'-]+", body))
+    known = {n.lower() for n in r.db.names.values()} if r is not None else set()
+    found = set()
+    for n in names:
+        low, k = n.lower(), len(re.findall(r"[\w'-]+", n))
+        if len(low) < 12 or low in body.lower():
+            continue
+        for i in range(0, len(words) - k + 1):
+            cand = body[words[i].start():words[i + k - 1].end()]
+            c = cand.lower()
+            if c in known or re.findall(r"\d+", c) != re.findall(r"\d+", low):
+                continue
+            if 0 < _edits(c, low) <= max_edits:
+                found.add(cand)
+    return sorted(found)
 
 
 def _strip_names(text, names):
@@ -516,6 +566,7 @@ def check_sentence(s, pack, r, case, disease_names=(), section=None, strict=True
     if missing:
         return {"ok": False, "reason": f"V1: {', '.join(missing)} not in the evidence"}
     items = [pack[i] for i in ids]
+    disease_names = list(disease_names) + misspelt_names(body, disease_names, r)
     # V5: each cited knowledge item belongs to the section the sentence is in
     if section in SECTION_ROLES:
         wrong = [i for i in items if i.kind == "knowledge" and i.role not in SECTION_ROLES[section]]
