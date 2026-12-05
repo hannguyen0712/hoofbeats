@@ -12,15 +12,17 @@
     patient data; real patients' images go to a local model (Sol, or a hospital machine) only
 """
 import argparse, json, os, re, sys, traceback
+import numpy as np
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 from hoofbeats.__main__ import load_kb
 from hoofbeats.data import Extractor, load_phenopackets
 from hoofbeats.intake import load_case
 from hoofbeats.llm import MedGemma, require_local
-from hoofbeats.model import Case, explain
+from hoofbeats.model import Case, Ranking, explain
 import grounding as g
-from hoofbeats.workup import ranker_probs
+from hoofbeats.workup import CALIB_IN, CALIB_T, ranker_probs
 MAX_TOKENS = int(os.environ.get("LLM_MAX_TOKENS", "1500"))   # same in llm_part4.py and walkthrough_part4.py (cache key)
 
 ap = argparse.ArgumentParser()
@@ -42,6 +44,39 @@ try:
 except Exception as e:
     print(f"[part4] test suggestions unavailable: {e}")
     wk = None
+
+
+def load_combined():
+    # the diseases are ordered by the combined ranker (hoofbeats/similar.py: the ranker + how well the findings match
+    # each disease's profile + published patients with the disease) and its % is calibrated for it (CombinedRanker.CALIB).
+    # The explanations still list each finding's likelihood ratio from the ranker. RANKING=original: the ranker alone.
+    # Its weights were chosen for rare diseases, so it is not used when common diseases are loaded.
+    if os.environ.get("RANKING", "combined") != "combined" or r.db.prior:
+        return None
+    try:
+        from hoofbeats import model as _model
+        from hoofbeats.similar import CombinedRanker, load_library
+        src = os.environ.get("LIBRARY") or next((p for p in ("data/kb/patient_library.json.gz", "data/phenopacket-store")
+                                                 if Path(p).exists()), "")
+        found = (load_library(src) if src.endswith(".json.gz") else load_phenopackets(src)) if src else []
+        keep = _model.SERIES_PRIOR
+        try:
+            rc = load_kb(SimpleNamespace(kb="data/kb", common="none", prior_weight=1.0, absent_weight=0.5,
+                                         absent_min_freq=0.8, use_onset=False, use_sex=False,
+                                         series_prior=CombinedRanker.SERIES))
+        finally:
+            _model.SERIES_PRIOR = keep
+        lib = [c for c in found if c.present and any(t in rc.db.names for t in c.truth)]
+        if lib and rc.diseases == r.diseases:
+            return CombinedRanker(rc, lib)
+        print("[part4] combined ranker unavailable (no patient library); using the ranker")
+    except Exception as e:
+        print(f"[part4] combined ranker unavailable ({type(e).__name__}: {e}); using the ranker")
+    return None
+
+
+CR = load_combined()
+CALIB = CR.CALIB if CR is not None else (CALIB_T, CALIB_IN)
 
 VERSION = os.environ.get("PROMPT_VERSION", "v3")
 make_prompt = {"v1": g.make_prompt, "v2": g.make_prompt_v2, "v3": g.make_prompt_v3}[VERSION]
@@ -128,23 +163,37 @@ def load(path):
     return load_case(path, r.ont, ext, disease_names=r.db.names)        # note / case file -> findings (Stage 1)
 
 
+ALONE = {}     # combined ranking: each shown disease's place on the findings alone (the ranker), and the ranker's first
+
+
 def analyse(path, drop):
     case = load(path)
     if drop:                                                            # findings the clinician removed
         case = Case(case.case_id, [f for f in case.findings if r.ont.resolve(f.hpo_id) not in drop],
                     case.truth, case.genes, case.source_pmids, case.meta)
     ex = frozenset(case.source_pmids)                                   # leakage control
-    ranking = r.score(case, ex)
-    calibrated = ranker_probs(ranking) if wk is not None else None
+    ranking = alone = r.score(case, ex)
+    if CR is not None:                         # genes only count once a test result is entered, as for the ranker
+        ranking = CR.ranking(case if r.use_genes else replace(case, genes=[]), ex)
+    calibrated = ranker_probs(ranking, CALIB) if wk is not None else None
     rare, common = [], []
     for d, _, p in ranking.top(400):
         (common if d in r.db.prior else rare).append((d, p))
     lists = {"rare": rare[:a.k], "common": common[:a.k]}
+    ALONE.clear()
+    if CR is not None:
+        # safety net: the disease the findings alone put first is always shown, even when published patients and
+        # profiles move it down (a disease with no published patient gets no help from them)
+        place = {d: i + 1 for i, d in enumerate(alone.diseases[j] for j in alone.order)}
+        first = alone.diseases[alone.order[0]]
+        if first not in dict(lists["rare"]):
+            lists["rare"].append((first, float(ranking.probs[r.d_index[first]])))
+        ALONE.update({d: place[d] for d, _ in lists["rare"]}, first=first)
     tests = {"diseases": {}, "separate": []}
     if wk is not None:
         shown = [d for lst in lists.values() for d, _ in lst]
         case.meta["done_texts"] = done_texts(path)
-        w = workup_json(wk.build(case, ranking, ex, len(shown), 3, shown=shown))
+        w = workup_json(wk.build(case, ranking, ex, len(shown), 3, calib=CALIB, shown=shown))
         tests = {"diseases": {x["id"]: x for x in w["diseases"]}, "separate": w["separate"]}
     prob = lambda d, p: float(calibrated[r.d_index[d]]) if calibrated is not None else p
     return case, ex, ranking, lists, tests, prob
@@ -262,8 +311,21 @@ def key_points(pack):
     return fits, missing, against
 
 
+def similar_patient(d):
+    # the most similar published patient with this disease (same paper never counts), for the combined ranking;
+    # library_patients: how many published patients with it could be compared, findings_rank: its place on the
+    # findings alone, added: shown only because the findings alone put it first
+    if CR is None or d in r.db.prior:
+        return None
+    near = CR.similar_patient(case, d) or {}
+    lib, j, ok = CR.library, r.d_index[d], CR.library.allowed(case)
+    return {**near, "shared": [r.ont.name(t) for t in near.get("shared", [])],
+            "library_patients": int(sum(1 for i, x in zip(lib.pair_case, lib.pair_disease) if x == j and ok[i])),
+            "findings_rank": ALONE.get(d), "added": d == ALONE.get("first") and d not in dict(lists["rare"][:a.k])}
+
+
 details = raw.get("details") or {}
-out = {"case": case.case_id, "case_path": a.case, "truth": case.truth, "dropped": sorted(dropped),
+out = {"ranking": "combined" if CR is not None else "ranker", "case": case.case_id, "case_path": a.case, "truth": case.truth, "dropped": sorted(dropped),
        "common_loaded": bool(r.db.prior),
        "common_sources": {"labs": bool(r.db.scope), "symptoms": bool(getattr(r.db, "common_hpo", {}).get("diseases"))},
        "n_rare": len(r.db.names) - len(r.db.prior), "n_common": len(r.db.prior),
@@ -280,23 +342,26 @@ out = {"case": case.case_id, "case_path": a.case, "truth": case.truth, "dropped"
        "images_described_by": IMAGES["described_by"], "images_note": IMAGES["note"],
        "separate": tests["separate"], "followup": followup, "can_enter_results": "case_id" in json.loads(Path(a.case).read_text()),
        "lists": {}}
-order = [d for d, _, _ in ranking.top(400)]
+order = [ranking.diseases[i] for i in ranking.order]
 for label, lst in lists.items():
     out["lists"][label] = []
     for n, (d, p) in enumerate(lst, 1):
         runner = order[order.index(d) + 1]
-        claims = explain(r, case, ranking, order.index(d) + 1, ex, max_claims=8)[order.index(d)][2]
+        only = Ranking(ranking.diseases, ranking.log_scores, ranking.probs, np.array([r.d_index[d]]))
+        claims = explain(r, case, only, 1, ex, max_claims=8)[0][2]
         pack = g.build_pack(r, case, d, p, ex, runner, claims)
-        trace, source = explain_with_model(pack, d, float(ranker_probs(ranking)[r.d_index[d]]), runner)
+        trace, source = explain_with_model(pack, d, float(ranker_probs(ranking, CALIB)[r.d_index[d]]), runner)
         kept, removed = g.check_trace(trace, pack, r, case, [r.db.names[d], r.db.names[runner]])
         fits, missing, against = key_points(pack)
         print(f"{label} {n}. {r.db.names[d]} ({d}) {prob(d, p):.1%} | {source} | kept {sum(len(v) for v in kept.values())}, "
               f"removed {len(removed)}")
         out["lists"][label].append({"id": d, "name": r.db.names[d], "probability": prob(d, p), "ranker_score": p,
+                                    "rank": order.index(d) + 1,
                                     "profile": "labs" if d in r.db.scope else "symptoms" if d in r.db.prior else None,
                                     "runner_up": runner, "runner_up_name": r.db.names[runner],
                                     "explanation_source": source, "fits": fits, "missing": missing, "against": against,
                                     "pack": [item_json(i) for i in pack.values()], "explanation": kept,
+                                    "similar_patient": similar_patient(d),
                                     "removed": removed, "tests": tests["diseases"].get(d)})
 
 if os.environ.get("LIT_HIGHLIGHTS", "1") == "1":       # sentences of the cited papers that report each finding
@@ -316,13 +381,13 @@ def oncology_card(case, ex):
         rare = r if not r.db.prior else load_kb(SimpleNamespace(kb="data/kb", common="none", prior_weight=1.0,
                                                                 absent_weight=0.5, absent_min_freq=0.8,
                                                                 use_onset=False, use_sex=False))
-        ONC.update(r=rare, cr=None, using=using, C=C)
+        ONC.update(r=rare, cr=CR, using=using, C=C)
         from hoofbeats.similar import load_library
         src = os.environ.get("LIBRARY") or next((p for p in ("data/kb/patient_library.json.gz", "data/phenopacket-store")
                                                  if Path(p).exists()), "")
         found = (load_library(src) if src.endswith(".json.gz") else load_phenopackets(src)) if src and Path(src).exists() else []
         lib = [c for c in found if c.present and any(t in rare.db.names for t in c.truth)]
-        if lib:
+        if lib and CR is None:
             ONC["cr"] = C(load_kb(SimpleNamespace(kb="data/kb", common="none", prior_weight=1.0, absent_weight=0.5,
                                                   absent_min_freq=0.8, use_onset=False, use_sex=False,
                                                   series_prior=C.SERIES)), lib)
