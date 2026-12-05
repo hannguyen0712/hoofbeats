@@ -294,8 +294,11 @@ balanced accuracy on the test half beat the current flag with an interval above 
 | **model: germline review suggested** | **54.5** (51.0 to 58.1) | **74.5** (71.3 to 77.9) |
 | model: likely | 37.1 (33.7 to 40.4) | 91.3 (89.0 to 93.5) |
 
-AUC 0.69 (share alone 0.63); balanced accuracy +7.1 points (+3.7 to +10.1). Adopted: `diagnose --oncology` now
-reports these four levels. The flag still misses about half of syndrome notes, so "low" does not rule a syndrome out.
+AUC 0.69 (share alone 0.63); balanced accuracy +7.1 points (+3.7 to +10.1). Adopted: `diagnose --oncology` and the
+website's results page now report these four levels. Below "possible" ("low") are 9.5% of syndrome notes. The model
+was fitted on cancer case reports only and scores some non-cancer patients high (the Marfan example), so it is applied
+only when a tumour is read or at least 1.4% of the probability is on syndromes; otherwise the level is "low". This
+gate was added after the test run: on the test half it lowers sensitivity to 51.4% and leaves specificity at 74.7%.
 
 ## Accuracy by organ system
 

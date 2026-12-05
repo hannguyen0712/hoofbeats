@@ -298,6 +298,60 @@ for label, lst in lists.items():
 if os.environ.get("LIT_HIGHLIGHTS", "1") == "1":       # sentences of the cited papers that report each finding
     from literature_part4 import add_to_lists
     add_to_lists(out, r.ont, ext, exclude=ex)
+ONC = {}
+
+
+def oncology_card(case, ex):
+    if os.environ.get("ONCOLOGY_CARD", "1") == "0":
+        return None
+    from dataclasses import replace
+    from hoofbeats import oncology
+    if not ONC:
+        from hoofbeats.similar import CombinedRanker as C
+        from hoofbeats.evaluate import using
+        rare = r if not r.db.prior else load_kb(SimpleNamespace(kb="data/kb", common="none", prior_weight=1.0,
+                                                                absent_weight=0.5, absent_min_freq=0.8,
+                                                                use_onset=False, use_sex=False))
+        ONC.update(r=rare, cr=None, using=using, C=C)
+        from hoofbeats.similar import load_library
+        src = os.environ.get("LIBRARY") or next((p for p in ("data/kb/patient_library.json.gz", "data/phenopacket-store")
+                                                 if Path(p).exists()), "")
+        found = (load_library(src) if src.endswith(".json.gz") else load_phenopackets(src)) if src and Path(src).exists() else []
+        lib = [c for c in found if c.present and any(t in rare.db.names for t in c.truth)]
+        if lib:
+            ONC["cr"] = C(load_kb(SimpleNamespace(kb="data/kb", common="none", prior_weight=1.0, absent_weight=0.5,
+                                                  absent_min_freq=0.8, use_onset=False, use_sex=False,
+                                                  series_prior=C.SERIES)), lib)
+    rr, cr, C = ONC["r"], ONC["cr"], ONC["C"]
+    bare = replace(case, genes=[])
+    ranking0 = rr.score(bare, ex)
+
+    def order_of(c):
+        if cr is None:
+            return [rr.diseases[i] for i in rr.score(c, ex).order]
+        with ONC["using"](cr.r, **C.RANKER):
+            return [cr.r.diseases[i] for i in cr.order(c, ex)]
+    order = order_of(bare)
+    x = oncology.check(rr, bare, ranking0.probs, order, ex, 10)
+    cps = oncology.predisposition_diseases(rr)
+    pos = {d: i for i, d in enumerate(order, 1)}
+    lead = [d for d in order if d in cps][:5]
+    names = lambda ts: [rr.ont.name(t) for t in ts]
+    card = {"level": x["referral"]["level"], "score": x["referral"]["score"], "share": x["cps_share"],
+            "tumours": names(x["tumours"]), "panel": x["panel"], "ranking": "combined" if cr else "ranker",
+            "syndromes": [{"id": d, "name": rr.db.names[d], "rank": pos[d], "genes": sorted(oncology.genes(rr, d)),
+                           "spectrum": oncology.spectrum(rr, d, bare, ex)} for d in lead]}
+    if case.genes:
+        card["genes"] = list(case.genes)
+        card["with_gene"] = [{"id": d, "name": rr.db.names[d]} for d in order_of(case)[:3]]
+    return card
+
+
+try:
+    out["oncology"] = oncology_card(case, ex)
+except Exception as e:
+    print(f"[oncology] card not computed: {type(e).__name__}: {e}", file=sys.stderr)
+    out["oncology"] = None
 tmp = OUT.with_name(OUT.name + ".tmp")
 tmp.write_text(json.dumps(out, indent=1))
 os.replace(tmp, OUT)

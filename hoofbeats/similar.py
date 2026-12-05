@@ -143,3 +143,27 @@ class CaseLibrary:
         # the k most similar allowed patients, for display
         sim = np.where(self.allowed(case), self.similarity(case), -1.0)
         return [(self.cases[i], float(sim[i])) for i in np.argsort(-sim, kind="stable")[:k] if sim[i] > 0]
+
+
+def save_library(cases: list[Case], path) -> int:
+    import gzip, json
+    rows = [{"id": c.case_id, "present": c.terms(Status.PRESENT), "truth": c.truth, "papers": c.source_pmids}
+            for c in cases if c.present and c.truth]
+    with gzip.open(path, "wt", encoding="utf-8") as f:
+        json.dump(rows, f, separators=(",", ":"))
+    return len(rows)
+
+
+def load_library(path) -> list[Case]:
+    import gzip, json
+    from .model import Finding
+    with gzip.open(path, "rt", encoding="utf-8") as f:
+        rows = json.load(f)
+    return [Case(x["id"], [Finding(t, Status.PRESENT) for t in x["present"]], x["truth"], [], x["papers"]) for x in rows]
+
+
+if __name__ == "__main__":
+    import sys
+    from .data import load_phenopackets
+    src, dst = (sys.argv[1:3] + ["data/phenopacket-store", "data/kb/patient_library.json.gz"][len(sys.argv[1:3]):])[:2]
+    print(f"{save_library(load_phenopackets(src), dst)} published patients -> {dst}")

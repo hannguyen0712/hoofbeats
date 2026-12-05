@@ -215,7 +215,13 @@ python -m hoofbeats --common none workup-eval --sample 300 --out results/workup_
 - `diagnose --oncology` adds a cancer predisposition check: the share of the ranker's probability on predisposition
   syndromes, a referral level (low, possible, germline review suggested, likely) from a small model fitted on
   case-report notes (`eval_cancer_sets.py flag`), their HPO tumour annotations and germline genes to consider
-  (`hoofbeats/oncology.py`; `eval_oncology.py`, `demo_oncology.py`; results in PART5.md).
+  (`hoofbeats/oncology.py`; `eval_oncology.py`, `demo_oncology.py`; results in PART5.md). The website's results page
+  shows the same check as a card: the level, the leading syndromes with their rank in the full list and their tumour
+  types, the genes to consider and, after a gene result, the new leaders. It uses the rare-disease knowledge base and
+  the combined ranking, with the published patients from `data/kb/patient_library.json.gz` (220 KB, committed, so the
+  deployed site has them; rebuild with `python -m hoofbeats.similar data/phenopacket-store data/kb/patient_library.json.gz`
+  after a new Phenopacket Store release). `LIBRARY` points elsewhere; `ONCOLOGY_CARD=0` turns the card off. It adds
+  about 6 s and 220 MB to each analysis.
 - `--partial-weight` and `--lr-floor` change the main ranker: how much a match through a broader HPO term counts, and
   the lowest LR a present finding can give. The defaults (1 and 0.05) are the shipped ranker.
 

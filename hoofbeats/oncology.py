@@ -91,8 +91,10 @@ def referral(r, c, probs, order: list[str], exclude: frozenset[str] = frozenset(
          float(age < 18), float(age == age)]
     z = REFERRAL["intercept"] + sum(w * (v - m) / sd for w, v, m, sd in zip(REFERRAL["coef"], x, REFERRAL["mean"], REFERRAL["sd"]))
     score = 1 / (1 + math.exp(-z))
-    level = next((name for key, name in LEVELS if score >= REFERRAL[key]), "low")
-    return {"score": score, "level": level, "refer": score >= REFERRAL["suggested"], "share": share}
+    scope = bool(tum) or share >= FLAG
+    level = next((name for key, name in LEVELS if score >= REFERRAL[key]), "low") if scope else "low"
+    return {"score": score, "level": level, "refer": scope and score >= REFERRAL["suggested"], "share": share,
+            "in_scope": scope}
 
 
 def check(r, c, probs, order: list[str], exclude: frozenset[str] = frozenset(), k: int = 10) -> dict:

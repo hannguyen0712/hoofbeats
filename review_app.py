@@ -589,6 +589,49 @@ def evidence_links(ids, pack, key):
                                width="stretch")
 
 
+ONC_LEVEL = {"likely": ("Likely", "#A93A63", "#F8EAF0", "On held-out case reports, 91% of tumour patients without a syndrome scored below this level."),
+             "germline review suggested": ("Germline review suggested", "#3B3486", "#EEEDF8",
+                                           "Catches about half of syndrome patients (55% on held-out case reports); "
+                                           "75% of tumour patients without one score below it."),
+             "possible": ("Possible", "#5F6380", "#F6F6FA", "Most tumour patients reach this level: 90% of syndrome "
+                                                            "patients, and 84% of those without one."),
+             "low": ("Low", "#1C6B4F", "#E3F2EB", "Only about 1 in 10 syndrome patients scored this low on held-out "
+                                                  "case reports, so it makes a syndrome less likely but does not rule it out.")}
+
+
+def oncology_card(onc):
+    if not onc:
+        return
+    label, fg, bg, note = ONC_LEVEL.get(onc["level"], ONC_LEVEL["possible"])
+    quiet = onc["level"] == "low" and not onc["tumours"]
+    box = st.expander(f"Cancer predisposition check: {label.lower()}") if quiet else st.container(border=True)
+    with box:
+        st.markdown(f"<div class='sect' style='margin-top:0'>Cancer predisposition check "
+                    f"<span class='pill' style='color:{fg};background:{bg}'>{html.escape(label)}</span></div>"
+                    f"<div class='muted'>{html.escape(note)} {onc['share']:.0%} of the ranker's probability is on "
+                    f"cancer predisposition syndromes"
+                    + (f"; tumours read: {html.escape(', '.join(onc['tumours']))}" if onc["tumours"] else "; no tumour read")
+                    + ".</div>", unsafe_allow_html=True)
+        c1, c2 = st.columns([3, 2])
+        rows = []
+        for x in onc["syndromes"]:
+            spec = "; ".join(("<b>" + html.escape(t["term"]) + "</b>") if t["present"] else
+                             ("<s>" + html.escape(t["term"]) + "</s>") if t["absent"] else html.escape(t["term"])
+                             for t in x["spectrum"][:5])
+            rows.append(f"<li><b>{html.escape(x['name'])}</b> <span class='muted'>#{x['rank']} in the full list · "
+                        f"{html.escape(', '.join(x['genes']) or 'no gene')}</span><br><span class='muted'>{spec or 'no tumour types annotated'}</span></li>")
+        c1.markdown("<div class='sub'>Leading syndromes</div><ol style='margin:0;padding-left:20px'>" + "".join(rows) + "</ol>"
+                    "<div class='how' style='margin-top:6px'>Tumour types annotated in HPO, not lifetime risks: "
+                    "<b>bold</b> = present in this patient, <s>struck</s> = recorded absent.</div>", unsafe_allow_html=True)
+        c2.markdown("<div class='sub'>Germline genes to consider</div><div class='chips'>"
+                    + ("".join(f"<span class='chip'>{html.escape(g)}</span>" for g in onc["panel"]) or "<span class='muted'>none</span>")
+                    + "</div>", unsafe_allow_html=True)
+        if onc.get("with_gene"):
+            c2.markdown(f"<div class='sub'>With the reported gene ({html.escape(', '.join(onc['genes']))})</div><ol style='margin:0;padding-left:20px'>"
+                        + "".join(f"<li>{html.escape(x['name'])}</li>" for x in onc["with_gene"]) + "</ol>", unsafe_allow_html=True)
+        st.caption("Validated on published case reports (PART5.md), not on clinic patients. Decision support only.")
+
+
 def page_results():
     stepper("results")
     data = load_json(RESULT, None)
@@ -657,6 +700,7 @@ def page_results():
     if len(present) < 3:
         st.warning(f"Insufficient evidence: only {len(present)} finding{'' if len(present) == 1 else 's'} present. "
                    "The list below is a weak starting point, not a differential; add more findings.")
+    oncology_card(data.get("oncology"))
 
     e1, e2 = st.columns([1, 1]) if data.get("images") else (st.container(), None)
     with e1.expander(f"Check and correct what was read ({len(data['findings'])} finding{'' if len(data['findings']) == 1 else 's'}"
