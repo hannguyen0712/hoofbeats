@@ -289,7 +289,8 @@ class Mention:
 
 
 GROUNDING = {"exact_label": "strong", "synonym:exact": "strong", "synonym:related": "weak",
-             "synonym:layperson": "supported", "negated_word": "supported", "lemma": "supported"}
+             "synonym:layperson": "supported", "negated_word": "supported", "lemma": "supported",
+             "derived": "supported", "coordination": "supported", "inversion": "supported", "predicate": "supported"}
 LEVEL = {"strong": 3, "supported": 2, "weak": 1}
 SPACY_MODEL = "en_core_web_sm"
 
@@ -399,12 +400,35 @@ class LemmaIndex:
         return _lemma_map(self.nlp(text), LEMMA_POS)
 
 
+# reworded findings: the same labels matched on word stems, and on three rewrites of the sentence
+#   derived       "she was hypotonic" ~ Hypotonia, "cloudy lenses" ~ Cataract
+#   coordination  "cerebral and cerebellar atrophy" -> "cerebral atrophy"
+#   inversion     "widening of the subarachnoid space" -> "widened subarachnoid space", "tremor in both hands" -> "hand tremor"
+#   predicate     "his speech was delayed" -> "delayed speech", "the tongue was atrophic" -> "tongue atrophy"
+STEM_SUFFIX = ("ations", "ation", "tions", "tion", "ening", "ened", "ities", "ity", "ings", "ing", "ied", "ies", "ed", "ic",
+               "ia", "ae", "es", "y", "s", "e", "a")
+REWRITE_DET = {"the", "both", "bilateral", "left", "right", "his", "her", "their", "a", "an", "all", "several", "multiple"}
+COPULA = {"was", "were", "is", "are", "been", "became", "appeared", "seemed"}
+DEGREE = {"also", "markedly", "mildly", "severely", "slightly", "very", "moderately", "significantly", "obviously", "clearly",
+          "notably", "somewhat", "highly", "extremely", "considerably", "profoundly", "globally"}
+REWRITE_NEG = {"no", "not", "never", "without", "normal", "nor", "neither", "absent", "negative", "unremarkable"}
+
+
+def stem(word: str) -> str:
+    # drop one ending, keeping 4+ letters: hypotonic, hypotonia -> hypoton; reduction, reduced -> reduc
+    for s in STEM_SUFFIX:
+        if word.endswith(s) and len(word) - len(s) >= 4:
+            return word[:-len(s)]
+    return word
+
+
 class Extractor:
     # offline HPO matcher with negation, family and uncertainty rules; every mention keeps its offsets
 
-    def __init__(self, ont: Ontology, lemmas: bool = True, abbreviations: bool = True):
+    def __init__(self, ont: Ontology, lemmas: bool = True, abbreviations: bool = True, rewrites: bool = True):
         # lemmas: also match on spaCy lemmas (wheezes ~ wheezing); off if spaCy is not installed
         # abbreviations: expand resources/abbreviations.tsv before matching (spans stay on the original text)
+        # rewrites: also match reworded findings (see STEM_SUFFIX above); only adds terms the plain matcher missed
         self.ont = ont
         self.abbr = Abbreviations(resource("abbreviations.tsv")) if abbreviations else None
         block = {(r["hpo_id"].strip(), r["phrase"].strip().lower()) for r in resource("blocklist.tsv")}
@@ -430,6 +454,16 @@ class Extractor:
                 self.negated[t[0]].append((t, ids, row["phrase"]))
         nlp = _spacy() if lemmas else None
         self.lemma = LemmaIndex(nlp, [x for v in self.index.values() for x in v], ont) if nlp else None
+        self.stems = None       # first stem -> (stems, hpo id, method, label), longest first; no weak synonyms
+        if rewrites:
+            self.stems = defaultdict(list)
+            for v in self.index.values():
+                for toks, h, method, label in v:
+                    if GROUNDING[method] != "weak":
+                        st = tuple(stem(w) for w in toks)
+                        self.stems[st[0]].append((st, h, method, label))
+            for v in self.stems.values():
+                v.sort(key=lambda x: -len(x[0]))
 
     def analyze(self, text: str, diseases: DiseaseNames | None = None) -> tuple[list[Mention], list[dict]]:
         # findings and, if diseases is given, disease-name mentions; findings inside a disease name that is
@@ -532,7 +566,108 @@ class Extractor:
                                 key=LEVEL.get)
                     out.append(Mention(hit[1], st, text[a:b], a, b, (s, e), sec, cue, link, level, bool(inside)))
             i += n
+        if self.stems is not None:
+            out += self._reworded(text, s, e, sec, head, words, toks, norms, clause, cues, dspans, out, lmap or {})
         return out, dm
+
+    def _full(self, seq):
+        # the labels whose stems are exactly seq
+        return [x for x in self.stems.get(seq[0], ()) if x[0] == tuple(seq)] if seq else []
+
+    def _reworded(self, text, s, e, sec, head, words, toks, norms, clause, cues, dspans, found, lmap) -> list[Mention]:
+        # terms the plain matcher missed in this sentence, from word stems and three rewrites; never a term it found,
+        # never inside a disease name, never with a negation word inside the words used
+        n, stems, raws = len(toks), [stem(w) for w in norms], [w[0].lower() for w in words]
+        if not n:
+            return []
+        comma = {k for k in range(1, n) if re.search(r"[,;]", text[toks[k - 1][2]:toks[k][1]])}
+        hard = {k for k in range(1, n) if re.search(r"[;:()\[\]]", text[toks[k - 1][2]:toks[k][1]])}
+        have = {m.hpo_id for m in found}
+        covered = [any(m.start <= t[1] and t[2] <= m.end for m in found) for t in toks]
+        names = [(a, b) for a, b, is_hpo in dspans if not is_hpo]
+        new = []
+
+        def add(h, ks, label, method):
+            a_k, b_k = min(ks), max(ks)
+            a, b = toks[a_k][1], toks[b_k][2]
+            if h in have or any(x <= a and b <= y for x, y in names) or REWRITE_NEG & set(norms[a_k:b_k + 1]):
+                return
+            if (b_k + 1 < n and raws[b_k + 1] in TEST_WORDS       # names a test, as in the plain matcher
+                    and not RESULT_WORDS & set(raws[max(0, a_k - 2):b_k + 1] + raws[b_k + 2:b_k + 4])):
+                return
+            st, cue = self._status(text, toks, norms, clause, cues, a_k, b_k - a_k + 1, sec, head)
+            if st is None:
+                return
+            have.add(h)
+            new.append(Mention(h, st, text[a:b], a, b, (s, e), sec, cue, (method, label), GROUNDING[method]))
+
+        i = 0       # derived: stems of the words as written, where the plain matcher found nothing; no names ("Corning");
+        while i < n:  # each word is the label's word or has an ending (a bare "tear" is not Tearing); a changed -ed/-ing
+                      # word only if spaCy reads it as a noun or adjective ("was ordered" is not Ordering)
+            hit = next((x for x in self.stems.get(stems[i], ()) if tuple(stems[i:i + len(x[0])]) == x[0]), None)
+            if hit:
+                k, lab = len(hit[0]), tokens(hit[3])
+                proper = any(words[x][0][:1].isupper() and x > 0 for x in range(i, i + k))
+                short = k == 1 and len(hit[0][0]) < 5
+                inflected = len(lab) == k and tuple(norms[i:i + k]) != tuple(lab) and all(
+                    norms[x] == lab[x - i] or stems[x] != norms[x] for x in range(i, i + k))
+                verb = any(norms[x] != lab[x - i] and norms[x].endswith(("ed", "ing")) and toks[x][1] not in lmap
+                           for x in range(i, i + k)) if inflected else False
+                if not proper and not short and inflected and not verb and not any(covered[i:i + k]):
+                    add(hit[1], range(i, i + k), hit[3], "derived")
+                    i += k
+                    continue
+            i += 1
+        for k in range(1, n - 2):       # coordination: X (, Y)* and|or Z HEAD -> X HEAD, Y HEAD (HEAD = 1-3 words)
+            if norms[k] not in ("and", "or") or k in hard or k + 1 in hard:
+                continue
+            mods, j = [k - 1], k - 1
+            while j - 1 >= 0 and j in comma and j not in hard and clause[j - 1] == clause[j] - 1:
+                j -= 1
+                mods.append(j)
+                if len(mods) > 4:
+                    break
+            for size in (3, 2, 1):
+                tail = list(range(k + 2, k + 2 + size))
+                if tail[-1] >= n or any(t in comma or t in hard for t in tail):
+                    continue
+                for m in mods:
+                    for x in self._full([stems[m]] + [stems[t] for t in tail])[:1]:
+                        add(x[1], [m] + tail, x[3], "coordination")
+        for k in range(1, n - 1):       # inversion: N of|in|on [the, both, ...] M (1-3 words) -> N M, M N
+            if norms[k] not in ("of", "in", "on") or k in hard or k + 1 in hard:
+                continue
+            for size in (1, 2):
+                nn = list(range(k - size, k))
+                if nn[0] < 0 or any(x in hard or (x in comma and x != nn[0]) for x in nn + [k]):
+                    continue
+                j = k + 1
+                while j < n and norms[j] in REWRITE_DET:
+                    j += 1
+                for msize in (1, 2, 3):
+                    mm = list(range(j, j + msize))
+                    if mm[-1] >= n or any(x in comma or x in hard for x in mm):
+                        break
+                    for seq in ([stems[x] for x in nn + mm], [stems[x] for x in mm + nn]):
+                        for x in self._full(seq)[:1]:
+                            if tuple(seq) != tuple(stems[nn[0]:mm[-1] + 1]):
+                                add(x[1], nn + mm, x[3], "inversion")
+        for k in range(1, n - 1):       # predicate: M (1-3 words) was|were [markedly, ...] ADJ -> ADJ M, M ADJ
+            if norms[k] not in COPULA:
+                continue
+            j = k + 1
+            while j < n and norms[j] in DEGREE:
+                j += 1
+            if j >= n or any(x in comma or x in hard for x in range(k, j + 1)):
+                continue
+            for size in (1, 2, 3):
+                mm = list(range(k - size, k))
+                if mm[0] < 0 or any(x in comma or x in hard for x in mm[1:] + [k]):
+                    break
+                for seq in ([stems[j]] + [stems[x] for x in mm], [stems[x] for x in mm] + [stems[j]]):
+                    for x in self._full(seq)[:1]:
+                        add(x[1], mm + [j], x[3], "predicate")
+        return new
 
     @staticmethod
     def _cues(norms: list[str]) -> dict:
