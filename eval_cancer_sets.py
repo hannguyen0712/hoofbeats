@@ -179,7 +179,7 @@ def cmd_notes(a):
 
 def cmd_pairs(a):
     e = Engine()
-    ext, ont = Extractor(e.r.ont), e.r.ont
+    ext, ont = Extractor(e.r.ont, rewrites=not a.no_rewrites), e.r.ont
     by_paper = defaultdict(list)
     for c in e.library:
         for p in c.source_pmids:
@@ -206,11 +206,13 @@ def cmd_pairs(a):
                      "rank_text": e.r.score(replace(c, genes=[]), ex).rank_of(gold.truth)})
     df = pd.DataFrame(rows)
     OUT.mkdir(parents=True, exist_ok=True)
-    df.to_csv(OUT / "pairs_cases.csv", index=False)
+    tag = "_no_rewrites" if a.no_rewrites else ""
+    df.to_csv(OUT / f"pairs{tag}_cases.csv", index=False)
     g = list(df.disease)
     parts = [f"# Text reading vs curated phenopackets ({time.strftime('%Y-%m-%d')})",
              f"{len(df)} PMC-Patients notes from papers with exactly one note and one Phenopacket Store patient "
-             f"({df.disease.nunique()} diseases). Gold: the phenopacket's present terms. Rules reader, no LLM. 'Related' "
+             f"({df.disease.nunique()} diseases). Gold: the phenopacket's present terms. Rules reader, no LLM"
+             f"{', rewording rules off' if a.no_rewrites else ''}. 'Related' "
              "counts an ancestor or descendant of a gold term. Diagnosis names in the note are masked only for "
              "cancer predisposition syndromes, so read the ranks as an upper bound for other diseases.",
              table(["measure", "value"], [
@@ -220,7 +222,7 @@ def cmd_pairs(a):
                  ["ranker Top-10 from gold terms", pct(ci(hit(df.rank_gold, 10), g))],
                  ["ranker Top-10 from the note", pct(ci(hit(df.rank_text, 10), g))],
                  ["ranker MRR from gold terms / from the note", f"{pct(ci(rr(df.rank_gold), g))} / {pct(ci(rr(df.rank_text), g))}"]])]
-    (OUT / "pairs.md").write_text("\n\n".join(parts) + "\n")
+    (OUT / f"pairs{tag}.md").write_text("\n\n".join(parts) + "\n")
     print("\n\n".join(parts))
 
 
@@ -239,6 +241,7 @@ def main():
     s.add_argument("files", nargs="+")
     s = sub.add_parser("pairs")
     s.add_argument("file", nargs="?", default=str(DATA / "pmc_phenopacket_pairs.jsonl"))
+    s.add_argument("--no-rewrites", action="store_true", help="turn off the reader's rewording rules")
     a = p.parse_args()
     {"tp53": cmd_tp53, "filter": cmd_filter, "notes": cmd_notes, "pairs": cmd_pairs}[a.cmd](a)
 

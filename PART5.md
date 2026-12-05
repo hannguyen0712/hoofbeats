@@ -232,28 +232,50 @@ entry only lower; one tumour alone never puts Li-Fraumeni first. Chompret criter
 (47.6 to 52.6) of carriers, 65.6% with two or more tumours. TP53 is among the suggested genes for 76.7%. The referral
 flag fires for every carrier, but every profile here is tumours only, so this says nothing about its specificity.
 
-## Case-report notes: MultiCaRe (`eval_cancer_sets.py notes`)
+## Case-report notes: PMC-Patients and MultiCaRe (`eval_cancer_sets.py notes`)
 
-MultiCaRe v3 (open-access PMC case reports): 738 notes whose title names one of 36 predisposition syndromes (589
-papers, up to 60 per syndrome), and 600 tumour notes that name no syndrome or predisposition gene. Syndrome names and
-gene symbols are masked; the rules reader (no LLM, no spaCy lemma matching) reads the rest; each note's paper is
-removed from the knowledge base. A hit is any disease in the named syndrome's family. Top-1 / Top-10, %; intervals
-(bootstrap over syndromes) and the per-syndrome table are in `results/cancer_sets/notes.md`.
+PMC-Patients V2 and MultiCaRe v3 (open-access PMC case reports): 1,750 notes whose title names one of 36
+predisposition syndromes (1,520 papers, up to 60 per syndrome and source), and 1,186 tumour notes that name no syndrome
+or predisposition gene. A paper in both sources is used once. Syndrome names and gene symbols are masked; the rules
+reader (no LLM, no spaCy lemma matching) reads the rest; each note's paper is removed from the knowledge base. A hit
+is any disease in the named syndrome's family. Top-1 / Top-10, %; intervals (bootstrap over syndromes), each source
+alone and the per-syndrome table are in `results/cancer_sets/notes.md`.
 
 | method | Top-1 | Top-10 |
 |---|---|---|
-| ranker | 16.9 | 35.9 |
-| combined | 27.5 | 49.1 |
-| combined, rank among syndromes only | 35.0 | 63.3 |
-| ranker + gene | 24.8 | 45.9 |
-| combined + gene | 40.9 | 68.6 |
+| ranker | 16.4 | 35.6 |
+| combined | 25.8 | 50.3 |
+| combined, rank among syndromes only | 35.9 | 66.3 |
+| ranker + gene | 24.3 | 45.8 |
+| combined + gene | 40.8 | 70.2 |
 
-Median findings read per note: 6. Referral flag: sensitivity 73.0% (68.9 to 76.9) on syndrome notes, specificity
-40.5% (36.5 to 44.5) on other tumour notes, far below the Phenopacket Store estimate (60%), so the 1.4% threshold is
-too low for notes. The suggested genes contain the syndrome's gene for 52.0% (42.4 to 60.8). Best: Peutz-Jeghers
-95% Top-10, MEN1 85%, NF1 78%, tuberous sclerosis 77%. Worst: rhabdoid predisposition 10%, DICER1 19%, Lynch 25%,
-HBOC 28%, where the note mostly describes the tumour. The tumour notes are labelled from their titles only, so some
-may be undiagnosed syndromes.
+The two sources agree (combined Top-10: PMC-Patients 50.5, MultiCaRe 49.6). Median findings read per note: 6.
+Referral flag: sensitivity 72.2% (68.0 to 75.9) on syndrome notes, specificity 38.5% (35.8 to 41.3) on other tumour
+notes, far below the Phenopacket Store estimate (60%); syndrome notes put a median 20% of the probability on
+syndromes and other tumour notes 5%, so the 1.4% threshold is too low for notes. The suggested genes contain the
+syndrome's gene for 53.5% (44.4 to 61.6). Best Top-10 (15+ notes): Peutz-Jeghers 85%, MEN1 81%, tuberous sclerosis
+81%, NF1 78%. Worst: rhabdoid predisposition 5%, DICER1 17%, ataxia-telangiectasia 25%, Lynch 27%, FAP 28%, where
+the note mostly describes the tumour. The tumour notes are labelled from their titles only, so some may be
+undiagnosed syndromes.
+
+## Text reading against curated findings (`eval_cancer_sets.py pairs`)
+
+67 PMC-Patients notes from papers with exactly one note and one Phenopacket Store patient (54 diseases); gold is the
+phenopacket's present terms. Rules reader, no LLM, no spaCy lemma matching. Intervals: bootstrap over diseases;
+sources `results/cancer_sets/pairs.md` and `pairs_no_rewrites.md`.
+
+| measure | rewording rules off | rewording rules on (shipped) | on − off, pts |
+|---|---|---|---|
+| recall, exact | 43.0 | 45.5 | +2.5 (+1.4 to +3.8) |
+| recall, ancestor or descendant | 55.7 | 57.3 | +1.5 (+0.4 to +3.0) |
+| precision, exact | 47.2 | 47.0 | −0.2 (−1.2 to +0.8) |
+| precision, ancestor or descendant | 58.6 | 57.2 | −1.4 (−2.5 to −0.4) |
+| ranker Top-10 from the note | 28.4 | 31.3 | +3.0 (+0.0 to +7.8) |
+| ranker MRR from the note | 17.9 | 18.6 | +0.8 (+0.1 to +1.7) |
+
+From the curated findings the ranker reaches Top-10 58.2% and MRR 45.8, so reading still costs about half. The
+rewording rules read 43 more findings (754 against 711) in 28 notes, and moved the true disease up in 20 notes and
+down in 9. Only syndrome names are masked here, so other diseases' names in the note may help the ranks.
 
 ## Accuracy by organ system
 
