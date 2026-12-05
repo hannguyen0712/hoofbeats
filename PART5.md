@@ -91,6 +91,39 @@ Held-out test, all 2,164 cases (%, 95% intervals that resample diseases; chart:
 each disease, next to the ranker's own list. It is optional, for rare diseases only, and shows no probabilities because
 its scores are not calibrated. Evidence and test suggestions still come from the ranker.
 
+### On the website
+
+The website orders its rare-disease list with the combined ranking (settings of `CombinedRanker`, with the published
+patients in `data/kb/patient_library.json.gz`). `RANKING=original` switches back to the ranker alone; with it the
+results page is identical to before. The ranking is not used when common diseases are loaded.
+
+- **Robustness (test, 2,164 cases; PMC text: the 148 held-out case reports read by the current reader).** Top-1 / MRR, ranker -> combined:
+
+  | input | Top-1 | MRR |
+  |---|---|---|
+  | curated findings | 19.3 -> 24.5 (+5.2, +3.7 to +6.7) | 24.5 -> 30.6 |
+  | + 2 unrelated findings | 15.1 -> 25.0 (+9.9, +8.5 to +11.4) | 20.0 -> 30.5 |
+  | + broader duplicates | 19.3 -> 25.8 | 24.5 -> 31.0 |
+  | half the findings missing | 13.6 -> 15.7 (+2.1, +0.7 to +3.6) | 18.1 -> 21.7 |
+  | PMC case-report text | 11.5 -> 15.5 (+4.1, -0.7 to +8.8) | 16.6 -> 22.9 (+6.3, +2.7 to +10.0) |
+
+  The dev split (842 cases) was used to compare variants first: the combined ranking with the robustness settings
+  inside it, or built on the website's ranker, was not better. Intervals resample cases.
+- **Safety net.** A disease without a published patient gets no help from the patients (Wilson disease in the example
+  moves from 1st to 3rd). So the disease the ranker alone puts first is always shown, added at the end of the list and
+  labelled, and each disease says when it has no published patient to compare with. The right disease is among those
+  shown (top 3 + the ranker's first) in 35.1% of test cases, against 26.6% in the ranker's top 3 (+8.5, +7.1 to
+  +9.8; 215 cases gain it, 32 lose it); with PMC text 26.4% against 18.9%.
+- **Probabilities** are calibrated for the combined score as for the ranker (`CombinedRanker.CALIB`, the same 400
+  fitting cases). On the next 1,000: the top disease is shown at 35.2% on average and is right in 37.4% (ranker: 21.9%
+  and 28.7%), log loss 4.05 against 5.10; expected calibration error 8.6 against 6.8, mainly because 60-70% values are
+  right 88% of the time (they understate). The exome-first rule keeps its threshold (0.37).
+- **Example cases** (true disease's rank, ranker -> combined): Marfan 1 -> 1, MEN2A 1 -> 1, tuberous sclerosis 2 -> 1,
+  Wilson 1 -> 3, myotonic dystrophy 15 -> 6, Fabry 50 -> 31, HHT 11 -> 10.
+- The explanations, strength dots and test suggestions still come from the ranker's per-finding likelihood ratios.
+  Each disease also shows its most similar published patient and the findings they share. Scripts:
+  `scratch/combined/` (not in the repository); the unit test is `test_website_ranking_follows_the_combined_order_with_calibrated_probabilities`.
+
 ## Ranker settings, alone and inside the combined ranking (test2)
 
 `python eval_ranker.py dev` (then `test2`) tries four settings inside the ranker:
