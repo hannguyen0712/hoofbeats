@@ -3227,6 +3227,22 @@ class TestEvaluate(unittest.TestCase):
         self.assertFalse(new & near)
         self.assertIn("HP:0001250", broaden(c, 1.0, self.r, random.Random(0)).present)   # focal seizure -> seizure
 
+    def test_partial_weight_and_floor_match_contributions(self):
+        from hoofbeats.evaluate import using
+        r, c, y = self.r, Case("x", P("HP:0000098", "HP:0001166", "HP:0001250") + A("HP:0001263"), ["OMIM:1"]), \
+            Case("y", P("HP:0001250"), [])
+        base, lr = r.score(c).log_scores.copy(), lambda: r.contributions(y, "OMIM:1")[0].log_lr
+        full = lr()
+        for pw, fl in ((1.0, 0.05), (0.5, 0.2), (0.25, 0.1)):
+            with using(r, partial_weight=pw, lr_floor=fl):
+                s = r.score(c).log_scores
+                for d in r.diseases:
+                    self.assertAlmostEqual(s[r.d_index[d]], sum(k.log_lr for k in r.contributions(c, d)), places=5)
+                if pw == 1.0:
+                    np.testing.assert_allclose(s, base)
+        with using(r, partial_weight=0.5):
+            self.assertLessEqual(abs(lr()), abs(full) + 1e-9)
+
     def test_resnik_baseline_with_leakage_control(self):
         from hoofbeats.evaluate import resnik
         r = self.r
@@ -3334,7 +3350,7 @@ class TestSimilar(unittest.TestCase):
         from hoofbeats.similar import CombinedRanker, ProfileMatcher
         comb, ex = CombinedRanker(self.r, self.lib.cases), frozenset(self.q.source_pmids)
         best, _ = self.lib.disease_scores(self.q)
-        s = (self.r.score(self.q, ex).log_scores + comb.BETA * ProfileMatcher(self.r).scores(self.q, ex)
+        s = (comb.base(self.q, ex) + comb.BETA * ProfileMatcher(self.r).scores(self.q, ex)
              + comb.LAMBDA * best)
         rows = comb.top(self.q, ex, k=len(self.r.diseases))
         self.assertEqual([x["id"] for x in rows], [self.r.diseases[i] for i in np.lexsort((np.arange(len(s)), -s))])

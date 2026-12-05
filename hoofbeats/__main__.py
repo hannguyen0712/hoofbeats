@@ -209,6 +209,8 @@ def load_kb(a, prefixes=("OMIM",)):
     r = LRRanker(ont, db, prior_weight=a.prior_weight, rare_mass=rare_mass,
                  absent_weight=a.absent_weight, absent_min_freq=a.absent_min_freq)
     r.use_onset, r.use_sex = a.use_onset, a.use_sex
+    r.partial_weight, r.lr_floor = getattr(a, "partial_weight", 1.0), getattr(a, "lr_floor", 0.05)
+    RUN["settings"].update(partial_weight=r.partial_weight, lr_floor=r.lr_floor)
     r.reliability = parse_reliability(getattr(a, "reliability", None))
     if r.reliability:
         RUN["settings"]["reliability"] = r.reliability
@@ -418,9 +420,15 @@ def combined_ranking(a, r: LRRanker, c: Case, ex: frozenset[str]) -> list[dict] 
     if r.db.prior:
         print("\n[combined] not shown: its weights were chosen for rare diseases only (use --common none)")
         return None
-    if getattr(a, "combined_ranker", None) is None or a.combined_ranker.r is not r:
-        from .similar import CombinedRanker
-        a.combined_ranker = CombinedRanker(r, load_phenopackets(a.library))
+    if getattr(a, "combined_ranker", None) is None or a.combined_ranker.main is not r:
+        from types import SimpleNamespace
+        from . import model as _model
+        from .similar import CombinedRanker as C
+        keep = _model.SERIES_PRIOR, dict(RUN["settings"])
+        a.combined_ranker = C(load_kb(SimpleNamespace(**{**vars(a), "series_prior": C.SERIES})), load_phenopackets(a.library))
+        _model.SERIES_PRIOR, RUN["settings"] = keep[0], {**keep[1], "combined": {"series_prior": C.SERIES, **C.RANKER,
+                                                                                "beta": C.BETA, "lambda": C.LAMBDA}}
+        a.combined_ranker.main = r
         if not a.combined_ranker.library.cases:
             raise SystemExit(f"--combined: no published patients found in {a.library} (see `download`, or set --library)")
     rows = a.combined_ranker.top(c, ex, a.k)
@@ -1508,6 +1516,9 @@ def main(argv=None):
                    help="prior 'a,mu' for n/m annotation frequencies: (n + a*mu)/(m + a). Default 2,0.5 ((n+1)/(m+2)). "
                         "4,0.3 pulls features seen in one or two patients down, so diseases known from one large "
                         "report stop collecting credit for unrelated findings")
+    p.add_argument("--partial-weight", type=float, default=1.0,
+                   help="an LR from a broader (ancestor) term counts as LR ** this (1 = full)")
+    p.add_argument("--lr-floor", type=float, default=0.05, help="lowest LR a present finding can give a disease")
     p.add_argument("--no-image-region-filter", action="store_true",
                    help="keep image findings outside the imaged body part (by default a finding from image_context "
                         "must belong to the organ systems of the images' location, e.g. no ECG terms from a brain MRI)")

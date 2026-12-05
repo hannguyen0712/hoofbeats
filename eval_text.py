@@ -157,7 +157,7 @@ def cmd_run(a):
             row[f"ranker | {name}"] = rank_of(base, is_gold)
             patient, _ = comb.library.disease_scores(c)
             row[f"combined | {name}"] = rank_of(combined_scores(base, comb.profiles.scores(c, ex), patient,
-                                                                comb.BETA, comb.LAMBDA), is_gold)
+                                                                64.0, 48.0), is_gold)
         rows.append(row)
     write(a.split, pd.DataFrame(rows), dict(skipped), prints)
 

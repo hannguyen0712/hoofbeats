@@ -1,0 +1,43 @@
+{
+ "time": "2026-12-04 23:45",
+ "chosen": {
+  "current ranker": [
+   1.0,
+   0.05,
+   0.0,
+   "2,0.5",
+   null,
+   null
+  ],
+  "current combined": [
+   1.0,
+   0.05,
+   0.0,
+   "2,0.5",
+   64.0,
+   48.0
+  ],
+  "new ranker": [
+   0.5,
+   0.1,
+   0.25,
+   "8,0.2",
+   null,
+   null
+  ],
+  "new combined": [
+   0.25,
+   0.2,
+   0.0,
+   "8,0.2",
+   48.0,
+   48.0
+  ]
+ },
+ "fingerprint": {
+  "code": "d134dd7c16b0df98da5fadaf8c1459ed3f11755c",
+  "knowledge_base": "15e866bf7981f63af2d7facea13ee65f3d2a33c0",
+  "patients": "82c73d2577aff01e5690490c2ed6ead2c4cdb3cb",
+  "split": "fdb548a11c69784fd2808c06397cbe95d619fd63"
+ }
+}

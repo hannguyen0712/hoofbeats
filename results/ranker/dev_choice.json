@@ -1,0 +1,1 @@
+{"chosen": {"current ranker": [1.0, 0.05, 0.0, "2,0.5", null, null], "current combined": [1.0, 0.05, 0.0, "2,0.5", 64.0, 48.0], "new ranker": [0.25, 0.05, 0.25, "8,0.2", null, null], "new combined": [0.25, 0.2, 0.0, "8,0.2", 48.0, 48.0]}, "passed_dev": true}

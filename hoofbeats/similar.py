@@ -55,15 +55,20 @@ def combined_scores(ranker: np.ndarray, profile: np.ndarray, patient: np.ndarray
 class CombinedRanker:
     # ranker + disease profiles + similar patients, for `diagnose --combined`. The weights were chosen on dev
     # (eval_similar.py) for rare diseases only. The scores are not calibrated, so only the order is shown.
-    BETA, LAMBDA = 64.0, 48.0
+    BETA, LAMBDA, SERIES, RANKER = 48.0, 48.0, "8,0.2", {"partial_weight": 0.25, "lr_floor": 0.2}
 
     def __init__(self, r: LRRanker, cases: list[Case]):
         known = [c for c in cases if c.present and any(t in r.db.names for t in c.truth)]
         self.r, self.profiles, self.library = r, ProfileMatcher(r), CaseLibrary(r, known)
 
+    def base(self, case: Case, exclude: frozenset[str] = frozenset()) -> np.ndarray:
+        from .evaluate import using
+        with using(self.r, **self.RANKER):
+            return self.r.score(case, exclude).log_scores
+
     def order(self, case: Case, exclude: frozenset[str] = frozenset()) -> np.ndarray:
         patient, _ = self.library.disease_scores(case)
-        s = combined_scores(self.r.score(case, exclude).log_scores, self.profiles.scores(case, exclude), patient,
+        s = combined_scores(self.base(case, exclude), self.profiles.scores(case, exclude), patient,
                             self.BETA, self.LAMBDA)
         return np.lexsort((np.arange(len(s)), -s))
 

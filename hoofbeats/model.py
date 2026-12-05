@@ -381,6 +381,7 @@ class LRRanker:
                                    for d in self.diseases]) if db.prior else np.zeros(len(self.diseases))
 
         self.use_onset, self.use_sex = False, False
+        self.partial_weight = 1.0
         self.reliability: dict[str, float] = {}       # source kind -> p (parse_reliability); empty = all count fully
         self._onset_P = np.vstack([self._onset_dist(d) for d in self.diseases]) if db.onset else None
         has = self._onset_P is not None and self._onset_P.sum(axis=1) > 0
@@ -485,7 +486,11 @@ class LRRanker:
             anc = [self.t_index[u] for u in self.ont.ancestors(t) if u in self.t_index]
             lr = np.full(n, self.lr_floor)
             if anc:
-                lr = np.maximum((self.M[anc].toarray() / self.bg[anc][:, None]).max(axis=0), self.lr_floor)
+                ratio = self.M[anc].toarray() / self.bg[anc][:, None]
+                if self.partial_weight != 1.0:
+                    w = np.array([1.0 if i == self.t_index.get(t) else self.partial_weight for i in anc])[:, None]
+                    ratio = np.where(ratio > 0, ratio ** w, 0.0)
+                lr = np.maximum(ratio.max(axis=0), self.lr_floor)
             if t in self.t_index:
                 lr[self.NEG[self.t_index[t]].toarray().ravel()] = self.lr_floor
             s += np.log(self._unscope(t, mix(lr, rel_p.get(t, 1.0))))
@@ -544,8 +549,8 @@ class LRRanker:
                 continue
             best, u_best = self.lr_floor, None
             for u in sorted(self.ont.ancestors(t)):     # sorted: same tie-break in every run
-                if u in freq and freq[u] / self.bg_of(u) > best:
-                    best, u_best = freq[u] / self.bg_of(u), u
+                if u in freq and (v := (freq[u] / self.bg_of(u)) ** (1.0 if u == t else self.partial_weight)) > best:
+                    best, u_best = v, u
             if t in lacks:
                 best, u_best = self.lr_floor, None
             p = rel_p.get(t, 1.0)

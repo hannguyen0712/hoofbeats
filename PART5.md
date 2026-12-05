@@ -91,6 +91,85 @@ Held-out test, all 2,164 cases (%, 95% intervals that resample diseases; chart:
 each disease, next to the ranker's own list. It is optional, for rare diseases only, and shows no probabilities because
 its scores are not calibrated. Evidence and test suggestions still come from the ranker.
 
+## Ranker settings, alone and inside the combined ranking (test2)
+
+`python eval_ranker.py dev` (then `test2`) tries four settings inside the ranker:
+
+| setting | what it does | shipped value |
+|---|---|---|
+| partial | an LR from a broader HPO term counts as LR ** partial | 1 |
+| floor | lowest LR a present finding can give a disease | 0.05 |
+| hub | penalty for diseases annotated with very many findings, which won most wrong Top-1s on dev | 0 |
+| series | the prior for "n of m patients" frequencies | 2,0.5 |
+
+For each ranker setting, the combined weights are chosen again. Settings were chosen by grouped 5-fold
+cross-validation on dev.
+
+The test split had already been used once, so the result was confirmed on a new held-out set, **test2**
+(`configs/eval_test2_v1.json`, frozen before any setting was tried on it). It holds 1,137 Phenopacket Store patients
+never ranked before, from 278 test-side diseases, with no dev disease or paper. They are new patients but not new
+diseases. Sources: `results/ranker/dev.md`, `results/ranker/test2.md`.
+
+Chosen on dev:
+- **new combined:** partial 0.25, floor 0.2, series 8,0.2, beta 48, lambda 48. This is now what
+  `diagnose --combined` uses.
+- **new ranker:** partial 0.5, floor 0.1, hub 0.25, series 8,0.2. This is reported only; the shipped ranker is
+  unchanged, because its probabilities and tests are calibrated on it. The hub settings are near-tied on dev:
+  re-running dev with the hub penalty's random findings drawn in a fixed order picks partial 0.25, floor 0.05
+  (`results/ranker/dev.md`). The new combined choice and the dev decision are unchanged. test2 ran once with the
+  settings in `results/ranker/test2_started.json`.
+
+test2, all 1,137 cases (%, 95% intervals that resample diseases):
+
+| method | Top-1 | Top-10 | Top-50 | MRR |
+|---|---|---|---|---|
+| current ranker | 19.3 | 33.7 | 43.6 | 24.4 |
+| current combined | 25.5 | 42.6 | 51.3 | 31.4 |
+| new ranker | 20.3 | 37.3 | 46.7 | 26.0 |
+| **new combined** | **26.2** | **42.6** | **52.2** | **32.4** |
+
+- **New combined − current combined:** MRR +1.1 (+0.3 to +1.9), Top-1 +0.7 (−0.5 to +2.0), Top-10 +0.0. The rule
+  fixed before the run (MRR interval above 0, Top-1 not lower) passed on dev and on test2. The gain is small but
+  held out.
+- **New ranker − current ranker:** MRR +1.7 (+0.2 to +3.2), Top-10 +3.6 (+1.8 to +5.5).
+- **The combined ranking replicates on new patients:** +6.2 points of Top-1 over the ranker (+3.1 to +9.4),
+  against +5.2 on the test split.
+- **Coverage still decides most of it.** When the true disease has no other published patient (456 cases), the
+  combined rankings stay at about 2% Top-1. The new ranker alone does best there: 7.0% against 3.9% for the current
+  ranker.
+
+## Alternative ranking systems (dev)
+
+`python eval_ranker.py alt-dev` compares other ways of ranking with the current combined ranking on dev. Fitted methods use grouped
+5-fold cross-validation. Its rules were set before the run, together with a new held-out set, **test3**
+(`configs/eval_test3_v1.json`: 725 never-ranked patients, 166 diseases). The best alternative would run once on
+test3 only if it beat the current combined ranking on dev. None did, so **test3 is still unused**. Source:
+`results/alt/dev.md`.
+
+Dev, all 842 cases (%, 95% intervals that resample diseases):
+
+| method | Top-1 | Top-10 | MRR | MRR vs current combined, pts |
+|---|---|---|---|---|
+| **current combined** (LR + 48 x profile + 48 x patient) | **27.2** | 41.2 | **32.1** | – |
+| boosted trees over LR, profile, patient and Resnik scores and ranks | 26.2 | 42.2 | 31.7 | −0.4 (−1.6 to +0.8) |
+| linear listwise model over the same features | 25.5 | **42.8** | 31.5 | −0.6 (−1.6 to +0.3) |
+| reciprocal rank fusion of the four signals | 22.9 | 39.5 | 29.0 | −3.1 (−4.9 to −1.4) |
+| LR ranker alone | 18.8 | 34.0 | 24.5 | −7.6 |
+| similar patients alone | 18.5 | 33.3 | 24.0 | −8.1 |
+| Resnik similarity (Phenomizer-style) alone | 15.0 | 30.3 | 20.3 | −11.8 |
+| disease profiles (simGIC) alone | 7.1 | 21.1 | 11.7 | −20.4 |
+
+- **No alternative beats the current combined ranking.** The learned rankers match it, within about 0.5 MRR, and
+  fusion and every single signal are worse. A learned model adds nothing beyond the three-term weighted sum with these
+  signals; better accuracy needs new information, not another way of combining it.
+- **Boosted trees vary slightly between runs** (MRR ±0.1), because the similarity scores they read are sums over
+  sets of terms.
+- **The comparison slightly favours the current combined.** Its weights were chosen on all of dev, while the fitted
+  methods are cross-validated.
+- **Without a library patient for the true disease** (435 dev cases), every method stays at 0–5% Top-1. The LR
+  ranker alone is best there; similar patients alone cannot rank such a disease at all.
+- **Not compared:** external systems (LIRICAL, Exomiser, PubCaseFinder) and LLM-based rankers.
+
 ## Accuracy by organ system
 
 `eval_systems.py` splits the saved ranks of the 2,164 test cases by organ system; nothing is ranked again. A case belongs
