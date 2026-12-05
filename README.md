@@ -212,6 +212,9 @@ python -m hoofbeats --common none workup-eval --sample 300 --out results/workup_
   (`hoofbeats/similar.py`). Its weights and ranker settings were chosen on dev and confirmed once on test2, a
   held-out set of never-ranked patients (`python eval_ranker.py dev`, then `test2`; `alt-dev` compares other ranking systems; results in PART5.md).
 - With `--combined`, a case's reported genes' diseases come first (`eval_external.py`; results in PART5.md).
+- The website orders its rare-disease list with the combined ranking and calibrated % (`CombinedRanker.CALIB`), shows
+  each disease's most similar published patient, and always keeps the ranker's own first choice on the list.
+  `RANKING=original` shows the ranker alone (results in PART5.md, "On the website").
 - `diagnose --oncology` adds a cancer predisposition check: the share of the ranker's probability on predisposition
   syndromes, a referral level (low, possible, germline review suggested, likely) from a small model fitted on
   case-report notes (`eval_cancer_sets.py flag`), their HPO tumour annotations and germline genes to consider

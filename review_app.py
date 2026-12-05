@@ -674,7 +674,11 @@ def page_results():
         st.markdown("- **The %** is the model's estimate for each disease, given only the findings entered, "
                     "calibrated on held-out rare-disease cases. It ranks the diseases; it is not a clinical "
                     "probability. Look-alike diseases share the chance, so compare the diseases with each other.\n"
-                    "- **●●● ●●○ ●○○** show how strongly a finding points to the disease "
+                    + ("- **The order** combines three things: the evidence of each finding, how well all the findings "
+                       "match each disease's known features, and published patients with the disease who had similar "
+                       "findings. On published cases this put the right disease first more often than the findings "
+                       "alone, and it is less thrown by a stray finding.\n" if data.get("ranking") == "combined" else "")
+                    + "- **●●● ●●○ ●○○** show how strongly a finding points to the disease "
                     "(likelihood ratio of at least 100, 10 or 3).\n"
                     "- **LR** numbers allow for the chance that a finding is incidental or misread, so a single "
                     "stray finding cannot rule a disease out; the dots use the finding's own ratio.\n"
@@ -796,6 +800,20 @@ def page_results():
         if d["missing"]:
             notes.append("<b>Usually seen but not recorded:</b> " +
                          ", ".join(f"{html.escape(x['finding'].lower())} ({x['freq']}%)" for x in d["missing"][:3]))
+        near = d.get("similar_patient")
+        if near and near.get("shared"):
+            papers = ", ".join(f"<a href='https://pubmed.ncbi.nlm.nih.gov/{html.escape(x.split(':')[-1])}/' target='_blank'>"
+                               f"{html.escape(x)}</a>" for x in near.get("papers", [])[:2])
+            shared = ", ".join(html.escape(x.lower()) for x in near["shared"][:4])
+            more = len(near["shared"]) - 4
+            notes.append(f"<b>Most similar published patient with it:</b> shares {shared}"
+                         + (f" and {more} more" if more > 0 else "") + (f" ({papers})" if papers else ""))
+        elif near and not near.get("library_patients"):
+            notes.append("<b>No published patient</b> with this disease to compare with, so published patients "
+                         "do not lift it; it is ranked on its findings and its profile.")
+        if near and near.get("added"):
+            notes.insert(0, f"<b>Shown because the findings alone rank it first.</b> With published patients and "
+                            f"disease profiles counted it is number {d.get('rank', '?')}.")
         if notes:
             st.markdown("<div class='notes'>" + "<br>".join(notes) + "</div>", unsafe_allow_html=True)
         b1, b2, b3 = st.columns([1.3, 1, 1.6], vertical_alignment="center")
@@ -884,6 +902,8 @@ def page_results():
             for n, d in enumerate(lst[1:], 2):
                 tag = {"<span class='pill pick'>Your pick</span>": "  (your pick)",
                        "<span class='pill out'>Ruled out</span>": "  (ruled out)"}.get(status(d), "")
+                if (d.get("similar_patient") or {}).get("added"):
+                    tag += "  (first on the findings alone)"
                 with st.expander(f"{n}.  {short(d['name'], 60)}{profile_tag(d)}  **{pct(d['probability'])}**{tag}"):
                     st.markdown(status(d) + f"<div class='bar'><div style='width:{max(2, d['probability'] * 100):.0f}%'>"
                                 "</div></div>", unsafe_allow_html=True)
@@ -934,7 +954,9 @@ def page_results():
         expl = ("saved local-model replies" if srcs and all(s == "model" for s in srcs) else
                 "templates written from the evidence" if not any(s == "model" for s in srcs) else
                 "saved local-model replies, and templates where none was saved")
-        parts = [f"findings read by {pl.get('reader', 'rules and number parsing')}", f"explanations from {expl}",
+        parts = [f"findings read by {pl.get('reader', 'rules and number parsing')}",
+                 "diseases ordered by the combined ranker (findings, disease profiles and similar published patients)"
+                 if data.get("ranking") == "combined" else "diseases ordered by the ranker", f"explanations from {expl}",
                  "rare-disease estimates calibrated on held-out cases" if data.get("calibrated", True) else
                  "scores not calibrated"]
         if data.get("images"):
