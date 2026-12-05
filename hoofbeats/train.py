@@ -39,12 +39,14 @@ def default_weights(r: LRRanker) -> dict:
 def evidence_features(r: LRRanker, case: Case, d: str, exclude=frozenset()) -> np.ndarray:
     # one row per (case, disease): the raw score split by evidence type (every absent finding, weight 1)
     x = dict.fromkeys(FEATURES, 0.0)
-    keep = r.absent_weight, r.absent_min_freq
-    r.absent_weight, r.absent_min_freq = 1.0, 0.0
+    # the learned weights take over the absent-finding rule, the unexplained-finding penalty and the term choice, so the
+    # features are the plain likelihood ratios of every finding (relevance 1, all terms), as when the weights were fitted
+    keep = r.absent_weight, r.absent_min_freq, r.relevance, r.most_specific
+    r.absent_weight, r.absent_min_freq, r.relevance, r.most_specific = 1.0, 0.0, 1.0, False
     try:
         contribs = r.contributions(case, d, exclude)
     finally:
-        r.absent_weight, r.absent_min_freq = keep
+        r.absent_weight, r.absent_min_freq, r.relevance, r.most_specific = keep
     for c in contribs:
         if c.status == Status.PRESENT:
             if c.kb_term is None:

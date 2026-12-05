@@ -382,6 +382,11 @@ class LRRanker:
 
         self.use_onset, self.use_sex = False, False
         self.partial_weight = 1.0
+        self.relevance = 1.0         # chance that a finding belongs to the patient's rare disease rather than being incidental
+                                     # or misread; every LR is mixed toward 1 by it (mix), so one stray finding cannot sink
+                                     # the right disease; load_kb sets 0.4 (chosen on dev). Source reliability multiplies it
+        self.most_specific = False   # count only the most specific present findings ("Seizure" adds nothing next to
+                                     # "Focal-onset seizure", whose score already uses its ancestors); load_kb turns it on
         self.reliability: dict[str, float] = {}       # source kind -> p (parse_reliability); empty = all count fully
         self._onset_P = np.vstack([self._onset_dist(d) for d in self.diseases]) if db.onset else None
         has = self._onset_P is not None and self._onset_P.sum(axis=1) > 0
@@ -468,6 +473,16 @@ class LRRanker:
     def _terms(self, case: Case, status: Status) -> list[str]:
         return list(dict.fromkeys(r for r in map(self.ont.resolve, case.terms(status)) if r))
 
+    def _present(self, case: Case) -> list[str]:
+        # present terms that are scored; with most_specific, a term is left out when a more specific present term from a
+        # source at least as reliable says the same ("Seizure" from the note stays next to an image's "Focal seizure")
+        terms = self._terms(case, Status.PRESENT)
+        if not self.most_specific or len(terms) < 2:
+            return terms
+        rel = self._reliability(case, Status.PRESENT)
+        covered = {a for t in terms for a in self.ont.ancestors(t) - {t} if rel.get(t, 1.0) >= rel.get(a, 1.0)}
+        return [t for t in terms if t not in covered]
+
     def _reliability(self, case: Case, status: Status) -> dict[str, float]:
         # resolved term -> p; a term reported by several findings takes the most reliable one
         out = {}
@@ -482,7 +497,7 @@ class LRRanker:
         n = len(self.diseases)
         s = np.zeros(n)
         rel_p, rel_a = self._reliability(case, Status.PRESENT), self._reliability(case, Status.ABSENT)
-        for t in self._terms(case, Status.PRESENT):
+        for t in self._present(case):
             anc = [self.t_index[u] for u in self.ont.ancestors(t) if u in self.t_index]
             lr = np.full(n, self.lr_floor)
             if anc:
@@ -493,7 +508,7 @@ class LRRanker:
                 lr = np.maximum(ratio.max(axis=0), self.lr_floor)
             if t in self.t_index:
                 lr[self.NEG[self.t_index[t]].toarray().ravel()] = self.lr_floor
-            s += np.log(self._unscope(t, mix(lr, rel_p.get(t, 1.0))))
+            s += np.log(self._unscope(t, mix(lr, rel_p.get(t, 1.0) * self.relevance)))
         for t in self._terms(case, Status.ABSENT):
             i = self.t_index.get(t)
             if i is None:
@@ -503,7 +518,8 @@ class LRRanker:
             row = self.M[i]
             ok = row.data >= self.absent_min_freq
             lr[row.indices[ok]] = (1 - row.data[ok]) / (1 - bg)
-            s += self.absent_weight * np.log(self._unscope(t, mix(np.maximum(lr, self.lr_floor), rel_a.get(t, 1.0))))
+            s += self.absent_weight * np.log(self._unscope(t, mix(np.maximum(lr, self.lr_floor),
+                                                                  rel_a.get(t, 1.0) * self.relevance)))
         if self.use_genes:
             for g in case.genes:
                 for d in self.db.gene_diseases.get(g, ()):
@@ -543,7 +559,7 @@ class LRRanker:
         lacks = set().union(*(self.ont.descendants(t) for t in neg)) if neg else set()
         rel_p, rel_a = self._reliability(case, Status.PRESENT), self._reliability(case, Status.ABSENT)
         out = []
-        for t in self._terms(case, Status.PRESENT):
+        for t in self._present(case):
             if not self.in_scope(t, d):
                 out.append(Contribution(t, Status.PRESENT, 0.0))
                 continue
@@ -554,7 +570,7 @@ class LRRanker:
             if t in lacks:
                 best, u_best = self.lr_floor, None
             p = rel_p.get(t, 1.0)
-            out.append(Contribution(t, Status.PRESENT, math.log(mix(best, p)), u_best, freq.get(u_best),
+            out.append(Contribution(t, Status.PRESENT, math.log(mix(best, p * self.relevance)), u_best, freq.get(u_best),
                                     tuple(sorted(refs.get(u_best, ()))), p))
         for t in self._terms(case, Status.ABSENT):
             if t not in self.t_index or not self.in_scope(t, d):
@@ -563,7 +579,7 @@ class LRRanker:
             counts = t in freq and freq[t] >= self.absent_min_freq
             lr = (1 - freq[t]) / (1 - bg) if counts else (1 / (1 - bg) if t in lacks and t not in freq else 1.0)
             p = rel_a.get(t, 1.0)
-            out.append(Contribution(t, Status.ABSENT, self.absent_weight * math.log(mix(max(lr, self.lr_floor), p)),
+            out.append(Contribution(t, Status.ABSENT, self.absent_weight * math.log(mix(max(lr, self.lr_floor), p * self.relevance)),
                                     t if counts else None, freq.get(t) if counts else None,
                                     tuple(sorted(refs.get(t, ()))) if counts else (), p))
         return out

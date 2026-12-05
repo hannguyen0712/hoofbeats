@@ -210,7 +210,9 @@ def load_kb(a, prefixes=("OMIM",)):
                  absent_weight=a.absent_weight, absent_min_freq=a.absent_min_freq)
     r.use_onset, r.use_sex = a.use_onset, a.use_sex
     r.partial_weight, r.lr_floor = getattr(a, "partial_weight", 1.0), getattr(a, "lr_floor", 0.05)
-    RUN["settings"].update(partial_weight=r.partial_weight, lr_floor=r.lr_floor)
+    r.most_specific, r.relevance = getattr(a, "most_specific", True), getattr(a, "finding_relevance", 0.4)
+    RUN["settings"].update(partial_weight=r.partial_weight, lr_floor=r.lr_floor, most_specific=r.most_specific,
+                           finding_relevance=r.relevance)
     r.reliability = parse_reliability(getattr(a, "reliability", None))
     if r.reliability:
         RUN["settings"]["reliability"] = r.reliability
