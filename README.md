@@ -158,6 +158,7 @@ python -m hoofbeats --common none workup-eval --sample 300 --out results/workup_
 - `diagnose --combined` adds a second list: the ranker plus similar published patients and disease profiles
   (`hoofbeats/similar.py`). Its weights and ranker settings were chosen on dev and confirmed once on test2, a
   held-out set of never-ranked patients (`python eval_ranker.py dev`, then `test2`; `alt-dev` compares other ranking systems; results in PART5.md).
+- With `--combined`, a case's reported genes' diseases come first (`eval_external.py`; results in PART5.md).
 - `--partial-weight` and `--lr-floor` change the main ranker: how much a match through a broader HPO term counts, and
   the lowest LR a present finding can give. The defaults (1 and 0.05) are the shipped ranker.
 

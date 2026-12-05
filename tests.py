@@ -3346,6 +3346,16 @@ class TestSimilar(unittest.TestCase):
             for bad in (flat, {**good, "top1": (-.01, -.02, .0)}):
                 self.assertFalse(e.decide({**all_good, f"combined - {b}": bad})["passed"])
 
+    def test_combined_moves_the_reported_genes_diseases_up(self):
+        from dataclasses import replace
+        from hoofbeats.similar import CombinedRanker
+        comb, ex = CombinedRanker(self.r, self.lib.cases), frozenset(self.q.source_pmids)
+        for d in ("OMIM:1", "OMIM:3"):
+            j = self.r.d_index[d]
+            before = list(comb.order(replace(self.q, genes=[]), ex)).index(j)
+            after = list(comb.order(replace(self.q, genes=sorted(self.r.db.disease_genes[d])), ex)).index(j)
+            self.assertTrue(after < before or after == 0)
+
     def test_combined_order_is_the_weighted_sum_and_names_an_allowed_patient(self):
         from hoofbeats.similar import CombinedRanker, ProfileMatcher
         comb, ex = CombinedRanker(self.r, self.lib.cases), frozenset(self.q.source_pmids)

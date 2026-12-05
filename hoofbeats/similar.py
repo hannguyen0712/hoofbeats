@@ -8,6 +8,7 @@
 # Profiles follow the ranker's leakage rule. The weights come from the whole knowledge base.
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 
 import numpy as np
@@ -55,7 +56,7 @@ def combined_scores(ranker: np.ndarray, profile: np.ndarray, patient: np.ndarray
 class CombinedRanker:
     # ranker + disease profiles + similar patients, for `diagnose --combined`. The weights were chosen on dev
     # (eval_similar.py) for rare diseases only. The scores are not calibrated, so only the order is shown.
-    BETA, LAMBDA, SERIES, RANKER = 48.0, 48.0, "8,0.2", {"partial_weight": 0.25, "lr_floor": 0.2}
+    BETA, LAMBDA, SERIES, RANKER, GENE_LR = 48.0, 48.0, "8,0.2", {"partial_weight": 0.25, "lr_floor": 0.2}, 1e10
 
     def __init__(self, r: LRRanker, cases: list[Case]):
         known = [c for c in cases if c.present and any(t in r.db.names for t in c.truth)]
@@ -70,6 +71,9 @@ class CombinedRanker:
         patient, _ = self.library.disease_scores(case)
         s = combined_scores(self.base(case, exclude), self.profiles.scores(case, exclude), patient,
                             self.BETA, self.LAMBDA)
+        for d, genes in self.r.db.disease_genes.items():
+            if d in self.r.d_index and genes & set(case.genes):
+                s[self.r.d_index[d]] += math.log(self.GENE_LR)
         return np.lexsort((np.arange(len(s)), -s))
 
     def top(self, case: Case, exclude: frozenset[str] = frozenset(), k: int = 5) -> list[dict]:

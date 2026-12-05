@@ -170,6 +170,30 @@ Dev, all 842 cases (%, 95% intervals that resample diseases):
   ranker alone is best there; similar patients alone cannot rank such a disease at all.
 - **Not compared:** external systems (LIRICAL, Exomiser, PubCaseFinder) and LLM-based rankers.
 
+## External comparison, gene results and coverage (`eval_external.py`)
+
+LIRICAL 2.0.3 on 300 random test2 cases, with the same HPO release and leakage control:
+
+| method | Top-1 | Top-10 | MRR | Top-1 vs LIRICAL, pts |
+|---|---|---|---|---|
+| LIRICAL 2.0.3 | 17.3 | 32.0 | 22.3 | – |
+| ranker | 19.3 | 36.0 | 25.1 | +2.0 (−1.6 to +5.7) |
+| combined | 30.7 | 45.0 | 35.9 | +13.3 (+8.9 to +18.5) |
+
+Without leakage control: LIRICAL 60.3%, ranker 64.3%.
+
+Gene weight in the combined ranking (LR 1e10, chosen on dev), run once on test3 (720 cases with a reported gene):
+
+| method | Top-1 | Top-10 | MRR |
+|---|---|---|---|
+| combined, no gene | 27.2 | 44.0 | 33.3 |
+| ranker + gene (LR 100) | 38.2 | 51.8 | 43.0 |
+| combined + gene (LR 1e10) | 52.6 | 72.6 | 59.0 |
+
+`diagnose --combined` now uses reported genes this way (+14.4 Top-1 over ranker + gene, +9.9 to +19.2).
+
+Orphanet annotations for 339 OMIM diseases (dev): combined MRR +0.4 (−0.2 to +1.1); not adopted.
+
 ## Accuracy by organ system
 
 `eval_systems.py` splits the saved ranks of the 2,164 test cases by organ system; nothing is ranked again. A case belongs
