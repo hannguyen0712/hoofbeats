@@ -3460,6 +3460,30 @@ class TestSimilar(unittest.TestCase):
             e.start_once(self.root / "started.json", {"a": 1})
 
 
+class TestLeakageRecount(unittest.TestCase):
+    # eval_leakage.recount: the case's paper's patients come out of shared n/m frequencies
+
+    def test_recount_rules(self):
+        from eval_leakage import recount
+        from hoofbeats.model import Annotation
+        own, other, ex = "PMID:1", "PMID:2", frozenset({"PMID:1"})
+        A = lambda t, f, *refs: Annotation(t, f, frozenset(refs))
+        annos = [A("HP:1", 0.5, other),           # another paper only: unchanged
+                 A("HP:2", 0.5, own),             # the case's paper only: dropped (current rule)
+                 A("HP:3", 0.6, own, other),      # shared, 6/10: one of the paper's patients has it, one lacks it
+                 A("HP:4", 0.5, own, other),      # shared, not n/m: dropped
+                 A("HP:5", 0.5, own, other),      # shared, the paper's patients do not record it: unchanged
+                 A("HP:6", 0.2, own, other)]      # shared, 1/5 and that one patient is the paper's: dropped
+        nm = [(5, 10), None, (6, 10), None, (1, 2), (1, 5)]
+        mine = [({"HP:3", "HP:6"}, set()), (set(), {"HP:3"})]
+        got = {a.hpo_id: a.freq for a in recount(annos, nm, mine, ex)}
+        self.assertEqual(set(got), {"HP:1", "HP:3", "HP:5"})
+        self.assertAlmostEqual(got["HP:3"], 5 / 8)
+        self.assertEqual((got["HP:1"], got["HP:5"]), (0.5, 0.5))
+        self.assertAlmostEqual({a.hpo_id: a.freq for a in recount(annos, nm, mine, ex, (2.0, 0.5))}["HP:3"], 6 / 10)
+        self.assertEqual(recount(annos, nm, mine, frozenset()), annos)
+
+
 class TestText(unittest.TestCase):
     # eval_text.py: the four versions of a case, and the protected test split
 
