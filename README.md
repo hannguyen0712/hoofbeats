@@ -215,6 +215,8 @@ python -m hoofbeats --common none workup-eval --sample 300 --out results/workup_
 - The website orders its rare-disease list with the combined ranking and calibrated % (`CombinedRanker.CALIB`), shows
   each disease's most similar published patient, and always keeps the ranker's own first choice on the list.
   `RANKING=original` shows the ranker alone (results in PART5.md, "On the website").
+- `python eval_leakage.py dev|test` repeats the ranker and combined results with a stricter leakage rule: the case's
+  own patients are also taken out of frequencies that other papers share (results in PART5.md).
 - `diagnose --oncology` adds a cancer predisposition check: the share of the ranker's probability on predisposition
   syndromes, a referral level (low, possible, germline review suggested, likely) from a small model fitted on
   case-report notes (`eval_cancer_sets.py flag`), their HPO tumour annotations and germline genes to consider
