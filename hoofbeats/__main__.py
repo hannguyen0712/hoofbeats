@@ -28,6 +28,7 @@ from .workup import add_arguments as add_workup_arguments, commands as workup_co
 from .train import add_arguments as add_train_arguments, commands as train_commands, load_weights, rerank_learned
 from .evaluate import add_arguments as add_eval_arguments, commands as eval_commands
 from .followup import add_arguments as add_followup_arguments, commands as followup_commands
+from .fhir import add_arguments as add_fhir_arguments, commands as fhir_commands
 
 
 # run record: every command logs its settings, metrics and console output under <out>/runs/
@@ -1683,6 +1684,7 @@ def main(argv=None):
     add_train_arguments(p, sub)       # train and --weights (train.py)
     add_eval_arguments(p, sub)        # evaluate (evaluate.py)
     add_followup_arguments(p, sub)    # followup (followup.py)
+    add_fhir_arguments(p, sub)
     a = p.parse_args(argv)
     if a.cmd == "download":
         download(a.dest)
@@ -1743,7 +1745,7 @@ def _logged(a):
          "hpo-index": cmd_hpo_index, "llm-eval": cmd_llm_eval,
          "chooser-sheet": cmd_chooser_sheet, "chooser-score": cmd_chooser_score,
          "pmc-test-run": cmd_pmc_test_run, **context_commands(sys.modules[__name__]),
-         **workup_commands(sys.modules[__name__]), **train_commands(sys.modules[__name__]), **followup_commands(sys.modules[__name__]),
+         **workup_commands(sys.modules[__name__]), **train_commands(sys.modules[__name__]), **followup_commands(sys.modules[__name__]), **fhir_commands(sys.modules[__name__]),
          **eval_commands(sys.modules[__name__])}[a.cmd](a)
     except KeyboardInterrupt:
         status = "stopped (Ctrl-C)"

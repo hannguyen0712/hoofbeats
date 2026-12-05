@@ -141,6 +141,36 @@ no real patient data. Anywhere else, images only go to a model on the same compu
 `VISION_EXTRA='{"chat_template_kwargs": {"enable_thinking": false}}'`. A case's images go to the model together
 (`VISION_IMAGES_PER_CALL`, default 2). When no image model can be used, the app says why and ranks without them.
 
+### Epic (SMART on FHIR)
+
+`hoofbeats/fhir.py` reads one patient from Epic over FHIR R4 into a case file. It reads the patient, problem list and
+past history, labs, vital signs, genomic results, family history, the 5 latest clinical notes and imaging reports.
+Notes, problems and family history go into `note_text` under their own headings, so Stage 1 reads them like any note.
+Numeric labs go to `labs`, vitals to `vitals`, and genes with a pathogenic or likely pathogenic result to `genes`.
+Access is read-only. `--login` signs in through the browser (standalone launch, PKCE); `--backend-key` uses SMART
+backend services; `--token` takes a token you already have.
+
+```bash
+python -m hoofbeats epic-import --iss https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4 \
+    --client-id $EPIC_CLIENT_ID --login
+python -m hoofbeats epic-import --iss $ISS --client-id $EPIC_CLIENT_ID --backend-key key.pem --kid k1 --patient $ID
+python -m hoofbeats epic-import --iss $ISS --token $TOKEN --patient $ID
+```
+
+Launch from Epic. Register the app at fhir.epic.com with the app's URL as both launch URL and redirect URI, and the
+scopes in `fhir.SCOPE_EHR`. Then set these for `review_app.py`:
+
+- `EPIC_CLIENT_ID`, plus `EPIC_CLIENT_SECRET` for a confidential client
+- `SMART_REDIRECT_URI`: the app's URL
+- `SMART_ALLOWED_ISS`: the FHIR base URLs to accept, comma-separated; default the Epic sandbox
+
+Epic opens the app with `iss` and `launch`. The app signs in with PKCE, reads that patient and opens the findings
+page already filled in.
+
+Data policy. Patients from Epic's sandbox (`EPIC_SANDBOX_HOSTS`, default `fhir.epic.com`) are public test data and
+marked `open`. Patients from any other Epic system are `local_only`: no online LLM or image model. The public demo
+(`PUBLIC_DEMO=1`) refuses launches from anything but the sandbox.
+
 ### Rare-disease ranking (Phenopacket Store)
 
 ```bash

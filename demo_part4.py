@@ -98,7 +98,7 @@ def load(path):
     if "case_id" not in raw:
         return load_phenopackets(path)[0]                               # phenopacket
     if raw.get("images") and public_demo and describer is not None and not describer.is_local \
-            and r.policy == "open" and raw.get("policy") != "open":
+            and r.policy == "open" and raw.get("policy") != "open" and not (raw.get("details") or {}).get("ehr"):
         # demo cases hold no patient data, so they may go to the online image model; the copy keeps image paths
         base = Path(path).resolve().parent
         imgs = [{**x, "path": str(base / x["path"])} if isinstance(x, dict) and x.get("path") else

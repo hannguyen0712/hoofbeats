@@ -39,7 +39,7 @@ DOTS = {"very strong": "●●●", "strong": "●●○", "moderate": "●○�
 MODALITIES = ["X-ray", "CT", "MRI", "Ultrasound", "Photo", "Other"]
 FORM = {"case_id": "", "age": None, "sex": "unknown", "setting": "", "example": "", "note": "", "present": [],
         "absent": [], "other_terms": [], "labs": [], "vitals": {}, "genes": "", "image_report": "", "images": [],
-        "image_findings": []}
+        "image_findings": [], "policy": "local_only", "ehr": {}}
 DOC_NAMES = {"note_text": "Clinical note", "image_context": "Imaging report", "structured_data": "Lab results and other entered values"}
 
 st.set_page_config(page_title="Hoofbeats · diagnosis support", page_icon="🦓", layout="wide")
@@ -178,6 +178,73 @@ def hpo_terms():
     return names
 
 
+def fill_form(c, base, example=""):
+    f = ss.form
+    by_id = {v: k for k, v in hpo_terms().items()}
+    terms = c.get("hpo_terms", [])
+    pick = lambda st_: [by_id[t["id"]] for t in terms if t.get("status", "present") == st_ and t["id"] in by_id]
+    f.update(dict(FORM), example=example, case_id=c.get("case_id", ""), age=c.get("age"), sex=c.get("sex") or "unknown",
+             note=c.get("note_text", ""), labs=c.get("labs", []), vitals=c.get("vitals") or {},
+             genes=", ".join(c.get("genes", [])), present=pick("present"), absent=pick("absent"),
+             other_terms=[t for t in terms if t.get("status", "present") not in ("present", "absent") or t["id"] not in by_id],
+             image_report=c.get("image_context", ""), image_findings=c.get("image_findings", []),
+             images=[{"path": str((Path(base) / i["path"]).resolve()), "modality": i.get("modality") or "Other"}
+                     for i in c.get("images", [])],
+             policy=c.get("policy", "local_only"), ehr=c.get("details", {}) if c.get("details", {}).get("ehr") else {})
+
+
+def ehr_launch():
+    from hoofbeats import fhir
+    q, store = st.query_params, fhir.StateStore(SESSIONS.parent / "smart_state")
+    client_id, redirect = os.environ.get("EPIC_CLIENT_ID"), os.environ.get("SMART_REDIRECT_URI")
+    if "iss" in q and "launch" in q:
+        iss = q["iss"]
+        if not (client_id and redirect):
+            st.error("Epic launch is not set up on this server (EPIC_CLIENT_ID and SMART_REDIRECT_URI).")
+        elif not fhir.allowed_iss(iss):
+            st.error("This server does not accept launches from that Epic system.")
+        elif PUBLIC_DEMO and fhir.policy_for(iss) != "open":
+            st.error("This public demo connects to Epic's sandbox only, never to a real Epic system.")
+        else:
+            try:
+                conf = fhir.smart_config(iss)
+                verifier, challenge = fhir.pkce()
+                state = store.put({"iss": iss, "verifier": verifier, "token_endpoint": conf["token_endpoint"]})
+                url = fhir.authorize_url(conf, client_id, redirect, os.environ.get("SMART_SCOPE", fhir.SCOPE_EHR),
+                                         state, challenge, iss, q["launch"])
+                st.markdown(f"<meta http-equiv='refresh' content='0;url={html.escape(url, quote=True)}'>", unsafe_allow_html=True)
+                st.info("Signing in with Epic...")
+                st.link_button("Continue to Epic sign-in", url)
+            except Exception as e:
+                print(f"[epic] launch failed: {e}", file=sys.stderr)
+                st.error("Could not reach this Epic system's sign-in. Try the launch again.")
+        st.stop()
+    if "state" in q and ("code" in q or "error" in q):
+        saved = store.pop(q["state"])
+        st.query_params.clear()
+        if not saved:
+            st.error("This Epic sign-in has expired or was already used. Launch the app from Epic again.")
+            st.stop()
+        if "error" in q:
+            st.error(f"Epic sign-in was not completed ({q.get('error_description') or q['error']}).")
+            st.stop()
+        try:
+            tok = fhir.exchange_code({"token_endpoint": saved["token_endpoint"]}, q["code"], saved["verifier"],
+                                     client_id, redirect, os.environ.get("EPIC_CLIENT_SECRET"))
+            if not tok.get("patient"):
+                raise fhir.FhirError("no patient in the launch context")
+            with st.spinner("Reading the patient's record from Epic..."):
+                case, errors = fhir.import_patient(saved["iss"], tok["access_token"], tok["patient"])
+        except Exception as e:
+            print(f"[epic] import failed: {e}", file=sys.stderr)
+            st.error("Could not read this patient from Epic. Launch the app from Epic again.")
+            st.stop()
+        for e in errors:
+            print(f"[epic] skipped: {e}", file=sys.stderr)
+        fill_form(case, CASE_DIR)
+        go("clinical")
+
+
 @st.cache_data
 def lab_names():
     rows = [l.split("\t") for l in Path("hoofbeats/resources/lab_reference.tsv").read_text().splitlines()
@@ -283,19 +350,7 @@ def page_patient():
     cols = st.columns(len(EXAMPLES) - 1)
     for col, (ex, label) in zip(cols, [(k, v) for k, v in EXAMPLES.items() if k]):
         if col.button(label, key=f"ex-{ex}", width="stretch"):
-            f["example"] = ex
-            c = load_json(ex, {})
-            by_id = {v: k for k, v in hpo_terms().items()}
-            terms = c.get("hpo_terms", [])
-            pick = lambda st_: [by_id[t["id"]] for t in terms if t.get("status", "present") == st_ and t["id"] in by_id]
-            f.update(case_id=c.get("case_id", ""), age=c.get("age"), sex=c.get("sex") or "unknown",
-                     note=c.get("note_text", ""), labs=c.get("labs", []), vitals=c.get("vitals") or {},
-                     genes=", ".join(c.get("genes", [])), present=pick("present"), absent=pick("absent"),
-                     other_terms=[t for t in terms if t.get("status", "present") not in ("present", "absent")
-                                  or t["id"] not in by_id],
-                     image_report=c.get("image_context", ""), image_findings=c.get("image_findings", []),
-                     images=[{"path": str((Path(ex).parent / i["path"]).resolve()), "modality": i.get("modality") or "Other"}
-                             for i in c.get("images", [])])
+            fill_form(load_json(ex, {}), Path(ex).parent, example=ex)
             go("clinical")
     st.markdown("<div class='sub'>Or enter a new patient</div>", unsafe_allow_html=True)
     with st.form("patient"):
@@ -431,7 +486,8 @@ def page_clinical():
                 "images": [{"path": x["path"], "modality": x["modality"]} for x in f["images"]],
                 "labs": [{k: x for k, x in r.items() if x not in (None, "")} for r in f["labs"]],
                 "genes": [g.strip().upper() for g in genes.split(",") if g.strip()],
-                "details": {"setting": f["setting"]} if f["setting"] else {}, "policy": "local_only"}
+                "details": {**f["ehr"], **({"setting": f["setting"]} if f["setting"] else {})},
+                "policy": f["policy"] if f["ehr"] else "local_only"}
         if f["vitals"]:
             case["vitals"] = f["vitals"]
         if f["example"]:
@@ -981,5 +1037,6 @@ def page_evidence():
     st.caption("Yellow: the words the system read this finding from · red: a word saying the finding is absent.")
 
 
+ehr_launch()
 {"patient": page_patient, "clinical": page_clinical, "results": page_results,
  "evidence": page_evidence}.get(ss.page, page_patient)()

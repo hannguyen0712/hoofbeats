@@ -3489,5 +3489,158 @@ class TestSystems(unittest.TestCase):
                          ["Eye", "Head or neck", "Growth abnormality"])
 
 
+class TestFhir(unittest.TestCase):
+    ISS = "https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4"
+
+    @staticmethod
+    def server(routes, log=None):
+        import json as _j
+        def get(method, url, headers=None, data=None):
+            if log is not None:
+                log.append((method, url, headers, data))
+            hit = routes.get(url)
+            if hit is None:
+                return 404, {}, b"{}"
+            return (200, {"Content-Type": hit[0]}, hit[1].encode()) if isinstance(hit, tuple) else (200, {}, _j.dumps(hit).encode())
+        return get
+
+    def record(self):
+        import base64 as b64
+        from urllib.parse import urlencode
+        B = self.ISS
+        bundle = lambda *rs, nxt=None: {"resourceType": "Bundle", "entry": [{"resource": r} for r in rs],
+                                        "link": [{"relation": "next", "url": nxt}] if nxt else []}
+        cc = lambda text=None, code=None, system="http://loinc.org", display=None: {
+            **({"text": text} if text else {}), "coding": [{"system": system, "code": code, "display": display}] if code else []}
+        q = lambda rtype, **p: f"{B}/{rtype}?{urlencode({'patient': 'p1', **p})}"
+        lab = lambda name, v, t, lo=None, hi=None: {"resourceType": "Observation", "status": "final", "code": cc(name),
+                                                    "category": [cc(code="laboratory", system="x")], "effectiveDateTime": t,
+                                                    "valueQuantity": {"value": v, "unit": "mg/dL"},
+                                                    "referenceRange": [{"low": {"value": lo}, "high": {"value": hi}}]}
+        routes = {
+            f"{B}/Patient/p1": {"resourceType": "Patient", "id": "p1", "gender": "female", "birthDate": "1990-06-15"},
+            q("Condition", category="problem-list-item"): bundle(
+                {"resourceType": "Condition", "code": cc("Thyroid nodule"), "clinicalStatus": cc(code="active")},
+                {"resourceType": "Condition", "code": cc("Kidney stone"), "clinicalStatus": cc(code="resolved")},
+                {"resourceType": "Condition", "code": cc("Diabetes mellitus"), "clinicalStatus": cc(code="active"),
+                 "verificationStatus": cc(code="refuted")}),
+            q("Observation", category="laboratory"): bundle(
+                lab("Calcium", 9.9, "2026-01-01", 8.5, 10.2), nxt=f"{B}/Observation?page=2"),
+            f"{B}/Observation?page=2": bundle(
+                lab("Calcium", 10.7, "2026-03-01", 8.5, 10.2),
+                {"resourceType": "Observation", "status": "final", "code": cc("Urine culture"),
+                 "category": [cc(code="laboratory")], "valueString": "No growth"}),
+            q("Observation", category="vital-signs"): bundle(
+                {"resourceType": "Observation", "code": cc(code="85354-9"), "category": [cc(code="vital-signs")],
+                 "effectiveDateTime": "2026-03-01",
+                 "component": [{"code": cc(code="8480-6"), "valueQuantity": {"value": 168}},
+                               {"code": cc(code="8462-4"), "valueQuantity": {"value": 102}}]},
+                {"resourceType": "Observation", "code": cc(code="8310-5"), "category": [cc(code="vital-signs")],
+                 "valueQuantity": {"value": 98.6, "unit": "[degF]"}}),
+            q("Observation", category="genomics"): bundle(
+                {"resourceType": "Observation", "category": [cc(code="genomics")], "component": [
+                    {"code": cc(code="48018-6"), "valueCodeableConcept": cc(code="HGNC:9967", display="RET")},
+                    {"code": cc(code="53037-8"), "valueCodeableConcept": cc("Pathogenic")}]},
+                {"resourceType": "Observation", "category": [cc(code="genomics")], "component": [
+                    {"code": cc(code="48018-6"), "valueCodeableConcept": cc(code="HGNC:1", display="BRCA2")},
+                    {"code": cc(code="53037-8"), "valueCodeableConcept": cc("Uncertain significance")}]}),
+            q("FamilyMemberHistory"): bundle(
+                {"resourceType": "FamilyMemberHistory", "status": "completed", "relationship": cc("father"),
+                 "condition": [{"code": cc("Medullary thyroid carcinoma"), "onsetAge": {"value": 41}}]}),
+            q("DocumentReference", category="clinical-note"): bundle(
+                {"resourceType": "DocumentReference", "date": "2026-03-01T10:00:00Z", "type": cc("Consult Note"),
+                 "content": [{"attachment": {"contentType": "text/html", "data": b64.b64encode(
+                     b"<html><body><p>HPI: episodes of headache &amp; palpitations.</p><p>No cafe-au-lait spots.</p></body></html>").decode()}}]},
+                {"resourceType": "DocumentReference", "date": "2025-01-01", "type": cc("Progress Note"),
+                 "content": [{"attachment": {"contentType": "text/plain", "url": "Binary/b1"}}]}),
+            f"{B}/Binary/b1": {"resourceType": "Binary", "contentType": "text/plain",
+                               "data": b64.b64encode(b"Earlier visit: sweating spells.").decode()},
+            q("DiagnosticReport"): bundle(
+                {"resourceType": "DiagnosticReport", "category": [cc("Imaging", code="LP29684-5")], "code": cc("CT adrenal"),
+                 "effectiveDateTime": "2026-02-01", "conclusion": "3.4 cm left adrenal mass, typical of pheochromocytoma."},
+                {"resourceType": "DiagnosticReport", "category": [cc("Lab", code="LAB")], "conclusion": "lab text"}),
+        }
+        return routes
+
+    def test_import_maps_epic_resources(self):
+        from datetime import date
+        from hoofbeats import fhir
+        from hoofbeats.intake import validate
+        case, errors = fhir.import_patient(self.ISS, "tok", "p1", self.server(self.record()), today=date(2026, 6, 1))
+        self.assertEqual(errors, ["Condition: HTTP 404 {}"] * 2)
+        self.assertEqual((case["age"], case["sex"], case["policy"]), (35, "female", "open"))
+        self.assertTrue(case["case_id"].startswith("ehr-") and "p1" not in case["case_id"])
+        self.assertEqual(case["labs"], [{"name": "Calcium", "value": 10.7, "unit": "mg/dL", "ref_low": 8.5, "ref_high": 10.2}])
+        self.assertEqual(case["vitals"], {"temp_c": 37.0, "bp": "168/102"})
+        self.assertEqual(case["genes"], ["RET"])
+        note = case["note_text"]
+        self.assertLess(note.index("episodes of headache & palpitations"), note.index("Earlier visit: sweating spells"))
+        for line in ("Problem list:\n- Thyroid nodule", "Past medical history:\n- Kidney stone",
+                     "Family history:\n- Father: Medullary thyroid carcinoma, onset at 41 years",
+                     "Lab results:\n- Urine culture: No growth", "BRCA2: Uncertain significance"):
+            self.assertIn(line, note)
+        self.assertNotIn("Diabetes", note)
+        self.assertNotIn("<p>", note)
+        self.assertIn("pheochromocytoma", case["image_context"])
+        self.assertNotIn("lab text", case["image_context"])
+        warns = []
+        validate(case, warns.append)
+        self.assertEqual(warns, [])
+
+    def test_policy_and_issuers(self):
+        from hoofbeats import fhir
+        self.assertEqual(fhir.policy_for(self.ISS), "open")
+        self.assertEqual(fhir.policy_for("https://epic.hospital.org/FHIR/R4"), "local_only")
+        self.assertEqual(fhir.policy_for("https://fhir.epic.com.evil.org/R4"), "local_only")
+        self.assertTrue(fhir.allowed_iss(self.ISS, "https://fhir.epic.com/"))
+        self.assertFalse(fhir.allowed_iss("https://fhir.epic.com.evil.org/R4", "https://fhir.epic.com/"))
+        self.assertFalse(fhir.allowed_iss("http://fhir.epic.com/R4", "https://fhir.epic.com/"))
+
+    def test_smart_sign_in(self):
+        import base64 as b64, hashlib as hl
+        from urllib.parse import parse_qs, urlparse
+        from hoofbeats import fhir
+        verifier, challenge = fhir.pkce()
+        self.assertEqual(challenge, b64.urlsafe_b64encode(hl.sha256(verifier.encode()).digest()).rstrip(b"=").decode())
+        conf = {"authorization_endpoint": "https://a/authorize", "token_endpoint": "https://a/token"}
+        get = self.server({self.ISS + "/.well-known/smart-configuration": conf})
+        self.assertEqual(fhir.smart_config(self.ISS, get), conf)
+        meta = {"rest": [{"security": {"extension": [{"url": "http://fhir-registry.smarthealthit.org/StructureDefinition/oauth-uris",
+                 "extension": [{"url": "authorize", "valueUri": "https://a/authorize"}, {"url": "token", "valueUri": "https://a/token"}]}]}}]}
+        self.assertEqual(fhir.smart_config(self.ISS, self.server({self.ISS + "/metadata": meta})), conf)
+        url = fhir.authorize_url(conf, "cid", "https://app/", fhir.SCOPE_EHR, "st", challenge, self.ISS, "L1")
+        p = {k: v[0] for k, v in parse_qs(urlparse(url).query).items()}
+        self.assertEqual((p["aud"], p["launch"], p["code_challenge_method"], p["state"]), (self.ISS, "L1", "S256", "st"))
+        log = []
+        tok = fhir.exchange_code(conf, "c1", verifier, "cid", "https://app/", "sec",
+                                 self.server({"https://a/token": {"access_token": "t", "patient": "p1"}}, log))
+        self.assertEqual(tok["patient"], "p1")
+        body = parse_qs(log[0][3].decode())
+        self.assertEqual((body["code_verifier"][0], body["grant_type"][0]), (verifier, "authorization_code"))
+        self.assertTrue(log[0][2]["Authorization"].startswith("Basic "))
+        with self.assertRaises(fhir.FhirError):
+            fhir.exchange_code(conf, "c1", verifier, "cid", "https://app/", post=self.server({}))
+
+    def test_backend_assertion_and_state(self):
+        import base64 as b64, json as js
+        from cryptography.hazmat.primitives import hashes, serialization
+        from cryptography.hazmat.primitives.asymmetric import padding, rsa
+        from hoofbeats import fhir
+        key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+        pem = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
+        jwt = fhir.client_assertion("cid", "https://a/token", pem, "k1", now=1000)
+        h, b, sig = jwt.split(".")
+        pad = lambda x: x + "=" * (-len(x) % 4)
+        key.public_key().verify(b64.urlsafe_b64decode(pad(sig)), f"{h}.{b}".encode(), padding.PKCS1v15(), hashes.SHA384())
+        claims = js.loads(b64.urlsafe_b64decode(pad(b)))
+        self.assertEqual((claims["iss"], claims["aud"], claims["exp"]), ("cid", "https://a/token", 1240))
+        self.assertEqual(js.loads(b64.urlsafe_b64decode(pad(h)))["alg"], "RS384")
+        store = fhir.StateStore(tempfile.mkdtemp())
+        s = store.put({"iss": "x"})
+        self.assertEqual(store.pop(s)["iss"], "x")
+        self.assertIsNone(store.pop(s))
+        self.assertIsNone(store.pop("../../etc/passwd"))
+
+
 if __name__ == "__main__":
     unittest.main()
