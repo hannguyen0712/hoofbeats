@@ -51,15 +51,17 @@ LR_CONFIRM = 5.0       # LR+ >= 5: a positive result moves the probability a lot
 LR_RULE_OUT = 0.2      # LR- <= 0.2: a negative result does
 # pre-test probabilities from ranker scores: the top DIFFERENTIAL diseases share CALIB_IN (how often the true disease
 # is among them) by softmax(score / CALIB_T); the rest share 1 - CALIB_IN. Fitted on 400 Phenopacket Store cases (seed 13,
-# leakage control, HPO 2026-09-01); refit with `workup-eval`, which prints and saves both
-CALIB_T, CALIB_IN, DIFFERENTIAL = 2.18, 0.475, 20
+# leakage control, HPO 2026-09-01, ranker with finding relevance 0.4 and most specific findings); refit with `workup-eval`,
+# which prints and saves both
+CALIB_T, CALIB_IN, DIFFERENTIAL = 2.18, 0.590, 20
 MAX_UP = 3             # a finding inherits the tests of an annotated ancestor at most this many levels up
 DD_ID = ("HP:0012758", "HP:0001249")    # neurodevelopmental delay, intellectual disability (ACMG 2021 note)
 # Broad genetic test (ACMG, Manickam et al. 2021; EuroGentest WGS recommendations, Souche et al. 2022): exome or genome
 # sequencing finds the cause whether or not it is among the diseases shown. It is always listed, and listed FIRST when
-# the shown diseases together are unlikely to contain the diagnosis: on 500 Phenopacket cases, when their calibrated
-# probabilities summed to < 0.30 (19% of cases) the diagnosis was missing from the top 10 in 89% of them (64% otherwise).
-BROAD_FIRST = 0.30
+# the shown diseases together are unlikely to contain the diagnosis: chosen on the 400 calibration cases to fire as often
+# as before; on the next 1000 Phenopacket cases, when the top 10's calibrated probabilities summed to < 0.37 (12% of
+# cases) the diagnosis was missing from the top 10 in 72% of them (46% otherwise).
+BROAD_FIRST = 0.37
 # Gene tests that need a special method (EuroGentest: standard sequencing misses repeat expansions; imprinting
 # disorders need methylation analysis): read from how GTR's registered tests for the disease are made. A disease needs
 # repeat-expansion testing when >= 15% of its targeted tests are repeat tests (>= 3 tests), methylation analysis when

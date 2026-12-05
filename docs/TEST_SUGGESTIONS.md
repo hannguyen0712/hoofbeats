@@ -75,9 +75,9 @@ cannot reach NCBI, download them by hand (section 2) into `data/kb`.
 - **Ranker:** the top 20 diseases share the probability that the diagnosis is among them, `CALIB_IN`. Within the
   top 20 they split it by softmax(score / `CALIB_T`); everything else shares the remainder.
   - Both numbers are fitted by maximum likelihood on 400 Phenopacket Store cases (leakage control, seed 13,
-    HPO 2026-09-01): T = 2.18, `CALIB_IN` = 0.475.
-  - On 400 other cases the top disease's probability averaged 0.174 against a Top-1 accuracy of 0.255
-    (ECE 0.081). The softmax over all diseases at the `benchmark` temperature (11.6) gave the top disease about
+    HPO 2026-09-01, ranker with finding relevance 0.4 and most specific findings): T = 2.18, `CALIB_IN` = 0.590.
+  - On the next 1000 cases the top disease's probability averaged 0.219 against a Top-1 accuracy of 0.287
+    (ECE 0.068). The softmax over all diseases at the `benchmark` temperature (11.6) gave the top disease about
     0.2% even when it was right.
   - `workup-eval` refits both numbers and saves them to `calibration.json` (`workup --calibration`).
   - Case files are easier than leakage-controlled phenopackets, so for them these probabilities are conservative.
