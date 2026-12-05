@@ -316,6 +316,19 @@ class Tests(unittest.TestCase):
         self.r.absent_weight = 1.0
         np.testing.assert_allclose(half, rk.log_scores / 2)
 
+    def test_oncology_check(self):
+        from hoofbeats import oncology as on
+        r, old = LRRanker(self.ont, self.db), on.CPS_GENES
+        r._neoplasm, on.CPS_GENES = frozenset({"HP:0000098"}), frozenset({"FBN1"})
+        try:
+            self.assertEqual(on.predisposition_diseases(r), {"OMIM:1"})
+            c = Case("x", P("HP:0000098"))
+            x = on.check(r, c, r.score(c).probs, ["OMIM:4", "OMIM:1"], k=2)
+            self.assertEqual((x["panel"], x["tumours"], [d["id"] for d in x["diseases"]]), (["FBN1"], ["HP:0000098"], ["OMIM:1"]))
+            self.assertTrue(x["flag"] and x["diseases"][0]["spectrum"][0]["present"])
+        finally:
+            on.CPS_GENES = old
+
     def test_family_uncertain_ignored_and_genes(self):
         c = Case("x", [Finding("HP:0001083", Status.FAMILY), Finding("HP:0000098", Status.UNCERTAIN)])
         self.assertTrue(np.allclose(self.r.score(c).log_scores, 0))

@@ -486,6 +486,14 @@ def diagnose_one(a, r: LRRanker, path, reader, s1: dict, out: Path, describer=No
         checks.append({"hpo_id": t, "term": r.ont.name(t), "bits": float(eig)})
         print(f"   - {r.ont.name(t)} ({t}), {eig:.2f} bits; " +
               ", ".join(f"{r.db.names[d][:30]} {f:.0%}" for d, f in by[:3]))
+    onc = None
+    if getattr(a, "oncology", False):
+        from . import oncology
+        cr = getattr(a, "combined_ranker", None) if combined else None
+        bare = replace(c, genes=[])
+        order = [cr.r.diseases[i] for i in cr.order(bare, ex)] if cr else [ranking.diseases[i] for i in ranking.order]
+        onc = oncology.check(r, c, ranking.probs, order, ex, a.k)
+        oncology.print_check(r, onc)
     pm, lit = get_pubmed(a), {}
     if pm:
         lit = gather_literature(a, pm, r, Extractor(r.ont), c, ranking, ex)
@@ -541,7 +549,7 @@ def diagnose_one(a, r: LRRanker, path, reader, s1: dict, out: Path, describer=No
          "llm_reader": reader is not None, "findings": rows, "truth": c.truth, "truth_rank": rank, "top": top,
          "claims_verified": f"{n_ok}/{n_all}", "next_checks": checks,
          "images": c.meta.get("images", []), "image_context": c.meta.get("described"),
-         "combined": combined, "rerank": reranked, "tests": tests,
+         "combined": combined, "oncology": onc, "rerank": reranked, "tests": tests,
          "warnings": c.meta.get("intake_warnings", [])}, indent=1))
     wrote(out / f"{c.case_id}.json")
     return c, ex, ranking
@@ -1527,6 +1535,8 @@ def main(argv=None):
     p.add_argument("--combined", action="store_true",
                    help="diagnose: also show the combined ranking (ranker + disease profiles + similar patients; "
                         "rare diseases only, needs --common none)")
+    p.add_argument("--oncology", action="store_true",
+                   help="diagnose: add a cancer predisposition check (referral flag, tumour spectrum, germline genes)")
     p.add_argument("--library", default="data/phenopacket-store", help="published patients for --combined")
     p.add_argument("--pubmed", action="store_true", help="add verified PubMed abstract sentences as evidence")
     p.add_argument("--pubmed-cache", default="data/kb/pubmed_cache.json")

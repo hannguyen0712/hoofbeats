@@ -1,0 +1,3053 @@
+{
+ "case_id": "PMID_29196670_Patient_11",
+ "source": "data/phenopacket-store/0.1.27/TSC2/PMID_29196670_Patient_11.json",
+ "stage1": {
+  "config": "configs/stage1_v1.json",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "prompt_version": 1,
+  "chooser_version": 1,
+  "status_policy": "llm",
+  "max_chars": 2500
+ },
+ "llm_reader": false,
+ "findings": [
+  {
+   "hpo_id": "HP:0009717",
+   "term": "Cortical tubers",
+   "status": "present",
+   "quote": "Cortical tubers",
+   "readers": [],
+   "grounding": "weak"
+  },
+  {
+   "hpo_id": "HP:0009719",
+   "term": "Hypomelanotic macule",
+   "status": "present",
+   "quote": "Hypomelanotic macule",
+   "readers": [],
+   "grounding": "weak"
+  },
+  {
+   "hpo_id": "HP:0001250",
+   "term": "Seizure",
+   "status": "present",
+   "quote": "Seizure",
+   "readers": [],
+   "grounding": "weak"
+  },
+  {
+   "hpo_id": "HP:0009716",
+   "term": "Subependymal nodules",
+   "status": "present",
+   "quote": "Subependymal nodules",
+   "readers": [],
+   "grounding": "weak"
+  },
+  {
+   "hpo_id": "HP:0010615",
+   "term": "Angiofibromas",
+   "status": "absent",
+   "quote": "Angiofibromas",
+   "readers": [],
+   "grounding": "weak"
+  },
+  {
+   "hpo_id": "HP:0012798",
+   "term": "Pulmonary lymphangiomyomatosis",
+   "status": "absent",
+   "quote": "Pulmonary lymphangiomyomatosis",
+   "readers": [],
+   "grounding": "weak"
+  },
+  {
+   "hpo_id": "HP:0006772",
+   "term": "Renal angiomyolipoma",
+   "status": "absent",
+   "quote": "Renal angiomyolipoma",
+   "readers": [],
+   "grounding": "weak"
+  },
+  {
+   "hpo_id": "HP:0009594",
+   "term": "Retinal hamartoma",
+   "status": "absent",
+   "quote": "Retinal hamartoma",
+   "readers": [],
+   "grounding": "weak"
+  },
+  {
+   "hpo_id": "HP:0009721",
+   "term": "Shagreen patch",
+   "status": "absent",
+   "quote": "Shagreen patch",
+   "readers": [],
+   "grounding": "weak"
+  }
+ ],
+ "truth": [
+  "OMIM:613254"
+ ],
+ "truth_rank": 1,
+ "top": [
+  {
+   "rank": 1,
+   "id": "OMIM:613254",
+   "name": "Tuberous sclerosis-2",
+   "posterior": 0.9979087742905742,
+   "claims": [
+    {
+     "text": "Has 'Cortical tubers'; Tuberous sclerosis-2 shows this in ~88% of cases. LR 2880.46 [PMID:11112665, PMID:29196670]",
+     "verified": false
+    },
+    {
+     "text": "Has 'Hypomelanotic macule'; Tuberous sclerosis-2 shows this in ~94% of cases. LR 2490.74 [PMID:11112665, PMID:29196670, PMID:31317616, PMID:8825048]",
+     "verified": false
+    },
+    {
+     "text": "Has 'Subependymal nodules'; Tuberous sclerosis-2 shows this in ~92% of cases. LR 2437.42 [PMID:11112665, PMID:29196670]",
+     "verified": false
+    },
+    {
+     "text": "Has 'Seizure'; Tuberous sclerosis-2 shows this in ~98% of cases. LR 8.42 [PMID:11112665, PMID:29196670]",
+     "verified": false
+    }
+   ]
+  },
+  {
+   "rank": 2,
+   "id": "OMIM:621295",
+   "name": "Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1",
+   "posterior": 0.0004276093389573465,
+   "claims": [
+    {
+     "text": "Has 'Subependymal nodules'; Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows this in ~83% of cases. LR 2197.92 [PMID:39191170]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Cortical tubers'; Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows this in ~83% of cases (via 'Cerebral hamartoma'). LR 862.50 [PMID:39191170]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Seizure'; Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows this in ~75% of cases. LR 6.41 [PMID:39191170]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Hypomelanotic macule'; Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows this in ~12% of cases (via 'Abnormal skin pigmentation'). LR 5.19 [PMID:39191170]",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "rank": 3,
+   "id": "OMIM:615744",
+   "name": "Developmental and epileptic encephalopathy 19",
+   "posterior": 0.00031273161357830834,
+   "claims": [
+    {
+     "text": "Has 'Subependymal nodules'; Developmental and epileptic encephalopathy 19 shows this in ~67% of cases. LR 1758.34 [PMID:24623842]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Cortical tubers'; Developmental and epileptic encephalopathy 19 shows this in ~67% of cases (via 'Cerebral hamartoma'). LR 690.00 [PMID:24623842]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Seizure'; Developmental and epileptic encephalopathy 19 shows this in ~86% of cases. LR 7.32 [PMID:24623842, PMID:32047208]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Hypomelanotic macule'; Developmental and epileptic encephalopathy 19 shows this in ~67% of cases (via 'Abnormal skin morphology'). LR 5.19 [PMID:32047208]",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "rank": 4,
+   "id": "OMIM:162200",
+   "name": "Neurofibromatosis, type 1",
+   "posterior": 0.00029619543193432703,
+   "claims": [
+    {
+     "text": "Has 'Hypomelanotic macule'; Neurofibromatosis, type 1 shows this in ~50% of cases (via 'Hypopigmented macule'). LR 464.84 [PMID:17105749]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Subependymal nodules'; Neurofibromatosis, type 1 shows this in ~50% of cases (via 'Benign neoplasm of the central nervous system'). LR 217.23 [OMIM:162200]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Cortical tubers'; Neurofibromatosis, type 1 shows this in ~50% of cases (via 'Benign neoplasm of the central nervous system'). LR 217.23 [OMIM:162200]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Seizure'; Neurofibromatosis, type 1 shows this in ~80% of cases (via 'Abnormality of the nervous system'). LR 1.99 [PMID:25130111]",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "rank": 5,
+   "id": "OMIM:613675",
+   "name": "Chromosome 17q11.2 deletion syndrome, 1.4-mb",
+   "posterior": 0.00015141429778375105,
+   "claims": [
+    {
+     "text": "Has 'Subependymal nodules'; Chromosome 17q11.2 deletion syndrome, 1.4-mb shows this in ~90% of cases (via 'Hamartoma'). LR 302.93 [PMID:20543202]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Cortical tubers'; Chromosome 17q11.2 deletion syndrome, 1.4-mb shows this in ~90% of cases (via 'Hamartoma'). LR 302.93 [PMID:20543202]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Hypomelanotic macule'; Chromosome 17q11.2 deletion syndrome, 1.4-mb shows this in ~90% of cases (via 'Macule'). LR 97.17 [PMID:20543202]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Seizure'; Chromosome 17q11.2 deletion syndrome, 1.4-mb shows this in ~90% of cases (via 'Abnormal nervous system physiology'). LR 2.50 [PMID:20543202]",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "rank": 6,
+   "id": "OMIM:311200",
+   "name": "Orofaciodigital syndrome I",
+   "posterior": 0.00011285188980928431,
+   "claims": [
+    {
+     "text": "Has 'Subependymal nodules'; Orofaciodigital syndrome I shows this in ~50% of cases (via 'Cerebral hamartoma'). LR 517.50 [OMIM:311200]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Cortical tubers'; Orofaciodigital syndrome I shows this in ~50% of cases (via 'Cerebral hamartoma'). LR 517.50 [OMIM:311200]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Hypomelanotic macule'; Orofaciodigital syndrome I shows this in ~62% of cases (via 'Localized skin lesion'). LR 14.55 [PMID:11179005]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Seizure'; Orofaciodigital syndrome I shows this in ~50% of cases. LR 4.27 [OMIM:311200]",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "rank": 7,
+   "id": "OMIM:191100",
+   "name": "Tuberous sclerosis-1",
+   "posterior": 0.00010250726816282173,
+   "claims": [
+    {
+     "text": "Has 'Subependymal nodules'; Tuberous sclerosis-1 shows this in ~76% of cases (via 'Hamartoma'). LR 256.48 [PMID:14985384, PMID:29196670]",
+     "verified": false
+    },
+    {
+     "text": "Has 'Cortical tubers'; Tuberous sclerosis-1 shows this in ~76% of cases (via 'Hamartoma'). LR 256.48 [PMID:14985384, PMID:29196670]",
+     "verified": false
+    },
+    {
+     "text": "Has 'Hypomelanotic macule'; Tuberous sclerosis-1 shows this in ~50% of cases (via 'Macule'). LR 53.79 [OMIM:191100]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Seizure'; Tuberous sclerosis-1 shows this in ~50% of cases. LR 4.27 [PMID:26067126]",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "rank": 8,
+   "id": "OMIM:146510",
+   "name": "Pallister-Hall syndrome",
+   "posterior": 8.721973658897855e-05,
+   "claims": [
+    {
+     "text": "Has 'Subependymal nodules'; Pallister-Hall syndrome shows this in ~92% of cases (via 'Cerebral hamartoma'). LR 955.38 [PMID:24736735]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Cortical tubers'; Pallister-Hall syndrome shows this in ~92% of cases (via 'Cerebral hamartoma'). LR 955.38 [PMID:24736735]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Seizure'; Pallister-Hall syndrome shows this in ~50% of cases. LR 4.27 [PMID:24736735]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Hypomelanotic macule'; Pallister-Hall syndrome shows this in ~64% of cases (via 'Abnormality of the integument'). LR 3.30 [PMID:24736735]",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "rank": 9,
+   "id": "OMIM:601321",
+   "name": "Neurofibromatosis-Noonan syndrome",
+   "posterior": 5.233742824036405e-05,
+   "claims": [
+    {
+     "text": "Has 'Subependymal nodules'; Neurofibromatosis-Noonan syndrome shows this in ~59% of cases (via 'Hamartoma'). LR 198.19 [PMID:16380919]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Cortical tubers'; Neurofibromatosis-Noonan syndrome shows this in ~59% of cases (via 'Hamartoma'). LR 198.19 [PMID:16380919]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Hypomelanotic macule'; Neurofibromatosis-Noonan syndrome shows this in ~96% of cases (via 'Macule'). LR 103.10 [PMID:16380919]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Seizure'; Neurofibromatosis-Noonan syndrome shows this in ~69% of cases (via 'Abnormal nervous system physiology'). LR 1.91 [OMIM:601321, PMID:16380919]",
+     "verified": true
+    }
+   ]
+  },
+  {
+   "rank": 10,
+   "id": "OMIM:276300",
+   "name": "Mismatch repair cancer syndrome 1",
+   "posterior": 4.341143173589814e-05,
+   "claims": [
+    {
+     "text": "Has 'Subependymal nodules'; Mismatch repair cancer syndrome 1 shows this in ~80% of cases (via 'Neoplasm of the central nervous system'). LR 180.92 [PMID:22692065, PMID:24440087]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Cortical tubers'; Mismatch repair cancer syndrome 1 shows this in ~80% of cases (via 'Neoplasm of the central nervous system'). LR 180.92 [PMID:22692065, PMID:24440087]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Hypomelanotic macule'; Mismatch repair cancer syndrome 1 shows this in ~91% of cases (via 'Macule'). LR 98.22 [PMID:22692065, PMID:24440087]",
+     "verified": true
+    },
+    {
+     "text": "Has 'Seizure'; Mismatch repair cancer syndrome 1 shows this in ~80% of cases (via 'Abnormality of the nervous system'). LR 1.99 [PMID:22692065, PMID:24440087]",
+     "verified": true
+    }
+   ]
+  }
+ ],
+ "claims_verified": "34/40",
+ "next_checks": [
+  {
+   "hpo_id": "HP:0009121",
+   "term": "Abnormal axial skeleton morphology",
+   "bits": 0.0036594114978999726
+  },
+  {
+   "hpo_id": "HP:0012758",
+   "term": "Neurodevelopmental delay",
+   "bits": 0.0036350480310296217
+  },
+  {
+   "hpo_id": "HP:0001263",
+   "term": "Global developmental delay",
+   "bits": 0.003512674754607311
+  },
+  {
+   "hpo_id": "HP:0000929",
+   "term": "Abnormal skull morphology",
+   "bits": 0.003495255777956386
+  },
+  {
+   "hpo_id": "HP:0001507",
+   "term": "Growth abnormality",
+   "bits": 0.003252920134948732
+  }
+ ],
+ "images": [],
+ "image_context": null,
+ "combined": [
+  {
+   "id": "OMIM:613254",
+   "name": "Tuberous sclerosis-2",
+   "similar_patient": {
+    "case_id": "PMID_8825048_index_case",
+    "papers": [
+     "PMID:8825048"
+    ],
+    "similarity": 0.2576440574335001,
+    "shared": [
+     "HP:0009719"
+    ]
+   }
+  },
+  {
+   "id": "OMIM:615744",
+   "name": "Developmental and epileptic encephalopathy 19",
+   "similar_patient": {
+    "case_id": "PMID_24623842_T23532",
+    "papers": [
+     "PMID:24623842"
+    ],
+    "similarity": 0.26222665107990284,
+    "shared": [
+     "HP:0009716"
+    ]
+   }
+  },
+  {
+   "id": "OMIM:607341",
+   "name": "Focal cortical dysplasia of taylor",
+   "similar_patient": null
+  },
+  {
+   "id": "OMIM:621295",
+   "name": "Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1",
+   "similar_patient": {
+    "case_id": "PMID_39191170_Family_F1_patient_P1",
+    "papers": [
+     "PMID:39191170"
+    ],
+    "similarity": 0.29483895130732,
+    "shared": [
+     "HP:0009716"
+    ]
+   }
+  },
+  {
+   "id": "OMIM:600273",
+   "name": "Polycystic kidney disease, infantile severe, with tuberous sclerosis",
+   "similar_patient": null
+  },
+  {
+   "id": "OMIM:606690",
+   "name": "Lymphangioleiomyomatosis",
+   "similar_patient": null
+  },
+  {
+   "id": "OMIM:146510",
+   "name": "Pallister-Hall syndrome",
+   "similar_patient": {
+    "case_id": "PMID_24736735_G097",
+    "papers": [
+     "PMID:24736735"
+    ],
+    "similarity": 0.23537793981823754,
+    "shared": []
+   }
+  },
+  {
+   "id": "OMIM:162200",
+   "name": "Neurofibromatosis, type 1",
+   "similar_patient": {
+    "case_id": "PMID_29290338_Family_CAR_R8012M6_individual_NS",
+    "papers": [
+     "PMID:29290338"
+    ],
+    "similarity": 0.21599781933771342,
+    "shared": []
+   }
+  },
+  {
+   "id": "OMIM:311200",
+   "name": "Orofaciodigital syndrome I",
+   "similar_patient": {
+    "case_id": "PMID_11950863_Individual_II_2",
+    "papers": [
+     "PMID:11950863"
+    ],
+    "similarity": 0.13173368547828784,
+    "shared": [
+     "HP:0001250"
+    ]
+   }
+  },
+  {
+   "id": "OMIM:609322",
+   "name": "Rhabdoid tumor predisposition syndrome 1",
+   "similar_patient": {
+    "case_id": "PMID_34101994_II_2",
+    "papers": [
+     "PMID:34101994"
+    ],
+    "similarity": 0.13166316065653613,
+    "shared": []
+   }
+  }
+ ],
+ "oncology": {
+  "cps_share": 0.9987482584275964,
+  "flag": true,
+  "tumours": [
+   "HP:0009716",
+   "HP:0009717"
+  ],
+  "diseases": [
+   {
+    "id": "OMIM:613254",
+    "name": "Tuberous sclerosis-2",
+    "genes": [
+     "TSC2"
+    ],
+    "spectrum": [
+     {
+      "hpo_id": "HP:0009716",
+      "term": "Subependymal nodules",
+      "freq": 0.9241379310344827,
+      "present": true,
+      "absent": false
+     },
+     {
+      "hpo_id": "HP:0009717",
+      "term": "Cortical tubers",
+      "freq": 0.8840579710144928,
+      "present": true,
+      "absent": false
+     },
+     {
+      "hpo_id": "HP:0010615",
+      "term": "Angiofibromas",
+      "freq": 0.7692307692307693,
+      "present": false,
+      "absent": true
+     },
+     {
+      "hpo_id": "HP:0009720",
+      "term": "Adenoma sebaceum",
+      "freq": 0.6666666666666666,
+      "present": false,
+      "absent": false
+     },
+     {
+      "hpo_id": "HP:0000169",
+      "term": "Gingival fibromatosis",
+      "freq": 0.6666666666666666,
+      "present": false,
+      "absent": false
+     },
+     {
+      "hpo_id": "HP:0010762",
+      "term": "Chordoma",
+      "freq": 0.5,
+      "present": false,
+      "absent": false
+     }
+    ]
+   },
+   {
+    "id": "OMIM:162200",
+    "name": "Neurofibromatosis, type 1",
+    "genes": [
+     "NF1"
+    ],
+    "spectrum": [
+     {
+      "hpo_id": "HP:0002666",
+      "term": "Pheochromocytoma",
+      "freq": 0.8,
+      "present": false,
+      "absent": false
+     },
+     {
+      "hpo_id": "HP:0009733",
+      "term": "Glioma",
+      "freq": 0.75,
+      "present": false,
+      "absent": false
+     },
+     {
+      "hpo_id": "HP:0001067",
+      "term": "Neurofibroma",
+      "freq": 0.6492374727668845,
+      "present": false,
+      "absent": false
+     },
+     {
+      "hpo_id": "HP:0002858",
+      "term": "Meningioma",
+      "freq": 0.5,
+      "present": false,
+      "absent": false
+     },
+     {
+      "hpo_id": "HP:0002859",
+      "term": "Rhabdomyosarcoma",
+      "freq": 0.5,
+      "present": false,
+      "absent": false
+     },
+     {
+      "hpo_id": "HP:0002897",
+      "term": "Parathyroid adenoma",
+      "freq": 0.5,
+      "present": false,
+      "absent": false
+     }
+    ]
+   },
+   {
+    "id": "OMIM:609322",
+    "name": "Rhabdoid tumor predisposition syndrome 1",
+    "genes": [
+     "SMARCB1"
+    ],
+    "spectrum": [
+     {
+      "hpo_id": "HP:0030392",
+      "term": "Choroid plexus carcinoma",
+      "freq": 0.5,
+      "present": false,
+      "absent": false
+     },
+     {
+      "hpo_id": "HP:0002885",
+      "term": "Medulloblastoma",
+      "freq": 0.5,
+      "present": false,
+      "absent": false
+     }
+    ]
+   },
+   {
+    "id": "OMIM:260500",
+    "name": "Papilloma of choroid plexus",
+    "genes": [
+     "TP53"
+    ],
+    "spectrum": [
+     {
+      "hpo_id": "HP:0002669",
+      "term": "Osteosarcoma",
+      "freq": 0.6666666666666666,
+      "present": false,
+      "absent": false
+     },
+     {
+      "hpo_id": "HP:0200022",
+      "term": "Choroid plexus papilloma",
+      "freq": 0.6666666666666666,
+      "present": false,
+      "absent": false
+     }
+    ]
+   }
+  ],
+  "panel": [
+   "NF1",
+   "SMARCB1",
+   "TP53",
+   "TSC2"
+  ]
+ },
+ "rerank": null,
+ "tests": {
+  "case_id": "PMID_29196670_Patient_11",
+  "tests_done": [],
+  "notes": [],
+  "panel": {
+   "genes": [
+    "NOTCH3",
+    "GABRA1",
+    "NF1",
+    "OFD1",
+    "TSC1",
+    "GLI3",
+    "MLH1"
+   ],
+   "expected_yield": 0.05349372005011243
+  },
+  "verify": [],
+  "broad_test": null,
+  "gtr_panels": [],
+  "separate": [
+   {
+    "test": "clinical assessment",
+    "id": "MAXO:0000487",
+    "burden": 1,
+    "done": false,
+    "bits": 0.1791,
+    "p_pos": {
+     "OMIM:613254": 0.02,
+     "OMIM:621295": 1.0,
+     "OMIM:615744": 0.673
+    }
+   },
+   {
+    "test": "dysmorphology assessment",
+    "id": "MAXO:0035069",
+    "burden": 1,
+    "done": false,
+    "bits": 0.1684,
+    "p_pos": {
+     "OMIM:613254": 0.02,
+     "OMIM:621295": 0.961,
+     "OMIM:615744": 0.673
+    }
+   },
+   {
+    "test": "medical oncologist evaluation",
+    "id": "MAXO:0000691",
+    "burden": 2,
+    "done": false,
+    "bits": 0.2573,
+    "p_pos": {
+     "OMIM:613254": 0.996,
+     "OMIM:621295": 0.02,
+     "OMIM:615744": 0.02
+    }
+   }
+  ],
+  "diseases": {
+   "OMIM:613254": {
+    "name": "Tuberous sclerosis-2",
+    "pre_test": 0.3839,
+    "genes_known": [
+     "TSC2"
+    ],
+    "gene_test": null,
+    "tests": [
+     {
+      "test": "medical oncologist evaluation",
+      "id": "MAXO:0000691",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000691"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.996,
+      "p_pos_if_not": 0.04,
+      "lr_pos": 24.903,
+      "lr_neg": 0.0042,
+      "post_test_if_positive": 0.9394,
+      "post_test_if_negative": 0.0026,
+      "bits": 0.811,
+      "woe_confirm": 10.0472,
+      "woe_rule_out": 4.7844,
+      "score": 3.4023,
+      "shows": [
+       {
+        "hpo_id": "HP:0000169",
+        "name": "Gingival fibromatosis",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:8825048"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009592",
+        "name": "Astrocytoma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:613254"
+        ]
+       },
+       {
+        "hpo_id": "HP:0010762",
+        "name": "Chordoma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:613254"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002888",
+        "name": "Ependymoma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:613254"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009734",
+        "name": "Optic nerve glioma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:613254"
+        ]
+       },
+       {
+        "hpo_id": "HP:0005584",
+        "name": "Renal cell carcinoma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:613254"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009729",
+        "name": "Cardiac rhabdomyoma",
+        "freq": 0.49586776859504134,
+        "refs": [
+         "PMID:11112665",
+         "PMID:8825048"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009724",
+        "name": "Subungual fibromas",
+        "freq": 0.21374045801526717,
+        "refs": [
+         "PMID:11112665",
+         "PMID:31317616"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009718",
+        "name": "Subependymal giant-cell astrocytoma",
+        "freq": 0.11666666666666667,
+        "refs": [
+         "PMID:11112665"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "neurologist evaluation",
+      "id": "MAXO:0000716",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000716"
+      ],
+      "role": "rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9357,
+      "p_pos_if_not": 0.2343,
+      "lr_pos": 3.994,
+      "lr_neg": 0.084,
+      "post_test_if_positive": 0.7133,
+      "post_test_if_negative": 0.0497,
+      "bits": 0.3838,
+      "woe_confirm": 4.6866,
+      "woe_rule_out": 2.5446,
+      "score": 1.6834,
+      "shows": [
+       {
+        "hpo_id": "HP:0001249",
+        "name": "Intellectual disability",
+        "freq": 0.7373737373737373,
+        "refs": [
+         "PMID:11112665",
+         "PMID:29196670",
+         "PMID:31317616"
+        ]
+       },
+       {
+        "hpo_id": "HP:0012469",
+        "name": "Infantile spasms",
+        "freq": 0.5641025641025641,
+        "refs": [
+         "PMID:14985384",
+         "PMID:29196670"
+        ]
+       },
+       {
+        "hpo_id": "HP:0011097",
+        "name": "Epileptic spasm",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:613254"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001328",
+        "name": "Specific learning disability",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:613254"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "neurodevelopmental assessment",
+      "id": "MAXO:0035041",
+      "kind": "exam",
+      "burden": 1,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0035041"
+      ],
+      "role": "rule out",
+      "done": false,
+      "p_pos_if_disease": 0.8713,
+      "p_pos_if_not": 0.2269,
+      "lr_pos": 3.84,
+      "lr_neg": 0.1665,
+      "post_test_if_positive": 0.7052,
+      "post_test_if_negative": 0.094,
+      "bits": 0.3095,
+      "woe_confirm": 1.8829,
+      "woe_rule_out": 1.2223,
+      "score": 1.4759,
+      "shows": [
+       {
+        "hpo_id": "HP:0001249",
+        "name": "Intellectual disability",
+        "freq": 0.7373737373737373,
+        "refs": [
+         "PMID:11112665",
+         "PMID:29196670",
+         "PMID:31317616"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001328",
+        "name": "Specific learning disability",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:613254"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     }
+    ],
+    "review": [],
+    "gtr": null
+   },
+   "OMIM:621295": {
+    "name": "Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1",
+    "pre_test": 0.0109,
+    "genes_known": [],
+    "gene_test": {
+     "test": "NOTCH3 gene testing (sequencing and deletion/duplication analysis)",
+     "id": "GENE:NOTCH3",
+     "kind": "gene",
+     "burden": 4,
+     "source": "genes_to_disease",
+     "codes": [
+      "NOTCH3"
+     ],
+     "role": "confirm + rule out",
+     "done": false,
+     "p_pos_if_disease": 0.98,
+     "p_pos_if_not": 0.02,
+     "lr_pos": 49.0,
+     "lr_neg": 0.0204,
+     "post_test_if_positive": 0.3516,
+     "post_test_if_negative": 0.0002,
+     "bits": 0.0555,
+     "woe_confirm": 3.7361,
+     "woe_rule_out": 3.7361,
+     "score": 0.934,
+     "shows": [],
+     "may_already_be_answered": []
+    },
+    "tests": [
+     {
+      "test": "neurodevelopmental assessment",
+      "id": "MAXO:0035041",
+      "kind": "exam",
+      "burden": 1,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0035041"
+      ],
+      "role": "rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9948,
+      "p_pos_if_not": 0.552,
+      "lr_pos": 1.802,
+      "lr_neg": 0.0117,
+      "post_test_if_positive": 0.0196,
+      "post_test_if_negative": 0.0001,
+      "bits": 0.0088,
+      "woe_confirm": 11.191,
+      "woe_rule_out": 6.961,
+      "score": 7.0073,
+      "shows": [
+       {
+        "hpo_id": "HP:0001263",
+        "name": "Global developmental delay",
+        "freq": 0.8421052631578947,
+        "refs": [
+         "PMID:35026854",
+         "PMID:37688971",
+         "PMID:39191170"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001256",
+        "name": "Mild intellectual disability",
+        "freq": 0.8,
+        "refs": [
+         "PMID:39191170"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000750",
+        "name": "Delayed speech and language development",
+        "freq": 0.75,
+        "refs": [
+         "PMID:39191170"
+        ]
+       },
+       {
+        "hpo_id": "HP:0011342",
+        "name": "Mild global developmental delay",
+        "freq": 0.75,
+        "refs": [
+         "PMID:39191170"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001249",
+        "name": "Intellectual disability",
+        "freq": 0.6842105263157895,
+        "refs": [
+         "PMID:35026854",
+         "PMID:39191170"
+        ]
+       },
+       {
+        "hpo_id": "HP:0010864",
+        "name": "Severe intellectual disability",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:35026854"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001270",
+        "name": "Motor delay",
+        "freq": 0.5714285714285714,
+        "refs": [
+         "PMID:39191170"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "psychiatrist evaluation",
+      "id": "MAXO:0000714",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000714"
+      ],
+      "role": "rule out",
+      "done": false,
+      "p_pos_if_disease": 1.0,
+      "p_pos_if_not": 0.2962,
+      "lr_pos": 3.376,
+      "lr_neg": 0.0,
+      "post_test_if_positive": 0.036,
+      "post_test_if_negative": 0.0,
+      "bits": 0.019,
+      "woe_confirm": 16.8302,
+      "woe_rule_out": 8.891,
+      "score": 4.489,
+      "shows": [
+       {
+        "hpo_id": "HP:0000750",
+        "name": "Delayed speech and language development",
+        "freq": 0.75,
+        "refs": [
+         "PMID:39191170"
+        ]
+       },
+       {
+        "hpo_id": "HP:0031473",
+        "name": "Anger",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:35026854"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002381",
+        "name": "Aphasia",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:25870235"
+        ]
+       },
+       {
+        "hpo_id": "HP:0007018",
+        "name": "Attention deficit hyperactivity disorder",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:39191170"
+        ]
+       },
+       {
+        "hpo_id": "HP:0008765",
+        "name": "Auditory hallucination",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:39191170"
+        ]
+       },
+       {
+        "hpo_id": "HP:0025161",
+        "name": "Frequent temper tantrums",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:35026854"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000748",
+        "name": "Inappropriate laughter",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:32980981"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000737",
+        "name": "Irritability",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:39191170"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002367",
+        "name": "Visual hallucination",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:39191170"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001260",
+        "name": "Dysarthria",
+        "freq": 0.3333333333333333,
+        "refs": [
+         "PMID:32980981",
+         "PMID:39191170"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001344",
+        "name": "Absent speech",
+        "freq": 0.15789473684210525,
+        "refs": [
+         "PMID:39191170"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "body weight (LOINC test)",
+      "id": "LOINC:HP:0004323",
+      "kind": "exam",
+      "burden": 1,
+      "source": "LOINC2HPO",
+      "codes": [
+       "3141-9"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9782,
+      "p_pos_if_not": 0.0655,
+      "lr_pos": 14.929,
+      "lr_neg": 0.0233,
+      "post_test_if_positive": 0.1418,
+      "post_test_if_negative": 0.0003,
+      "bits": 0.0393,
+      "woe_confirm": 6.386,
+      "woe_rule_out": 3.4251,
+      "score": 3.4575,
+      "shows": [
+       {
+        "hpo_id": "HP:0001518",
+        "name": "Small for gestational age",
+        "freq": 0.8,
+        "refs": [
+         "PMID:35026854"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001508",
+        "name": "Failure to thrive",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:38824264"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001513",
+        "name": "Obesity",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:39191170"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     }
+    ],
+    "review": [],
+    "gtr": null
+   },
+   "OMIM:615744": {
+    "name": "Developmental and epileptic encephalopathy 19",
+    "pre_test": 0.0095,
+    "genes_known": [],
+    "gene_test": {
+     "test": "GABRA1 gene testing (sequencing and deletion/duplication analysis)",
+     "id": "GENE:GABRA1",
+     "kind": "gene",
+     "burden": 4,
+     "source": "genes_to_disease",
+     "codes": [
+      "GABRA1"
+     ],
+     "role": "confirm + rule out",
+     "done": false,
+     "p_pos_if_disease": 0.98,
+     "p_pos_if_not": 0.02,
+     "lr_pos": 49.0,
+     "lr_neg": 0.0204,
+     "post_test_if_positive": 0.3193,
+     "post_test_if_negative": 0.0002,
+     "bits": 0.0484,
+     "woe_confirm": 3.7361,
+     "woe_rule_out": 3.7361,
+     "score": 0.934,
+     "shows": [],
+     "may_already_be_answered": []
+    },
+    "tests": [
+     {
+      "test": "neurodevelopmental assessment",
+      "id": "MAXO:0035041",
+      "kind": "exam",
+      "burden": 1,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0035041"
+      ],
+      "role": "rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9869,
+      "p_pos_if_not": 0.4988,
+      "lr_pos": 1.979,
+      "lr_neg": 0.0261,
+      "post_test_if_positive": 0.0186,
+      "post_test_if_negative": 0.0002,
+      "bits": 0.0085,
+      "woe_confirm": 10.0997,
+      "woe_rule_out": 5.9679,
+      "score": 6.0071,
+      "shows": [
+       {
+        "hpo_id": "HP:0001263",
+        "name": "Global developmental delay",
+        "freq": 0.8333333333333334,
+        "refs": [
+         "PMID:24623842"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001249",
+        "name": "Intellectual disability",
+        "freq": 0.8,
+        "refs": [
+         "PMID:24623842"
+        ]
+       },
+       {
+        "hpo_id": "HP:0011342",
+        "name": "Mild global developmental delay",
+        "freq": 0.75,
+        "refs": [
+         "PMID:24623842"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002342",
+        "name": "Moderate intellectual disability",
+        "freq": 0.75,
+        "refs": [
+         "PMID:24623842"
+        ]
+       },
+       {
+        "hpo_id": "HP:0010864",
+        "name": "Severe intellectual disability",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:32047208"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002376",
+        "name": "Developmental regression",
+        "freq": 0.6,
+        "refs": [
+         "PMID:24623842"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "electroencephalography",
+      "id": "MAXO:0000932",
+      "kind": "physiology",
+      "burden": 3,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000932"
+      ],
+      "role": "confirm",
+      "done": false,
+      "p_pos_if_disease": 0.51,
+      "p_pos_if_not": 0.0418,
+      "lr_pos": 12.211,
+      "lr_neg": 0.5114,
+      "post_test_if_positive": 0.1047,
+      "post_test_if_negative": 0.0049,
+      "bits": 0.0126,
+      "woe_confirm": 5.7861,
+      "woe_rule_out": 2.8044,
+      "score": 0.9442,
+      "shows": [
+       {
+        "hpo_id": "HP:0011196",
+        "name": "EEG with focal sharp waves",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:32047208"
+        ]
+       },
+       {
+        "hpo_id": "HP:0010850",
+        "name": "EEG with spike-wave complexes",
+        "freq": 0.6,
+        "refs": [
+         "PMID:24623842"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002353",
+        "name": "EEG abnormality",
+        "freq": 0.5,
+        "refs": [
+         "PMID:24623842"
+        ]
+       },
+       {
+        "hpo_id": "HP:0010852",
+        "name": "EEG with photoparoxysmal response",
+        "freq": 0.4,
+        "refs": [
+         "PMID:24623842"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "MRI of the brain",
+      "id": "MAXO:0000427",
+      "kind": "imaging",
+      "burden": 4,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000427"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9879,
+      "p_pos_if_not": 0.132,
+      "lr_pos": 7.484,
+      "lr_neg": 0.0139,
+      "post_test_if_positive": 0.0669,
+      "post_test_if_negative": 0.0001,
+      "bits": 0.0261,
+      "woe_confirm": 6.4994,
+      "woe_rule_out": 3.6552,
+      "score": 0.9205,
+      "shows": [
+       {
+        "hpo_id": "HP:0002059",
+        "name": "Cerebral atrophy",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:32047208"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000252",
+        "name": "Microcephaly",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:32047208"
+        ]
+       },
+       {
+        "hpo_id": "HP:0034295",
+        "name": "Reduced cerebral white matter volume",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:32047208"
+        ]
+       },
+       {
+        "hpo_id": "HP:0033725",
+        "name": "Thin corpus callosum",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:32047208"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     }
+    ],
+    "review": [],
+    "gtr": null
+   },
+   "OMIM:162200": {
+    "name": "Neurofibromatosis, type 1",
+    "pre_test": 0.0092,
+    "genes_known": [],
+    "gene_test": {
+     "test": "NF1 gene testing (sequencing and deletion/duplication analysis)",
+     "id": "GENE:NF1",
+     "kind": "gene",
+     "burden": 4,
+     "source": "genes_to_disease",
+     "codes": [
+      "NF1"
+     ],
+     "role": "confirm + rule out",
+     "done": false,
+     "p_pos_if_disease": 0.98,
+     "p_pos_if_not": 0.0245,
+     "lr_pos": 40.024,
+     "lr_neg": 0.0205,
+     "post_test_if_positive": 0.272,
+     "post_test_if_negative": 0.0002,
+     "bits": 0.0451,
+     "woe_confirm": 3.538,
+     "woe_rule_out": 3.7017,
+     "score": 0.9251,
+     "shows": [],
+     "may_already_be_answered": []
+    },
+    "tests": [
+     {
+      "test": "dermatology specialist evaluation",
+      "id": "MAXO:0000671",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000671"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9975,
+      "p_pos_if_not": 0.0405,
+      "lr_pos": 24.6,
+      "lr_neg": 0.0026,
+      "post_test_if_positive": 0.1867,
+      "post_test_if_negative": 0.0,
+      "bits": 0.0411,
+      "woe_confirm": 10.1933,
+      "woe_rule_out": 5.7466,
+      "score": 2.8939,
+      "shows": [
+       {
+        "hpo_id": "HP:0007565",
+        "name": "Multiple cafe-au-lait spots",
+        "freq": 0.8659003831417624,
+        "refs": [
+         "PMID:10204844",
+         "PMID:20513137",
+         "PMID:26178382",
+         "PMID:29290338",
+         "PMID:36659944",
+         "PMID:38596211",
+         "PMID:7607663",
+         "PMID:8664912",
+         "PMID:9101303"
+        ]
+       },
+       {
+        "hpo_id": "HP:0007429",
+        "name": "Few cafe-au-lait spots",
+        "freq": 0.8448275862068966,
+        "refs": [
+         "PMID:20513137",
+         "PMID:26178382",
+         "PMID:29290338",
+         "PMID:38596211"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001480",
+        "name": "Freckling",
+        "freq": 0.6504424778761062,
+        "refs": [
+         "PMID:17160901",
+         "PMID:20513137",
+         "PMID:26178382",
+         "PMID:29290338"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001067",
+        "name": "Neurofibroma",
+        "freq": 0.6492374727668845,
+        "refs": [
+         "PMID:10204844",
+         "PMID:20513137",
+         "PMID:26178382",
+         "PMID:29290338",
+         "PMID:38596211",
+         "PMID:7607663",
+         "PMID:8664912",
+         "PMID:9101303"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009732",
+        "name": "Plexiform neurofibroma",
+        "freq": 0.2517985611510791,
+        "refs": [
+         "PMID:17160901",
+         "PMID:20513137",
+         "PMID:23035791",
+         "PMID:26178382",
+         "PMID:29290338",
+         "PMID:36659944",
+         "PMID:38596211",
+         "PMID:7607663",
+         "PMID:8664912",
+         "PMID:9101303"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009735",
+        "name": "Spinal neurofibroma",
+        "freq": 0.09831460674157304,
+        "refs": [
+         "PMID:10204844",
+         "PMID:29290338"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "neurodevelopmental assessment",
+      "id": "MAXO:0035041",
+      "kind": "exam",
+      "burden": 1,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0035041"
+      ],
+      "role": "weak",
+      "done": false,
+      "p_pos_if_disease": 0.8134,
+      "p_pos_if_not": 0.244,
+      "lr_pos": 3.334,
+      "lr_neg": 0.2468,
+      "post_test_if_positive": 0.0302,
+      "post_test_if_negative": 0.0023,
+      "bits": 0.0095,
+      "woe_confirm": 1.5512,
+      "woe_rule_out": 0.9351,
+      "score": 0.9408,
+      "shows": [
+       {
+        "hpo_id": "HP:0001328",
+        "name": "Specific learning disability",
+        "freq": 0.6192052980132451,
+        "refs": [
+         "PMID:10204844"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001256",
+        "name": "Mild intellectual disability",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:162200"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "body height (LOINC test)",
+      "id": "LOINC:HP:0000002",
+      "kind": "exam",
+      "burden": 1,
+      "source": "LOINC2HPO",
+      "codes": [
+       "3137-7"
+      ],
+      "role": "confirm",
+      "done": false,
+      "p_pos_if_disease": 0.5746,
+      "p_pos_if_not": 0.089,
+      "lr_pos": 6.459,
+      "lr_neg": 0.467,
+      "post_test_if_positive": 0.0569,
+      "post_test_if_negative": 0.0043,
+      "bits": 0.0098,
+      "woe_confirm": 1.3051,
+      "woe_rule_out": 0.6208,
+      "score": 0.6271,
+      "shows": [
+       {
+        "hpo_id": "HP:0001548",
+        "name": "Overgrowth",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:162200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0004322",
+        "name": "Short stature",
+        "freq": 0.13178294573643412,
+        "refs": [
+         "PMID:11106357"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     }
+    ],
+    "review": [],
+    "gtr": null
+   },
+   "OMIM:613675": {
+    "name": "Chromosome 17q11.2 deletion syndrome, 1.4-mb",
+    "pre_test": 0.0068,
+    "genes_known": [],
+    "gene_test": null,
+    "tests": [
+     {
+      "test": "medical oncologist evaluation",
+      "id": "MAXO:0000691",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000691"
+      ],
+      "role": "rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9906,
+      "p_pos_if_not": 0.2266,
+      "lr_pos": 4.371,
+      "lr_neg": 0.0121,
+      "post_test_if_positive": 0.029,
+      "post_test_if_negative": 0.0001,
+      "bits": 0.0138,
+      "woe_confirm": 12.8894,
+      "woe_rule_out": 7.4124,
+      "score": 3.7248,
+      "shows": [
+       {
+        "hpo_id": "HP:0009737",
+        "name": "Lisch nodules",
+        "freq": 0.9032258064516129,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001067",
+        "name": "Neurofibroma",
+        "freq": 0.8387096774193549,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009732",
+        "name": "Plexiform neurofibroma",
+        "freq": 0.7419354838709677,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0100698",
+        "name": "Subcutaneous neurofibroma",
+        "freq": 0.7419354838709677,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009735",
+        "name": "Spinal neurofibroma",
+        "freq": 0.625,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0100697",
+        "name": "Malignant peripheral nerve sheath tumor",
+        "freq": 0.22580645161290322,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009734",
+        "name": "Optic nerve glioma",
+        "freq": 0.20689655172413793,
+        "refs": [
+         "PMID:20543202"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "dermatology specialist evaluation",
+      "id": "MAXO:0000671",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000671"
+      ],
+      "role": "rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9847,
+      "p_pos_if_not": 0.2366,
+      "lr_pos": 4.162,
+      "lr_neg": 0.02,
+      "post_test_if_positive": 0.0277,
+      "post_test_if_negative": 0.0001,
+      "bits": 0.0131,
+      "woe_confirm": 10.3934,
+      "woe_rule_out": 6.3652,
+      "score": 3.1963,
+      "shows": [
+       {
+        "hpo_id": "HP:0000957",
+        "name": "Cafe-au-lait spot",
+        "freq": 0.9032258064516129,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001067",
+        "name": "Neurofibroma",
+        "freq": 0.8387096774193549,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009732",
+        "name": "Plexiform neurofibroma",
+        "freq": 0.7419354838709677,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0100698",
+        "name": "Subcutaneous neurofibroma",
+        "freq": 0.7419354838709677,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009735",
+        "name": "Spinal neurofibroma",
+        "freq": 0.625,
+        "refs": [
+         "PMID:20543202"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "neurologist evaluation",
+      "id": "MAXO:0000716",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000716"
+      ],
+      "role": "rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9909,
+      "p_pos_if_not": 0.6059,
+      "lr_pos": 1.635,
+      "lr_neg": 0.0232,
+      "post_test_if_positive": 0.0111,
+      "post_test_if_negative": 0.0002,
+      "bits": 0.0044,
+      "woe_confirm": 3.5695,
+      "woe_rule_out": 2.7761,
+      "score": 1.3907,
+      "shows": [
+       {
+        "hpo_id": "HP:0100543",
+        "name": "Cognitive impairment",
+        "freq": 0.9032258064516129,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001290",
+        "name": "Generalized hypotonia",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:613675"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000750",
+        "name": "Delayed speech and language development",
+        "freq": 0.4838709677419355,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001252",
+        "name": "Hypotonia",
+        "freq": 0.45161290322580644,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001328",
+        "name": "Specific learning disability",
+        "freq": 0.45161290322580644,
+        "refs": [
+         "PMID:20543202"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001249",
+        "name": "Intellectual disability",
+        "freq": 0.38,
+        "refs": [
+         "OMIM:613675"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "body height (LOINC test)",
+      "id": "LOINC:HP:0000002",
+      "kind": "exam",
+      "burden": 1,
+      "source": "LOINC2HPO",
+      "codes": [
+       "3137-7"
+      ],
+      "role": "confirm",
+      "done": false,
+      "p_pos_if_disease": 0.4773,
+      "p_pos_if_not": 0.0321,
+      "lr_pos": 14.883,
+      "lr_neg": 0.54,
+      "post_test_if_positive": 0.0925,
+      "post_test_if_negative": 0.0037,
+      "bits": 0.0093,
+      "woe_confirm": 2.4184,
+      "woe_rule_out": 1.1283,
+      "score": 1.1371,
+      "shows": [
+       {
+        "hpo_id": "HP:0001548",
+        "name": "Overgrowth",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:613675"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000098",
+        "name": "Tall stature",
+        "freq": 0.4666666666666667,
+        "refs": [
+         "PMID:20543202"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     }
+    ],
+    "review": [],
+    "gtr": null
+   },
+   "OMIM:311200": {
+    "name": "Orofaciodigital syndrome I",
+    "pre_test": 0.0059,
+    "genes_known": [],
+    "gene_test": {
+     "test": "OFD1 gene testing (sequencing and deletion/duplication analysis)",
+     "id": "GENE:OFD1",
+     "kind": "gene",
+     "burden": 4,
+     "source": "genes_to_disease",
+     "codes": [
+      "OFD1"
+     ],
+     "role": "confirm + rule out",
+     "done": false,
+     "p_pos_if_disease": 0.98,
+     "p_pos_if_not": 0.02,
+     "lr_pos": 49.0,
+     "lr_neg": 0.0204,
+     "post_test_if_positive": 0.2265,
+     "post_test_if_negative": 0.0001,
+     "bits": 0.0309,
+     "woe_confirm": 3.7361,
+     "woe_rule_out": 3.7361,
+     "score": 0.934,
+     "shows": [],
+     "may_already_be_answered": []
+    },
+    "tests": [
+     {
+      "test": "otolaryngologist evaluation",
+      "id": "MAXO:0000706",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000706"
+      ],
+      "role": "rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9824,
+      "p_pos_if_not": 0.4071,
+      "lr_pos": 2.413,
+      "lr_neg": 0.0298,
+      "post_test_if_positive": 0.0142,
+      "post_test_if_negative": 0.0002,
+      "bits": 0.0068,
+      "woe_confirm": 6.7653,
+      "woe_rule_out": 3.4005,
+      "score": 1.7102,
+      "shows": [
+       {
+        "hpo_id": "HP:0000175",
+        "name": "Cleft palate",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:11179005"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000365",
+        "name": "Hearing impairment",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000369",
+        "name": "Low-set ears",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000161",
+        "name": "Median cleft upper lip",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000308",
+        "name": "Microretrognathia",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000204",
+        "name": "Cleft upper lip",
+        "freq": 0.4444444444444444,
+        "refs": [
+         "PMID:11179005"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000218",
+        "name": "High palate",
+        "freq": 0.2222222222222222,
+        "refs": [
+         "PMID:11179005"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "dentist evaluation",
+      "id": "MAXO:0035065",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0035065"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9694,
+      "p_pos_if_not": 0.0268,
+      "lr_pos": 36.132,
+      "lr_neg": 0.0315,
+      "post_test_if_positive": 0.1776,
+      "post_test_if_negative": 0.0002,
+      "bits": 0.0281,
+      "woe_confirm": 6.3648,
+      "woe_rule_out": 2.9755,
+      "score": 1.4978,
+      "shows": [
+       {
+        "hpo_id": "HP:0006349",
+        "name": "Agenesis of permanent teeth",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009085",
+        "name": "Alveolar ridge overgrowth",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000670",
+        "name": "Carious teeth",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0006297",
+        "name": "Enamel hypoplasia",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0011069",
+        "name": "Supernumerary tooth",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "MRI of the brain",
+      "id": "MAXO:0000427",
+      "kind": "imaging",
+      "burden": 4,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000427"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9954,
+      "p_pos_if_not": 0.1607,
+      "lr_pos": 6.193,
+      "lr_neg": 0.0055,
+      "post_test_if_positive": 0.0357,
+      "post_test_if_negative": 0.0,
+      "bits": 0.0152,
+      "woe_confirm": 8.9503,
+      "woe_rule_out": 4.3521,
+      "score": 1.0949,
+      "shows": [
+       {
+        "hpo_id": "HP:0002536",
+        "name": "Abnormal cortical gyration",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001274",
+        "name": "Agenesis of corpus callosum",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002282",
+        "name": "Gray matter heterotopia",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000238",
+        "name": "Hydrocephalus",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002444",
+        "name": "Hypothalamic hamartoma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000252",
+        "name": "Microcephaly",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002132",
+        "name": "Porencephalic cyst",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:311200"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002350",
+        "name": "Cerebellar cyst",
+        "freq": 0.2222222222222222,
+        "refs": [
+         "PMID:11179005"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002059",
+        "name": "Cerebral atrophy",
+        "freq": 0.2222222222222222,
+        "refs": [
+         "PMID:11179005"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     }
+    ],
+    "review": [],
+    "gtr": null
+   },
+   "OMIM:191100": {
+    "name": "Tuberous sclerosis-1",
+    "pre_test": 0.0057,
+    "genes_known": [],
+    "gene_test": {
+     "test": "TSC1 gene testing (sequencing and deletion/duplication analysis)",
+     "id": "GENE:TSC1",
+     "kind": "gene",
+     "burden": 4,
+     "source": "genes_to_disease",
+     "codes": [
+      "TSC1"
+     ],
+     "role": "confirm + rule out",
+     "done": false,
+     "p_pos_if_disease": 0.98,
+     "p_pos_if_not": 0.02,
+     "lr_pos": 49.0,
+     "lr_neg": 0.0204,
+     "post_test_if_positive": 0.2188,
+     "post_test_if_negative": 0.0001,
+     "bits": 0.0296,
+     "woe_confirm": 3.7361,
+     "woe_rule_out": 3.7361,
+     "score": 0.934,
+     "shows": [],
+     "may_already_be_answered": []
+    },
+    "tests": [
+     {
+      "test": "medical oncologist evaluation",
+      "id": "MAXO:0000691",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000691"
+      ],
+      "role": "rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9962,
+      "p_pos_if_not": 0.4036,
+      "lr_pos": 2.468,
+      "lr_neg": 0.0064,
+      "post_test_if_positive": 0.0139,
+      "post_test_if_negative": 0.0,
+      "bits": 0.0072,
+      "woe_confirm": 2.1404,
+      "woe_rule_out": 1.739,
+      "score": 0.8706,
+      "shows": [
+       {
+        "hpo_id": "HP:0009592",
+        "name": "Astrocytoma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009729",
+        "name": "Cardiac rhabdomyoma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       },
+       {
+        "hpo_id": "HP:0010762",
+        "name": "Chordoma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002888",
+        "name": "Ependymoma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000169",
+        "name": "Gingival fibromatosis",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009734",
+        "name": "Optic nerve glioma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       },
+       {
+        "hpo_id": "HP:0005584",
+        "name": "Renal cell carcinoma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009724",
+        "name": "Subungual fibromas",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "dermatology specialist evaluation",
+      "id": "MAXO:0000671",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000671"
+      ],
+      "role": "rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9387,
+      "p_pos_if_not": 0.351,
+      "lr_pos": 2.675,
+      "lr_neg": 0.0944,
+      "post_test_if_positive": 0.0151,
+      "post_test_if_negative": 0.0005,
+      "bits": 0.0064,
+      "woe_confirm": 2.2938,
+      "woe_rule_out": 1.3715,
+      "score": 0.6884,
+      "shows": [
+       {
+        "hpo_id": "HP:0000957",
+        "name": "Cafe-au-lait spot",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009554",
+        "name": "Preauricular hair displacement",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001482",
+        "name": "Subcutaneous nodule",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009724",
+        "name": "Subungual fibromas",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "neurodevelopmental assessment",
+      "id": "MAXO:0035041",
+      "kind": "exam",
+      "burden": 1,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0035041"
+      ],
+      "role": "weak",
+      "done": false,
+      "p_pos_if_disease": 0.6283,
+      "p_pos_if_not": 0.4734,
+      "lr_pos": 1.327,
+      "lr_neg": 0.7059,
+      "post_test_if_positive": 0.0075,
+      "post_test_if_negative": 0.004,
+      "bits": 0.0004,
+      "woe_confirm": 0.274,
+      "woe_rule_out": 0.2514,
+      "score": 0.2516,
+      "shows": [
+       {
+        "hpo_id": "HP:0001328",
+        "name": "Specific learning disability",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001249",
+        "name": "Intellectual disability",
+        "freq": 0.2413793103448276,
+        "refs": [
+         "PMID:14985384",
+         "PMID:29196670"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "cytogenetic analysis",
+      "id": "MAXO:0000745",
+      "kind": "gene",
+      "burden": 4,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000745"
+      ],
+      "role": "confirm",
+      "done": false,
+      "p_pos_if_disease": 0.51,
+      "p_pos_if_not": 0.0202,
+      "lr_pos": 25.262,
+      "lr_neg": 0.5001,
+      "post_test_if_positive": 0.1262,
+      "post_test_if_negative": 0.0029,
+      "bits": 0.0105,
+      "woe_confirm": 1.273,
+      "woe_rule_out": 0.5951,
+      "score": 0.1497,
+      "shows": [
+       {
+        "hpo_id": "HP:0200024",
+        "name": "Premature chromatid separation",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:191100"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     }
+    ],
+    "review": [],
+    "gtr": null
+   },
+   "OMIM:146510": {
+    "name": "Pallister-Hall syndrome",
+    "pre_test": 0.0053,
+    "genes_known": [],
+    "gene_test": {
+     "test": "GLI3 gene testing (sequencing and deletion/duplication analysis)",
+     "id": "GENE:GLI3",
+     "kind": "gene",
+     "burden": 4,
+     "source": "genes_to_disease",
+     "codes": [
+      "GLI3"
+     ],
+     "role": "confirm + rule out",
+     "done": false,
+     "p_pos_if_disease": 0.98,
+     "p_pos_if_not": 0.02,
+     "lr_pos": 49.0,
+     "lr_neg": 0.0204,
+     "post_test_if_positive": 0.2064,
+     "post_test_if_negative": 0.0001,
+     "bits": 0.0276,
+     "woe_confirm": 3.7361,
+     "woe_rule_out": 3.7361,
+     "score": 0.934,
+     "shows": [],
+     "may_already_be_answered": []
+    },
+    "tests": [
+     {
+      "test": "hand radiography",
+      "id": "MAXO:0035001",
+      "kind": "imaging",
+      "burden": 3,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0035001"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.999,
+      "p_pos_if_not": 0.0358,
+      "lr_pos": 27.935,
+      "lr_neg": 0.001,
+      "post_test_if_positive": 0.1291,
+      "post_test_if_negative": 0.0,
+      "bits": 0.0248,
+      "woe_confirm": 13.6615,
+      "woe_rule_out": 7.4171,
+      "score": 2.4834,
+      "shows": [
+       {
+        "hpo_id": "HP:0006118",
+        "name": "Shortening of all distal phalanges of the fingers",
+        "freq": 0.8666666666666667,
+        "refs": [
+         "PMID:24736735"
+        ]
+       },
+       {
+        "hpo_id": "HP:0100259",
+        "name": "Postaxial polydactyly",
+        "freq": 0.8181818181818182,
+        "refs": [
+         "PMID:24736735"
+        ]
+       },
+       {
+        "hpo_id": "HP:0006042",
+        "name": "Y-shaped metacarpals",
+        "freq": 0.7894736842105263,
+        "refs": [
+         "PMID:24736735"
+        ]
+       },
+       {
+        "hpo_id": "HP:0010112",
+        "name": "Mesoaxial foot polydactyly",
+        "freq": 0.5,
+        "refs": [
+         "PMID:20301638"
+        ]
+       },
+       {
+        "hpo_id": "HP:0006159",
+        "name": "Mesoaxial hand polydactyly",
+        "freq": 0.5,
+        "refs": [
+         "PMID:20301638"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001830",
+        "name": "Postaxial foot polydactyly",
+        "freq": 0.5,
+        "refs": [
+         "PMID:24736735"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001162",
+        "name": "Postaxial hand polydactyly",
+        "freq": 0.5,
+        "refs": [
+         "PMID:24736735"
+        ]
+       },
+       {
+        "hpo_id": "HP:0010044",
+        "name": "Short 4th metacarpal",
+        "freq": 0.17,
+        "refs": [
+         "OMIM:146510"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001841",
+        "name": "Preaxial foot polydactyly",
+        "freq": 0.045454545454545456,
+        "refs": [
+         "PMID:24736735"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001177",
+        "name": "Preaxial hand polydactyly",
+        "freq": 0.045454545454545456,
+        "refs": [
+         "PMID:24736735"
+        ]
+       },
+       {
+        "hpo_id": "HP:0100258",
+        "name": "Preaxial polydactyly",
+        "freq": 0.043478260869565216,
+        "refs": [
+         "PMID:20301638"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "otolaryngologist evaluation",
+      "id": "MAXO:0000706",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000706"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9701,
+      "p_pos_if_not": 0.0772,
+      "lr_pos": 12.573,
+      "lr_neg": 0.0324,
+      "post_test_if_positive": 0.0625,
+      "post_test_if_negative": 0.0002,
+      "bits": 0.0177,
+      "woe_confirm": 5.7412,
+      "woe_rule_out": 2.8462,
+      "score": 1.4307,
+      "shows": [
+       {
+        "hpo_id": "HP:0010564",
+        "name": "Bifid epiglottis",
+        "freq": 0.7,
+        "refs": [
+         "PMID:15782417",
+         "PMID:24736735"
+        ]
+       },
+       {
+        "hpo_id": "HP:0008751",
+        "name": "Laryngeal cleft",
+        "freq": 0.545,
+        "refs": [
+         "OMIM:146510"
+        ]
+       },
+       {
+        "hpo_id": "HP:0005349",
+        "name": "Hypoplasia of the epiglottis",
+        "freq": 0.5,
+        "refs": [
+         "PMID:15782417"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000453",
+        "name": "Choanal atresia",
+        "freq": 0.17391304347826086,
+        "refs": [
+         "PMID:24736735"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000175",
+        "name": "Cleft palate",
+        "freq": 0.17391304347826086,
+        "refs": [
+         "PMID:24736735"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000204",
+        "name": "Cleft upper lip",
+        "freq": 0.17,
+        "refs": [
+         "OMIM:146510"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000171",
+        "name": "Microglossia",
+        "freq": 0.17,
+        "refs": [
+         "OMIM:146510"
+        ]
+       },
+       {
+        "hpo_id": "HP:0008551",
+        "name": "Microtia",
+        "freq": 0.025,
+        "refs": [
+         "OMIM:146510"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000358",
+        "name": "Posteriorly rotated ears",
+        "freq": 0.025,
+        "refs": [
+         "OMIM:146510"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "medical oncologist evaluation",
+      "id": "MAXO:0000691",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000691"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9265,
+      "p_pos_if_not": 0.0232,
+      "lr_pos": 39.908,
+      "lr_neg": 0.0752,
+      "post_test_if_positive": 0.1748,
+      "post_test_if_negative": 0.0004,
+      "bits": 0.0239,
+      "woe_confirm": 3.3421,
+      "woe_rule_out": 2.4178,
+      "score": 1.2113,
+      "shows": [
+       {
+        "hpo_id": "HP:0002444",
+        "name": "Hypothalamic hamartoma",
+        "freq": 0.9230769230769231,
+        "refs": [
+         "PMID:24736735"
+        ]
+       },
+       {
+        "hpo_id": "HP:0007601",
+        "name": "Midline facial capillary hemangioma",
+        "freq": 0.025,
+        "refs": [
+         "OMIM:146510"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     }
+    ],
+    "review": [],
+    "gtr": null
+   },
+   "OMIM:601321": {
+    "name": "Neurofibromatosis-Noonan syndrome",
+    "pre_test": 0.0042,
+    "genes_known": [],
+    "gene_test": {
+     "test": "NF1 gene testing (sequencing and deletion/duplication analysis)",
+     "id": "GENE:NF1",
+     "kind": "gene",
+     "burden": 4,
+     "source": "genes_to_disease",
+     "codes": [
+      "NF1"
+     ],
+     "role": "confirm + rule out",
+     "done": false,
+     "p_pos_if_disease": 0.98,
+     "p_pos_if_not": 0.0334,
+     "lr_pos": 29.361,
+     "lr_neg": 0.0207,
+     "post_test_if_positive": 0.1096,
+     "post_test_if_negative": 0.0001,
+     "bits": 0.0191,
+     "woe_confirm": 3.2345,
+     "woe_rule_out": 3.6358,
+     "score": 0.9085,
+     "shows": [],
+     "may_already_be_answered": []
+    },
+    "tests": [
+     {
+      "test": "otolaryngologist evaluation",
+      "id": "MAXO:0000706",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000706"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9983,
+      "p_pos_if_not": 0.0714,
+      "lr_pos": 13.976,
+      "lr_neg": 0.0018,
+      "post_test_if_positive": 0.0554,
+      "post_test_if_negative": 0.0,
+      "bits": 0.0156,
+      "woe_confirm": 6.4636,
+      "woe_rule_out": 5.895,
+      "score": 2.9487,
+      "shows": [
+       {
+        "hpo_id": "HP:0000369",
+        "name": "Low-set ears",
+        "freq": 0.9583333333333334,
+        "refs": [
+         "PMID:16380919"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000358",
+        "name": "Posteriorly rotated ears",
+        "freq": 0.9583333333333334,
+        "refs": [
+         "PMID:16380919"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "dermatology specialist evaluation",
+      "id": "MAXO:0000671",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000671"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.994,
+      "p_pos_if_not": 0.0495,
+      "lr_pos": 20.078,
+      "lr_neg": 0.0063,
+      "post_test_if_positive": 0.0777,
+      "post_test_if_negative": 0.0,
+      "bits": 0.0175,
+      "woe_confirm": 6.9737,
+      "woe_rule_out": 4.7682,
+      "score": 2.3887,
+      "shows": [
+       {
+        "hpo_id": "HP:0007565",
+        "name": "Multiple cafe-au-lait spots",
+        "freq": 0.9583333333333334,
+        "refs": [
+         "PMID:16380919"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002162",
+        "name": "Low posterior hairline",
+        "freq": 0.75,
+        "refs": [
+         "PMID:16380919"
+        ]
+       },
+       {
+        "hpo_id": "HP:0001067",
+        "name": "Neurofibroma",
+        "freq": 0.4166666666666667,
+        "refs": [
+         "PMID:16380919"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009732",
+        "name": "Plexiform neurofibroma",
+        "freq": 0.08333333333333333,
+        "refs": [
+         "PMID:16380919"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "ophthalmologist evaluation",
+      "id": "MAXO:0000703",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000703"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9688,
+      "p_pos_if_not": 0.0953,
+      "lr_pos": 10.164,
+      "lr_neg": 0.0345,
+      "post_test_if_positive": 0.0409,
+      "post_test_if_negative": 0.0001,
+      "bits": 0.0128,
+      "woe_confirm": 5.3334,
+      "woe_rule_out": 3.0015,
+      "score": 1.5056,
+      "shows": [
+       {
+        "hpo_id": "HP:0000494",
+        "name": "Downslanted palpebral fissures",
+        "freq": 0.7916666666666666,
+        "refs": [
+         "PMID:16380919"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000508",
+        "name": "Ptosis",
+        "freq": 0.6666666666666666,
+        "refs": [
+         "PMID:16380919"
+        ]
+       },
+       {
+        "hpo_id": "HP:0000286",
+        "name": "Epicanthus",
+        "freq": 0.5416666666666666,
+        "refs": [
+         "PMID:16380919"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     }
+    ],
+    "review": [],
+    "gtr": null
+   },
+   "OMIM:276300": {
+    "name": "Mismatch repair cancer syndrome 1",
+    "pre_test": 0.0038,
+    "genes_known": [],
+    "gene_test": {
+     "test": "MLH1 gene testing (sequencing and deletion/duplication analysis)",
+     "id": "GENE:MLH1",
+     "kind": "gene",
+     "burden": 4,
+     "source": "genes_to_disease",
+     "codes": [
+      "MLH1"
+     ],
+     "role": "confirm + rule out",
+     "done": false,
+     "p_pos_if_disease": 0.98,
+     "p_pos_if_not": 0.02,
+     "lr_pos": 49.0,
+     "lr_neg": 0.0204,
+     "post_test_if_positive": 0.1586,
+     "post_test_if_negative": 0.0001,
+     "bits": 0.0202,
+     "woe_confirm": 3.7361,
+     "woe_rule_out": 3.7361,
+     "score": 0.934,
+     "shows": [],
+     "may_already_be_answered": []
+    },
+    "tests": [
+     {
+      "test": "dermatology specialist evaluation",
+      "id": "MAXO:0000671",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000671"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.9617,
+      "p_pos_if_not": 0.0445,
+      "lr_pos": 21.604,
+      "lr_neg": 0.0401,
+      "post_test_if_positive": 0.0767,
+      "post_test_if_negative": 0.0002,
+      "bits": 0.0155,
+      "woe_confirm": 4.6354,
+      "woe_rule_out": 2.9437,
+      "score": 1.4751,
+      "shows": [
+       {
+        "hpo_id": "HP:0007565",
+        "name": "Multiple cafe-au-lait spots",
+        "freq": 0.9130434782608695,
+        "refs": [
+         "PMID:22692065",
+         "PMID:24440087"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002671",
+        "name": "Basal cell carcinoma",
+        "freq": 0.5,
+        "refs": [
+         "OMIM:276300"
+        ]
+       },
+       {
+        "hpo_id": "HP:0009732",
+        "name": "Plexiform neurofibroma",
+        "freq": 0.1,
+        "refs": [
+         "PMID:24440087"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "neurologist evaluation",
+      "id": "MAXO:0000716",
+      "kind": "specialist",
+      "burden": 2,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000716"
+      ],
+      "role": "confirm",
+      "done": false,
+      "p_pos_if_disease": 0.608,
+      "p_pos_if_not": 0.0316,
+      "lr_pos": 19.222,
+      "lr_neg": 0.4048,
+      "post_test_if_positive": 0.0689,
+      "post_test_if_negative": 0.0016,
+      "bits": 0.0079,
+      "woe_confirm": 1.6823,
+      "woe_rule_out": 0.8101,
+      "score": 0.4067,
+      "shows": [
+       {
+        "hpo_id": "HP:0002282",
+        "name": "Gray matter heterotopia",
+        "freq": 0.6,
+        "refs": [
+         "PMID:22692065"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     },
+     {
+      "test": "MRI of the brain",
+      "id": "MAXO:0000427",
+      "kind": "imaging",
+      "burden": 4,
+      "source": "MAxO",
+      "codes": [
+       "MAXO:0000427"
+      ],
+      "role": "confirm + rule out",
+      "done": false,
+      "p_pos_if_disease": 0.8432,
+      "p_pos_if_not": 0.0473,
+      "lr_pos": 17.83,
+      "lr_neg": 0.1646,
+      "post_test_if_positive": 0.0642,
+      "post_test_if_negative": 0.0006,
+      "bits": 0.0117,
+      "woe_confirm": 3.335,
+      "woe_rule_out": 1.6159,
+      "score": 0.4056,
+      "shows": [
+       {
+        "hpo_id": "HP:0001274",
+        "name": "Agenesis of corpus callosum",
+        "freq": 0.6,
+        "refs": [
+         "PMID:22692065"
+        ]
+       },
+       {
+        "hpo_id": "HP:0002282",
+        "name": "Gray matter heterotopia",
+        "freq": 0.6,
+        "refs": [
+         "PMID:22692065"
+        ]
+       }
+      ],
+      "may_already_be_answered": []
+     }
+    ],
+    "review": [],
+    "gtr": null
+   }
+  }
+ },
+ "warnings": []
+}

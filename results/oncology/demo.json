@@ -1,0 +1,2375 @@
+{
+ "flag": 0.014,
+ "cases": [
+  {
+   "case": "PMID_15200509_Case_report",
+   "paper": [
+    "PMID:15200509"
+   ],
+   "truth": {
+    "id": "OMIM:175200",
+    "name": "Peutz-Jeghers syndrome"
+   },
+   "genes": [
+    "STK11"
+   ],
+   "evaluable": true,
+   "present": [
+    {
+     "id": "HP:0032451",
+     "term": "Oral melanotic macule"
+    },
+    {
+     "id": "HP:0032454",
+     "term": "Labial melanotic macule"
+    },
+    {
+     "id": "HP:0004390",
+     "term": "Hamartomatous polyposis"
+    }
+   ],
+   "absent": [],
+   "ranker": [
+    {
+     "id": "OMIM:175200",
+     "name": "Peutz-Jeghers syndrome",
+     "posterior": 0.9999318521304414,
+     "evidence": [
+      "Has 'Labial melanotic macule'; Peutz-Jeghers syndrome shows this in ~93% of cases. LR 5512.74 [PMID:28445255, PMID:35782219, PMID:35837079, PMID:35919209]",
+      "Has 'Oral melanotic macule'; Peutz-Jeghers syndrome shows this in ~93% of cases. LR 5502.90 [PMID:28445255, PMID:35782219, PMID:35919209]",
+      "Has 'Hamartomatous polyposis'; Peutz-Jeghers syndrome shows this in ~67% of cases. LR 1228.23 [PMID:35782219]"
+     ]
+    },
+    {
+     "id": "OMIM:160980",
+     "name": "Carney complex, type 1",
+     "posterior": 3.364352003856483e-05,
+     "evidence": [
+      "Has 'Labial melanotic macule'; Carney complex, type 1 shows this in ~67% of cases (via 'Abnormal lip pigmentation'). LR 2687.62 [PMID:39050568]",
+      "Has 'Hamartomatous polyposis'; Carney complex, type 1 shows this in ~67% of cases (via 'Digestive system neoplasm'). LR 90.27 [PMID:33089457]",
+      "Has 'Oral melanotic macule'; Carney complex, type 1 shows this in ~67% of cases (via 'Abnormal oral cavity morphology'). LR 5.17 [PMID:33089457, PMID:36213268, PMID:39050568]"
+     ]
+    },
+    {
+     "id": "OMIM:613254",
+     "name": "Tuberous sclerosis-2",
+     "posterior": 1.83128841803352e-06,
+     "evidence": [
+      "Has 'Hamartomatous polyposis'; Tuberous sclerosis-2 shows this in ~92% of cases (via 'Hamartoma'). LR 309.95 [PMID:11112665, PMID:29196670]",
+      "Has 'Oral melanotic macule'; Tuberous sclerosis-2 shows this in ~67% of cases (via 'Abnormal oral mucosa morphology'). LR 42.60 [PMID:8825048]",
+      "Has 'Labial melanotic macule'; Tuberous sclerosis-2 shows this in ~67% of cases (via 'Abnormal oral cavity morphology'). LR 5.17 [PMID:8825048]"
+     ]
+    },
+    {
+     "id": "OMIM:135300",
+     "name": "Fibromatosis, gingival, 1",
+     "posterior": 1.0939702993189716e-06,
+     "evidence": [
+      "Has 'Hamartomatous polyposis'; Fibromatosis, gingival, 1 shows this in ~98% of cases (via 'Neoplasm by histology'). LR 86.57 [PMID:11868160]",
+      "Has 'Oral melanotic macule'; Fibromatosis, gingival, 1 shows this in ~98% of cases (via 'Abnormal oral mucosa morphology'). LR 62.31 [PMID:11868160]",
+      "Has 'Labial melanotic macule'; Fibromatosis, gingival, 1 shows this in ~98% of cases (via 'Abnormal oral cavity morphology'). LR 7.56 [PMID:11868160]"
+     ]
+    },
+    {
+     "id": "OMIM:620999",
+     "name": "Fibromatosis, gingival 6 ",
+     "posterior": 9.450129786398284e-07,
+     "evidence": [
+      "Has 'Hamartomatous polyposis'; Fibromatosis, gingival 6  shows this in ~93% of cases (via 'Neoplasm by histology'). LR 82.44 [PMID:35142290]",
+      "Has 'Oral melanotic macule'; Fibromatosis, gingival 6  shows this in ~93% of cases (via 'Abnormal oral mucosa morphology'). LR 59.34 [PMID:35142290]",
+      "Has 'Labial melanotic macule'; Fibromatosis, gingival 6  shows this in ~93% of cases (via 'Abnormal oral cavity morphology'). LR 7.20 [PMID:35142290]"
+     ]
+    }
+   ],
+   "combined": [
+    {
+     "id": "OMIM:175200",
+     "name": "Peutz-Jeghers syndrome",
+     "cps": true,
+     "similar": null
+    },
+    {
+     "id": "OMIM:175050",
+     "name": "Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome",
+     "cps": true,
+     "similar": {
+      "case_id": "PMID_15031030_Family_211_individual_II_3",
+      "papers": [
+       "PMID:15031030"
+      ],
+      "similarity": 0.33534496536983105,
+      "shared": []
+     }
+    },
+    {
+     "id": "OMIM:610069",
+     "name": "Polyposis syndrome, hereditary mixed, 2",
+     "cps": true,
+     "similar": null
+    },
+    {
+     "id": "OMIM:620999",
+     "name": "Fibromatosis, gingival 6 ",
+     "cps": false,
+     "similar": {
+      "case_id": "PMID_35142290_III_2",
+      "papers": [
+       "PMID:35142290"
+      ],
+      "similarity": 0.13154241018613408,
+      "shared": []
+     }
+    },
+    {
+     "id": "OMIM:175500",
+     "name": "Polyposis, skin pigmentation, alopecia, and fingernail changes",
+     "cps": true,
+     "similar": null
+    }
+   ],
+   "oncology": {
+    "cps_share": 0.999974539024394,
+    "flag": true,
+    "tumours": [
+     "HP:0004390"
+    ],
+    "diseases": [
+     {
+      "id": "OMIM:175200",
+      "name": "Peutz-Jeghers syndrome",
+      "genes": [
+       "STK11"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0004394",
+        "term": "Multiple gastric polyps",
+        "freq": 0.6666666666666666,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0004390",
+        "term": "Hamartomatous polyposis",
+        "freq": 0.6666666666666666,
+        "present": true,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0010784",
+        "term": "Uterine neoplasm",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002894",
+        "term": "Neoplasm of the pancreas",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0003002",
+        "term": "Breast carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0008204",
+        "term": "Precocious puberty with Sertoli cell tumor",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:175050",
+      "name": "Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome",
+      "genes": [
+       "SMAD4"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0012198",
+        "term": "Juvenile colonic polyposis",
+        "freq": 0.9285714285714286,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0004784",
+        "term": "Juvenile gastrointestinal polyposis",
+        "freq": 0.75,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0001048",
+        "term": "Cavernous hemangioma",
+        "freq": 0.6666666666666666,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:610069",
+      "name": "Polyposis syndrome, hereditary mixed, 2",
+      "genes": [
+       "BMPR1A"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0005227",
+        "term": "Adenomatous colonic polyposis",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0012198",
+        "term": "Juvenile colonic polyposis",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0003003",
+        "term": "Colon cancer",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0012183",
+        "term": "Hyperplastic colonic polyposis",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:175500",
+      "name": "Polyposis, skin pigmentation, alopecia, and fingernail changes",
+      "genes": [],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0002672",
+        "term": "Gastrointestinal carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0004390",
+        "term": "Hamartomatous polyposis",
+        "freq": 0.5,
+        "present": true,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:615108",
+      "name": "Cowden syndrome 5",
+      "genes": [
+       "PIK3CA"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0001031",
+        "term": "Subcutaneous lipoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002858",
+        "term": "Meningioma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0000854",
+        "term": "Thyroid adenoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0003002",
+        "term": "Breast carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0004390",
+        "term": "Hamartomatous polyposis",
+        "freq": 0.5,
+        "present": true,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0006740",
+        "term": "Transitional cell carcinoma of the bladder",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:175400",
+      "name": "Polyposis, intestinal, scattered and discrete",
+      "genes": [],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0005238",
+        "term": "Discrete intestinal polyps",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:617108",
+      "name": "Sessile serrated polyposis cancer syndrome",
+      "genes": [
+       "RNF43"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0032222",
+        "term": "Serrated intestinal polyps",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:137215",
+      "name": "Gastric cancer, hereditary diffuse",
+      "genes": [
+       "CDH1"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0012126",
+        "term": "Stomach cancer",
+        "freq": 0.8571428571428571,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:158350",
+      "name": "Cowden syndrome 1",
+      "genes": [
+       "PTEN"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0030731",
+        "term": "Carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0001031",
+        "term": "Subcutaneous lipoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002858",
+        "term": "Meningioma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0000854",
+        "term": "Thyroid adenoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0025318",
+        "term": "Ovarian carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0003002",
+        "term": "Breast carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     }
+    ],
+    "panel": [
+     "BMPR1A",
+     "CDH1",
+     "PIK3CA",
+     "PTEN",
+     "RNF43",
+     "SMAD4",
+     "STK11"
+    ]
+   },
+   "next_checks": [],
+   "after_gene": [
+    {
+     "id": "OMIM:175200",
+     "name": "Peutz-Jeghers syndrome"
+    },
+    {
+     "id": "OMIM:175050",
+     "name": "Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome"
+    },
+    {
+     "id": "OMIM:260350",
+     "name": "Pancreatic cancer"
+    }
+   ],
+   "rank": {
+    "ranker": 1,
+    "combined": 1,
+    "combined + gene": 1
+   }
+  },
+  {
+   "case": "PMID_24331334_DM_patient",
+   "paper": [
+    "PMID:24331334"
+   ],
+   "truth": {
+    "id": "OMIM:171400",
+    "name": "Multiple endocrine neoplasia IIA"
+   },
+   "genes": [
+    "RET"
+   ],
+   "evaluable": true,
+   "present": [
+    {
+     "id": "HP:0025388",
+     "term": "Thyroid nodule"
+    },
+    {
+     "id": "HP:0003528",
+     "term": "Elevated circulating calcitonin concentration"
+    },
+    {
+     "id": "HP:0002666",
+     "term": "Pheochromocytoma"
+    },
+    {
+     "id": "HP:0100735",
+     "term": "Hypertensive crisis"
+    }
+   ],
+   "absent": [
+    {
+     "id": "HP:0000843",
+     "term": "Hyperparathyroidism"
+    }
+   ],
+   "ranker": [
+    {
+     "id": "OMIM:160980",
+     "name": "Carney complex, type 1",
+     "posterior": 0.5616397445356612,
+     "evidence": [
+      "Has 'Pheochromocytoma'; Carney complex, type 1 shows this in ~50% of cases. LR 688.24 [OMIM:160980]",
+      "Has 'Thyroid nodule'; Carney complex, type 1 shows this in ~50% of cases (via 'Abnormal thyroid morphology'). LR 104.15 [OMIM:160980]",
+      "Has 'Hypertensive crisis'; Carney complex, type 1 shows this in ~67% of cases (via 'Hypertension'). LR 47.60 [PMID:36213268]",
+      "Has 'Elevated circulating calcitonin concentration'; Carney complex, type 1 shows this in ~75% of cases (via 'Abnormal circulating hormone concentration'). LR 31.93 [PMID:36213268, PMID:39050568]"
+     ]
+    },
+    {
+     "id": "OMIM:171400",
+     "name": "Multiple endocrine neoplasia IIA",
+     "posterior": 0.11247495145653284,
+     "evidence": [
+      "Has 'Pheochromocytoma'; Multiple endocrine neoplasia IIA shows this in ~36% of cases. LR 490.05 [PMID:18795243, PMID:22274720, PMID:24331334]",
+      "Has 'Thyroid nodule'; Multiple endocrine neoplasia IIA shows this in ~56% of cases (via 'Abnormal thyroid morphology'). LR 117.17 [PMID:22274720, PMID:24331334, PMID:29465928]",
+      "Has 'Elevated circulating calcitonin concentration'; Multiple endocrine neoplasia IIA shows this in ~50% of cases (via 'Abnormal circulating hormone concentration'). LR 21.28 [OMIM:171400]",
+      "Has 'Hypertensive crisis'; Multiple endocrine neoplasia IIA shows this in ~25% of cases (via 'Hypertension'). LR 17.85 [PMID:18795243]"
+     ]
+    },
+    {
+     "id": "OMIM:605373",
+     "name": "Paragangliomas 3",
+     "posterior": 0.034441724045040395,
+     "evidence": [
+      "Has 'Pheochromocytoma'; Paragangliomas 3 shows this in ~50% of cases. LR 688.24 [OMIM:605373]",
+      "Has 'Hypertensive crisis'; Paragangliomas 3 shows this in ~50% of cases (via 'Hypertension'). LR 35.70 [OMIM:605373]",
+      "Has 'Elevated circulating calcitonin concentration'; Paragangliomas 3 shows this in ~50% of cases (via 'Abnormal circulating hormone concentration'). LR 21.28 [OMIM:605373]",
+      "Has 'Thyroid nodule'; Paragangliomas 3 shows this in ~86% of cases (via 'Abnormality of the endocrine system'). LR 12.77 [PMID:11062460]"
+     ]
+    },
+    {
+     "id": "OMIM:162300",
+     "name": "Multiple endocrine neoplasia, type IIB",
+     "posterior": 0.03129158240459233,
+     "evidence": [
+      "Has 'Elevated circulating calcitonin concentration'; Multiple endocrine neoplasia, type IIB shows this in ~50% of cases. LR 1693.20 [OMIM:162300]",
+      "Has 'Pheochromocytoma'; Multiple endocrine neoplasia, type IIB shows this in ~50% of cases. LR 688.24 [OMIM:162300]",
+      "Has 'Thyroid nodule'; Multiple endocrine neoplasia, type IIB shows this in ~50% of cases (via 'Abnormal thyroid morphology'). LR 104.15 [OMIM:162300]",
+      "Has 'Hypertensive crisis', not described for Multiple endocrine neoplasia, type IIB. LR 0.05"
+     ]
+    },
+    {
+     "id": "OMIM:618464",
+     "name": "Paragangliomas 6",
+     "posterior": 0.030962888164251363,
+     "evidence": [
+      "Has 'Pheochromocytoma'; Paragangliomas 6 shows this in ~89% of cases (via 'Neuroendocrine neoplasm'). LR 596.62 [PMID:29431636]",
+      "Has 'Hypertensive crisis'; Paragangliomas 6 shows this in ~50% of cases (via 'Hypertension'). LR 35.70 [PMID:29431636]",
+      "Has 'Elevated circulating calcitonin concentration'; Paragangliomas 6 shows this in ~50% of cases (via 'Abnormal circulating hormone concentration'). LR 21.28 [PMID:29431636]",
+      "Has 'Thyroid nodule'; Paragangliomas 6 shows this in ~89% of cases (via 'Abnormality of the endocrine system'). LR 13.25 [PMID:29431636]"
+     ]
+    }
+   ],
+   "combined": [
+    {
+     "id": "OMIM:615109",
+     "name": "Cowden syndrome 6",
+     "cps": true,
+     "similar": {
+      "case_id": "PMID_23246288_CCF04333_01_001LM",
+      "papers": [
+       "PMID:23246288"
+      ],
+      "similarity": 0.15775401183225266,
+      "shared": [
+       "Thyroid nodule"
+      ]
+     }
+    },
+    {
+     "id": "OMIM:618464",
+     "name": "Paragangliomas 6",
+     "cps": true,
+     "similar": null
+    },
+    {
+     "id": "OMIM:618475",
+     "name": "Paragangliomas 7",
+     "cps": true,
+     "similar": null
+    },
+    {
+     "id": "OMIM:162300",
+     "name": "Multiple endocrine neoplasia, type IIB",
+     "cps": true,
+     "similar": null
+    },
+    {
+     "id": "OMIM:162200",
+     "name": "Neurofibromatosis, type 1",
+     "cps": true,
+     "similar": {
+      "case_id": "PMID_29290338_Family_MAN_R95417G_M_individual_F",
+      "papers": [
+       "PMID:29290338"
+      ],
+      "similarity": 0.21692453195645756,
+      "shared": []
+     }
+    }
+   ],
+   "oncology": {
+    "cps_share": 0.8597141128406098,
+    "flag": true,
+    "tumours": [
+     "HP:0002666"
+    ],
+    "diseases": [
+     {
+      "id": "OMIM:615109",
+      "name": "Cowden syndrome 6",
+      "genes": [
+       "AKT1"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0003002",
+        "term": "Breast carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0012740",
+        "term": "Papilloma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002890",
+        "term": "Thyroid carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0005584",
+        "term": "Renal cell carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:618464",
+      "name": "Paragangliomas 6",
+      "genes": [
+       "SLC25A11"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0002668",
+        "term": "Paraganglioma",
+        "freq": 0.8888888888888888,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:618475",
+      "name": "Paragangliomas 7",
+      "genes": [
+       "DLST"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0002668",
+        "term": "Paraganglioma",
+        "freq": 0.7,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002666",
+        "term": "Pheochromocytoma",
+        "freq": 0.4,
+        "present": true,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:162300",
+      "name": "Multiple endocrine neoplasia, type IIB",
+      "genes": [
+       "RET"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0003005",
+        "term": "Ganglioneuroma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002865",
+        "term": "Medullary thyroid carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002666",
+        "term": "Pheochromocytoma",
+        "freq": 0.5,
+        "present": true,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:162200",
+      "name": "Neurofibromatosis, type 1",
+      "genes": [
+       "NF1"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0002666",
+        "term": "Pheochromocytoma",
+        "freq": 0.8,
+        "present": true,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0009733",
+        "term": "Glioma",
+        "freq": 0.75,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0001067",
+        "term": "Neurofibroma",
+        "freq": 0.6492374727668845,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002858",
+        "term": "Meningioma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002859",
+        "term": "Rhabdomyosarcoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002897",
+        "term": "Parathyroid adenoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:160980",
+      "name": "Carney complex, type 1",
+      "genes": [
+       "PRKAR1A"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0034941",
+        "term": "Palatine myxoma",
+        "freq": 0.6666666666666666,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0030428",
+        "term": "Cutaneous myxoma",
+        "freq": 0.6666666666666666,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0011672",
+        "term": "Cardiac myxoma",
+        "freq": 0.5384615384615384,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0006769",
+        "term": "Myxoid subcutaneous tumors",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0100008",
+        "term": "Schwannoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002893",
+        "term": "Pituitary adenoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:605373",
+      "name": "Paragangliomas 3",
+      "genes": [
+       "SDHC"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0002668",
+        "term": "Paraganglioma",
+        "freq": 0.8571428571428571,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0006748",
+        "term": "Adrenal pheochromocytoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0006737",
+        "term": "Extraadrenal pheochromocytoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0003001",
+        "term": "Glomus jugular tumor",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0030074",
+        "term": "Chemodectoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:171400",
+      "name": "Multiple endocrine neoplasia IIA",
+      "genes": [
+       "RET"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0002865",
+        "term": "Medullary thyroid carcinoma",
+        "freq": 0.5625,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002897",
+        "term": "Parathyroid adenoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002666",
+        "term": "Pheochromocytoma",
+        "freq": 0.35602094240837695,
+        "present": true,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:171420",
+      "name": "Pheochromocytoma-Islet cell tumor syndrome",
+      "genes": [],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0002666",
+        "term": "Pheochromocytoma",
+        "freq": 0.5,
+        "present": true,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:168000",
+      "name": "Paragangliomas 1",
+      "genes": [
+       "SDHD"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0006748",
+        "term": "Adrenal pheochromocytoma",
+        "freq": 0.5490196078431373,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0006737",
+        "term": "Extraadrenal pheochromocytoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0006715",
+        "term": "Glomus tympanicum paraganglioma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0003001",
+        "term": "Glomus jugular tumor",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0030074",
+        "term": "Chemodectoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002886",
+        "term": "Vagal paraganglioma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     }
+    ],
+    "panel": [
+     "AKT1",
+     "DLST",
+     "NF1",
+     "PRKAR1A",
+     "RET",
+     "SDHC",
+     "SDHD",
+     "SLC25A11"
+    ]
+   },
+   "next_checks": [
+    {
+     "term": "Adrenocortical abnormality",
+     "bits": 0.46816587184057457
+    },
+    {
+     "term": "Pigmented micronodular adrenocortical disease",
+     "bits": 0.46816587184057457
+    },
+    {
+     "term": "Striae distensae",
+     "bits": 0.465253125289498
+    },
+    {
+     "term": "Dermal atrophy",
+     "bits": 0.465253125289498
+    }
+   ],
+   "after_gene": [
+    {
+     "id": "OMIM:162300",
+     "name": "Multiple endocrine neoplasia, type IIB"
+    },
+    {
+     "id": "OMIM:171400",
+     "name": "Multiple endocrine neoplasia IIA"
+    },
+    {
+     "id": "OMIM:171300",
+     "name": "Pheochromocytoma"
+    }
+   ],
+   "rank": {
+    "ranker": 2,
+    "combined": 8,
+    "combined + gene": 2
+   }
+  },
+  {
+   "case": "PMID_30891318_case",
+   "paper": [
+    "PMID:30891318"
+   ],
+   "truth": {
+    "id": "OMIM:277700",
+    "name": "Werner syndrome"
+   },
+   "genes": [
+    "WRN"
+   ],
+   "evaluable": true,
+   "present": [
+    {
+     "id": "HP:0000518",
+     "term": "Cataract"
+    },
+    {
+     "id": "HP:0001620",
+     "term": "Abnormally high-pitched voice"
+    },
+    {
+     "id": "HP:0002216",
+     "term": "Premature graying of hair"
+    },
+    {
+     "id": "HP:0000444",
+     "term": "Convex nasal ridge"
+    },
+    {
+     "id": "HP:0025441",
+     "term": "Achilles tendon calcification"
+    },
+    {
+     "id": "HP:0005328",
+     "term": "Progeroid facial appearance"
+    },
+    {
+     "id": "HP:0000819",
+     "term": "Diabetes mellitus"
+    },
+    {
+     "id": "HP:0007556",
+     "term": "Plantar hyperkeratosis"
+    },
+    {
+     "id": "HP:0004334",
+     "term": "Dermal atrophy"
+    },
+    {
+     "id": "HP:0008404",
+     "term": "Nail dystrophy"
+    },
+    {
+     "id": "HP:0040217",
+     "term": "Elevated hemoglobin A1c"
+    },
+    {
+     "id": "HP:0002155",
+     "term": "Hypertriglyceridemia"
+    },
+    {
+     "id": "HP:0002863",
+     "term": "Myelodysplasia"
+    },
+    {
+     "id": "HP:0003074",
+     "term": "Hyperglycemia"
+    }
+   ],
+   "absent": [
+    {
+     "id": "HP:0000546",
+     "term": "Retinal degeneration"
+    },
+    {
+     "id": "HP:0004322",
+     "term": "Short stature"
+    },
+    {
+     "id": "HP:0002858",
+     "term": "Meningioma"
+    },
+    {
+     "id": "HP:0005177",
+     "term": "Premature arteriosclerosis"
+    },
+    {
+     "id": "HP:0002669",
+     "term": "Osteosarcoma"
+    }
+   ],
+   "ranker": [
+    {
+     "id": "OMIM:277700",
+     "name": "Werner syndrome",
+     "posterior": 0.9999999997624993,
+     "evidence": [
+      "Has 'Achilles tendon calcification'; Werner syndrome shows this in ~75% of cases. LR 3312.78 [PMID:30568144, PMID:30891318]",
+      "Has 'Progeroid facial appearance'; Werner syndrome shows this in ~75% of cases. LR 490.69 [PMID:30568144, PMID:30891318]",
+      "Has 'Elevated hemoglobin A1c'; Werner syndrome shows this in ~75% of cases. LR 427.75 [PMID:30568144, PMID:30891318]",
+      "Has 'Premature graying of hair'; Werner syndrome shows this in ~75% of cases. LR 321.40 [PMID:30568144, PMID:30891318]"
+     ]
+    },
+    {
+     "id": "OMIM:151660",
+     "name": "Lipodystrophy, familial partial, type 2",
+     "posterior": 1.9483399923978994e-10,
+     "evidence": [
+      "Has 'Elevated hemoglobin A1c'; Lipodystrophy, familial partial, type 2 shows this in ~71% of cases. LR 407.38 [PMID:11344241, PMID:17250669, PMID:37303127, PMID:37843397]",
+      "Has 'Hyperglycemia'; Lipodystrophy, familial partial, type 2 shows this in ~82% of cases. LR 282.12 [PMID:17250669, PMID:37303127]",
+      "Has 'Progeroid facial appearance'; Lipodystrophy, familial partial, type 2 shows this in ~27% of cases. LR 178.43 [PMID:17250669, PMID:37303127]",
+      "Has 'Hypertriglyceridemia'; Lipodystrophy, familial partial, type 2 shows this in ~67% of cases. LR 114.04 [PMID:11344241, PMID:17250669, PMID:37303127, PMID:37843397]"
+     ]
+    },
+    {
+     "id": "OMIM:620683",
+     "name": "Lipodystrophy, familial partial, type 9",
+     "posterior": 3.960877649973609e-11,
+     "evidence": [
+      "Has 'Elevated hemoglobin A1c'; Lipodystrophy, familial partial, type 9 shows this in ~89% of cases. LR 506.96 [PMID:37919452]",
+      "Has 'Hyperglycemia'; Lipodystrophy, familial partial, type 9 shows this in ~89% of cases. LR 306.51 [PMID:37919452]",
+      "Has 'Achilles tendon calcification'; Lipodystrophy, familial partial, type 9 shows this in ~44% of cases (via 'Abnormal Achilles tendon morphology'). LR 144.49 [PMID:37919452]",
+      "Has 'Hypertriglyceridemia'; Lipodystrophy, familial partial, type 9 shows this in ~67% of cases. LR 114.04 [PMID:37919452]"
+     ]
+    },
+    {
+     "id": "OMIM:619127",
+     "name": "Mandibuloacral dysplasia progeroid syndrome",
+     "posterior": 2.1783396961649132e-12,
+     "evidence": [
+      "Has 'Progeroid facial appearance'; Mandibuloacral dysplasia progeroid syndrome shows this in ~33% of cases. LR 218.08 [PMID:32917887]",
+      "Has 'Elevated hemoglobin A1c'; Mandibuloacral dysplasia progeroid syndrome shows this in ~22% of cases. LR 126.74 [PMID:32917887]",
+      "Has 'Abnormally high-pitched voice'; Mandibuloacral dysplasia progeroid syndrome shows this in ~22% of cases. LR 78.27 [PMID:32917887]",
+      "Has 'Premature graying of hair'; Mandibuloacral dysplasia progeroid syndrome shows this in ~33% of cases (via 'Prematurely aged appearance'). LR 50.19 [PMID:32917887]"
+     ]
+    },
+    {
+     "id": "OMIM:621585",
+     "name": "Mendez-Johnson immunoneurologic syndrome",
+     "posterior": 7.714416198191582e-13,
+     "evidence": [
+      "Has 'Elevated hemoglobin A1c'; Mendez-Johnson immunoneurologic syndrome shows this in ~80% of cases. LR 456.26 [PMID:41864208]",
+      "Has 'Nail dystrophy'; Mendez-Johnson immunoneurologic syndrome shows this in ~67% of cases. LR 76.43 [PMID:41808409]",
+      "Has 'Diabetes mellitus'; Mendez-Johnson immunoneurologic syndrome shows this in ~90% of cases. LR 75.99 [PMID:41808409, PMID:41864208]",
+      "Has 'Hyperglycemia'; Mendez-Johnson immunoneurologic syndrome shows this in ~90% of cases (via 'Abnormal glucose homeostasis'). LR 33.57 [PMID:41808409, PMID:41864208]"
+     ]
+    }
+   ],
+   "combined": [
+    {
+     "id": "OMIM:277700",
+     "name": "Werner syndrome",
+     "cps": true,
+     "similar": {
+      "case_id": "PMID_30568144_Case_Report",
+      "papers": [
+       "PMID:30568144"
+      ],
+      "similarity": 0.6447038478864691,
+      "shared": [
+       "Convex nasal ridge",
+       "Cataract",
+       "Diabetes mellitus",
+       "Abnormally high-pitched voice",
+       "Hypertriglyceridemia",
+       "Premature graying of hair",
+       "Hyperglycemia",
+       "Dermal atrophy",
+       "Achilles tendon calcification",
+       "Elevated hemoglobin A1c"
+      ]
+     }
+    },
+    {
+     "id": "OMIM:620683",
+     "name": "Lipodystrophy, familial partial, type 9",
+     "cps": false,
+     "similar": {
+      "case_id": "PMID_37919452_Family_1_patient_2",
+      "papers": [
+       "PMID:37919452"
+      ],
+      "similarity": 0.227888414799859,
+      "shared": [
+       "Hypertriglyceridemia",
+       "Hyperglycemia",
+       "Elevated hemoglobin A1c"
+      ]
+     }
+    },
+    {
+     "id": "OMIM:151660",
+     "name": "Lipodystrophy, familial partial, type 2",
+     "cps": false,
+     "similar": {
+      "case_id": "PMID_17250669_Patient_B",
+      "papers": [
+       "PMID:17250669"
+      ],
+      "similarity": 0.20598355544858435,
+      "shared": [
+       "Hypertriglyceridemia",
+       "Hyperglycemia",
+       "Elevated hemoglobin A1c"
+      ]
+     }
+    },
+    {
+     "id": "OMIM:619127",
+     "name": "Mandibuloacral dysplasia progeroid syndrome",
+     "cps": false,
+     "similar": null
+    },
+    {
+     "id": "OMIM:615381",
+     "name": "Mandibular hypoplasia, deafness, progeroid features, and lipodystrophy syndrome",
+     "cps": false,
+     "similar": null
+    }
+   ],
+   "oncology": {
+    "cps_share": 0.9999999997625036,
+    "flag": true,
+    "tumours": [
+     "HP:0002863"
+    ],
+    "diseases": [
+     {
+      "id": "OMIM:277700",
+      "name": "Werner syndrome",
+      "genes": [
+       "WRN"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0002858",
+        "term": "Meningioma",
+        "freq": 0.7857142857142857,
+        "present": false,
+        "absent": true
+       },
+       {
+        "hpo_id": "HP:0002669",
+        "term": "Osteosarcoma",
+        "freq": 0.7857142857142857,
+        "present": false,
+        "absent": true
+       },
+       {
+        "hpo_id": "HP:0002863",
+        "term": "Myelodysplasia",
+        "freq": 0.5,
+        "present": true,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:305000",
+      "name": "Dyskeratosis congenita, X-linked",
+      "genes": [
+       "DKC1"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0030731",
+        "term": "Carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002860",
+        "term": "Squamous cell carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0005212",
+        "term": "Anal mucosal leukoplakia",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0012189",
+        "term": "Hodgkin lymphoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0004808",
+        "term": "Acute myeloid leukemia",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002863",
+        "term": "Myelodysplasia",
+        "freq": 0.5,
+        "present": true,
+        "absent": false
+       }
+      ]
+     }
+    ],
+    "panel": [
+     "DKC1",
+     "WRN"
+    ]
+   },
+   "next_checks": [],
+   "after_gene": [
+    {
+     "id": "OMIM:277700",
+     "name": "Werner syndrome"
+    },
+    {
+     "id": "OMIM:620683",
+     "name": "Lipodystrophy, familial partial, type 9"
+    },
+    {
+     "id": "OMIM:151660",
+     "name": "Lipodystrophy, familial partial, type 2"
+    }
+   ],
+   "rank": {
+    "ranker": 1,
+    "combined": 1,
+    "combined + gene": 1
+   }
+  },
+  {
+   "case": "PMID_22701786_proband",
+   "paper": [
+    "PMID:22701786"
+   ],
+   "truth": {
+    "id": "OMIM:227645",
+    "name": "Fanconi anemia, complementation group C"
+   },
+   "genes": [
+    "FANCC"
+   ],
+   "evaluable": true,
+   "present": [
+    {
+     "id": "HP:0003221",
+     "term": "Chromosomal breakage induced by crosslinking agents"
+    },
+    {
+     "id": "HP:0004322",
+     "term": "Short stature"
+    },
+    {
+     "id": "HP:0000957",
+     "term": "Cafe-au-lait spot"
+    },
+    {
+     "id": "HP:0001629",
+     "term": "Ventricular septal defect"
+    },
+    {
+     "id": "HP:0005528",
+     "term": "Bone marrow hypocellularity"
+    },
+    {
+     "id": "HP:0001511",
+     "term": "Intrauterine growth retardation"
+    },
+    {
+     "id": "HP:0000325",
+     "term": "Triangular face"
+    }
+   ],
+   "absent": [
+    {
+     "id": "HP:0009778",
+     "term": "Short thumb"
+    },
+    {
+     "id": "HP:0009777",
+     "term": "Absent thumb"
+    },
+    {
+     "id": "HP:0009942",
+     "term": "Duplication of thumb phalanx"
+    },
+    {
+     "id": "HP:0003974",
+     "term": "Absent radius"
+    }
+   ],
+   "ranker": [
+    {
+     "id": "OMIM:609053",
+     "name": "Fanconi anemia, complementation group I",
+     "posterior": 0.9951601739823699,
+     "evidence": [
+      "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group I shows this in ~92% of cases. LR 736.76 [PMID:17452773, PMID:26590883]",
+      "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group I shows this in ~89% of cases. LR 208.54 [PMID:17452773]",
+      "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group I shows this in ~80% of cases. LR 129.95 [PMID:26590883]",
+      "Has 'Triangular face'; Fanconi anemia, complementation group I shows this in ~80% of cases. LR 75.63 [PMID:26590883]"
+     ]
+    },
+    {
+     "id": "OMIM:603467",
+     "name": "Fanconi anemia, complementation group F",
+     "posterior": 0.002085385869342691,
+     "evidence": [
+      "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group F shows this in ~67% of cases. LR 535.82 [PMID:31288759]",
+      "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group F shows this in ~67% of cases. LR 156.40 [PMID:31288759]",
+      "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group F shows this in ~80% of cases. LR 129.95 [PMID:27714961]",
+      "Has 'Intrauterine growth retardation'; Fanconi anemia, complementation group F shows this in ~40% of cases. LR 13.95 [PMID:27714961]"
+     ]
+    },
+    {
+     "id": "OMIM:610832",
+     "name": "Fanconi anemia, complementation group N",
+     "posterior": 0.0016460758106660942,
+     "evidence": [
+      "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group N shows this in ~75% of cases. LR 602.80 [PMID:17200671, PMID:17200672]",
+      "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group N shows this in ~92% of cases. LR 149.94 [OMIM:610832, PMID:17200672]",
+      "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group N shows this in ~92% of cases (via 'Abnormality of multiple cell lineages in the bone marrow'). LR 92.54 [OMIM:610832, PMID:17200672]",
+      "Has 'Ventricular septal defect'; Fanconi anemia, complementation group N shows this in ~22% of cases. LR 10.71 [PMID:17200671]"
+     ]
+    },
+    {
+     "id": "OMIM:227645",
+     "name": "Fanconi anemia, complementation group C",
+     "posterior": 0.0004530552762811828,
+     "evidence": [
+      "Has 'Chromosomal breakage induced by crosslinking agents'; Fanconi anemia, complementation group C shows this in ~83% of cases. LR 669.78 [PMID:16429406, PMID:22701786, PMID:31044565]",
+      "Has 'Bone marrow hypocellularity'; Fanconi anemia, complementation group C shows this in ~75% of cases. LR 175.95 [PMID:22701786, PMID:31044565]",
+      "Has 'Cafe-au-lait spot'; Fanconi anemia, complementation group C shows this in ~80% of cases. LR 129.95 [PMID:16429406, PMID:22701786, PMID:31044565]",
+      "Has 'Short stature'; Fanconi anemia, complementation group C shows this in ~67% of cases. LR 7.66 [PMID:16429406, PMID:22701786, PMID:31044565]"
+     ]
+    },
+    {
+     "id": "OMIM:242900",
+     "name": "Immunoosseous dysplasia, Schimke type",
+     "posterior": 0.0003140590887340304,
+     "evidence": [
+      "Has 'Cafe-au-lait spot'; Immunoosseous dysplasia, Schimke type shows this in ~93% of cases (via 'Hypermelanotic macule'). LR 112.59 [OMIM:242900, PMID:16840568]",
+      "Has 'Triangular face'; Immunoosseous dysplasia, Schimke type shows this in ~67% of cases. LR 63.03 [PMID:15523612]",
+      "Has 'Bone marrow hypocellularity'; Immunoosseous dysplasia, Schimke type shows this in ~33% of cases (via 'Abnormality of multiple cell lineages in the bone marrow'). LR 33.42 [PMID:11799392]",
+      "Has 'Intrauterine growth retardation'; Immunoosseous dysplasia, Schimke type shows this in ~50% of cases. LR 17.43 [PMID:15523612, PMID:16840568]"
+     ]
+    }
+   ],
+   "combined": [
+    {
+     "id": "OMIM:609053",
+     "name": "Fanconi anemia, complementation group I",
+     "cps": true,
+     "similar": {
+      "case_id": "PMID_26590883_Patient_NCI_253_1",
+      "papers": [
+       "PMID:26590883"
+      ],
+      "similarity": 0.3500793195224326,
+      "shared": [
+       "Triangular face",
+       "Cafe-au-lait spot",
+       "Intrauterine growth retardation",
+       "Ventricular septal defect",
+       "Chromosomal breakage induced by crosslinking agents",
+       "Short stature",
+       "Bone marrow hypocellularity"
+      ]
+     }
+    },
+    {
+     "id": "OMIM:227645",
+     "name": "Fanconi anemia, complementation group C",
+     "cps": true,
+     "similar": {
+      "case_id": "PMID_31044565_proband",
+      "papers": [
+       "PMID:31044565"
+      ],
+      "similarity": 0.47441880133627434,
+      "shared": [
+       "Cafe-au-lait spot",
+       "Chromosomal breakage induced by crosslinking agents",
+       "Bone marrow hypocellularity"
+      ]
+     }
+    },
+    {
+     "id": "OMIM:609054",
+     "name": "Fanconi anemia, complementation group J",
+     "cps": true,
+     "similar": null
+    },
+    {
+     "id": "OMIM:605724",
+     "name": "Fanconi anemia, complementation group D1",
+     "cps": true,
+     "similar": null
+    },
+    {
+     "id": "OMIM:621507",
+     "name": "Microcephaly 31, primary, autosomal recessive",
+     "cps": false,
+     "similar": {
+      "case_id": "PMID_40210435_A_III_3",
+      "papers": [
+       "PMID:40210435"
+      ],
+      "similarity": 0.2309724616767699,
+      "shared": [
+       "Short stature"
+      ]
+     }
+    }
+   ],
+   "oncology": {
+    "cps_share": 0.9996193567934307,
+    "flag": true,
+    "tumours": [],
+    "diseases": [
+     {
+      "id": "OMIM:609053",
+      "name": "Fanconi anemia, complementation group I",
+      "genes": [
+       "FANCI"
+      ],
+      "spectrum": []
+     },
+     {
+      "id": "OMIM:227645",
+      "name": "Fanconi anemia, complementation group C",
+      "genes": [
+       "FANCC"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0001909",
+        "term": "Leukemia",
+        "freq": 0.25,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:609054",
+      "name": "Fanconi anemia, complementation group J",
+      "genes": [
+       "BRIP1"
+      ],
+      "spectrum": []
+     },
+     {
+      "id": "OMIM:605724",
+      "name": "Fanconi anemia, complementation group D1",
+      "genes": [
+       "BRCA2"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0004808",
+        "term": "Acute myeloid leukemia",
+        "freq": 0.6666666666666666,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0006727",
+        "term": "T-cell acute lymphoblastic leukemias",
+        "freq": 0.2222222222222222,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:603467",
+      "name": "Fanconi anemia, complementation group F",
+      "genes": [
+       "FANCF"
+      ],
+      "spectrum": []
+     },
+     {
+      "id": "OMIM:162200",
+      "name": "Neurofibromatosis, type 1",
+      "genes": [
+       "NF1"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0002666",
+        "term": "Pheochromocytoma",
+        "freq": 0.8,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0009733",
+        "term": "Glioma",
+        "freq": 0.75,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0001067",
+        "term": "Neurofibroma",
+        "freq": 0.6492374727668845,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002858",
+        "term": "Meningioma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002859",
+        "term": "Rhabdomyosarcoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002897",
+        "term": "Parathyroid adenoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:163950",
+      "name": "Noonan syndrome 1",
+      "genes": [
+       "PTPN11"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0100697",
+        "term": "Malignant peripheral nerve sheath tumor",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0012209",
+        "term": "Juvenile myelomonocytic leukemia",
+        "freq": 0.15,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:610832",
+      "name": "Fanconi anemia, complementation group N",
+      "genes": [
+       "PALB2"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0002885",
+        "term": "Medulloblastoma",
+        "freq": 0.6666666666666666,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002667",
+        "term": "Nephroblastoma",
+        "freq": 0.4444444444444444,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0004808",
+        "term": "Acute myeloid leukemia",
+        "freq": 0.3333333333333333,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0003006",
+        "term": "Neuroblastoma",
+        "freq": 0.2222222222222222,
+        "present": false,
+        "absent": false
+       }
+      ]
+     }
+    ],
+    "panel": [
+     "BRCA2",
+     "BRIP1",
+     "FANCC",
+     "FANCF",
+     "FANCI",
+     "NF1",
+     "PALB2",
+     "PTPN11"
+    ]
+   },
+   "next_checks": [
+    {
+     "term": "Absent septum pellucidum",
+     "bits": 0.01255639247853952
+    },
+    {
+     "term": "Abnormal septum pellucidum morphology",
+     "bits": 0.01255639247853952
+    },
+    {
+     "term": "Ectopic kidney",
+     "bits": 0.010545931994965205
+    },
+    {
+     "term": "Hypothyroidism",
+     "bits": 0.010278268249232232
+    }
+   ],
+   "after_gene": [
+    {
+     "id": "OMIM:227645",
+     "name": "Fanconi anemia, complementation group C"
+    },
+    {
+     "id": "OMIM:609053",
+     "name": "Fanconi anemia, complementation group I"
+    },
+    {
+     "id": "OMIM:609054",
+     "name": "Fanconi anemia, complementation group J"
+    }
+   ],
+   "rank": {
+    "ranker": 4,
+    "combined": 2,
+    "combined + gene": 1
+   }
+  },
+  {
+   "case": "PMID_29196670_Patient_7",
+   "paper": [
+    "PMID:29196670"
+   ],
+   "truth": {
+    "id": "OMIM:191100",
+    "name": "Tuberous sclerosis-1"
+   },
+   "genes": [
+    "TSC1"
+   ],
+   "evaluable": true,
+   "present": [
+    {
+     "id": "HP:0009717",
+     "term": "Cortical tubers"
+    },
+    {
+     "id": "HP:0000729",
+     "term": "Autistic behavior"
+    },
+    {
+     "id": "HP:0001250",
+     "term": "Seizure"
+    }
+   ],
+   "absent": [
+    {
+     "id": "HP:0009716",
+     "term": "Subependymal nodules"
+    },
+    {
+     "id": "HP:0009594",
+     "term": "Retinal hamartoma"
+    },
+    {
+     "id": "HP:0012798",
+     "term": "Pulmonary lymphangiomyomatosis"
+    },
+    {
+     "id": "HP:0010615",
+     "term": "Angiofibromas"
+    },
+    {
+     "id": "HP:0001249",
+     "term": "Intellectual disability"
+    },
+    {
+     "id": "HP:0006772",
+     "term": "Renal angiomyolipoma"
+    },
+    {
+     "id": "HP:0009719",
+     "term": "Hypomelanotic macule"
+    },
+    {
+     "id": "HP:0009721",
+     "term": "Shagreen patch"
+    }
+   ],
+   "ranker": [
+    {
+     "id": "OMIM:619908",
+     "name": "Neurodevelopmental disorder with language delay and seizure",
+     "posterior": 0.07412917402725873,
+     "evidence": [
+      "Has 'Cortical tubers'; Neurodevelopmental disorder with language delay and seizure shows this in ~40% of cases (via 'Cerebral hamartoma'). LR 414.00 [PMID:35240055]",
+      "Has 'Autistic behavior'; Neurodevelopmental disorder with language delay and seizure shows this in ~75% of cases. LR 31.09 [PMID:35240055]",
+      "Has 'Seizure'; Neurodevelopmental disorder with language delay and seizure shows this in ~86% of cases. LR 7.32 [PMID:35240055]",
+      "Lacks 'Intellectual disability', which Neurodevelopmental disorder with language delay and seizure shows in ~83% of cases. LR 0.44 [PMID:35240055]"
+     ]
+    },
+    {
+     "id": "OMIM:621302",
+     "name": "Neurodevelopmental disorder with seizures and joint laxity",
+     "posterior": 0.05339199235447979,
+     "evidence": [
+      "Has 'Cortical tubers'; Neurodevelopmental disorder with seizures and joint laxity shows this in ~67% of cases (via 'Neoplasm of the central nervous system'). LR 150.76 [PMID:40379786]",
+      "Has 'Autistic behavior'; Neurodevelopmental disorder with seizures and joint laxity shows this in ~75% of cases. LR 31.09 [PMID:40442284]",
+      "Has 'Seizure'; Neurodevelopmental disorder with seizures and joint laxity shows this in ~75% of cases. LR 6.41 [PMID:40442284]"
+     ]
+    },
+    {
+     "id": "OMIM:613254",
+     "name": "Tuberous sclerosis-2",
+     "posterior": 0.05041647019762204,
+     "evidence": [
+      "Has 'Cortical tubers'; Tuberous sclerosis-2 shows this in ~88% of cases. LR 2880.46 [PMID:11112665, PMID:29196670]",
+      "Has 'Autistic behavior'; Tuberous sclerosis-2 shows this in ~43% of cases. LR 17.77 [PMID:14985384, PMID:29196670]",
+      "Has 'Seizure'; Tuberous sclerosis-2 shows this in ~98% of cases. LR 8.42 [PMID:11112665, PMID:29196670]",
+      "Lacks 'Hypomelanotic macule', which Tuberous sclerosis-2 shows in ~94% of cases. LR 0.24 [PMID:11112665, PMID:29196670, PMID:31317616, PMID:8825048]"
+     ]
+    },
+    {
+     "id": "OMIM:621295",
+     "name": "Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1",
+     "posterior": 0.017981870745897237,
+     "evidence": [
+      "Has 'Cortical tubers'; Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows this in ~83% of cases (via 'Cerebral hamartoma'). LR 862.50 [PMID:39191170]",
+      "Has 'Autistic behavior'; Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows this in ~67% of cases (via 'Atypical behavior'). LR 9.25 [PMID:32980981, PMID:35026854, PMID:39191170]",
+      "Has 'Seizure'; Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows this in ~75% of cases. LR 6.41 [PMID:39191170]",
+      "Lacks 'Subependymal nodules', which Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1 shows in ~83% of cases. LR 0.41 [PMID:39191170]"
+     ]
+    },
+    {
+     "id": "OMIM:619775",
+     "name": "Congenital disorder of deglycosylation 2",
+     "posterior": 0.01684761891439232,
+     "evidence": [
+      "Has 'Cortical tubers'; Congenital disorder of deglycosylation 2 shows this in ~43% of cases (via 'Cerebral hamartoma'). LR 443.57 [PMID:35045343]",
+      "Has 'Autistic behavior'; Congenital disorder of deglycosylation 2 shows this in ~67% of cases (via 'Atypical behavior'). LR 9.25 [PMID:35045343]",
+      "Has 'Seizure'; Congenital disorder of deglycosylation 2 shows this in ~83% of cases (via 'Abnormal nervous system physiology'). LR 2.31 [PMID:35045343]"
+     ]
+    }
+   ],
+   "combined": [
+    {
+     "id": "OMIM:600273",
+     "name": "Polycystic kidney disease, infantile severe, with tuberous sclerosis",
+     "cps": false,
+     "similar": null
+    },
+    {
+     "id": "OMIM:615744",
+     "name": "Developmental and epileptic encephalopathy 19",
+     "cps": false,
+     "similar": {
+      "case_id": "PMID_24623842_T23532",
+      "papers": [
+       "PMID:24623842"
+      ],
+      "similarity": 0.24560597815635166,
+      "shared": []
+     }
+    },
+    {
+     "id": "OMIM:146510",
+     "name": "Pallister-Hall syndrome",
+     "cps": false,
+     "similar": {
+      "case_id": "PMID_24736735_G097",
+      "papers": [
+       "PMID:24736735"
+      ],
+      "similarity": 0.29207831412295554,
+      "shared": []
+     }
+    },
+    {
+     "id": "OMIM:609322",
+     "name": "Rhabdoid tumor predisposition syndrome 1",
+     "cps": true,
+     "similar": {
+      "case_id": "PMID_34101994_II_2",
+      "papers": [
+       "PMID:34101994"
+      ],
+      "similarity": 0.16712690758889653,
+      "shared": []
+     }
+    },
+    {
+     "id": "OMIM:613254",
+     "name": "Tuberous sclerosis-2",
+     "cps": true,
+     "similar": {
+      "case_id": "PMID_8825048_father",
+      "papers": [
+       "PMID:8825048"
+      ],
+      "similarity": 0.047980303716962366,
+      "shared": []
+     }
+    }
+   ],
+   "oncology": {
+    "cps_share": 0.14039841638670725,
+    "flag": true,
+    "tumours": [
+     "HP:0009717"
+    ],
+    "diseases": [
+     {
+      "id": "OMIM:609322",
+      "name": "Rhabdoid tumor predisposition syndrome 1",
+      "genes": [
+       "SMARCB1"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0030392",
+        "term": "Choroid plexus carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002885",
+        "term": "Medulloblastoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:613254",
+      "name": "Tuberous sclerosis-2",
+      "genes": [
+       "TSC2"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0009716",
+        "term": "Subependymal nodules",
+        "freq": 0.9241379310344827,
+        "present": false,
+        "absent": true
+       },
+       {
+        "hpo_id": "HP:0009717",
+        "term": "Cortical tubers",
+        "freq": 0.8840579710144928,
+        "present": true,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0010615",
+        "term": "Angiofibromas",
+        "freq": 0.7692307692307693,
+        "present": false,
+        "absent": true
+       },
+       {
+        "hpo_id": "HP:0009720",
+        "term": "Adenoma sebaceum",
+        "freq": 0.6666666666666666,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0000169",
+        "term": "Gingival fibromatosis",
+        "freq": 0.6666666666666666,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0010762",
+        "term": "Chordoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:607174",
+      "name": "Meningioma, familial, susceptibility to",
+      "genes": [
+       "NF2",
+       "PTEN",
+       "SMARCE1",
+       "SUFU"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0002858",
+        "term": "Meningioma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     }
+    ],
+    "panel": [
+     "NF2",
+     "PTEN",
+     "SMARCB1",
+     "SMARCE1",
+     "SUFU",
+     "TSC2"
+    ]
+   },
+   "next_checks": [
+    {
+     "term": "Abnormal cerebral ventricle morphology",
+     "bits": 0.35306789309815745
+    },
+    {
+     "term": "Delayed speech and language development",
+     "bits": 0.3194146428336644
+    },
+    {
+     "term": "Language impairment",
+     "bits": 0.31841741263767065
+    },
+    {
+     "term": "Abnormal speech pattern",
+     "bits": 0.2937997184384824
+    }
+   ],
+   "after_gene": [
+    {
+     "id": "OMIM:191100",
+     "name": "Tuberous sclerosis-1"
+    },
+    {
+     "id": "OMIM:600273",
+     "name": "Polycystic kidney disease, infantile severe, with tuberous sclerosis"
+    },
+    {
+     "id": "OMIM:607341",
+     "name": "Focal cortical dysplasia of taylor"
+    }
+   ],
+   "rank": {
+    "ranker": 8,
+    "combined": 166,
+    "combined + gene": 1
+   }
+  },
+  {
+   "case": "PMID_15031030_Family_230_individual_II_2",
+   "paper": [
+    "PMID:15031030"
+   ],
+   "truth": {
+    "id": "OMIM:175050",
+    "name": "Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome"
+   },
+   "genes": [
+    "SMAD4"
+   ],
+   "evaluable": false,
+   "present": [
+    {
+     "id": "HP:0001903",
+     "term": "Anemia"
+    },
+    {
+     "id": "HP:0000421",
+     "term": "Epistaxis"
+    },
+    {
+     "id": "HP:0001009",
+     "term": "Telangiectasia"
+    },
+    {
+     "id": "HP:0004784",
+     "term": "Juvenile gastrointestinal polyposis"
+    },
+    {
+     "id": "HP:0012198",
+     "term": "Juvenile colonic polyposis"
+    }
+   ],
+   "absent": [
+    {
+     "id": "HP:0001297",
+     "term": "Stroke"
+    },
+    {
+     "id": "HP:0001217",
+     "term": "Clubbing"
+    }
+   ],
+   "ranker": [
+    {
+     "id": "OMIM:175200",
+     "name": "Peutz-Jeghers syndrome",
+     "posterior": 0.6486128850032105,
+     "evidence": [
+      "Has 'Juvenile gastrointestinal polyposis'; Peutz-Jeghers syndrome shows this in ~67% of cases (via 'Hamartomatous polyposis'). LR 1228.23 [PMID:35782219]",
+      "Has 'Juvenile colonic polyposis'; Peutz-Jeghers syndrome shows this in ~67% of cases (via 'Hamartomatous polyposis'). LR 1228.23 [PMID:35782219]",
+      "Has 'Epistaxis'; Peutz-Jeghers syndrome shows this in ~67% of cases (via 'Abnormal bleeding'). LR 29.92 [PMID:35837079]",
+      "Has 'Anemia'; Peutz-Jeghers syndrome shows this in ~50% of cases. LR 14.66 [OMIM:175200]"
+     ]
+    },
+    {
+     "id": "OMIM:175500",
+     "name": "Polyposis, skin pigmentation, alopecia, and fingernail changes",
+     "posterior": 0.20522518380029947,
+     "evidence": [
+      "Has 'Juvenile gastrointestinal polyposis'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows this in ~50% of cases (via 'Hamartomatous polyposis'). LR 921.17 [OMIM:175500]",
+      "Has 'Juvenile colonic polyposis'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows this in ~50% of cases (via 'Hamartomatous polyposis'). LR 921.17 [OMIM:175500]",
+      "Has 'Epistaxis'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows this in ~50% of cases (via 'Abnormal bleeding'). LR 22.44 [OMIM:175500]",
+      "Has 'Anemia'; Polyposis, skin pigmentation, alopecia, and fingernail changes shows this in ~50% of cases. LR 14.66 [OMIM:175500]"
+     ]
+    },
+    {
+     "id": "OMIM:600376",
+     "name": "Telangiectasia, hereditary hemorrhagic, type 2",
+     "posterior": 0.02344862941415216,
+     "evidence": [
+      "Has 'Epistaxis'; Telangiectasia, hereditary hemorrhagic, type 2 shows this in ~92% of cases. LR 186.73 [PMID:17219009]",
+      "Has 'Telangiectasia'; Telangiectasia, hereditary hemorrhagic, type 2 shows this in ~75% of cases. LR 146.48 [PMID:17219009]",
+      "Has 'Juvenile gastrointestinal polyposis'; Telangiectasia, hereditary hemorrhagic, type 2 shows this in ~59% of cases (via 'Abnormal gastrointestinal tract morphology'). LR 17.60 [OMIM:600376, PMID:17219009]",
+      "Has 'Juvenile colonic polyposis'; Telangiectasia, hereditary hemorrhagic, type 2 shows this in ~59% of cases (via 'Abnormal gastrointestinal tract morphology'). LR 17.60 [OMIM:600376, PMID:17219009]"
+     ]
+    },
+    {
+     "id": "OMIM:187300",
+     "name": "Telangiectasia, hereditary hemorrhagic, type 1",
+     "posterior": 0.01759666414294053,
+     "evidence": [
+      "Has 'Epistaxis'; Telangiectasia, hereditary hemorrhagic, type 1 shows this in ~96% of cases. LR 195.72 [PMID:12920067]",
+      "Has 'Telangiectasia'; Telangiectasia, hereditary hemorrhagic, type 1 shows this in ~75% of cases. LR 146.48 [PMID:19270816]",
+      "Has 'Juvenile gastrointestinal polyposis'; Telangiectasia, hereditary hemorrhagic, type 1 shows this in ~50% of cases (via 'Abnormal gastrointestinal tract morphology'). LR 14.89 [OMIM:187300]",
+      "Has 'Juvenile colonic polyposis'; Telangiectasia, hereditary hemorrhagic, type 1 shows this in ~50% of cases (via 'Abnormal gastrointestinal tract morphology'). LR 14.89 [OMIM:187300]"
+     ]
+    },
+    {
+     "id": "OMIM:601399",
+     "name": "Platelet disorder, familial, with associated myeloid malignancy",
+     "posterior": 0.008922865843888347,
+     "evidence": [
+      "Has 'Epistaxis'; Platelet disorder, familial, with associated myeloid malignancy shows this in ~50% of cases. LR 101.85 [OMIM:601399]",
+      "Has 'Juvenile gastrointestinal polyposis'; Platelet disorder, familial, with associated myeloid malignancy shows this in ~50% of cases (via 'Neoplasm by histology'). LR 44.39 [OMIM:601399]",
+      "Has 'Juvenile colonic polyposis'; Platelet disorder, familial, with associated myeloid malignancy shows this in ~50% of cases (via 'Neoplasm by histology'). LR 44.39 [OMIM:601399]",
+      "Has 'Telangiectasia'; Platelet disorder, familial, with associated myeloid malignancy shows this in ~67% of cases (via 'Vascular skin abnormality'). LR 25.02 [PMID:18478040]"
+     ]
+    }
+   ],
+   "combined": [
+    {
+     "id": "OMIM:175200",
+     "name": "Peutz-Jeghers syndrome",
+     "cps": true,
+     "similar": {
+      "case_id": "PMID_15200509_Case_report",
+      "papers": [
+       "PMID:15200509"
+      ],
+      "similarity": 0.31593205142831143,
+      "shared": []
+     }
+    },
+    {
+     "id": "OMIM:610069",
+     "name": "Polyposis syndrome, hereditary mixed, 2",
+     "cps": true,
+     "similar": null
+    },
+    {
+     "id": "OMIM:615506",
+     "name": "Telangiectasia, hereditary hemorrhagic, type 5",
+     "cps": false,
+     "similar": null
+    },
+    {
+     "id": "OMIM:273900",
+     "name": "Thrombocytopenia 3",
+     "cps": false,
+     "similar": {
+      "case_id": "PMID_25516138_IV_6",
+      "papers": [
+       "PMID:25516138"
+      ],
+      "similarity": 0.16373751111669557,
+      "shared": [
+       "Epistaxis"
+      ]
+     }
+    },
+    {
+     "id": "OMIM:620715",
+     "name": "Bleeding disorder, vascular-type",
+     "cps": false,
+     "similar": {
+      "case_id": "PMID_35638551_Patient_PM9",
+      "papers": [
+       "PMID:35638551"
+      ],
+      "similarity": 0.11305128159845611,
+      "shared": []
+     }
+    }
+   ],
+   "oncology": {
+    "cps_share": 0.8872594165475904,
+    "flag": true,
+    "tumours": [
+     "HP:0004784",
+     "HP:0012198"
+    ],
+    "diseases": [
+     {
+      "id": "OMIM:175200",
+      "name": "Peutz-Jeghers syndrome",
+      "genes": [
+       "STK11"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0004394",
+        "term": "Multiple gastric polyps",
+        "freq": 0.6666666666666666,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0004390",
+        "term": "Hamartomatous polyposis",
+        "freq": 0.6666666666666666,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0010784",
+        "term": "Uterine neoplasm",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0002894",
+        "term": "Neoplasm of the pancreas",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0003002",
+        "term": "Breast carcinoma",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0008204",
+        "term": "Precocious puberty with Sertoli cell tumor",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     },
+     {
+      "id": "OMIM:610069",
+      "name": "Polyposis syndrome, hereditary mixed, 2",
+      "genes": [
+       "BMPR1A"
+      ],
+      "spectrum": [
+       {
+        "hpo_id": "HP:0005227",
+        "term": "Adenomatous colonic polyposis",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0012198",
+        "term": "Juvenile colonic polyposis",
+        "freq": 0.5,
+        "present": true,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0003003",
+        "term": "Colon cancer",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       },
+       {
+        "hpo_id": "HP:0012183",
+        "term": "Hyperplastic colonic polyposis",
+        "freq": 0.5,
+        "present": false,
+        "absent": false
+       }
+      ]
+     }
+    ],
+    "panel": [
+     "BMPR1A",
+     "STK11"
+    ]
+   },
+   "next_checks": [
+    {
+     "term": "Abnormal lip pigmentation",
+     "bits": 0.684339617033338
+    },
+    {
+     "term": "Labial melanotic macule",
+     "bits": 0.684339617033338
+    },
+    {
+     "term": "Oral melanotic macule",
+     "bits": 0.6747562038192965
+    },
+    {
+     "term": "Abnormal pigmentation of the oral mucosa",
+     "bits": 0.6747562038192965
+    }
+   ],
+   "after_gene": [
+    {
+     "id": "OMIM:174900",
+     "name": "Juvenile polyposis syndrome"
+    },
+    {
+     "id": "OMIM:175200",
+     "name": "Peutz-Jeghers syndrome"
+    },
+    {
+     "id": "OMIM:139210",
+     "name": "Myhre syndrome"
+    }
+   ],
+   "rank": {
+    "ranker": 6280,
+    "combined": 6569,
+    "combined + gene": 19
+   }
+  }
+ ]
+}

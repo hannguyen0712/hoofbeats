@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+import re
+
+import numpy as np
+
+CPS_GENES = frozenset("""
+AIP AKT1 ALK ANKRD26 APC ATM AXIN2 BAP1 BLM BMPR1A BRCA1 BRCA2 BRIP1 CBL CDC73 CDH1 CDK4 CDKN1B CDKN1C CDKN2A CEBPA
+CHEK1 CHEK2 CTC1 CTNNA1 DDB2 DDX41 DICER1 DIS3L2 DKC1 EGLN1 ELANE EPAS1 EPCAM ERCC2 ERCC3 ERCC4 ERCC5 ETV6 EXT1 EXT2
+FANCA FANCB FANCC FANCD2 FANCE FANCF FANCG FANCI FANCL FANCM FH FLCN GATA2 GNAS GPC3 GPR101 GREM1 HAX1 HNF1A HOXB13
+HRAS IKZF1 JAK2 KIF1B KIT KRAS LIG4 LZTR1 MAX MBD4 MDH2 MEN1 MITF MLH1 MPL MSH2 MSH3 MSH6 MUTYH NBN NF1 NF2 NRAS NTHL1
+PALB2 PAX5 PDGFRA PHOX2B PIK3CA PMS2 POLD1 POLE POLH POT1 PRKAR1A PTCH1 PTCH2 PTEN PTPN11 RAD51C RAD51D RB1 RECQL4
+REST RET RTEL1 RUNX1 SAMD9 SAMD9L SBDS SDHA SDHAF2 SDHB SDHC SDHD SLC25A11 SMAD4 SMARCA4 SMARCB1 SMARCE1 SRP72 STK11
+SUFU TERC TERF2IP TERT TINF2 TMEM127 TP53 TRIM37 TRIP13 TSC1 TSC2 VHL WRN WT1 XPA XPC
+""".split())
+NAME = re.compile(r"cancer|tumou?r|neoplas|polyposis|carcinoma|leuk(a)?emia|lymphoma|sarcoma|blastoma|paraganglioma|"
+                  r"pheochromocytoma|hamartoma|glioma|melanoma|myelodysplastic", re.I)
+ALWAYS = re.compile(r"fanconi anemia", re.I)
+NEOPLASM = "HP:0002664"
+FLAG = 0.014
+
+
+def neoplasm_terms(r) -> frozenset[str]:
+    if not hasattr(r, "_neoplasm"):
+        r._neoplasm = frozenset(r.ont.descendants(NEOPLASM) | {NEOPLASM})
+    return r._neoplasm
+
+
+def predisposition_diseases(r) -> frozenset[str]:
+    if not hasattr(r, "_cps"):
+        neo = neoplasm_terms(r)
+        r._cps = frozenset(d for d in r.diseases if ALWAYS.search(r.db.names[d]) or (
+            any(a.hpo_id in neo for a in r.db.annotations(d))
+            and (r.db.disease_genes.get(d, set()) & CPS_GENES or NAME.search(r.db.names[d]))))
+    return r._cps
+
+
+def tumour_findings(r, c) -> list[str]:
+    neo = neoplasm_terms(r)
+    return sorted({t for t in map(r.ont.resolve, c.present) if t in neo})
+
+
+def cps_share(r, probs) -> float:
+    cps = predisposition_diseases(r)
+    return float(sum(p for d, p in zip(r.diseases, probs) if d in cps))
+
+
+def genes(r, d: str) -> set[str]:
+    g = r.db.disease_genes.get(d, set())
+    return (g & CPS_GENES) or set(g)
+
+
+def panel(r, order: list[str], k: int = 10) -> list[str]:
+    cps = predisposition_diseases(r)
+    return sorted(set().union(*(genes(r, d) for d in order[:k] if d in cps)))
+
+
+def spectrum(r, d: str, c, exclude: frozenset[str] = frozenset(), n: int = 6) -> list[dict]:
+    neo, has = neoplasm_terms(r), set(tumour_findings(r, c))
+    absent = {r.ont.resolve(t) for t in c.absent}
+    rows = sorted(((a.hpo_id, a.freq) for a in r.db.annotations(d, exclude) if a.hpo_id in neo and not a.negated),
+                  key=lambda x: -x[1])
+    return [{"hpo_id": t, "term": r.ont.name(t), "freq": float(f), "present": t in has, "absent": t in absent} for t, f in rows[:n]]
+
+
+def check(r, c, probs, order: list[str], exclude: frozenset[str] = frozenset(), k: int = 10) -> dict:
+    cps, share = predisposition_diseases(r), cps_share(r, probs)
+    return {"cps_share": share, "flag": share >= FLAG, "tumours": tumour_findings(r, c),
+            "diseases": [{"id": d, "name": r.db.names[d], "genes": sorted(genes(r, d)),
+                          "spectrum": spectrum(r, d, c, exclude)} for d in order[:k] if d in cps],
+            "panel": panel(r, order, k)}
+
+
+def print_check(r, x: dict):
+    print(f"\nCancer predisposition check: {x['cps_share']:.0%} of the ranker's probability is on cancer predisposition "
+          f"syndromes ({'consider germline testing' if x['flag'] else 'below the referral threshold'} at {FLAG:.1%})")
+    print("   tumours reported: " + (", ".join(r.ont.name(t) for t in x["tumours"]) or "none"))
+    print("   syndromes in the top list, with tumour types annotated in HPO (not lifetime risks):")
+    for d in x["diseases"]:
+        print(f"   - {d['name']} ({d['id']}; {', '.join(d['genes']) or 'no gene'}): "
+              + "; ".join(s["term"] + (" (has)" if s["present"] else " (absent)" if s["absent"] else "") for s in d["spectrum"]))
+    print(f"   germline genes to consider ({len(x['panel'])}): {', '.join(x['panel']) or 'none'}")
+
+
+def order_ids(r, scores: np.ndarray) -> list[str]:
+    return [r.diseases[i] for i in np.lexsort((np.arange(len(scores)), -scores))]

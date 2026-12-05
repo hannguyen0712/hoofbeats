@@ -194,6 +194,24 @@ Gene weight in the combined ranking (LR 1e10, chosen on dev), run once on test3 
 
 Orphanet annotations for 339 OMIM diseases (dev): combined MRR +0.4 (−0.2 to +1.1); not adopted.
 
+## Cancer predisposition syndromes (`eval_oncology.py`)
+
+304 syndromes: an HPO neoplasm annotation plus a predisposition gene or a cancer word in the name, and every Fanconi
+anemia group. Up to 10 patients per disease and group; held = diseases not on the dev side. Top-1 / Top-10, %:
+
+| method | CPS, tumour reported (42 / 10 diseases) | CPS, no tumour (23 / 7) | other tumour patients (126 / 52) |
+|---|---|---|---|
+| ranker | 52.4 / 66.7 | 26.1 / 52.2 | 18.3 / 23.8 |
+| combined | 26.2 / 66.7 | 34.8 / 47.8 | 21.4 / 28.6 |
+| combined, cancer-clinic prior (odds x27) | 26.2 / 66.7 | 34.8 / 52.2 | 21.4 / 28.6 |
+| ranker + gene | 59.5 / 69.0 | 39.1 / 78.3 | 23.0 / 32.5 |
+| combined + gene | 57.1 / 76.2 | 56.5 / 91.3 | 33.3 / 75.4 |
+
+Referral flag (CPS share ≥ 1.4%, set on dev for 90% sensitivity), held: sensitivity 89.2% (78.6 to 100), specificity
+60.3% (42.6 to 80.9) against other tumour patients, AUC 0.86. Genes of the CPS in the combined top 10 contain the
+causal gene for 69.2% (42.8 to 92.0), median 4 genes. The cancer-clinic prior is not adopted. Six reviewed cases:
+`results/oncology/demo.json`.
+
 ## Accuracy by organ system
 
 `eval_systems.py` splits the saved ranks of the 2,164 test cases by organ system; nothing is ranked again. A case belongs
