@@ -115,6 +115,8 @@ picture); under the current rule the numbers equal the table above.
   ranking: +5.2 → +5.8 / +7.0 on test.
 - The subtraction needs patient-level findings, so it covers frequencies backed by Phenopacket Store patients only.
   Don't call any result "leakage-free".
+- Code and rules: `eval_leakage.py` (`python eval_leakage.py dev`, then `test`); results `results/leakage/dev.md`,
+  `results/leakage/test.md`, with every case's ranks in the `.csv` files.
 
 ### On the website
 
