@@ -141,6 +141,29 @@ no real patient data. Anywhere else, images only go to a model on the same compu
 `VISION_EXTRA='{"chat_template_kwargs": {"enable_thinking": false}}'`. A case's images go to the model together
 (`VISION_IMAGES_PER_CALL`, default 2). When no image model can be used, the app says why and ranks without them.
 
+### Cancer predisposition test sets (TP53 database, PMC-Patients, MultiCaRe)
+
+`eval_cancer_sets.py` tests the oncology check on three outside sources; results go to `results/cancer_sets/`.
+
+```bash
+python eval_cancer_sets.py tp53 GermlineDownload_r21.csv
+python eval_cancer_sets.py filter pmc PMC-Patients-V2.json
+python eval_cancer_sets.py filter multicare multicare/
+python eval_cancer_sets.py notes data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl
+python eval_cancer_sets.py pairs
+```
+
+- `tp53`: every confirmed or obligatory TP53 carrier with a tumour. Their tumours, mapped to HPO, are the findings;
+  the answer is Li-Fraumeni syndrome. Reports the ranking, the referral flag, and the Chompret criteria, which also
+  use tumour ages and relatives.
+- `filter`: streams the large files and keeps notes whose title names one predisposition syndrome (up to 60 per
+  syndrome), plus a sample of tumour notes that name no syndrome or predisposition gene. It also keeps PMC-Patients
+  notes from Phenopacket Store papers. MultiCaRe needs `cases.parquet` and `metadata.parquet` (pyarrow).
+- `notes`: masks syndrome names and gene symbols, reads the note with the rules reader, and scores the ranking, flag
+  and suggested genes. A paper found in both sources is used once.
+- `pairs`: compares what the reader takes from a note with the curated phenopacket of the same patient, and the
+  ranking from each.
+
 ### Epic (SMART on FHIR)
 
 `hoofbeats/fhir.py` reads one patient from Epic over FHIR R4 into a case file. It reads the patient, problem list and

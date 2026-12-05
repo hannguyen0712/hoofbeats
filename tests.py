@@ -3489,6 +3489,44 @@ class TestSystems(unittest.TestCase):
                          ["Eye", "Head or neck", "Growth abnormality"])
 
 
+class TestCancerSets(unittest.TestCase):
+    def test_tumour_terms_and_chompret(self):
+        from hoofbeats import cancer_sets as cs
+        self.assertEqual(cs.tumour_term("Adrenal cortical carcinoma", "ADRENAL GLAND"), "HP:0006744")
+        self.assertEqual(cs.tumour_term("Infiltrating duct carcinoma", "BREAST"), "HP:0003002")
+        self.assertEqual(cs.tumour_term("Phyllodes tumor, malignant", "BREAST"), "HP:0100013")
+        self.assertEqual(cs.tumour_term("Carcinoma in situ, NOS", "BREAST"), "HP:0003002")
+        self.assertEqual(cs.tumour_term("Neoplasm, malignant", "PANCREAS"), "HP:0002894")
+        self.assertEqual(cs.tumour_term("", ""), None)
+        t = lambda h, a: {"hpo": h, "age": a}
+        p = lambda *ts, d="proband": {"tumours": list(ts), "degree": d}
+        self.assertTrue(cs.chompret(p(t("HP:0030392", 40)), []))
+        self.assertTrue(cs.chompret(p(t("HP:0003002", 29)), []))
+        self.assertFalse(cs.chompret(p(t("HP:0003002", 35)), []))
+        self.assertTrue(cs.chompret(p(t("HP:0002669", 14), t("HP:0012174", 50)), []))
+        self.assertFalse(cs.chompret(p(t("HP:0003002", 35), t("HP:0003002", 40)), []))
+        self.assertTrue(cs.chompret(p(t("HP:0002669", 20)), [p(t("HP:0030448", 50), d="1st degree")]))
+        self.assertFalse(cs.chompret(p(t("HP:0003002", 40)), [p(t("HP:0003002", 50), d="1st degree")]))
+        self.assertFalse(cs.chompret(p(t("HP:0002669", 20)), [p(t("HP:0030448", 50), d="3rd degree")]))
+
+    def test_notes_helpers(self):
+        from hoofbeats import cancer_sets as cs
+        path = Path(tempfile.mkdtemp()) / "x.json"
+        path.write_text(json.dumps([{"a": i, "t": "x" * 50} for i in range(500)]))
+        self.assertEqual([x["a"] for x in cs.iter_json_array(path, chunk=64)], list(range(500)))
+        path.write_text("{\"a\": 1}\n{\"a\": 2}\n")
+        self.assertEqual([x["a"] for x in cs.iter_json_array(path)], [1, 2])
+        self.assertEqual(cs._age_years([[1.0, "year"], [6.0, "month"]]), 1.5)
+        truth = {"Li-Fraumeni": ["OMIM:151623"], "MEN2": ["OMIM:171400"], "NF1": ["OMIM:162200"]}
+        self.assertEqual(cs.label({"title": "Li-Fraumeni syndrome in a child"}, truth), "Li-Fraumeni")
+        self.assertIsNone(cs.label({"title": "MEN 2A and NF1 in one family"}, truth))
+        self.assertIsNone(cs.label({"title": "Colon adenocarcinoma"}, truth))
+        self.assertEqual(cs.mask("A germline TP53 variant in Li-Fraumeni syndrome; NF1 and MEN 2A."),
+                         "A germline [masked] variant in [masked] syndrome; [masked] and [masked].")
+        self.assertEqual(cs.genes_mentioned("RET was normal. A pathogenic STK11 variant. BRCA1 testing was offered"),
+                         ["STK11"])
+
+
 class TestFhir(unittest.TestCase):
     ISS = "https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4"
 

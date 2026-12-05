@@ -212,6 +212,26 @@ Referral flag (CPS share ≥ 1.4%, set on dev for 90% sensitivity), held: sensit
 causal gene for 69.2% (42.8 to 92.0), median 4 genes. The cancer-clinic prior is not adopted. Six reviewed cases:
 `results/oncology/demo.json`.
 
+## TP53 database: germline carriers (`eval_cancer_sets.py tp53`)
+
+1,827 confirmed or obligatory TP53 carriers with a tumour, from 1,418 families (NCI TP53 Database r21). Findings:
+their tumours only, mapped to HPO. The families' papers are removed from the knowledge base. Top-1 / Top-10, %;
+intervals (bootstrap over families) are in `results/cancer_sets/tp53.md`.
+
+| method | all carriers | one tumour (1,243) | two or more (584) | first tumour before 18 (626) |
+|---|---|---|---|---|
+| ranker, Li-Fraumeni | 7.1 / 29.8 | 0.0 / 18.1 | 22.1 / 54.8 | 9.6 / 43.8 |
+| combined, Li-Fraumeni | 0.8 / 19.8 | 0.0 / 18.0 | 2.6 / 23.6 | 1.0 / 36.7 |
+| ranker + gene, Li-Fraumeni | 21.3 / 88.7 | 7.8 / 85.1 | 50.2 / 96.4 | 16.9 / 79.6 |
+| ranker, any TP53 disease | 21.6 / 44.3 | 19.7 / 34.9 | 25.5 / 64.4 | 45.8 / 64.7 |
+| combined, any TP53 disease | 48.1 / 76.7 | 50.8 / 73.9 | 42.5 / 82.9 | 38.2 / 76.0 |
+
+OMIM links TP53 to 12 diseases, several of them Li-Fraumeni tumours listed on their own (pediatric adrenocortical
+carcinoma, choroid plexus papilloma). The combined ranking usually finds one of these first, and the Li-Fraumeni
+entry only lower; one tumour alone never puts Li-Fraumeni first. Chompret criteria (tumours, ages, relatives): 50.0%
+(47.6 to 52.6) of carriers, 65.6% with two or more tumours. TP53 is among the suggested genes for 76.7%. The referral
+flag fires for every carrier, but every profile here is tumours only, so this says nothing about its specificity.
+
 ## Accuracy by organ system
 
 `eval_systems.py` splits the saved ranks of the 2,164 test cases by organ system; nothing is ranked again. A case belongs
