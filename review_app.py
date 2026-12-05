@@ -577,6 +577,8 @@ def page_results():
                     "probability. Look-alike diseases share the chance, so compare the diseases with each other.\n"
                     "- **●●● ●●○ ●○○** show how strongly a finding points to the disease "
                     "(likelihood ratio of at least 100, 10 or 3).\n"
+                    "- **LR** numbers allow for the chance that a finding is incidental or misread, so a single "
+                    "stray finding cannot rule a disease out; the dots use the finding's own ratio.\n"
                     "- **✓ statements checked**: every sentence of the explanation was checked against the evidence "
                     "it cites. Sentences that failed are hidden and listed under *Hidden by the checks*.\n"
                     "- **Click a finding** to see its evidence and where it was read in the record.\n"
