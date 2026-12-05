@@ -17,6 +17,7 @@ except Exception:                                     # no secrets file: nothing
     pass
 PUBLIC_DEMO = os.environ.get("PUBLIC_DEMO") == "1"   # shows the "no real patient data" banner on every page
 EXAMPLES = {"": "(start empty)",
+            "examples/men2_oncology.json": "Oncology: thyroid nodule with episodic spells",
             "examples/marfan_note.json": "Genetics: tall teenager with lens problems",
             "examples/tsc_imaging.json": "Neurology: child with seizures and brain MRI",
             "examples/wilson_labs.json": "Hepatology: young adult with liver problems"}
@@ -279,7 +280,7 @@ def page_patient():
                 "diseases, the evidence for each and the test to do next.</span>", unsafe_allow_html=True)
     f = ss.form
     st.markdown("<div class='sub'>Try an example</div>", unsafe_allow_html=True)
-    cols = st.columns(3)
+    cols = st.columns(len(EXAMPLES) - 1)
     for col, (ex, label) in zip(cols, [(k, v) for k, v in EXAMPLES.items() if k]):
         if col.button(label, key=f"ex-{ex}", width="stretch"):
             f["example"] = ex
