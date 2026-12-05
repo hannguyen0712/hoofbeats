@@ -2380,10 +2380,25 @@ class TestExtractorRules(unittest.TestCase):
         m = self.ext.mentions(text)[0]
         self.assertEqual((m.hpo_id, m.quote, text[m.start:m.end], m.link, m.grounding),
                          ("HP:0030828", "wheezes", "wheezes", ("lemma", "Wheezing"), "supported"))
-        self.assertEqual(Extractor(self.ont, lemmas=False).mentions(text), [])
+        self.assertEqual(Extractor(self.ont, lemmas=False, rewrites=False).mentions(text), [])
+        self.assertEqual([m.link[0] for m in Extractor(self.ont, lemmas=False).mentions(text)], ["derived"])
         for verb in ("He jumped from his vehicle.", "A chest X-ray was ordered.", "She is hoping to gain control."):
             self.assertEqual(self.ext.mentions(verb), [], verb)                   # verbs never match by lemma
         self.assertTrue(list((self.root / "kb" / ".cache").glob("lemmas-*.json")))     # label lemmas cached
+
+    def test_reworded_findings(self):
+        # word forms, "X and Y Z", "Z of the X", "X was Y"; status rules still apply; tests, verbs and negations never
+        got = lambda t: {(m.hpo_id, m.status, m.link[0]) for m in self.ext.mentions(t)}
+        P, A, F = Status.PRESENT, Status.ABSENT, Status.FAMILY
+        self.assertEqual(got("She was hyperammonemic."), {("HP:0001987", P, "derived")})
+        self.assertEqual(got("Echo showed mitral and aortic regurgitation."), {("HP:0001653", P, "coordination")})
+        self.assertEqual(got("He reported pain in the chest."), {("HP:0100749", P, "inversion")})
+        self.assertEqual(got("No pain in the chest."), {("HP:0100749", A, "inversion")})
+        self.assertEqual(got("His stature was markedly tall."), {("HP:0000098", P, "predicate")})
+        self.assertEqual(got("Her mother had mitral and aortic regurgitation."), {("HP:0001653", F, "coordination")})
+        for t in ("Her stature was not tall.", "Normal hepatitis panel.", "A chest X-ray was ordered.", "Toys were collected."):
+            self.assertEqual(got(t), set(), t)
+        self.assertEqual(Extractor(self.ont, rewrites=False).mentions("She was hyperammonemic. Pain in the chest."), [])
 
     def test_abbreviations_keep_original_offsets(self):
         text = "Denies CP, N/V. Echo: mild MR."
