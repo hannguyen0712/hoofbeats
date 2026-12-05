@@ -299,6 +299,42 @@ class Tests(unittest.TestCase):
                 self.assertAlmostEqual(sum(x.log_lr for x in self.r.contributions(c, d)),
                                        rk.log_scores[self.r.d_index[d]], places=5)
 
+    def test_most_specific_and_relevance(self):
+        from hoofbeats.evaluate import using
+        r = self.r
+        both, only = Case("b", P("HP:0001250", "HP:0007359")), Case("o", P("HP:0007359"))   # seizure + focal-onset seizure
+        self.assertFalse(np.allclose(r.score(both).log_scores, r.score(only).log_scores))   # off unless load_kb turns it on
+        with using(r, most_specific=True):        # the broader term adds nothing next to the specific one
+            np.testing.assert_allclose(r.score(both).log_scores, r.score(only).log_scores)
+        c = Case("a", P("HP:0000098", "HP:0001166", "HP:0001945", "HP:0001250", "HP:0007359") + A("HP:0001083"), ["OMIM:1"])
+        with using(r, relevance=0.4, most_specific=True):
+            s = r.score(c).log_scores
+            stray = []
+            for d in r.diseases:
+                parts = r.contributions(c, d)
+                self.assertAlmostEqual(s[r.d_index[d]], sum(x.log_lr for x in parts), places=5)
+                self.assertNotIn("HP:0001250", [x.hpo_id for x in parts])
+                stray += [x for x in parts if x.status == Status.PRESENT and x.kb_term is None and x.log_lr]
+            self.assertTrue(stray)
+            for x in stray:       # a finding the disease does not explain costs at most 0.4 x floor + 0.6
+                self.assertAlmostEqual(math.exp(x.log_lr), 0.4 * r.lr_floor + 0.6, places=6)
+                self.assertEqual(x.reliability, 1.0)                     # not shown as a source-reliability note
+            texts = [cl.text for _, _, cls in explain(r, c, r.score(c), k=3) for cl in cls]
+            self.assertFalse(any("reliability" in t for t in texts))
+            leaky = Case("l", c.findings, ["OMIM:1"], source_pmids=["PMID:100"])     # leakage path recomputes the same way
+            ex = frozenset(leaky.source_pmids)
+            self.assertAlmostEqual(r.score(leaky, ex).log_scores[r.d_index["OMIM:1"]],
+                                   sum(x.log_lr for x in r.contributions(leaky, "OMIM:1", ex)), places=5)
+        mixed = Case("m", [Finding("HP:0001250", Status.PRESENT, "note"), Finding("HP:0007359", Status.PRESENT, "image:1")])
+        with using(r, most_specific=True, reliability={"image": 0.15}):    # a less reliable specific term keeps the broad one
+            self.assertIn("HP:0001250", [x.hpo_id for x in r.contributions(mixed, "OMIM:1")])
+        from hoofbeats.similar import CombinedRanker
+        from hoofbeats.train import evidence_features
+        self.assertEqual((CombinedRanker.RANKER["relevance"], CombinedRanker.RANKER["most_specific"]), (1.0, False))
+        with using(r, relevance=0.4, most_specific=True):    # learned weights still see the plain likelihood ratios
+            new = evidence_features(r, c, "OMIM:1")
+        np.testing.assert_allclose(new, evidence_features(r, c, "OMIM:1"))
+
     def test_leakage_control(self):
         c = Case("x", P("HP:0000098", "HP:0001166"), ["OMIM:1"], source_pmids=["PMID:100"])
         self.assertEqual(self.r.score(c).rank_of(c.truth), 1)

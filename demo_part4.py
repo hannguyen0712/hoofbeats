@@ -228,6 +228,10 @@ def item_json(i):
 
 
 def strength(lr):
+    # from the finding's own likelihood ratio: the LR in the text is mixed toward 1 by the ranker's finding relevance
+    # (p x LR + 1 - p, see LRRanker.relevance), so undo that before comparing with 100 / 10 / 3
+    p = getattr(r, "relevance", 1.0)
+    lr = (lr - (1 - p)) / p if 0 < p < 1 else lr
     return "very strong" if lr >= 100 else "strong" if lr >= 10 else "moderate" if lr >= 3 else "weak"
 
 
