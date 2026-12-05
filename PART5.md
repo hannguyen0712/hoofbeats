@@ -91,6 +91,31 @@ Held-out test, all 2,164 cases (%, 95% intervals that resample diseases; chart:
 each disease, next to the ranker's own list. It is optional, for rare diseases only, and shows no probabilities because
 its scores are not calibrated. Evidence and test suggestions still come from the ranker.
 
+### Stricter leakage check
+
+The leakage rule keeps an annotation that another paper also supports, and its n/m frequency can still count the test
+case's own patients (see "Caveats"). The check below also subtracts the case's paper's patients from every shared n/m
+frequency of the diseases that paper supports, before scoring. "Recounted" is the plain n/m that is left; "with prior"
+applies each knowledge base's series prior to it. Rows the paper alone supports are removed as before. The library
+already leaves out the case's own paper. Same 2,164 test cases as above, run once (dev, 842 cases, first: same
+picture); under the current rule the numbers equal the table above.
+
+| Test, Top-1 % | current rule | recounted | with prior |
+|---|---|---|---|
+| ranker | 19.3 (16.5–22.3) | 15.8 (13.2–18.3) | 15.0 (12.6–17.6) |
+| control: favour library diseases + profiles | 21.7 | 18.7 | 18.1 |
+| **combined** | **24.5 (21.2–27.9)** | **22.3 (19.2–25.4)** | **22.5 (19.4–25.6)** |
+
+- **Every method drops**, so the absolute scores above are too high. The combined ranking drops least (−2.0 to −2.2
+  points against −3.6 to −4.3 for the ranker).
+- **The combined ranking's lead grows:** +5.2 (+3.0 to +7.3) over the ranker under the current rule, +6.6 (+4.4 to
+  +8.8) and +7.5 (+5.5 to +9.6) under the stricter one; over the stronger control +2.8 → +3.7 and +4.4 (+2.9 to +6.1).
+  Its gain does not come from the leak: patients from other papers are not affected by it.
+- Dev (842): combined − ranker +8.4 → +9.9 / +11.4; combined − control +3.4 → +4.3 / +4.8. The website's combined
+  ranking: +5.2 → +5.8 / +7.0 on test.
+- The subtraction needs patient-level findings, so it covers frequencies backed by Phenopacket Store patients only.
+  Don't call any result "leakage-free".
+
 ### On the website
 
 The website orders its rare-disease list with the combined ranking (settings of `CombinedRanker`, with the published
@@ -502,7 +527,8 @@ is the fuller evaluation of test suggestions.
 
 - Leakage control removes an annotation only when the case's own paper is its *only* source. An annotation that
   another paper also supports is kept, and its frequency may still count the test case's patients. The leakage
-  numbers above are therefore a lower bound on the leakage effect.
+  numbers above are therefore a lower bound on the leakage effect. Subtracting those patients lowers the ranker's
+  test Top-1 from 19.3% to 15.0-15.8%, and the combined ranking's lead grows ("Stricter leakage check").
 - The absent-finding rule and the calibration were chosen on Phenopacket Store cases; there is no separate frozen
   test split for the ranker.
 - `report` lists a Qwen3.6-27B re-rank row from a run that stopped after 1 case; leave it out of the report.
