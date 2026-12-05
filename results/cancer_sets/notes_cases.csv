@@ -1,0 +1,1339 @@
+id,source,paper,label,group,ranker,ranker + gene,combined,combined + gene,among syndromes,cps_share,flag,panel_size,panel_hit,evaluable,n_present,genes
+multicare:PMC10411728_01,multicare,37564729,Ataxia-telangiectasia,syndrome,6.0,1.0,16.0,2.0,2.0,0.00920475732193369,False,0,False,True,9,ATM
+multicare:PMC6056779_01,multicare,30046399,Ataxia-telangiectasia,syndrome,239.0,239.0,362.0,362.0,13.0,6.751803546119582e-07,False,0,False,True,11,
+multicare:PMC8795590_01,multicare,35095854,Ataxia-telangiectasia,syndrome,9.0,2.0,7.0,1.0,1.0,0.0018106277117174833,False,1,True,True,21,ATM
+multicare:PMC8289441_01,multicare,34290508,Ataxia-telangiectasia,syndrome,45.0,2.0,326.0,3.0,56.0,0.1359150708460776,True,1,False,True,4,ATM;FANCG;PIK3CA
+multicare:PMC7744220_01,multicare,33376610,Ataxia-telangiectasia,syndrome,1.0,1.0,1.0,1.0,1.0,0.9945687472936606,True,1,True,True,12,
+multicare:PMC6821675_01,multicare,31709200,Ataxia-telangiectasia,syndrome,220.0,220.0,387.0,387.0,9.0,1.1866352816939783e-05,False,0,False,True,9,
+multicare:PMC3885782_01,multicare,24422204,Ataxia-telangiectasia,syndrome,7.0,4.0,4.0,4.0,2.0,4.202555672527536e-06,False,0,False,True,16,ATM
+multicare:PMC11178103_01,multicare,38882696,Ataxia-telangiectasia,syndrome,14.0,14.0,1.0,1.0,1.0,0.002351494353661093,False,1,True,True,11,
+multicare:PMC12979526_01,multicare,41837192,Ataxia-telangiectasia,syndrome,12.0,4.0,39.0,1.0,6.0,4.4606131736950585e-05,False,1,False,True,11,ATM
+multicare:PMC10556495_01,multicare,37808486,Ataxia-telangiectasia,syndrome,13.0,13.0,22.0,22.0,1.0,1.0801032423122095e-06,False,0,False,True,14,
+multicare:PMC7711070_01,multicare,33330270,Ataxia-telangiectasia,syndrome,4.0,3.0,3.0,1.0,1.0,2.7779557008849667e-09,False,2,True,True,37,ATM
+multicare:PMC11758811_01,multicare,39867503,Ataxia-telangiectasia,syndrome,2.0,1.0,8.0,1.0,1.0,0.015448628642610561,True,0,False,True,12,ATM
+multicare:PMC9201233_01,multicare,35720220,Ataxia-telangiectasia,syndrome,24.0,13.0,41.0,4.0,2.0,1.048628452068829e-07,False,0,False,True,21,ATM
+multicare:PMC2927794_01,multicare,20838492,Ataxia-telangiectasia,syndrome,22.0,22.0,70.0,70.0,1.0,5.530532852017706e-06,False,0,False,True,11,
+multicare:PMC9201233_02,multicare,35720220,Ataxia-telangiectasia,syndrome,58.0,58.0,267.0,267.0,17.0,0.0002541906547935945,False,0,False,True,11,
+multicare:PMC4488956_01,multicare,26140217,BAP1,syndrome,1.0,1.0,1.0,1.0,1.0,0.7815100663590291,True,9,True,True,7,BAP1
+multicare:PMC10613964_01,multicare,37909022,BAP1,syndrome,1.0,1.0,4.0,1.0,4.0,0.8751891264893767,True,6,True,True,2,BAP1
+multicare:PMC11723969_01,multicare,39801705,BAP1,syndrome,6183.0,6183.0,6211.0,6211.0,168.0,1.5058425702355252e-07,False,0,False,True,9,
+multicare:PMC9386481_02,multicare,35992853,BAP1,syndrome,568.0,1.0,46.0,4.0,29.0,0.4398761833555602,True,3,False,True,1,BAP1
+multicare:PMC9344137_01,multicare,35928447,BAP1,syndrome,4605.0,4605.0,3508.0,3508.0,89.0,7.165865239573114e-06,False,0,False,True,9,
+multicare:PMC9489403_01,multicare,36148247,BAP1,syndrome,2.0,1.0,1.0,1.0,1.0,0.8366097609374927,True,12,True,True,7,BAP1
+multicare:PMC9386481_01,multicare,35992853,BAP1,syndrome,75.0,75.0,5.0,8.0,4.0,0.1994010489869779,True,3,True,True,3,CDKN2A
+multicare:PMC3929883_01,multicare,24423917,BAP1,syndrome,568.0,568.0,46.0,52.0,29.0,0.4398761833555602,True,3,False,True,1,TERT
+multicare:PMC7089973_01,multicare,32218990,BAP1,syndrome,223.0,223.0,217.0,217.0,39.0,0.0921756964559656,True,3,False,True,8,
+multicare:PMC9299075_01,multicare,35875073,BAP1,syndrome,977.0,561.0,65.0,1.0,6.0,0.0008601690957862947,False,0,False,True,9,BAP1
+multicare:PMC7728995_01,multicare,33330039,BAP1,syndrome,3679.0,3205.0,3507.0,9.0,191.0,0.002415978251169423,False,0,False,True,7,BAP1
+multicare:PMC8421801_01,multicare,34504799,BAP1,syndrome,2864.0,1988.0,235.0,3.0,32.0,2.647905027638989e-05,False,0,False,True,8,BAP1;BRCA1;PIK3CA
+multicare:PMC8258411_03,multicare,34239499,Beckwith-Wiedemann,syndrome,2367.0,2367.0,1961.0,1961.0,77.0,0.010439491072728768,False,0,False,True,3,
+multicare:PMC8363464_01,multicare,34395010,Beckwith-Wiedemann,syndrome,1.0,1.0,1.0,1.0,1.0,0.9995117442133413,True,3,True,True,5,
+multicare:PMC8258411_05,multicare,34239499,Beckwith-Wiedemann,syndrome,2202.0,2202.0,2333.0,2333.0,71.0,0.034995817248637734,True,0,False,True,2,
+multicare:PMC4168987_02,multicare,25243012,Beckwith-Wiedemann,syndrome,34.0,34.0,50.0,50.0,4.0,0.006335204942762803,False,0,False,True,8,
+multicare:PMC8258411_06,multicare,34239499,Beckwith-Wiedemann,syndrome,167.0,167.0,280.0,280.0,37.0,0.08638638835562562,True,0,False,True,6,
+multicare:PMC8258411_01,multicare,34239499,Beckwith-Wiedemann,syndrome,49.0,49.0,72.0,72.0,5.0,0.13223195031946164,True,1,False,True,3,
+multicare:PMC9623357_01,multicare,36314358,Beckwith-Wiedemann,syndrome,5.0,5.0,1.0,1.0,1.0,0.004552760429577069,False,4,True,True,10,
+multicare:PMC7563044_01,multicare,33083068,Beckwith-Wiedemann,syndrome,12.0,12.0,1.0,1.0,1.0,3.539069118399105e-05,False,1,True,True,13,
+multicare:PMC12321176_01,multicare,40765888,Beckwith-Wiedemann,syndrome,47.0,47.0,9.0,9.0,1.0,0.0024199893986482607,False,1,True,True,5,
+multicare:PMC7652604_01,multicare,33204545,Beckwith-Wiedemann,syndrome,12.0,12.0,1.0,1.0,1.0,0.3159505212857842,True,2,True,True,9,
+multicare:PMC11104766_01,multicare,38770437,Beckwith-Wiedemann,syndrome,8463.0,8463.0,405.0,405.0,17.0,0.03591752110140611,True,1,False,True,0,
+multicare:PMC5738159_02,multicare,29270226,Beckwith-Wiedemann,syndrome,69.0,69.0,78.0,84.0,3.0,0.5047548809303787,True,0,False,True,2,HRAS
+multicare:PMC5738159_01,multicare,29270226,Beckwith-Wiedemann,syndrome,2.0,2.0,4.0,4.0,2.0,0.8419561357666321,True,2,True,True,5,
+multicare:PMC6873727_01,multicare,31768183,Beckwith-Wiedemann,syndrome,12.0,12.0,1.0,1.0,1.0,0.0014868504883667067,False,1,True,True,8,
+multicare:PMC7652604_02,multicare,33204545,Beckwith-Wiedemann,syndrome,8427.0,8427.0,2683.0,2683.0,137.0,0.057826831113399764,True,1,False,True,1,
+multicare:PMC4168987_01,multicare,25243012,Beckwith-Wiedemann,syndrome,1.0,1.0,1.0,1.0,1.0,0.9903069102361003,True,5,True,True,6,
+multicare:PMC11759197_03,multicare,39842902,Birt-Hogg-Dube,syndrome,1.0,1.0,1.0,1.0,1.0,0.9557546201633021,True,6,True,True,3,FLCN;MSH6
+multicare:PMC10188955_01,multicare,37206475,Birt-Hogg-Dube,syndrome,830.0,427.0,38.0,1.0,4.0,0.004479162146352418,False,1,False,True,10,FLCN
+multicare:PMC5345590_01,multicare,28326182,Birt-Hogg-Dube,syndrome,656.0,12.0,32.0,2.0,1.0,0.014678116959043351,True,0,False,True,2,FLCN
+multicare:PMC6247678_01,multicare,30533232,Birt-Hogg-Dube,syndrome,55.0,7.0,16.0,1.0,1.0,0.0675743373561743,True,0,False,True,5,FLCN
+multicare:PMC4168750_01,multicare,25254107,Birt-Hogg-Dube,syndrome,46.0,46.0,4.0,4.0,4.0,0.658257085752301,True,8,True,True,7,
+multicare:PMC3348647_01,multicare,22611408,Birt-Hogg-Dube,syndrome,1419.0,1419.0,7.0,7.0,45.0,0.05118818028552297,True,1,False,True,6,
+multicare:PMC3985789_01,multicare,24748863,Birt-Hogg-Dube,syndrome,1.0,1.0,1.0,1.0,6.0,0.7064421801325842,True,10,True,True,3,
+multicare:PMC11757237_01,multicare,39867882,Birt-Hogg-Dube,syndrome,1118.0,667.0,64.0,1.0,18.0,5.841036005982081e-05,False,0,False,True,8,ALK;FLCN
+multicare:PMC6008813_01,multicare,29971177,Birt-Hogg-Dube,syndrome,298.0,298.0,1.0,1.0,2.0,0.08086458269470768,True,2,True,True,6,
+multicare:PMC5243871_02,multicare,27722904,Birt-Hogg-Dube,syndrome,8464.0,5.0,462.0,2.0,23.0,0.0359125812167752,True,1,False,True,0,FLCN
+multicare:PMC11129575_01,multicare,38803360,Birt-Hogg-Dube,syndrome,641.0,449.0,190.0,7.0,12.0,3.8822135010089236e-08,False,0,False,True,16,FLCN
+multicare:PMC11759197_02,multicare,39842902,Birt-Hogg-Dube,syndrome,66.0,66.0,4.0,4.0,1.0,0.012501756340861198,False,4,True,True,5,
+multicare:PMC10373902_01,multicare,37520842,Birt-Hogg-Dube,syndrome,1.0,1.0,1.0,1.0,1.0,0.8849068921757597,True,3,True,True,7,FLCN
+multicare:PMC5243871_01,multicare,27722904,Birt-Hogg-Dube,syndrome,360.0,91.0,138.0,1.0,57.0,0.0621439019430575,True,2,False,True,4,FLCN
+multicare:PMC11759197_01,multicare,39842902,Birt-Hogg-Dube,syndrome,233.0,233.0,42.0,42.0,2.0,0.008225642582177164,False,0,False,True,2,
+multicare:PMC9632728_01,multicare,36338635,Birt-Hogg-Dube,syndrome,462.0,183.0,32.0,1.0,3.0,0.0715402562883166,True,1,False,True,9,FLCN
+multicare:PMC3985789_02,multicare,24748863,Birt-Hogg-Dube,syndrome,5.0,5.0,2.0,2.0,18.0,0.5314050850276062,True,13,True,True,2,
+multicare:PMC6552343_01,multicare,31210938,Bloom,syndrome,7.0,7.0,35.0,35.0,8.0,0.06111976815682899,True,3,False,True,4,
+multicare:PMC8220076_02,multicare,34177791,Bloom,syndrome,268.0,29.0,636.0,3.0,31.0,0.00880701243488708,False,1,False,True,5,BLM
+multicare:PMC8220076_01,multicare,34177791,Bloom,syndrome,102.0,102.0,116.0,116.0,3.0,1.4170512576254822e-05,False,0,False,True,11,
+multicare:PMC5002463_01,multicare,27597923,Bloom,syndrome,2.0,2.0,1.0,1.0,1.0,0.1269952029928269,True,4,True,True,21,
+multicare:PMC10471184_01,multicare,37664053,CMMRD,syndrome,39.0,14.0,2.0,1.0,2.0,5.3232296785313095e-06,False,5,True,True,11,MLH1;PMS2
+multicare:PMC6092986_01,multicare,30155321,CMMRD,syndrome,774.0,775.0,601.0,2.0,40.0,2.109473102200726e-05,False,1,False,True,10,PMS2
+multicare:PMC5411392_01,multicare,28469372,CMMRD,syndrome,112.0,112.0,44.0,3.0,4.0,0.3049122399823505,True,2,False,True,15,PMS2
+multicare:PMC5243902_01,multicare,27573199,CMMRD,syndrome,62.0,62.0,300.0,300.0,182.0,0.4398761833555602,True,3,False,True,1,
+multicare:PMC11266075_01,multicare,39050568,Carney complex,syndrome,1.0,1.0,1.0,1.0,1.0,0.999128454645094,True,3,True,True,13,
+multicare:PMC11075651_01,multicare,38715866,Carney complex,syndrome,44.0,44.0,28.0,28.0,14.0,0.5283368150315109,True,4,False,True,4,
+multicare:PMC7225262_01,multicare,32457700,Carney complex,syndrome,2.0,1.0,1.0,1.0,1.0,0.2281344349644177,True,4,True,True,17,PRKAR1A
+multicare:PMC7332703_01,multicare,32637219,Carney complex,syndrome,1647.0,1647.0,2059.0,2059.0,75.0,5.728535574202881e-07,False,0,False,True,7,
+multicare:PMC4531633_01,multicare,14717239,Carney complex,syndrome,1.0,1.0,1.0,1.0,1.0,0.9841769293111198,True,5,True,True,9,
+multicare:PMC9538310_01,multicare,36213268,Carney complex,syndrome,12.0,2.0,18.0,1.0,2.0,0.003381474386878385,False,1,False,True,6,PRKAR1A
+multicare:PMC3205494_01,multicare,22059131,Carney complex,syndrome,27.0,27.0,342.0,342.0,69.0,0.35472902069601087,True,8,False,True,2,
+multicare:PMC3205494_02,multicare,22059131,Carney complex,syndrome,46.0,46.0,121.0,121.0,88.0,0.5634555029662394,True,6,False,True,2,
+multicare:PMC6051319_01,multicare,30065853,Carney complex,syndrome,1.0,1.0,8.0,8.0,3.0,0.5483478249738406,True,3,True,True,5,
+multicare:PMC12399879_01,multicare,40900806,Carney complex,syndrome,1.0,1.0,1.0,1.0,1.0,0.9999682166210915,True,7,True,True,19,PRKAR1A
+multicare:PMC10728359_02,multicare,38115854,Carney complex,syndrome,4.0,1.0,1.0,1.0,1.0,0.012257125324992043,False,4,True,True,7,PRKAR1A
+multicare:PMC3737036_01,multicare,23886400,Cowden,syndrome,1.0,1.0,3.0,1.0,3.0,0.9190824297203565,True,12,True,True,8,PTEN
+multicare:PMC3890226_02,multicare,24379037,Cowden,syndrome,12.0,12.0,106.0,106.0,9.0,0.14529745263443708,True,2,True,True,2,
+multicare:PMC3890226_06,multicare,24379037,Cowden,syndrome,605.0,605.0,87.0,87.0,18.0,0.01733616114796392,True,1,False,True,2,
+multicare:PMC3890226_09,multicare,24379037,Cowden,syndrome,2.0,2.0,11.0,11.0,9.0,0.8589891995626788,True,6,False,True,3,
+multicare:PMC4862217_01,multicare,27168869,Cowden,syndrome,1.0,1.0,1.0,1.0,1.0,0.999555868571552,True,7,True,True,16,
+multicare:PMC12714414_01,multicare,41407355,Cowden,syndrome,6.0,6.0,3.0,3.0,1.0,0.0015562853071010763,False,4,True,True,10,
+multicare:PMC4193294_01,multicare,25317196,Cowden,syndrome,175.0,175.0,28.0,28.0,4.0,0.006504613249321672,False,2,False,True,11,
+multicare:PMC7204884_01,multicare,32399010,Cowden,syndrome,1.0,1.0,1.0,1.0,1.0,0.9549228161076723,True,13,True,True,4,
+multicare:PMC2892650_01,multicare,20589082,Cowden,syndrome,9.0,9.0,23.0,23.0,13.0,0.4221016907745323,True,3,False,True,2,
+multicare:PMC10285479_01,multicare,37361526,Cowden,syndrome,60.0,24.0,37.0,1.0,5.0,0.00031477764590281336,False,1,True,True,13,PTEN
+multicare:PMC5306985_02,multicare,28251007,Cowden,syndrome,4.0,4.0,1.0,1.0,1.0,0.00037326845235845734,False,2,True,True,9,PTEN
+multicare:PMC3890226_08,multicare,24379037,Cowden,syndrome,460.0,460.0,81.0,81.0,4.0,0.002492359502609142,False,0,False,True,5,
+multicare:PMC11764304_01,multicare,39851805,Cowden,syndrome,976.0,334.0,649.0,3.0,25.0,0.0004875415711329491,False,0,False,True,7,PTEN
+multicare:PMC3703684_01,multicare,23853470,Cowden,syndrome,6.0,6.0,1.0,1.0,1.0,0.091177617052761,True,6,True,True,10,
+multicare:PMC5889855_01,multicare,29770149,Cowden,syndrome,598.0,598.0,693.0,693.0,27.0,2.799840052208434e-07,False,0,False,True,13,
+multicare:PMC9320325_01,multicare,35903259,Cowden,syndrome,2.0,2.0,3.0,3.0,3.0,0.9756696678292341,True,4,True,True,15,MSH2;MSH6;PMS2;STK11;PTEN;BRCA2;PALB2;KRAS;SMAD4
+multicare:PMC3764966_01,multicare,24019790,Cowden,syndrome,2600.0,2600.0,2630.0,2630.0,39.0,0.007371360963857776,False,0,False,True,2,
+multicare:PMC4323714_01,multicare,25672315,Cowden,syndrome,1.0,1.0,2.0,2.0,2.0,0.9991739685639636,True,7,True,True,5,
+multicare:PMC9084904_01,multicare,35547602,Cowden,syndrome,86.0,86.0,26.0,26.0,12.0,0.3998588449229652,True,6,False,True,7,
+multicare:PMC4862217_02,multicare,27168869,Cowden,syndrome,2.0,2.0,7.0,4.0,6.0,0.9978179600512168,True,11,True,True,9,PTEN;SDHB;SDHC;SDHD;PIK3CA;RET;APC;BMPR1A;SMAD4
+multicare:PMC3890226_03,multicare,24379037,Cowden,syndrome,659.0,87.0,1379.0,2.0,61.0,0.00017583659010963503,False,0,False,True,5,PTEN
+multicare:PMC3405564_01,multicare,22848856,Cowden,syndrome,1.0,1.0,1.0,1.0,1.0,0.9963411505619978,True,8,True,True,5,PTEN
+multicare:PMC3890226_07,multicare,24379037,Cowden,syndrome,27.0,1.0,157.0,4.0,39.0,0.22083477560840467,True,2,False,True,4,PTEN
+multicare:PMC10889125_01,multicare,38406815,Cowden,syndrome,551.0,551.0,139.0,139.0,7.0,0.08642228718645209,True,0,False,True,3,
+multicare:PMC3890226_01,multicare,24379037,Cowden,syndrome,2541.0,2541.0,392.0,392.0,30.0,0.01462560339634265,True,0,False,True,3,
+multicare:PMC3890226_05,multicare,24379037,Cowden,syndrome,8461.0,8461.0,3217.0,3217.0,123.0,0.02714737698291077,True,0,False,True,1,
+multicare:PMC10481842_01,multicare,37680909,Cowden,syndrome,4.0,4.0,3.0,3.0,1.0,3.4815796519354113e-06,False,4,True,True,18,
+multicare:PMC9891847_01,multicare,36742094,Cowden,syndrome,40.0,6.0,31.0,1.0,17.0,0.06186769562827675,True,3,False,True,9,PTEN
+multicare:PMC12963780_02,multicare,41799645,Cowden,syndrome,2.0,1.0,1.0,1.0,1.0,0.3042582335491461,True,8,True,True,10,PTEN
+multicare:PMC3890226_04,multicare,24379037,Cowden,syndrome,23.0,23.0,3.0,3.0,2.0,0.030108095781394166,True,3,True,True,5,
+multicare:PMC5889855_02,multicare,29770149,Cowden,syndrome,1.0,1.0,1.0,1.0,1.0,0.9967683565681079,True,6,True,True,13,
+multicare:PMC7351020_06,multicare,32714280,DICER1,syndrome,356.0,117.0,390.0,3.0,66.0,0.9923811404174039,True,2,False,True,8,DICER1
+multicare:PMC4142298_01,multicare,25177506,DICER1,syndrome,490.0,490.0,963.0,963.0,41.0,5.210483871016998e-07,False,1,False,True,10,
+multicare:PMC9433698_05,multicare,36059709,DICER1,syndrome,8462.0,8462.0,514.0,514.0,30.0,0.0359125812167752,True,1,False,True,0,
+multicare:PMC9580084_01,multicare,36277904,DICER1,syndrome,165.0,99.0,35.0,6.0,29.0,0.9934266347402557,True,9,False,True,13,NF2;DICER1
+multicare:PMC7351020_04,multicare,32714280,DICER1,syndrome,515.0,143.0,976.0,2.0,60.0,0.6612186274799984,True,2,False,True,7,DICER1
+multicare:PMC7351020_05,multicare,32714280,DICER1,syndrome,803.0,431.0,672.0,7.0,49.0,0.1474453644250957,True,3,False,True,11,DICER1
+multicare:PMC6069891_01,multicare,30083234,DICER1,syndrome,3.0,3.0,2.0,1.0,2.0,0.03625636132232938,True,7,True,True,7,KRAS;NRAS;HRAS;PTEN;TERT;RET;DICER1;FLCN;POLD1
+multicare:PMC10196141_01,multicare,37215607,DICER1,syndrome,6.0,6.0,7.0,7.0,2.0,0.2534938697880354,True,3,True,True,1,
+multicare:PMC9433698_02,multicare,36059709,DICER1,syndrome,80.0,80.0,49.0,49.0,32.0,0.5591842366349149,True,6,False,True,2,
+multicare:PMC9433698_01,multicare,36059709,DICER1,syndrome,3584.0,3584.0,3888.0,3888.0,85.0,0.0019370843111585145,False,0,False,True,4,
+multicare:PMC11195025_01,multicare,38919847,DICER1,syndrome,2012.0,2012.0,1200.0,1200.0,119.0,0.009953565619580192,False,0,False,True,5,
+multicare:PMC5398112_01,multicare,28469342,DICER1,syndrome,17.0,17.0,38.0,38.0,6.0,0.29847516055368006,True,0,False,True,4,
+multicare:PMC11831959_01,multicare,39963649,DICER1,syndrome,2.0,1.0,3.0,1.0,3.0,0.02530198804437167,True,7,True,True,4,DICER1
+multicare:PMC7351020_03,multicare,32714280,DICER1,syndrome,374.0,126.0,26.0,2.0,8.0,0.9989240442731739,True,5,False,True,8,DICER1
+multicare:PMC1361803_01,multicare,16396677,DICER1,syndrome,73.0,73.0,332.0,332.0,60.0,0.2493766912776589,True,1,False,True,3,
+multicare:PMC8349212_01,multicare,34377011,DICER1,syndrome,2.0,1.0,15.0,1.0,12.0,0.6772971724881018,True,8,False,True,2,DICER1
+multicare:PMC11214142_01,multicare,38946745,DICER1,syndrome,65.0,65.0,97.0,97.0,7.0,0.0005735403892423841,False,0,False,True,6,
+multicare:PMC7351020_01,multicare,32714280,DICER1,syndrome,105.0,22.0,132.0,1.0,26.0,0.23652719998678945,True,11,False,True,4,DICER1
+multicare:PMC1361803_02,multicare,16396677,DICER1,syndrome,19.0,21.0,22.0,33.0,12.0,0.6694335399090109,True,9,False,True,2,TP53
+multicare:PMC9433698_04,multicare,36059709,DICER1,syndrome,85.0,1.0,149.0,4.0,104.0,0.4398761833555602,True,3,False,True,1,DICER1
+multicare:PMC6176314_02,multicare,30356399,DICER1,syndrome,680.0,167.0,683.0,12.0,201.0,0.33030666432204325,True,1,False,True,2,DICER1
+multicare:PMC9433698_03,multicare,36059709,DICER1,syndrome,29.0,1.0,155.0,1.0,25.0,0.16489237769190979,True,3,False,True,3,DICER1
+multicare:PMC8570905_01,multicare,34745680,DICER1,syndrome,445.0,445.0,702.0,702.0,17.0,0.0023992168873843145,False,0,False,True,5,
+multicare:PMC6176314_01,multicare,30356399,DICER1,syndrome,284.0,284.0,25.0,25.0,11.0,0.14687486663481017,True,9,False,True,3,
+multicare:PMC7351020_02,multicare,32714280,DICER1,syndrome,27.0,1.0,5.0,1.0,4.0,0.26335932076098645,True,6,True,True,3,DICER1
+multicare:PMC7351020_07,multicare,32714280,DICER1,syndrome,2221.0,1042.0,1576.0,1.0,82.0,0.0005517424556365964,False,1,False,True,6,DICER1
+multicare:PMC13143743_01,multicare,42100208,DICER1,syndrome,207.0,46.0,7.0,1.0,2.0,0.04665776249755786,True,3,True,True,5,DICER1;TERT
+multicare:PMC10017992_03,multicare,36937416,Dyskeratosis congenita,syndrome,8454.0,8454.0,363.0,363.0,16.0,0.0359125812167752,True,1,False,True,0,
+multicare:PMC10017992_02,multicare,36937416,Dyskeratosis congenita,syndrome,41.0,2.0,110.0,2.0,5.0,0.03468186976440002,True,0,False,True,2,RTEL1
+multicare:PMC10017992_01,multicare,36937416,Dyskeratosis congenita,syndrome,100.0,100.0,91.0,91.0,15.0,0.005285922849053224,False,0,False,True,5,
+multicare:PMC9019361_01,multicare,35463902,Dyskeratosis congenita,syndrome,1.0,1.0,1.0,1.0,1.0,0.20915523869525834,True,1,True,True,3,DKC1
+multicare:PMC11324264_01,multicare,39144644,Dyskeratosis congenita,syndrome,20.0,2.0,12.0,1.0,1.0,0.001567625068394369,False,0,False,True,12,DKC1
+multicare:PMC10986892_01,multicare,38572035,Dyskeratosis congenita,syndrome,11.0,11.0,30.0,30.0,7.0,0.04127833882657865,True,0,False,True,4,
+multicare:PMC4290661_01,multicare,25610666,Dyskeratosis congenita,syndrome,1.0,1.0,1.0,1.0,1.0,0.04231154492455746,True,0,False,True,9,
+multicare:PMC12968810_01,multicare,41809525,Dyskeratosis congenita,syndrome,2.0,1.0,2.0,1.0,1.0,0.30437377190079795,True,5,True,True,9,DKC1
+multicare:PMC11759448_01,multicare,39849589,Dyskeratosis congenita,syndrome,280.0,266.0,461.0,3.0,14.0,7.096618487296561e-06,False,0,False,True,9,TERT
+multicare:PMC3056219_01,multicare,21423546,FAP,syndrome,70.0,2.0,117.0,1.0,19.0,0.2447913145092546,True,2,False,True,1,APC
+multicare:PMC3180149_01,multicare,22012061,FAP,syndrome,22.0,22.0,24.0,24.0,14.0,0.4203134857981464,True,8,False,True,1,
+multicare:PMC6382451_01,multicare,30523670,FAP,syndrome,1056.0,1056.0,6.0,6.0,4.0,0.5089036550199745,True,5,True,True,5,
+multicare:PMC6294057_01,multicare,30588011,FAP,syndrome,4.0,1.0,3.0,1.0,3.0,0.9272245387136026,True,10,True,True,5,APC
+multicare:PMC11250236_02,multicare,39015522,FAP,syndrome,842.0,842.0,1171.0,1171.0,39.0,0.00768278388228378,False,0,False,True,3,
+multicare:PMC4778692_01,multicare,26981152,FAP,syndrome,1.0,1.0,3.0,1.0,3.0,0.9674633263357731,True,6,True,True,6,APC
+multicare:PMC6093594_02,multicare,30123409,FAP,syndrome,325.0,325.0,262.0,262.0,42.0,0.6844823611232602,True,4,True,True,4,
+multicare:PMC6942762_02,multicare,31934485,FAP,syndrome,2751.0,2751.0,3328.0,3328.0,114.0,1.3577628045816295e-07,False,0,False,True,14,
+multicare:PMC2801015_01,multicare,20052394,FAP,syndrome,161.0,161.0,9.0,9.0,6.0,0.27298082802031876,True,7,True,True,2,
+multicare:PMC3764940_02,multicare,24019770,FAP,syndrome,299.0,299.0,48.0,48.0,12.0,0.5379796588121123,True,2,True,True,5,
+multicare:PMC10212671_01,multicare,37251554,FAP,syndrome,9.0,1.0,41.0,3.0,23.0,0.6902004766415338,True,6,True,True,3,APC
+multicare:PMC6142721_01,multicare,30254784,FAP,syndrome,77.0,77.0,4.0,4.0,3.0,0.23892959317956877,True,9,True,True,5,
+multicare:PMC1164411_01,multicare,15941485,FAP,syndrome,1727.0,602.0,2692.0,3.0,115.0,0.030502736820724352,True,0,False,True,3,APC
+multicare:PMC3180149_02,multicare,22012061,FAP,syndrome,618.0,618.0,698.0,698.0,38.0,0.16057948275434075,True,1,False,True,1,
+multicare:PMC10032430_01,multicare,37180494,FAP,syndrome,8444.0,8444.0,463.0,463.0,24.0,0.03595888610068537,True,1,False,True,0,
+multicare:PMC11711555_01,multicare,39776297,FAP,syndrome,130.0,130.0,3.0,3.0,2.0,0.684221633010096,True,4,True,True,8,
+multicare:PMC4362620_01,multicare,25810800,FAP,syndrome,1.0,1.0,2.0,1.0,2.0,0.9924580094726675,True,6,True,True,5,APC
+multicare:PMC10352934_01,multicare,37469678,FAP,syndrome,8.0,12.0,10.0,6.0,9.0,0.8570270880594097,True,10,True,True,5,KRAS;PIK3CA;SMAD4;MUTYH
+multicare:PMC11130347_01,multicare,38807857,FAP,syndrome,6.0,6.0,16.0,16.0,3.0,0.07836522859520947,True,0,False,True,4,
+multicare:PMC11250236_01,multicare,39015522,FAP,syndrome,220.0,220.0,60.0,60.0,20.0,0.5854130102290885,True,3,False,True,2,
+multicare:PMC11130347_02,multicare,38807857,FAP,syndrome,18.0,18.0,7.0,7.0,2.0,0.0010758365522699784,False,2,True,True,9,
+multicare:PMC10434623_01,multicare,37601671,FAP,syndrome,253.0,9.0,27.0,4.0,21.0,0.3064955415590107,True,11,True,True,3,APC
+multicare:PMC3014836_01,multicare,21209732,FAP,syndrome,1.0,1.0,2.0,2.0,2.0,0.9995241325726992,True,6,True,True,4,
+multicare:PMC4778692_02,multicare,26981152,FAP,syndrome,1.0,1.0,1.0,1.0,1.0,0.9989780774681417,True,3,True,True,4,APC
+multicare:PMC7426784_01,multicare,32832171,FAP,syndrome,736.0,525.0,213.0,5.0,16.0,3.2940961154203814e-07,False,2,False,True,15,APC
+multicare:PMC5080505_01,multicare,27818810,FAP,syndrome,3479.0,2824.0,1348.0,7.0,72.0,2.048608954564624e-06,False,0,False,True,12,APC
+multicare:PMC3984764_01,multicare,24790607,FAP,syndrome,12.0,12.0,34.0,4.0,9.0,0.07064393179631986,True,6,False,True,3,APC
+multicare:PMC6093594_01,multicare,30123409,FAP,syndrome,1925.0,1925.0,2350.0,2350.0,78.0,0.03587126364545346,True,0,False,True,4,
+multicare:PMC6942762_01,multicare,31934485,FAP,syndrome,1133.0,1133.0,1741.0,1741.0,55.0,0.0656881270591483,True,0,False,True,4,
+multicare:PMC9869796_01,multicare,36698435,Familial melanoma,syndrome,2675.0,1695.0,1445.0,13.0,114.0,0.00039812184035982825,False,0,False,True,7,BAP1;CDKN2A
+multicare:PMC11797823_01,multicare,39917465,Familial melanoma,syndrome,1333.0,219.0,448.0,3.0,45.0,0.42296584209072957,True,1,False,True,5,CDKN2A
+multicare:PMC7476331_02,multicare,32953120,Familial melanoma,syndrome,16.0,16.0,1.0,1.0,1.0,0.6300460853700404,True,7,True,True,1,
+multicare:PMC11170102_01,multicare,38873609,Familial melanoma,syndrome,205.0,41.0,7.0,1.0,5.0,0.35452041555109665,True,5,True,True,2,CDKN2A
+multicare:PMC5842519_01,multicare,29541281,Familial melanoma,syndrome,1561.0,1045.0,312.0,6.0,57.0,2.8219728308812587e-05,False,1,False,True,11,CDKN2A
+multicare:PMC7476331_01,multicare,32953120,Familial melanoma,syndrome,24.0,1.0,1.0,1.0,1.0,0.7410688951951993,True,8,True,True,2,CDKN2A
+multicare:PMC4462002_01,multicare,26064523,Fanconi anemia,syndrome,1.0,1.0,1.0,1.0,1.0,0.5432340784437727,True,4,True,True,18,BRCA2
+multicare:PMC5301094_01,multicare,28203135,Fanconi anemia,syndrome,29.0,29.0,48.0,48.0,6.0,0.0013084639820671925,False,3,False,True,6,
+multicare:PMC7418427_01,multicare,32793304,Fanconi anemia,syndrome,1.0,1.0,1.0,1.0,1.0,0.7721511521967896,True,6,True,True,6,
+multicare:PMC5237595_01,multicare,28138266,Fanconi anemia,syndrome,49.0,49.0,22.0,22.0,3.0,0.004287293095383959,False,1,False,True,5,
+multicare:PMC6540739_01,multicare,31192125,Fanconi anemia,syndrome,72.0,72.0,58.0,58.0,2.0,9.721498621048945e-08,False,0,False,True,14,
+multicare:PMC12503968_01,multicare,41064328,Fanconi anemia,syndrome,273.0,273.0,496.0,496.0,9.0,6.883985988934392e-21,False,0,False,True,30,
+multicare:PMC1368969_01,multicare,16412234,Fanconi anemia,syndrome,69.0,69.0,39.0,39.0,16.0,0.1891004852400137,True,6,False,True,4,
+multicare:PMC6346677_02,multicare,30713837,Fanconi anemia,syndrome,15.0,15.0,11.0,11.0,4.0,0.04623636702685936,True,3,False,True,2,
+multicare:PMC7085353_01,multicare,32231808,Fanconi anemia,syndrome,1.0,1.0,1.0,1.0,1.0,0.9745481999374485,True,6,True,True,7,
+multicare:PMC10765047_01,multicare,38188236,Fanconi anemia,syndrome,169.0,169.0,38.0,38.0,2.0,4.0374693923851855e-05,False,0,False,True,8,
+multicare:PMC4462002_02,multicare,26064523,Fanconi anemia,syndrome,1.0,3.0,22.0,9.0,18.0,0.45311494481559716,True,12,True,True,1,BRCA2
+multicare:PMC5967207_01,multicare,29749370,Fanconi anemia,syndrome,2.0,2.0,2.0,2.0,1.0,0.8505980034151456,True,4,True,True,5,
+multicare:PMC9626966_01,multicare,36338706,Fanconi anemia,syndrome,6.0,7.0,7.0,2.0,5.0,0.07218256266365163,True,7,True,True,6,PTPN11;NRAS;RAD51C;BRIP1;PALB2;FANCG
+multicare:PMC8245229_01,multicare,34258076,Fanconi anemia,syndrome,369.0,369.0,161.0,161.0,29.0,0.2350182595576317,True,3,False,True,3,
+multicare:PMC6540739_02,multicare,31192125,Fanconi anemia,syndrome,29.0,19.0,18.0,1.0,3.0,0.31436612716514933,True,2,False,True,11,FANCA;FANCD2
+multicare:PMC6438155_01,multicare,30949167,Fanconi anemia,syndrome,43.0,37.0,16.0,2.0,1.0,8.672826163650284e-06,False,0,False,True,9,FANCA;FANCG;FANCL
+multicare:PMC12375905_01,multicare,40861050,Fanconi anemia,syndrome,1.0,1.0,1.0,1.0,1.0,0.9997299145137492,True,5,True,True,13,FANCA
+multicare:PMC8053604_01,multicare,33883933,Fanconi anemia,syndrome,10.0,10.0,2.0,1.0,1.0,0.1378684118736109,True,7,True,True,9,FANCA
+multicare:PMC4462002_03,multicare,26064523,Fanconi anemia,syndrome,8.0,1.0,26.0,6.0,19.0,0.87246391266558,True,11,True,True,4,BRCA2;PALB2;PTCH1
+multicare:PMC6042331_01,multicare,30008805,Fanconi anemia,syndrome,1.0,1.0,1.0,1.0,1.0,0.9926166214201819,True,8,True,True,11,
+multicare:PMC6346677_01,multicare,30713837,Fanconi anemia,syndrome,66.0,1.0,127.0,2.0,6.0,0.03921568070771817,True,0,False,True,3,FANCD2;FANCI
+multicare:PMC3420437_01,multicare,22937327,Fanconi anemia,syndrome,21.0,21.0,1.0,1.0,1.0,6.266605781415586e-06,False,2,True,True,14,
+multicare:PMC6169230_01,multicare,30327736,Gorlin,syndrome,75.0,4.0,125.0,2.0,20.0,0.04228863896259679,True,2,False,True,4,PTCH1
+multicare:PMC10499285_03,multicare,37711515,Gorlin,syndrome,757.0,757.0,767.0,767.0,18.0,0.018097332465268953,True,0,False,True,2,
+multicare:PMC3304179_01,multicare,22442553,Gorlin,syndrome,1.0,1.0,1.0,1.0,1.0,0.9335262482230638,True,1,True,True,6,
+multicare:PMC7433959_01,multicare,32855948,Gorlin,syndrome,214.0,214.0,115.0,115.0,9.0,3.106370840431893e-05,False,1,False,True,17,
+multicare:PMC4979327_01,multicare,27563620,Gorlin,syndrome,1.0,1.0,1.0,1.0,1.0,0.762536294398095,True,2,True,True,9,
+multicare:PMC10762377_01,multicare,38100931,Gorlin,syndrome,2089.0,2089.0,2686.0,2686.0,107.0,2.1439617109579087e-05,False,0,False,True,7,
+multicare:PMC6702821_02,multicare,31485359,Gorlin,syndrome,101.0,101.0,36.0,36.0,15.0,0.1119532158453173,True,7,True,True,2,
+multicare:PMC12971395_02,multicare,41816662,Gorlin,syndrome,1532.0,33.0,2110.0,2.0,68.0,0.03158804486888077,True,0,False,True,2,PTCH1
+multicare:PMC4516062_01,multicare,26225111,Gorlin,syndrome,1.0,1.0,1.0,1.0,1.0,0.9998863750387631,True,2,True,True,6,
+multicare:PMC9603755_01,multicare,36313636,Gorlin,syndrome,131.0,132.0,676.0,9.0,40.0,0.01353502683198502,False,0,False,True,9,SUFU;NF1;BRCA1;SMARCA4;SMARCB1;STK11;TP53
+multicare:PMC6384928_01,multicare,30820324,Gorlin,syndrome,2027.0,2027.0,1467.0,1467.0,30.0,2.5913988990051686e-05,False,0,False,True,8,
+multicare:PMC12971395_01,multicare,41816662,Gorlin,syndrome,3.0,3.0,10.0,10.0,2.0,0.109625924086475,True,1,True,True,4,
+multicare:PMC4993932_01,multicare,27595027,Gorlin,syndrome,74.0,6.0,30.0,1.0,5.0,0.0003678686057625565,False,1,False,True,10,PTCH1
+multicare:PMC4299365_01,multicare,25610614,Gorlin,syndrome,1.0,1.0,1.0,1.0,1.0,0.8007513488898218,True,1,True,True,6,
+multicare:PMC6942748_01,multicare,31934460,Gorlin,syndrome,1.0,1.0,2.0,2.0,1.0,0.9771013493653671,True,1,True,True,7,
+multicare:PMC5554634_01,multicare,28819517,Gorlin,syndrome,1.0,1.0,1.0,1.0,1.0,0.7527989171086035,True,2,True,True,7,
+multicare:PMC10499285_04,multicare,37711515,Gorlin,syndrome,1.0,1.0,2.0,2.0,1.0,0.49267045507087354,True,2,True,True,3,
+multicare:PMC3461617_01,multicare,23050170,Gorlin,syndrome,9.0,9.0,57.0,57.0,1.0,0.06003917723491398,True,0,False,True,4,
+multicare:PMC3129069_01,multicare,21772861,Gorlin,syndrome,1.0,1.0,2.0,2.0,1.0,0.4551271746025915,True,1,True,True,5,
+multicare:PMC8687443_01,multicare,34938091,Gorlin,syndrome,242.0,242.0,559.0,559.0,102.0,0.43064483507069784,True,0,False,True,4,
+multicare:PMC3884206_01,multicare,24403894,Gorlin,syndrome,1.0,1.0,1.0,1.0,1.0,0.9902020814558397,True,3,True,True,5,
+multicare:PMC3035593_01,multicare,21266031,Gorlin,syndrome,2.0,2.0,11.0,11.0,1.0,0.3294056103474865,True,0,False,True,6,
+multicare:PMC6702821_01,multicare,31485359,Gorlin,syndrome,134.0,134.0,98.0,98.0,59.0,0.9949931386682656,True,9,False,True,6,
+multicare:PMC10946671_01,multicare,38500952,Gorlin,syndrome,4.0,2.0,11.0,1.0,1.0,0.16327077112174046,True,0,False,True,7,PTCH1
+multicare:PMC10499285_05,multicare,37711515,Gorlin,syndrome,1709.0,1709.0,3621.0,3621.0,83.0,0.016506245278367984,True,0,False,True,2,
+multicare:PMC10582693_01,multicare,37859990,Gorlin,syndrome,473.0,473.0,212.0,212.0,28.0,0.0001805436950614344,False,1,False,True,17,
+multicare:PMC10499285_06,multicare,37711515,Gorlin,syndrome,682.0,682.0,584.0,584.0,7.0,0.01018950212982482,False,0,False,True,3,
+multicare:PMC6384928_02,multicare,30820324,Gorlin,syndrome,1.0,1.0,1.0,1.0,1.0,0.9971159442015288,True,3,True,True,12,PTCH2;PTCH1
+multicare:PMC4006609_01,multicare,24803734,Gorlin,syndrome,76.0,76.0,6.0,6.0,1.0,5.37404526842051e-07,False,1,True,True,13,
+multicare:PMC11291366_01,multicare,39091908,Gorlin,syndrome,1081.0,1081.0,367.0,367.0,31.0,0.008287440256366803,False,0,False,True,7,
+multicare:PMC3304191_01,multicare,22442551,Gorlin,syndrome,1.0,1.0,4.0,4.0,1.0,0.4261844830463065,True,2,True,True,4,
+multicare:PMC10499285_01,multicare,37711515,Gorlin,syndrome,1.0,1.0,1.0,1.0,1.0,0.9565736516797937,True,2,True,True,6,
+multicare:PMC4085947_01,multicare,25018805,Gorlin,syndrome,1.0,1.0,1.0,1.0,1.0,0.8655135158607712,True,8,True,True,4,
+multicare:PMC3268711_01,multicare,22233653,Gorlin,syndrome,1274.0,1274.0,852.0,852.0,28.0,0.0011678736031842684,False,0,False,True,10,
+multicare:PMC3283966_01,multicare,22363371,Gorlin,syndrome,1.0,1.0,1.0,1.0,1.0,0.932354607357014,True,2,True,True,4,
+multicare:PMC12890679_01,multicare,41684593,HBOC,syndrome,625.0,316.0,30.0,4.0,15.0,0.39443473328270284,True,7,True,True,7,TP53;BRCA2;BRCA1
+multicare:PMC10024533_01,multicare,36942084,HBOC,syndrome,3254.0,1475.0,1760.0,8.0,215.0,0.038750647200785526,True,0,False,True,4,BRCA1;BRCA2
+multicare:PMC6681253_01,multicare,31375040,HBOC,syndrome,1242.0,671.0,81.0,3.0,19.0,0.04224071116839224,True,3,False,True,6,BRCA1
+multicare:PMC8024449_01,multicare,33868464,HBOC,syndrome,2297.0,1345.0,366.0,3.0,65.0,0.0012320362968405963,False,4,False,True,9,BRCA2;ALK
+multicare:PMC10034383_01,multicare,36969051,HBOC,syndrome,4384.0,3423.0,3866.0,108.0,281.0,0.01014474361714517,False,0,False,True,9,BRCA1;RAD51C
+multicare:PMC6884546_01,multicare,31815182,HBOC,syndrome,25.0,2.0,3.0,2.0,3.0,0.7998903743086695,True,15,True,True,2,BRCA2
+multicare:PMC8116796_01,multicare,33996534,HBOC,syndrome,4483.0,2491.0,4449.0,15.0,279.0,0.105138024777372,True,1,False,True,5,BRCA2
+multicare:PMC10359695_01,multicare,37485016,HBOC,syndrome,419.0,13.0,4.0,2.0,3.0,0.24883009414435486,True,11,True,True,2,BRCA1
+multicare:PMC10228719_01,multicare,37260982,HBOC,syndrome,4515.0,3113.0,4520.0,11.0,184.0,0.005886043836816104,False,1,False,True,7,BRCA2
+multicare:PMC12945401_01,multicare,41769559,HBOC,syndrome,4022.0,3374.0,3713.0,657.0,259.0,0.002368359664987309,False,0,False,True,13,BRCA2
+multicare:PMC8255550_01,multicare,34276234,HBOC,syndrome,25.0,3.0,3.0,2.0,3.0,0.8414723323479255,True,12,True,True,2,BRCA1
+multicare:PMC11292710_01,multicare,39091963,HBOC,syndrome,3300.0,3300.0,816.0,816.0,206.0,0.4712551417387042,True,1,False,True,3,
+multicare:PMC6884546_03,multicare,31815182,HBOC,syndrome,765.0,765.0,557.0,557.0,212.0,0.40113018801885353,True,1,False,True,2,
+multicare:PMC11802412_01,multicare,39926281,HBOC,syndrome,51.0,7.0,17.0,6.0,12.0,0.9382272569446236,True,10,True,True,3,BRCA2
+multicare:PMC1201178_01,multicare,16079000,HBOC,syndrome,25.0,25.0,3.0,3.0,3.0,0.7998903743086695,True,15,True,True,2,
+multicare:PMC6884546_02,multicare,31815182,HBOC,syndrome,8462.0,8462.0,7088.0,7088.0,235.0,0.009359321543080371,False,0,False,True,2,
+multicare:PMC4766327_01,multicare,26981296,HBOC,syndrome,151.0,151.0,2.0,2.0,2.0,0.9520272443010999,True,8,True,True,6,
+multicare:PMC11831516_01,multicare,39963301,HBOC,syndrome,8461.0,6850.0,7839.0,289.0,274.0,3.115224035369431e-06,False,0,False,True,10,PMS2;BRCA1
+multicare:PMC10184889_01,multicare,37197323,HBOC,syndrome,15.0,3.0,2.0,2.0,2.0,0.44367623299440806,True,12,True,True,1,BRCA1
+multicare:PMC1201178_02,multicare,16079000,HBOC,syndrome,15.0,2.0,2.0,2.0,2.0,0.44367623299440806,True,12,True,True,1,BRCA2
+multicare:PMC11405160_01,multicare,39290242,HBOC,syndrome,2836.0,2803.0,1241.0,4.0,116.0,0.25909534673946555,True,2,False,True,8,BRCA2
+multicare:PMC4025152_01,multicare,24847251,HBOC,syndrome,2549.0,1583.0,505.0,3.0,71.0,0.2993647737346888,True,3,False,True,8,BRCA1
+multicare:PMC6319674_01,multicare,30631805,HBOC,syndrome,5248.0,4235.0,4738.0,98.0,280.0,0.5597755964786401,True,0,False,True,8,BRCA2
+multicare:PMC8075353_01,multicare,33911878,HBOC,syndrome,1998.0,885.0,14.0,2.0,4.0,0.7832018045872697,True,10,True,True,4,BRCA1;TP53
+multicare:PMC8254587_01,multicare,34234458,HBOC,syndrome,3433.0,3000.0,3187.0,175.0,214.0,0.0004222863704059157,False,0,False,True,14,BRCA2;RET;TP53;BAP1;CDKN2A;PTCH1;TSC1;RB1;PALB2;TSC2;SMAD4;STK11
+multicare:PMC12685661_01,multicare,41378303,HDGC,syndrome,37.0,14.0,7.0,2.0,3.0,0.07098411036144849,True,5,True,True,10,NRAS;PIK3CA;TP53;CDH1
+multicare:PMC12685661_02,multicare,41378303,HDGC,syndrome,99.0,4.0,191.0,3.0,96.0,0.9145949112368326,True,15,True,True,3,CDH1
+multicare:PMC8554149_01,multicare,34722283,HLRCC,syndrome,247.0,1.0,400.0,5.0,110.0,0.30584060900241394,True,1,False,True,2,FH
+multicare:PMC9430984_01,multicare,36118792,HLRCC,syndrome,46.0,4.0,14.0,1.0,6.0,0.592502777826804,True,3,False,True,7,FH
+multicare:PMC11112093_02,multicare,38784227,HLRCC,syndrome,39.0,10.0,1.0,1.0,1.0,0.6003512282822409,True,13,True,True,7,FH;TSC1;TSC2
+multicare:PMC11782919_01,multicare,39896049,HLRCC,syndrome,33.0,3.0,25.0,2.0,17.0,0.7591813385296973,True,12,False,True,2,FH
+multicare:PMC5791447_01,multicare,29416287,HLRCC,syndrome,2.0,1.0,1.0,1.0,1.0,0.9853605698745991,True,14,True,True,8,FH
+multicare:PMC12858729_01,multicare,41625142,HLRCC,syndrome,2.0,1.0,3.0,1.0,1.0,0.45621998772892025,True,11,True,True,4,FH
+multicare:PMC12267002_01,multicare,40678055,HLRCC,syndrome,397.0,397.0,100.0,100.0,19.0,0.022204013927759524,True,6,False,True,4,
+multicare:PMC10105324_01,multicare,37069897,HLRCC,syndrome,783.0,220.0,1533.0,11.0,84.0,0.007368439080457924,False,1,False,True,7,FH;SDHB;SDHC;SDHD;TSC1;TSC2;VHL;RET
+multicare:PMC9300402_01,multicare,35919231,HLRCC,syndrome,217.0,9.0,139.0,1.0,19.0,0.037918264950278606,True,1,False,True,4,FH
+multicare:PMC11175842_01,multicare,38873645,HLRCC,syndrome,126.0,64.0,1.0,1.0,1.0,0.9270279588282933,True,15,True,True,13,FH
+multicare:PMC12830060_03,multicare,41585615,HLRCC,syndrome,268.0,268.0,4.0,4.0,2.0,0.0351872926387416,True,4,True,True,4,
+multicare:PMC4978837_01,multicare,27529047,HLRCC,syndrome,199.0,68.0,224.0,1.0,34.0,0.9721637373628771,True,5,False,True,8,FH
+multicare:PMC11112093_01,multicare,38784227,HLRCC,syndrome,2.0,1.0,1.0,1.0,1.0,0.27839134571874036,True,15,True,True,4,FH
+multicare:PMC12830060_02,multicare,41585615,HLRCC,syndrome,121.0,121.0,529.0,529.0,187.0,0.19395416949751618,True,8,False,True,2,
+multicare:PMC7479808_01,multicare,32953419,HLRCC,syndrome,40.0,6.0,94.0,1.0,17.0,0.06094248534861585,True,1,False,True,9,FH
+multicare:PMC5822822_01,multicare,29593922,HLRCC,syndrome,115.0,115.0,251.0,251.0,21.0,3.6761239896659865e-07,False,1,False,True,15,
+multicare:PMC12830060_01,multicare,41585615,HLRCC,syndrome,8464.0,8464.0,680.0,680.0,36.0,0.0359125812167752,True,1,False,True,0,
+multicare:PMC11199679_01,multicare,38933105,HLRCC,syndrome,640.0,150.0,6.0,1.0,2.0,0.028116895184513574,True,5,True,True,4,FH
+multicare:PMC9623055_01,multicare,36330476,HLRCC,syndrome,426.0,1.0,46.0,1.0,20.0,0.2861463541289809,True,8,False,True,2,FH
+multicare:PMC11396326_01,multicare,39282017,HLRCC,syndrome,1.0,1.0,1.0,1.0,1.0,0.4127062697919108,True,4,True,True,4,
+multicare:PMC5726688_01,multicare,29267457,HLRCC,syndrome,3.0,3.0,7.0,7.0,6.0,0.5144610224582576,True,11,True,True,4,
+multicare:PMC6688230_02,multicare,31413764,Hereditary PGL/PCC,syndrome,3.0,3.0,8.0,8.0,8.0,0.4382520589700541,True,15,True,True,1,
+multicare:PMC11315972_01,multicare,39129823,Hereditary PGL/PCC,syndrome,319.0,124.0,2.0,1.0,2.0,0.5984530440602879,True,4,True,True,11,SDHB
+multicare:PMC12666557_01,multicare,41333221,Hereditary PGL/PCC,syndrome,1545.0,1545.0,214.0,214.0,35.0,0.381808376625549,True,3,False,True,5,
+multicare:PMC10977335_01,multicare,38549682,Hereditary PGL/PCC,syndrome,1.0,1.0,1.0,1.0,1.0,0.9997918997905795,True,6,True,True,4,SDHAF2
+multicare:PMC12666557_03,multicare,41333221,Hereditary PGL/PCC,syndrome,371.0,371.0,466.0,466.0,93.0,0.18193440903055771,True,0,False,True,3,
+multicare:PMC8247584_01,multicare,34221997,Hereditary PGL/PCC,syndrome,1450.0,771.0,845.0,2.0,65.0,0.00037688612854849866,False,0,False,True,8,SDHD
+multicare:PMC6688230_01,multicare,31413764,Hereditary PGL/PCC,syndrome,3.0,7.0,8.0,12.0,8.0,0.43889582501210855,True,15,True,True,1,KIT
+multicare:PMC12862130_01,multicare,41635891,Hereditary PGL/PCC,syndrome,17.0,17.0,26.0,5.0,12.0,0.2731706555973808,True,11,True,True,5,BRCA2;SDHA;PDGFRA
+multicare:PMC12666557_02,multicare,41333221,Hereditary PGL/PCC,syndrome,165.0,165.0,29.0,29.0,12.0,0.2256288395379938,True,6,False,True,3,
+multicare:PMC9149216_01,multicare,35651799,Hereditary PGL/PCC,syndrome,1211.0,1211.0,1442.0,4.0,106.0,0.03254762887413563,True,1,False,True,6,SDHA
+multicare:PMC12862130_02,multicare,41635891,Hereditary PGL/PCC,syndrome,4.0,4.0,1.0,1.0,1.0,0.8654841350753192,True,8,True,True,7,KIT;PDGFRA;SDHA
+multicare:PMC9044027_01,multicare,35498434,Hereditary PGL/PCC,syndrome,860.0,629.0,42.0,2.0,6.0,4.288033163320269e-05,False,1,False,True,16,SDHB;PTEN;FH;MAX;MEN1;NF1;RET;VHL
+multicare:PMC9300936_01,multicare,35875079,Hereditary PGL/PCC,syndrome,129.0,130.0,5.0,2.0,3.0,0.008090897431736018,False,7,True,True,10,VHL;SDHA
+multicare:PMC9650230_01,multicare,36387130,Hereditary PGL/PCC,syndrome,2.0,1.0,1.0,1.0,1.0,0.2207885103310803,True,2,True,True,6,SDHB
+multicare:PMC4857366_01,multicare,27489656,Hereditary PGL/PCC,syndrome,1.0,1.0,1.0,1.0,1.0,0.9901647558467164,True,11,True,True,7,VHL;NF1;SDHD
+multicare:PMC11190172_01,multicare,38911036,Hereditary PGL/PCC,syndrome,477.0,260.0,65.0,1.0,7.0,0.00028176399777060613,False,2,False,True,12,SDHB
+multicare:PMC10751293_01,multicare,38152133,Hereditary PGL/PCC,syndrome,30.0,1.0,159.0,2.0,12.0,0.24941883005187096,True,2,False,True,2,SDHB
+multicare:PMC8138227_03,multicare,34054475,Heritable retinoblastoma,syndrome,1504.0,1504.0,908.0,908.0,24.0,0.019564465139729693,True,0,False,True,4,
+multicare:PMC4755470_01,multicare,26929670,Heritable retinoblastoma,syndrome,7.0,7.0,2.0,2.0,2.0,0.11264866060214448,True,7,True,True,7,
+multicare:PMC8138227_02,multicare,34054475,Heritable retinoblastoma,syndrome,698.0,698.0,683.0,683.0,9.0,0.012165735419318492,False,0,False,True,1,
+multicare:PMC10025567_01,multicare,36950548,Juvenile polyposis,syndrome,11.0,1.0,5.0,1.0,1.0,0.015214381229148644,True,5,True,True,5,SMAD4
+multicare:PMC7073492_01,multicare,32190398,Juvenile polyposis,syndrome,88.0,88.0,106.0,106.0,6.0,0.0001678634353442603,False,0,False,True,16,
+multicare:PMC9793055_01,multicare,36582665,Juvenile polyposis,syndrome,3.0,3.0,1.0,1.0,1.0,0.1700687277531579,True,4,True,True,12,
+multicare:PMC12620043_01,multicare,41250769,Juvenile polyposis,syndrome,1.0,1.0,1.0,1.0,1.0,0.4455108004039666,True,8,True,True,1,BMPR1A
+multicare:PMC9810833_01,multicare,36619487,Juvenile polyposis,syndrome,123.0,123.0,14.0,14.0,2.0,0.014648300259166672,True,0,False,True,5,
+multicare:PMC5385889_01,multicare,28428902,Juvenile polyposis,syndrome,31.0,3.0,3.0,1.0,2.0,0.9861291142147034,True,4,True,True,5,SMAD4
+multicare:PMC5367777_01,multicare,28356770,Li-Fraumeni,syndrome,8.0,1.0,9.0,2.0,8.0,0.9087663597066055,True,13,True,True,3,TP53
+multicare:PMC5367777_04,multicare,28356770,Li-Fraumeni,syndrome,6.0,1.0,27.0,3.0,21.0,0.8950385872246336,True,14,True,True,3,TP53
+multicare:PMC8440986_01,multicare,34539758,Li-Fraumeni,syndrome,1.0,1.0,2.0,1.0,2.0,0.9806991492144075,True,9,True,True,6,TP53
+multicare:PMC5367777_03,multicare,28356770,Li-Fraumeni,syndrome,1.0,1.0,1.0,1.0,1.0,0.9948147592935815,True,16,True,True,6,TP53
+multicare:PMC5367777_02,multicare,28356770,Li-Fraumeni,syndrome,157.0,5.0,114.0,9.0,70.0,0.6242409945905542,True,6,False,True,1,TP53
+multicare:PMC11101246_05,multicare,38765733,Li-Fraumeni,syndrome,993.0,66.0,389.0,11.0,166.0,0.18794266469891718,True,0,False,True,2,TP53
+multicare:PMC6885189_01,multicare,31827960,Li-Fraumeni,syndrome,3.0,1.0,4.0,1.0,4.0,0.7390154822678543,True,10,True,True,6,TP53
+multicare:PMC9555176_01,multicare,36237363,Li-Fraumeni,syndrome,13.0,17.0,8.0,17.0,5.0,0.8632169358990692,True,13,True,True,4,BRCA1;BRCA2
+multicare:PMC11101246_03,multicare,38765733,Li-Fraumeni,syndrome,4.0,4.0,3.0,3.0,2.0,0.47318961413392907,True,5,True,True,1,
+multicare:PMC11101246_01,multicare,38765733,Li-Fraumeni,syndrome,129.0,130.0,16.0,18.0,15.0,0.9899933481014761,True,17,True,True,4,BRCA1
+multicare:PMC9934963_01,multicare,36819813,Li-Fraumeni,syndrome,1019.0,133.0,473.0,7.0,93.0,0.4460397638943822,True,1,False,True,3,TP53
+multicare:PMC11101246_02,multicare,38765733,Li-Fraumeni,syndrome,535.0,535.0,36.0,36.0,12.0,0.02483465840241857,True,3,True,True,5,
+multicare:PMC11101246_07,multicare,38765733,Li-Fraumeni,syndrome,157.0,157.0,114.0,114.0,70.0,0.6242409945905542,True,6,False,True,1,
+multicare:PMC11101246_04,multicare,38765733,Li-Fraumeni,syndrome,3173.0,3173.0,3058.0,3058.0,243.0,0.018547094495376625,True,1,False,True,3,
+multicare:PMC8053471_01,multicare,33880204,Li-Fraumeni,syndrome,49.0,52.0,11.0,14.0,10.0,0.6447289090847879,True,10,True,True,3,NF2;TP53
+multicare:PMC12925254_01,multicare,41732611,Li-Fraumeni,syndrome,4.0,1.0,3.0,1.0,1.0,0.555985935972584,True,3,True,True,12,BRCA1;BRCA2;TP53
+multicare:PMC6662482_01,multicare,31392066,Li-Fraumeni,syndrome,4.0,2.0,14.0,4.0,13.0,0.7182798366667982,True,11,False,True,6,BRCA1;BRCA2;TP53
+multicare:PMC10769503_01,multicare,38188481,Li-Fraumeni,syndrome,347.0,347.0,43.0,43.0,11.0,0.24461041375771458,True,2,False,True,8,
+multicare:PMC9128403_01,multicare,35619908,Lynch,syndrome,158.0,158.0,183.0,183.0,124.0,0.6242409945905542,True,6,False,True,1,
+multicare:PMC9815500_01,multicare,36620534,Lynch,syndrome,669.0,198.0,525.0,9.0,89.0,0.334650881226069,True,0,False,True,5,MSH2;KRAS;PIK3CA;NRAS;APC
+multicare:PMC8544124_01,multicare,34707409,Lynch,syndrome,12.0,5.0,5.0,3.0,5.0,0.914787364763111,True,9,True,True,2,MSH6;KRAS;ATM;CDKN2A;ALK
+multicare:PMC5126084_01,multicare,27965933,Lynch,syndrome,19.0,19.0,37.0,37.0,21.0,0.5963809877863383,True,6,False,True,3,
+multicare:PMC9035908_01,multicare,35528765,Lynch,syndrome,1275.0,1275.0,529.0,529.0,18.0,0.005202320397447856,False,0,False,True,4,
+multicare:PMC9185004_01,multicare,35694191,Lynch,syndrome,5239.0,5239.0,5362.0,5362.0,172.0,8.945059136000728e-07,False,3,False,True,9,
+multicare:PMC6205820_01,multicare,30425520,Lynch,syndrome,600.0,600.0,15.0,15.0,4.0,0.10577179250265747,True,3,False,True,5,
+multicare:PMC3862310_01,multicare,24371700,Lynch,syndrome,8.0,1.0,7.0,1.0,6.0,0.8631453719952991,True,8,True,True,2,MLH1
+multicare:PMC6013486_01,multicare,30083359,Lynch,syndrome,553.0,2.0,458.0,5.0,165.0,0.26463411499457984,True,0,False,True,2,MLH1;MSH2;MSH6;PMS2
+multicare:PMC6839014_01,multicare,31683141,Lynch,syndrome,6360.0,6360.0,5803.0,5803.0,257.0,0.37862421941233654,True,1,False,True,10,
+multicare:PMC11181838_01,multicare,38993296,Lynch,syndrome,27.0,1.0,12.0,2.0,10.0,0.8012654912784812,True,14,False,True,5,MLH1;MSH2;MSH6;PMS2
+multicare:PMC9989303_01,multicare,36895475,Lynch,syndrome,1204.0,542.0,680.0,2.0,127.0,0.035857296362819334,True,5,False,True,7,EPCAM;MSH2
+multicare:PMC13171380_01,multicare,42147218,Lynch,syndrome,143.0,143.0,94.0,94.0,42.0,0.31062993666466937,True,8,False,True,2,
+multicare:PMC9618861_01,multicare,36325347,Lynch,syndrome,4.0,1.0,7.0,2.0,3.0,0.7317053636402795,True,7,True,True,2,MSH2
+multicare:PMC9706001_01,multicare,36457512,Lynch,syndrome,71.0,6.0,57.0,4.0,44.0,0.6566052207437799,True,8,False,True,2,MSH2;KRAS;ATM;FANCA;TP53
+multicare:PMC12540401_01,multicare,41133161,Lynch,syndrome,7.0,7.0,2.0,2.0,2.0,0.8699830403800952,True,10,True,True,4,
+multicare:PMC9932521_01,multicare,36816936,Lynch,syndrome,133.0,4.0,116.0,3.0,27.0,0.3376518831283037,True,1,False,True,2,PMS2;MLH1;KRAS;NRAS;PIK3CA
+multicare:PMC8804326_01,multicare,35116055,Lynch,syndrome,12.0,23.0,18.0,20.0,15.0,0.31243458656852874,True,13,False,True,3,KRAS;TP53;PMS2
+multicare:PMC11184617_01,multicare,38894864,Lynch,syndrome,476.0,254.0,136.0,2.0,31.0,6.118651430145061e-05,False,0,False,True,14,MSH2;MSH6
+multicare:PMC8085342_01,multicare,33937060,Lynch,syndrome,594.0,594.0,2.0,2.0,2.0,0.6832247101715018,True,14,True,True,7,
+multicare:PMC10134052_01,multicare,37123608,Lynch,syndrome,783.0,457.0,947.0,4.0,96.0,0.00020786397658523423,False,2,False,True,10,MLH1
+multicare:PMC6205820_03,multicare,30425520,Lynch,syndrome,8458.0,8458.0,265.0,265.0,15.0,0.0359125812167752,True,1,False,True,0,
+multicare:PMC8163581_01,multicare,34079322,Lynch,syndrome,282.0,2.0,258.0,8.0,150.0,0.43613164371768826,True,9,True,True,1,PMS2
+multicare:PMC6577306_03,multicare,31275582,Lynch,syndrome,62.0,1.0,123.0,8.0,88.0,0.4398761833555602,True,3,False,True,1,PMS2;BRCA2;MSH2
+multicare:PMC11217479_01,multicare,38957326,Lynch,syndrome,61.0,2.0,123.0,8.0,88.0,0.4416965440715839,True,3,False,True,1,KRAS;MLH1;MSH2;MSH6;PMS2;EPCAM;APC;MUTYH;POLD1;POLE
+multicare:PMC11330888_01,multicare,39161380,Lynch,syndrome,133.0,133.0,478.0,3.0,105.0,0.1753449083168893,True,0,False,True,3,MSH6
+multicare:PMC4714509_01,multicare,26769110,Lynch,syndrome,1575.0,1575.0,1019.0,1019.0,134.0,0.27312014645024196,True,2,False,True,6,
+multicare:PMC9891846_01,multicare,36743879,Lynch,syndrome,782.0,782.0,714.0,2.0,36.0,0.06400404746517163,True,7,False,True,4,PMS2
+multicare:PMC9763668_01,multicare,36512881,Lynch,syndrome,780.0,780.0,953.0,953.0,105.0,0.02427618572515762,True,3,False,True,4,
+multicare:PMC5784535_02,multicare,29383008,Lynch,syndrome,4.0,1.0,6.0,2.0,5.0,0.3951623995970715,True,7,True,True,1,MLH1;MSH2;MSH6;PMS2;MSH3
+multicare:PMC10864134_01,multicare,38317491,Lynch,syndrome,3913.0,1520.0,4855.0,6.0,162.0,0.000965761811972133,False,5,True,True,6,MSH2
+multicare:PMC10625814_01,multicare,37933313,Lynch,syndrome,3.0,2.0,14.0,7.0,14.0,0.9984744250954795,True,11,False,True,6,APC;ATM;BMPR1A;BRCA1;BRCA2;BRIP1;CDH1;CDK4;CDKN2A;CHEK2;EPCAM;MLH1;MSH2;MSH6;MUTYH;NBN;PALB2;PMS2;PRKAR1A;PTEN;RAD51C;RAD51D;SMAD4;STK11;TP53
+multicare:PMC4720496_01,multicare,26823682,Lynch,syndrome,62.0,3.0,123.0,5.0,88.0,0.4398761833555602,True,3,False,True,1,MSH6
+multicare:PMC12713438_01,multicare,41538474,Lynch,syndrome,62.0,1.0,123.0,4.0,88.0,0.4398761833555602,True,3,False,True,1,EPCAM;MSH2
+multicare:PMC5784535_01,multicare,29383008,Lynch,syndrome,13.0,13.0,8.0,8.0,7.0,0.816973641869042,True,10,True,True,2,
+multicare:PMC12847019_01,multicare,41613546,Lynch,syndrome,4.0,1.0,6.0,2.0,6.0,0.9788147008352653,True,15,True,True,5,MSH2;MUTYH;BRCA2
+multicare:PMC4438563_01,multicare,25995776,Lynch,syndrome,2.0,2.0,3.0,3.0,3.0,0.9765331816987042,True,8,True,True,3,
+multicare:PMC9128403_02,multicare,35619908,Lynch,syndrome,1.0,1.0,3.0,2.0,3.0,0.9997087606904295,True,16,True,True,12,MLH1;BRCA1;TP53;MSH2;NF1;CDKN2A
+multicare:PMC10613082_01,multicare,37901336,Lynch,syndrome,49.0,3.0,16.0,2.0,3.0,0.06230505200407455,True,2,False,True,9,ALK;MLH1;TP53
+multicare:PMC6319687_01,multicare,30631813,Lynch,syndrome,1034.0,625.0,752.0,2.0,91.0,0.0014744275973313438,False,0,False,True,10,MSH2
+multicare:PMC6577306_02,multicare,31275582,Lynch,syndrome,62.0,62.0,123.0,123.0,88.0,0.4398761833555602,True,3,False,True,1,
+multicare:PMC6745160_01,multicare,31565451,Lynch,syndrome,1726.0,1283.0,600.0,5.0,32.0,9.92240864966531e-07,False,0,False,True,11,MSH2;MSH6;KRAS
+multicare:PMC12842832_01,multicare,41608252,Lynch,syndrome,2886.0,2887.0,1604.0,65.0,97.0,5.744561734074706e-05,False,1,False,True,19,MSH6
+multicare:PMC9807341_01,multicare,36605683,Lynch,syndrome,94.0,4.0,31.0,3.0,24.0,0.870508086085981,True,14,False,True,3,MSH2;BRCA2
+multicare:PMC11377275_01,multicare,39247185,Lynch,syndrome,2188.0,1305.0,1158.0,5.0,92.0,0.024293708172669095,True,1,False,True,6,MSH2;EPCAM;KRAS
+multicare:PMC13070620_01,multicare,41978784,Lynch,syndrome,2541.0,1836.0,390.0,3.0,32.0,0.0002969090266225954,False,0,False,True,8,KRAS;MLH1
+multicare:PMC5465697_01,multicare,28611638,Lynch,syndrome,3065.0,3065.0,3229.0,3229.0,106.0,0.0001296063290750453,False,0,False,True,7,
+multicare:PMC6577306_01,multicare,31275582,Lynch,syndrome,13.0,4.0,2.0,1.0,2.0,0.9943411800397568,True,17,True,True,6,MSH2
+multicare:PMC11345190_01,multicare,39188674,Lynch,syndrome,8.0,1.0,1.0,1.0,1.0,0.6984463032104932,True,9,True,True,4,MSH2;MSH6
+multicare:PMC10448983_02,multicare,37637493,Lynch,syndrome,6.0,1.0,3.0,1.0,3.0,0.3753284623808082,True,7,True,True,1,MLH1;MSH2;MSH6;PMS2;EPCAM
+multicare:PMC10448983_01,multicare,37637493,Lynch,syndrome,666.0,666.0,25.0,25.0,13.0,0.23466951480107073,True,5,False,True,4,
+multicare:PMC4714509_02,multicare,26769110,Lynch,syndrome,1231.0,577.0,431.0,8.0,39.0,0.22556755310712256,True,3,False,True,13,MLH1;MSH2;MSH6;PMS2;EPCAM
+multicare:PMC6205820_02,multicare,30425520,Lynch,syndrome,62.0,2.0,123.0,8.0,88.0,0.4398761833555602,True,3,False,True,1,EPCAM;MSH2;KRAS;NRAS
+multicare:PMC5533473_01,multicare,28769567,Lynch,syndrome,10.0,10.0,32.0,32.0,28.0,0.9254370420912535,True,15,False,True,3,
+multicare:PMC9905670_01,multicare,36761424,Lynch,syndrome,63.0,4.0,1.0,1.0,1.0,0.42567775277532266,True,15,True,True,4,KRAS;MLH1
+multicare:PMC11298364_03,multicare,39104820,MEN1,syndrome,1.0,1.0,6.0,1.0,3.0,0.9446470763843263,True,4,True,True,3,MEN1
+multicare:PMC11418346_01,multicare,39314235,MEN1,syndrome,6.0,2.0,5.0,1.0,3.0,0.994023805317801,True,4,True,True,14,MEN1;TP53;GNAS
+multicare:PMC6515007_01,multicare,31183223,MEN1,syndrome,2.0,2.0,10.0,10.0,4.0,0.5325423583019137,True,4,True,True,2,
+multicare:PMC10044612_01,multicare,36998475,MEN1,syndrome,182.0,83.0,26.0,3.0,2.0,3.1906211241600943e-09,False,0,False,True,10,MEN1;CDC73
+multicare:PMC7295258_01,multicare,32577074,MEN1,syndrome,288.0,288.0,3.0,3.0,1.0,0.09314691359609205,True,3,True,True,10,
+multicare:PMC3039620_01,multicare,21266030,MEN1,syndrome,2.0,2.0,1.0,1.0,1.0,0.9999905928443029,True,5,True,True,16,MEN1
+multicare:PMC10546301_01,multicare,37795364,MEN1,syndrome,5.0,2.0,3.0,1.0,2.0,0.8137107823996583,True,5,True,True,12,MEN1
+multicare:PMC7708377_04,multicare,33312161,MEN1,syndrome,14.0,6.0,2.0,1.0,2.0,0.8193497824002018,True,10,True,True,12,MEN1;BRCA1
+multicare:PMC6582702_04,multicare,31249555,MEN1,syndrome,8396.0,8396.0,409.0,409.0,17.0,0.03346809327413994,True,0,False,True,0,
+multicare:PMC6112072_01,multicare,30186640,MEN1,syndrome,2.0,1.0,1.0,1.0,1.0,0.9962778641425679,True,6,True,True,7,MEN1
+multicare:PMC6582702_07,multicare,31249555,MEN1,syndrome,154.0,154.0,328.0,328.0,194.0,0.44067630376180045,True,3,False,True,1,
+multicare:PMC7708377_01,multicare,33312161,MEN1,syndrome,1.0,1.0,3.0,3.0,2.0,0.9860704458783784,True,8,True,True,3,
+multicare:PMC10578386_01,multicare,37908266,MEN1,syndrome,4.0,2.0,2.0,2.0,2.0,0.9999999819958837,True,5,True,True,17,APC;CHEK2;DICER1;MEN1;PRKAR1A;PTEN;RET;SDHB;SDHD;TP53;WRN;KRAS;ERCC2
+multicare:PMC7708377_03,multicare,33312161,MEN1,syndrome,2.0,1.0,2.0,1.0,2.0,0.9419686722217603,True,6,True,True,4,MEN1
+multicare:PMC7556219_01,multicare,33101196,MEN1,syndrome,51.0,18.0,14.0,1.0,3.0,5.375492635919594e-05,False,1,False,True,6,MEN1
+multicare:PMC5314667_01,multicare,28217023,MEN1,syndrome,28.0,28.0,8.0,8.0,2.0,0.0017078256710176805,False,2,True,True,9,
+multicare:PMC7556219_02,multicare,33101196,MEN1,syndrome,223.0,38.0,10.0,1.0,1.0,0.0004132520862548907,False,1,True,True,7,MEN1
+multicare:PMC8337156_01,multicare,34367700,MEN1,syndrome,2.0,2.0,1.0,1.0,1.0,0.08232026415292758,True,7,True,True,9,
+multicare:PMC6582702_06,multicare,31249555,MEN1,syndrome,3.0,3.0,3.0,3.0,2.0,0.38529339214749253,True,9,True,True,1,
+multicare:PMC5687133_01,multicare,29225978,MEN1,syndrome,51.0,51.0,8.0,8.0,2.0,0.0014004063681276582,False,2,True,True,21,
+multicare:PMC5521080_01,multicare,28736585,MEN1,syndrome,1.0,1.0,3.0,1.0,3.0,0.9109342036654949,True,5,True,True,6,MEN1
+multicare:PMC6582702_02,multicare,31249555,MEN1,syndrome,5.0,5.0,1.0,1.0,1.0,0.12860976403544505,True,3,True,True,4,
+multicare:PMC7402866_01,multicare,32801775,MEN1,syndrome,2.0,4.0,8.0,11.0,5.0,0.9291795360183075,True,4,True,True,6,RET
+multicare:PMC11298364_02,multicare,39104820,MEN1,syndrome,1.0,1.0,1.0,1.0,1.0,0.39021865105090214,True,4,True,True,4,MEN1
+multicare:PMC6722186_01,multicare,31555208,MEN1,syndrome,596.0,596.0,2.0,2.0,1.0,4.7057204544233764e-05,False,3,True,True,13,
+multicare:PMC7708377_02,multicare,33312161,MEN1,syndrome,1.0,1.0,1.0,1.0,1.0,0.9994207700290401,True,7,True,True,6,
+multicare:PMC6582874_01,multicare,31275670,MEN1,syndrome,4.0,4.0,1.0,1.0,1.0,0.006227339810517181,False,1,True,True,12,
+multicare:PMC7683229_01,multicare,33212306,MEN1,syndrome,3.0,3.0,4.0,4.0,2.0,0.191963347815101,True,4,True,True,6,
+multicare:PMC4317207_01,multicare,25678969,MEN1,syndrome,1.0,1.0,1.0,1.0,1.0,0.9999844579346107,True,3,True,True,12,MEN1
+multicare:PMC6582702_01,multicare,31249555,MEN1,syndrome,5.0,5.0,1.0,1.0,1.0,0.008310410404376379,False,1,True,True,9,
+multicare:PMC10578399_01,multicare,37908256,MEN1,syndrome,1.0,1.0,1.0,1.0,1.0,0.8821841066408145,True,6,True,True,10,MEN1
+multicare:PMC11298364_01,multicare,39104820,MEN1,syndrome,1.0,1.0,1.0,1.0,1.0,0.9818923431304142,True,4,True,True,10,MEN1
+multicare:PMC5314667_02,multicare,28217023,MEN1,syndrome,8.0,8.0,5.0,5.0,3.0,0.2199650572443512,True,5,True,True,2,
+multicare:PMC6091168_01,multicare,30127804,MEN1,syndrome,2.0,2.0,1.0,1.0,1.0,0.3163686335817382,True,1,True,True,6,
+multicare:PMC5314667_03,multicare,28217023,MEN1,syndrome,15.0,15.0,9.0,9.0,2.0,0.007896782016910806,False,2,True,True,4,
+multicare:PMC4503293_01,multicare,26180530,MEN1,syndrome,10.0,3.0,1.0,1.0,1.0,0.5954713476965843,True,5,True,True,10,MEN1;AIP
+multicare:PMC6582702_05,multicare,31249555,MEN1,syndrome,101.0,101.0,194.0,194.0,130.0,0.40730564724194174,True,7,False,True,1,
+multicare:PMC7556219_03,multicare,33101196,MEN1,syndrome,36.0,15.0,2.0,1.0,2.0,0.9929328698695747,True,3,True,True,12,MEN1
+multicare:PMC6165877_01,multicare,30319541,MEN1,syndrome,9.0,1.0,41.0,3.0,6.0,0.11013372060056462,True,1,False,True,3,MEN1
+multicare:PMC3513729_01,multicare,23227371,MEN2,syndrome,5.0,5.0,1.0,1.0,1.0,0.9767509011970784,True,5,True,True,11,
+multicare:PMC11758192_01,multicare,39866916,MEN2,syndrome,1.0,1.0,1.0,1.0,1.0,0.9933207461053751,True,2,True,True,12,RET
+multicare:PMC4194010_02,multicare,24449023,MEN2,syndrome,8463.0,3.0,738.0,2.0,42.0,0.0359125812167752,True,1,False,True,0,RET
+multicare:PMC7411486_02,multicare,32802527,MEN2,syndrome,15.0,15.0,1.0,1.0,1.0,0.0016118511174973067,False,3,True,True,18,
+multicare:PMC10578370_01,multicare,37908244,MEN2,syndrome,1.0,1.0,1.0,1.0,1.0,0.9958192725520176,True,8,True,True,6,
+multicare:PMC2778145_01,multicare,20041006,MEN2,syndrome,33.0,1.0,54.0,3.0,5.0,0.05382666053501668,True,0,False,True,3,RET
+multicare:PMC3483661_01,multicare,23119190,MEN2,syndrome,1.0,1.0,1.0,1.0,1.0,0.9339929349746069,True,6,True,True,5,
+multicare:PMC7592389_02,multicare,33178136,MEN2,syndrome,8463.0,3.0,738.0,2.0,42.0,0.0359125812167752,True,1,False,True,0,RET
+multicare:PMC8632216_01,multicare,34858321,MEN2,syndrome,146.0,146.0,2.0,2.0,1.0,8.238510319446353e-05,False,4,True,True,5,
+multicare:PMC7592389_01,multicare,33178136,MEN2,syndrome,8463.0,3.0,738.0,2.0,42.0,0.0359125812167752,True,1,False,True,0,RET
+multicare:PMC10655645_01,multicare,38022857,MEN2,syndrome,1.0,1.0,1.0,1.0,1.0,0.999806906471308,True,8,True,True,15,
+multicare:PMC4194010_01,multicare,24449023,MEN2,syndrome,4.0,1.0,1.0,1.0,1.0,0.3731140726842135,True,9,True,True,6,RET
+multicare:PMC12645412_01,multicare,41306433,MEN2,syndrome,27.0,10.0,2.0,1.0,2.0,0.9999995860524208,True,3,True,True,13,RET
+multicare:PMC8264542_01,multicare,34249727,Muir-Torre,syndrome,225.0,55.0,37.0,1.0,2.0,0.0030674897039728068,False,0,False,True,4,MSH2
+multicare:PMC4772623_01,multicare,26933426,Muir-Torre,syndrome,239.0,239.0,39.0,39.0,12.0,0.4446914762743842,True,5,False,True,10,
+multicare:PMC9941027_03,multicare,36824550,Muir-Torre,syndrome,245.0,88.0,2.0,1.0,1.0,0.0073008737672434956,False,7,True,True,11,MLH1
+multicare:PMC3640225_01,multicare,23646262,Muir-Torre,syndrome,410.0,13.0,41.0,5.0,30.0,0.9239688632436224,True,9,True,True,6,MSH2;MLH1;MSH6
+multicare:PMC9941027_01,multicare,36824550,Muir-Torre,syndrome,1217.0,1217.0,122.0,122.0,11.0,0.013523314528632572,False,1,False,True,4,
+multicare:PMC9941027_02,multicare,36824550,Muir-Torre,syndrome,201.0,201.0,140.0,146.0,83.0,0.9239675658875678,True,14,False,True,6,JAK2;PMS2
+multicare:PMC8064920_01,multicare,33977078,Muir-Torre,syndrome,245.0,246.0,7.0,15.0,4.0,0.3917963073858541,True,5,True,True,8,MSH6;APC
+multicare:PMC10022659_01,multicare,36937405,Muir-Torre,syndrome,20.0,3.0,2.0,1.0,2.0,0.6358026347310942,True,13,True,True,12,MSH2;BRCA2
+multicare:PMC10510334_01,multicare,37736596,Muir-Torre,syndrome,1491.0,414.0,1522.0,5.0,158.0,0.011324443596763682,False,3,False,True,8,MSH2;MSH6;MLH1
+multicare:PMC2931389_01,multicare,20814549,Muir-Torre,syndrome,276.0,276.0,197.0,197.0,60.0,0.13622099707087298,True,7,False,True,2,
+multicare:PMC2931389_03,multicare,20814549,Muir-Torre,syndrome,1.0,1.0,1.0,1.0,1.0,0.963797426889669,True,8,True,True,4,MSH2;MLH1
+multicare:PMC5429559_01,multicare,28507641,Muir-Torre,syndrome,2.0,1.0,1.0,1.0,1.0,0.9996453081065062,True,11,True,True,6,MSH2
+multicare:PMC11821365_01,multicare,39949456,Muir-Torre,syndrome,45.0,45.0,14.0,14.0,12.0,0.3580361180230631,True,7,False,True,2,
+multicare:PMC5941799_01,multicare,29850341,Muir-Torre,syndrome,7.0,7.0,63.0,66.0,33.0,0.979135300245747,True,11,False,True,5,MSH6
+multicare:PMC2931389_02,multicare,20814549,Muir-Torre,syndrome,104.0,104.0,321.0,321.0,61.0,0.8703144198136686,True,2,False,True,3,
+multicare:PMC10729767_02,multicare,38116463,NF1,syndrome,7.0,1.0,1.0,1.0,1.0,0.6100286611037279,True,9,True,True,3,NF1
+multicare:PMC10213385_01,multicare,37252421,NF1,syndrome,14.0,7.0,1.0,1.0,1.0,0.020984715490325028,True,5,True,True,17,NF1
+multicare:PMC6784618_01,multicare,31620615,NF1,syndrome,4.0,4.0,1.0,1.0,1.0,0.29784236564181005,True,7,True,True,2,
+multicare:PMC11029105_01,multicare,38644911,NF1,syndrome,479.0,479.0,539.0,539.0,11.0,7.667262775859318e-06,False,0,False,True,9,
+multicare:PMC3173921_02,multicare,21977094,NF1,syndrome,2.0,2.0,1.0,1.0,1.0,0.35793814337422025,True,7,True,True,1,
+multicare:PMC10062105_01,multicare,37007239,NF1,syndrome,3.0,3.0,1.0,1.0,1.0,0.17514120708964082,True,3,True,True,14,
+multicare:PMC11832379_01,multicare,39968302,NF1,syndrome,62.0,5.0,1.0,1.0,1.0,0.01666200724156718,True,3,True,True,9,NF1
+multicare:PMC3481920_01,multicare,23130265,NF1,syndrome,2.0,2.0,1.0,1.0,1.0,0.37499481926357964,True,4,True,True,6,
+multicare:PMC9939850_01,multicare,36814736,NF1,syndrome,1.0,1.0,1.0,1.0,1.0,0.17273751797765968,True,3,True,True,4,
+multicare:PMC8434787_02,multicare,34539959,NF1,syndrome,598.0,598.0,1.0,1.0,1.0,0.17890900967281922,True,6,True,True,6,
+multicare:PMC10853602_01,multicare,38344572,NF1,syndrome,1853.0,1564.0,1177.0,68.0,52.0,1.8299067356985643e-07,False,0,False,True,26,NF1
+multicare:PMC8326088_02,multicare,34345454,NF1,syndrome,118.0,118.0,1.0,1.0,1.0,7.94735423338197e-10,False,1,True,True,15,
+multicare:PMC6736565_01,multicare,31551924,NF1,syndrome,285.0,285.0,109.0,109.0,20.0,0.2462701180018032,True,4,False,True,9,
+multicare:PMC7784179_01,multicare,33442176,NF1,syndrome,2259.0,2259.0,40.0,40.0,1.0,8.393364831252376e-16,False,0,False,True,17,
+multicare:PMC8325593_04,multicare,34341693,NF1,syndrome,6.0,6.0,1.0,1.0,1.0,0.2818161614497479,True,6,True,True,4,
+multicare:PMC3652086_01,multicare,23691379,NF1,syndrome,123.0,123.0,1.0,1.0,1.0,0.0002169265943596857,False,4,True,True,15,
+multicare:PMC3693655_01,multicare,23853621,NF1,syndrome,116.0,116.0,1.0,1.0,1.0,0.4381656116305363,True,8,True,True,7,
+multicare:PMC9893996_03,multicare,36743881,NF1,syndrome,8462.0,8462.0,834.0,834.0,57.0,0.0359125812167752,True,1,False,True,0,
+multicare:PMC6052922_01,multicare,30038498,NF1,syndrome,31.0,9.0,1.0,1.0,1.0,0.07598263134993365,True,3,True,True,7,NF1
+multicare:PMC4378869_01,multicare,25848279,NF1,syndrome,224.0,224.0,1.0,1.0,1.0,0.00011026668947171893,False,2,True,True,7,
+multicare:PMC4617023_01,multicare,26605110,NF1,syndrome,405.0,405.0,1.0,1.0,1.0,0.16937817798031377,True,6,True,True,3,
+multicare:PMC6384234_02,multicare,30828344,NF1,syndrome,2.0,1.0,1.0,1.0,1.0,0.9133578256345903,True,3,True,True,3,NF1
+multicare:PMC7212385_01,multicare,32425982,NF1,syndrome,1553.0,1553.0,1.0,1.0,1.0,9.739072983925402e-05,False,6,True,True,13,
+multicare:PMC5757098_01,multicare,29435380,NF1,syndrome,1.0,1.0,1.0,1.0,1.0,0.9092248013748837,True,3,True,True,5,
+multicare:PMC9617560_01,multicare,36317063,NF1,syndrome,2475.0,2475.0,1536.0,1536.0,75.0,0.0364767486353743,True,0,False,True,1,
+multicare:PMC12932172_01,multicare,41756333,NF1,syndrome,2576.0,1580.0,2.0,1.0,2.0,0.011812567233151305,False,4,True,True,6,NF1
+multicare:PMC10800395_01,multicare,38260834,NF1,syndrome,5.0,5.0,1.0,1.0,1.0,0.6802601249532496,True,5,True,True,2,
+multicare:PMC10083540_01,multicare,37051092,NF1,syndrome,170.0,170.0,1.0,1.0,1.0,0.06651108599568868,True,6,True,True,6,
+multicare:PMC9815498_01,multicare,36620543,NF1,syndrome,150.0,36.0,1.0,1.0,1.0,0.42207309406566607,True,7,True,True,9,PIK3CA;NF1;PMS2;PTEN;KIT;PDGFRA
+multicare:PMC10890804_01,multicare,38405018,NF1,syndrome,9.0,3.0,1.0,1.0,1.0,0.0001843332774315102,False,5,True,True,15,NF1
+multicare:PMC10543094_01,multicare,37791039,NF1,syndrome,42.0,42.0,1.0,1.0,1.0,0.8094926328640214,True,4,True,True,10,
+multicare:PMC3125655_01,multicare,21731277,NF1,syndrome,34.0,34.0,1.0,1.0,1.0,0.9435788963541835,True,6,True,True,5,
+multicare:PMC9617560_02,multicare,36317063,NF1,syndrome,2.0,1.0,1.0,1.0,1.0,0.217676226435577,True,1,True,True,5,NF1
+multicare:PMC8115022_02,multicare,33994974,NF1,syndrome,398.0,398.0,1.0,1.0,1.0,0.056550868651943885,True,7,True,True,3,
+multicare:PMC10408635_02,multicare,37560595,NF1,syndrome,13.0,13.0,1.0,1.0,1.0,0.22409104942792626,True,3,True,True,9,
+multicare:PMC6714493_02,multicare,31507634,NF1,syndrome,1.0,1.0,1.0,1.0,1.0,0.720816566443629,True,6,True,True,4,
+multicare:PMC8553436_01,multicare,34721919,NF1,syndrome,17.0,17.0,1.0,1.0,1.0,0.9799616909914346,True,8,True,True,7,
+multicare:PMC9815498_02,multicare,36620543,NF1,syndrome,1.0,1.0,1.0,1.0,1.0,0.36474604177184833,True,6,True,True,1,NF1
+multicare:PMC2667581_01,multicare,16549958,NF1,syndrome,151.0,151.0,3.0,3.0,1.0,0.005579878114408694,False,3,True,True,5,
+multicare:PMC11765542_01,multicare,39860457,NF1,syndrome,624.0,624.0,1.0,1.0,1.0,0.009040051678517664,False,2,True,True,3,
+multicare:PMC4886423_01,multicare,27247625,NF1,syndrome,162.0,162.0,159.0,159.0,6.0,0.008181142134776226,False,0,False,True,11,
+multicare:PMC9637945_01,multicare,36353528,NF1,syndrome,487.0,265.0,1.0,1.0,1.0,0.9325516431734032,True,3,True,True,14,NF1
+multicare:PMC12957782_01,multicare,41788354,NF1,syndrome,1022.0,1022.0,317.0,317.0,3.0,0.02292999488952594,True,0,False,True,2,
+multicare:PMC3270528_01,multicare,22312371,NF1,syndrome,7.0,7.0,1.0,1.0,1.0,0.18624961620845693,True,3,True,True,9,
+multicare:PMC9949750_01,multicare,36843795,NF1,syndrome,688.0,688.0,1.0,1.0,1.0,0.03652936012127984,True,7,True,True,10,
+multicare:PMC4329681_01,multicare,25709160,NF1,syndrome,178.0,178.0,1.0,1.0,1.0,0.01013333594478295,False,6,True,True,6,
+multicare:PMC6465749_01,multicare,31011321,NF1,syndrome,44.0,44.0,1.0,1.0,1.0,0.9477614309185333,True,6,True,True,8,
+multicare:PMC11798618_01,multicare,39912006,NF1,syndrome,1824.0,1824.0,1.0,1.0,1.0,0.05044233986085806,True,1,True,True,5,
+multicare:PMC8287350_01,multicare,34269074,NF1,syndrome,1956.0,1956.0,652.0,652.0,40.0,0.00023545618360451708,False,0,False,True,8,
+multicare:PMC11150652_01,multicare,38840975,NF1,syndrome,73.0,16.0,1.0,1.0,1.0,0.0038615725378339277,False,4,True,True,8,NF1;PDGFRA;CDKN2A;TP53
+multicare:PMC5778558_01,multicare,29283150,NF1,syndrome,2.0,2.0,1.0,1.0,1.0,0.39826544420296767,True,4,True,True,3,
+multicare:PMC5306974_01,multicare,28250774,NF1,syndrome,910.0,910.0,18.0,18.0,1.0,0.007189962418463639,False,0,False,True,3,
+multicare:PMC11825153_01,multicare,39932063,NF1,syndrome,4.0,1.0,1.0,1.0,1.0,0.5403117844753131,True,8,True,True,12,NF1
+multicare:PMC10441705_01,multicare,37609106,NF1,syndrome,2.0,2.0,1.0,1.0,1.0,0.15157380629587863,True,4,True,True,5,
+multicare:PMC12283690_02,multicare,40703627,NF1,syndrome,283.0,283.0,78.0,78.0,5.0,0.1474125151880276,True,0,False,True,5,
+multicare:PMC3722969_01,multicare,23936704,NF1,syndrome,352.0,352.0,1.0,1.0,1.0,0.1289659936951107,True,5,True,True,3,
+multicare:PMC11102664_01,multicare,38764917,NF1,syndrome,937.0,937.0,1.0,1.0,1.0,0.16227519434697968,True,7,True,True,3,
+multicare:PMC9617560_04,multicare,36317063,NF1,syndrome,3.0,3.0,1.0,1.0,1.0,0.1027922333890864,True,1,True,True,3,
+multicare:PMC9104120_01,multicare,35572928,NF1,syndrome,1633.0,1633.0,746.0,746.0,12.0,0.0004648902139968235,False,1,False,True,6,
+multicare:PMC9479604_01,multicare,36128111,NF1,syndrome,187.0,187.0,19.0,19.0,1.0,0.0003783501829376783,False,0,False,True,8,
+multicare:PMC4838925_01,multicare,27127704,NF2,syndrome,1.0,1.0,3.0,3.0,4.0,0.6826937720434854,True,6,True,True,2,
+multicare:PMC3015198_01,multicare,20661577,NF2,syndrome,578.0,578.0,16.0,16.0,8.0,0.4418979658480808,True,5,False,True,17,
+multicare:PMC6189417_01,multicare,30356733,NF2,syndrome,1.0,1.0,18.0,18.0,12.0,0.2092926924550839,True,9,True,True,2,
+multicare:PMC6205313_01,multicare,30410810,NF2,syndrome,4.0,4.0,2.0,2.0,2.0,0.659686648174966,True,5,True,True,4,
+multicare:PMC6477501_01,multicare,31043950,NF2,syndrome,397.0,14.0,34.0,2.0,15.0,0.02026157419758224,True,8,True,True,4,NF2
+multicare:PMC3690703_01,multicare,23814693,NF2,syndrome,5.0,5.0,4.0,4.0,4.0,0.8707929628740813,True,8,True,True,5,
+multicare:PMC6852346_01,multicare,31763344,NF2,syndrome,6.0,6.0,1.0,1.0,1.0,0.384298977440013,True,5,True,True,6,
+multicare:PMC4604645_01,multicare,26539318,NF2,syndrome,95.0,95.0,5.0,5.0,4.0,0.0004591223354582401,False,8,True,True,10,
+multicare:PMC9898807_01,multicare,36748018,NF2,syndrome,3.0,3.0,3.0,3.0,3.0,0.1706427055678632,True,9,True,True,5,
+multicare:PMC3350255_01,multicare,22606566,NF2,syndrome,4.0,4.0,2.0,2.0,2.0,0.07644554630590457,True,7,True,True,7,
+multicare:PMC10827368_01,multicare,38292257,NF2,syndrome,369.0,153.0,9.0,1.0,6.0,0.2165567388783994,True,4,True,True,9,NF2
+multicare:PMC5379816_01,multicare,28413544,NF2,syndrome,2002.0,2002.0,343.0,343.0,12.0,7.913652339049342e-06,False,0,False,True,11,
+multicare:PMC6852346_02,multicare,31763344,NF2,syndrome,36.0,36.0,2.0,2.0,2.0,0.313466895131244,True,7,True,True,4,
+multicare:PMC5812145_02,multicare,29456364,NF2,syndrome,100.0,16.0,9.0,1.0,2.0,0.006083082129837027,False,1,False,True,7,NF2
+multicare:PMC4838925_02,multicare,27127704,NF2,syndrome,11.0,11.0,14.0,14.0,4.0,0.6707562560427125,True,2,False,True,7,
+multicare:PMC5812145_01,multicare,29456364,NF2,syndrome,10.0,10.0,6.0,6.0,8.0,0.7754138584742154,True,9,True,True,3,
+multicare:PMC5803995_01,multicare,29445421,Nijmegen breakage,syndrome,26.0,26.0,60.0,60.0,2.0,0.009855864005138465,False,1,False,True,6,
+multicare:PMC7250236_01,multicare,32537088,Nijmegen breakage,syndrome,1.0,1.0,3.0,3.0,1.0,0.9290417970227975,True,2,True,True,15,
+multicare:PMC6925563_01,multicare,31871422,Nijmegen breakage,syndrome,71.0,34.0,172.0,9.0,2.0,9.33835769154328e-12,False,0,False,True,24,NBN
+multicare:PMC7441545_01,multicare,32843899,Nijmegen breakage,syndrome,7.0,1.0,6.0,1.0,1.0,0.010364189428974786,False,1,True,True,11,NBN;ETV6;RUNX1
+multicare:PMC3898043_01,multicare,24428841,Nijmegen breakage,syndrome,24.0,24.0,40.0,40.0,2.0,2.74837829410732e-08,False,0,False,True,19,
+multicare:PMC4314827_01,multicare,25649062,Peutz-Jeghers,syndrome,1.0,1.0,1.0,1.0,1.0,0.9990826629651636,True,16,True,True,7,STK11
+multicare:PMC3748667_01,multicare,23977663,Peutz-Jeghers,syndrome,3.0,3.0,1.0,1.0,1.0,0.9899471699944132,True,9,True,True,5,
+multicare:PMC6169222_01,multicare,30327742,Peutz-Jeghers,syndrome,1.0,1.0,4.0,1.0,3.0,0.9194553314402812,True,7,True,True,4,STK11
+multicare:PMC11787702_01,multicare,39895895,Peutz-Jeghers,syndrome,1.0,1.0,1.0,1.0,1.0,0.8677178339244973,True,4,True,True,5,STK11
+multicare:PMC9581254_01,multicare,36275070,Peutz-Jeghers,syndrome,2.0,1.0,3.0,1.0,2.0,0.41159462559466853,True,7,True,True,8,STK11
+multicare:PMC10072263_01,multicare,37025955,Peutz-Jeghers,syndrome,2.0,1.0,1.0,1.0,1.0,0.8060872160400131,True,5,True,True,7,STK11
+multicare:PMC11785670_01,multicare,39535676,Peutz-Jeghers,syndrome,2.0,2.0,2.0,2.0,2.0,0.41286939053891747,True,8,True,True,2,
+multicare:PMC6159284_02,multicare,30363296,Peutz-Jeghers,syndrome,1.0,1.0,6.0,6.0,2.0,0.4983789041104192,True,4,True,True,3,
+multicare:PMC3895680_01,multicare,24397953,Peutz-Jeghers,syndrome,2.0,2.0,1.0,1.0,1.0,0.6513592178350758,True,2,True,True,7,
+multicare:PMC6354681_01,multicare,30740205,Peutz-Jeghers,syndrome,1.0,1.0,1.0,1.0,1.0,0.9992133560768581,True,3,True,True,10,
+multicare:PMC12583209_01,multicare,41195178,Peutz-Jeghers,syndrome,1.0,1.0,1.0,1.0,1.0,0.9708256622889803,True,5,True,True,6,
+multicare:PMC5586825_01,multicare,24008657,Peutz-Jeghers,syndrome,1.0,1.0,1.0,1.0,1.0,0.999118552508443,True,5,True,True,8,
+multicare:PMC12819633_01,multicare,41573642,Peutz-Jeghers,syndrome,1.0,1.0,1.0,1.0,1.0,0.999977822352095,True,6,True,True,9,
+multicare:PMC11650254_01,multicare,39626430,Peutz-Jeghers,syndrome,1.0,1.0,1.0,1.0,1.0,0.99999847340238,True,3,True,True,14,
+multicare:PMC4153222_01,multicare,25191441,Peutz-Jeghers,syndrome,1654.0,1654.0,509.0,509.0,32.0,4.129335347588328e-17,False,0,False,True,23,
+multicare:PMC10749718_01,multicare,38146326,Peutz-Jeghers,syndrome,17.0,2.0,8.0,1.0,1.0,0.0008189165677371031,False,1,True,True,7,STK11
+multicare:PMC10656115_01,multicare,38020466,Peutz-Jeghers,syndrome,1.0,1.0,5.0,5.0,2.0,0.34657267889032306,True,4,True,True,3,
+multicare:PMC6159284_01,multicare,30363296,Peutz-Jeghers,syndrome,1.0,1.0,7.0,7.0,2.0,0.8780532334554556,True,2,True,True,3,
+multicare:PMC10520397_02,multicare,37767326,Peutz-Jeghers,syndrome,3.0,3.0,2.0,2.0,2.0,0.8794041884553996,True,10,True,True,3,
+multicare:PMC12830000_01,multicare,41583049,Peutz-Jeghers,syndrome,1.0,1.0,1.0,1.0,1.0,0.9948885069251556,True,6,True,True,4,
+multicare:PMC3959306_01,multicare,24713775,Peutz-Jeghers,syndrome,1.0,1.0,2.0,2.0,2.0,0.9488657243965121,True,4,True,True,5,
+multicare:PMC9703460_01,multicare,36452500,Rhabdoid predisposition,syndrome,4215.0,3122.0,2353.0,33.0,155.0,5.182598704089925e-06,False,1,False,True,9,SMARCB1;TP53;TERT
+multicare:PMC8429901_01,multicare,34513665,Rhabdoid predisposition,syndrome,3825.0,1994.0,1381.0,6.0,174.0,0.014273960726827621,True,1,False,True,5,SMARCA4
+multicare:PMC10878417_01,multicare,38380366,Rhabdoid predisposition,syndrome,1044.0,1044.0,35.0,35.0,6.0,0.3376518831283037,True,1,False,True,2,
+multicare:PMC2361463_01,multicare,18087273,Rhabdoid predisposition,syndrome,8.0,3.0,1.0,1.0,1.0,0.9817421414965053,True,9,True,True,7,TP53;SMARCB1
+multicare:PMC10265368_01,multicare,37269109,Rhabdoid predisposition,syndrome,4228.0,4228.0,2561.0,2561.0,159.0,0.0005156152673391368,False,1,False,True,8,
+multicare:PMC10715813_02,multicare,38090508,Rhabdoid predisposition,syndrome,986.0,986.0,13.0,13.0,3.0,0.2434759096416365,True,0,False,True,2,
+multicare:PMC10878417_02,multicare,38380366,Rhabdoid predisposition,syndrome,4343.0,4343.0,2481.0,2481.0,171.0,0.4907259086632737,True,3,False,True,5,
+multicare:PMC4780067_01,multicare,26998479,Rhabdoid predisposition,syndrome,2336.0,2336.0,334.0,334.0,28.0,0.038567037467854816,True,1,False,True,5,
+multicare:PMC6018091_01,multicare,29971034,Rhabdoid predisposition,syndrome,548.0,19.0,1.0,1.0,1.0,0.24041585643572752,True,6,True,True,3,SMARCB1;PTCH1;SUFU;TP53
+multicare:PMC11176515_01,multicare,38881888,Rhabdoid predisposition,syndrome,369.0,35.0,9.0,1.0,6.0,0.37344026807792363,True,6,True,True,2,SMARCA4
+multicare:PMC11366091_01,multicare,39215660,Rhabdoid predisposition,syndrome,4206.0,4209.0,3243.0,3251.0,179.0,0.1164042148556896,True,1,False,True,6,CDKN2A;TP53
+multicare:PMC8018373_01,multicare,33824593,Rhabdoid predisposition,syndrome,4782.0,4782.0,1540.0,1540.0,145.0,0.28299525389638874,True,0,False,True,5,
+multicare:PMC11913462_03,multicare,40881969,Rhabdoid predisposition,syndrome,392.0,392.0,24.0,24.0,13.0,0.27818953372226235,True,5,False,True,2,
+multicare:PMC11783480_03,multicare,39886754,Rhabdoid predisposition,syndrome,935.0,935.0,72.0,72.0,19.0,0.3837951525075823,True,1,False,True,2,
+multicare:PMC11783480_01,multicare,39886754,Rhabdoid predisposition,syndrome,8464.0,8464.0,4593.0,4593.0,164.0,0.04294334701229299,True,0,False,True,1,
+multicare:PMC10192877_01,multicare,37214462,Rhabdoid predisposition,syndrome,340.0,360.0,83.0,116.0,24.0,0.7785791312027746,True,9,False,True,3,KRAS;NRAS;PIK3CA;ALK;RET
+multicare:PMC11790585_01,multicare,39906730,Rhabdoid predisposition,syndrome,7167.0,6947.0,6873.0,2726.0,218.0,1.7742574022146288e-07,False,0,False,True,17,SMARCA4
+multicare:PMC7395541_01,multicare,32754366,Rhabdoid predisposition,syndrome,2069.0,2069.0,332.0,332.0,36.0,0.00014947996791106258,False,0,False,True,9,
+multicare:PMC12327315_01,multicare,40777608,Rhabdoid predisposition,syndrome,408.0,408.0,95.0,95.0,30.0,0.22344646673222607,True,7,False,True,7,
+multicare:PMC10083322_01,multicare,37051241,Rhabdoid predisposition,syndrome,362.0,61.0,13.0,8.0,11.0,0.8399576470638479,True,9,False,True,2,SMARCA4;TP53;CDKN2A;PTCH1;TSC1;FLCN;PALB2;SMAD4;STK11
+multicare:PMC10348478_01,multicare,37456262,Rhabdoid predisposition,syndrome,501.0,514.0,39.0,76.0,13.0,0.5361279527337465,True,3,False,True,2,KRAS;PIK3CA;TP53;ERCC5;FANCI;FANCM
+multicare:PMC5660780_01,multicare,29158936,Rhabdoid predisposition,syndrome,8444.0,8444.0,6865.0,6865.0,265.0,5.050747547082974e-07,False,0,False,True,11,
+multicare:PMC11187076_01,multicare,38903719,Rhabdoid predisposition,syndrome,2007.0,2007.0,623.0,623.0,90.0,0.0031326288846996145,False,3,False,True,6,
+multicare:PMC9911826_01,multicare,36776287,Rhabdoid predisposition,syndrome,1497.0,1038.0,642.0,2.0,95.0,0.00023197559273332224,False,1,False,True,6,STK11;SMARCB1
+multicare:PMC12256468_01,multicare,40661782,Rhabdoid predisposition,syndrome,639.0,639.0,24.0,24.0,16.0,0.4080580116320425,True,11,False,True,1,
+multicare:PMC11783480_04,multicare,39886754,Rhabdoid predisposition,syndrome,568.0,568.0,5.0,5.0,3.0,0.4398761833555602,True,3,True,True,1,
+multicare:PMC10715813_01,multicare,38090508,Rhabdoid predisposition,syndrome,986.0,986.0,13.0,13.0,3.0,0.2434759096416365,True,0,False,True,2,
+multicare:PMC6212508_01,multicare,30416484,Rhabdoid predisposition,syndrome,2308.0,1492.0,138.0,3.0,24.0,4.050453770255219e-05,False,4,True,True,9,NF2;SMARCB1
+multicare:PMC11794973_01,multicare,39853675,Rhabdoid predisposition,syndrome,4901.0,2410.0,826.0,1.0,110.0,0.15635315197668498,True,2,False,True,5,SMARCB1
+multicare:PMC12971416_01,multicare,41815546,Rhabdoid predisposition,syndrome,4680.0,3352.0,3075.0,18.0,218.0,0.0024117541628406658,False,3,False,True,7,SMARCA4
+multicare:PMC11913462_02,multicare,40881969,Rhabdoid predisposition,syndrome,1009.0,1009.0,99.0,99.0,25.0,0.30584060900241394,True,1,False,True,2,
+multicare:PMC10248439_01,multicare,37305741,Rhabdoid predisposition,syndrome,481.0,160.0,40.0,1.0,17.0,0.354621750129826,True,9,False,True,2,SMARCB1
+multicare:PMC11913462_01,multicare,40881969,Rhabdoid predisposition,syndrome,8464.0,8464.0,6005.0,6005.0,236.0,0.05072222895414307,True,0,False,True,3,
+multicare:PMC11783480_06,multicare,39886754,Rhabdoid predisposition,syndrome,978.0,978.0,73.0,73.0,16.0,0.28252396979736477,True,1,False,True,3,
+multicare:PMC8712336_01,multicare,34970085,Rhabdoid predisposition,syndrome,4156.0,4156.0,3922.0,3922.0,204.0,2.7574964394175175e-05,False,0,False,True,10,
+multicare:PMC11754271_01,multicare,39850892,Rhabdoid predisposition,syndrome,1356.0,1356.0,290.0,290.0,40.0,0.06559226903498573,True,8,False,True,5,
+multicare:PMC11783480_05,multicare,39886754,Rhabdoid predisposition,syndrome,2978.0,2978.0,166.0,166.0,48.0,0.2516851680457703,True,1,False,True,3,
+multicare:PMC11794973_02,multicare,39853675,Rhabdoid predisposition,syndrome,951.0,951.0,92.0,92.0,8.0,0.2931770601996549,True,0,False,True,2,
+multicare:PMC11783480_07,multicare,39886754,Rhabdoid predisposition,syndrome,8464.0,8464.0,4110.0,4110.0,204.0,0.0359125812167752,True,1,False,True,0,
+multicare:PMC11807289_01,multicare,39925590,Rhabdoid predisposition,syndrome,4325.0,4325.0,3567.0,3567.0,127.0,0.006704538939730723,False,1,False,True,8,
+multicare:PMC11783480_02,multicare,39886754,Rhabdoid predisposition,syndrome,8464.0,8464.0,4110.0,4110.0,204.0,0.0359125812167752,True,1,False,True,0,
+multicare:PMC6222232_01,multicare,30498607,Rothmund-Thomson,syndrome,700.0,700.0,1069.0,1069.0,66.0,0.00020610022571306672,False,0,False,True,9,
+multicare:PMC7718910_01,multicare,33294214,Rothmund-Thomson,syndrome,18.0,18.0,1.0,1.0,1.0,0.1593517308697022,True,6,True,True,7,
+multicare:PMC7718910_02,multicare,33294214,Rothmund-Thomson,syndrome,650.0,650.0,233.0,233.0,17.0,0.0003200376677351717,False,0,False,True,8,
+multicare:PMC11380823_02,multicare,39246781,Schwannomatosis,syndrome,40.0,40.0,1.0,1.0,1.0,0.6154864697703426,True,6,True,True,3,
+multicare:PMC6486389_01,multicare,31037098,Schwannomatosis,syndrome,642.0,642.0,2.0,2.0,1.0,0.02801226595183731,True,1,True,True,5,
+multicare:PMC9282769_01,multicare,35855174,Schwannomatosis,syndrome,414.0,414.0,1.0,1.0,1.0,0.0530660049881732,True,2,True,True,3,
+multicare:PMC6767708_02,multicare,31632463,Schwannomatosis,syndrome,2.0,2.0,1.0,1.0,1.0,0.3959251399261781,True,9,True,True,1,
+multicare:PMC11822284_01,multicare,39958490,Schwannomatosis,syndrome,738.0,738.0,1.0,1.0,1.0,0.03984459776693267,True,2,True,True,4,
+multicare:PMC11380823_01,multicare,39246781,Schwannomatosis,syndrome,91.0,5.0,1.0,1.0,1.0,0.10620000921595202,True,2,True,True,4,LZTR1
+multicare:PMC10993731_01,multicare,38576707,Schwannomatosis,syndrome,2.0,1.0,1.0,2.0,1.0,0.3971123924948439,True,9,True,True,1,SMARCB1
+multicare:PMC11380823_03,multicare,39246781,Schwannomatosis,syndrome,8.0,2.0,62.0,6.0,42.0,0.4398761833555602,True,3,True,True,1,LZTR1;SMARCB1;NF2
+multicare:PMC6767708_01,multicare,31632463,Schwannomatosis,syndrome,1746.0,1746.0,231.0,231.0,48.0,0.0033929679617532914,False,1,False,True,9,
+multicare:PMC4976148_01,multicare,27525138,Tuberous sclerosis,syndrome,69.0,69.0,1.0,1.0,1.0,0.06302205122730134,True,2,True,True,9,
+multicare:PMC5932521_01,multicare,29850273,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.16182924667349904,True,6,True,True,4,
+multicare:PMC10162764_01,multicare,37151256,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.9981485218273803,True,5,True,True,5,
+multicare:PMC11326921_01,multicare,39157687,Tuberous sclerosis,syndrome,4.0,4.0,1.0,1.0,1.0,0.035808250259782425,True,3,True,True,9,TSC2
+multicare:PMC11322118_01,multicare,39144655,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.9884587618469335,True,6,True,True,7,
+multicare:PMC5006295_02,multicare,27621808,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.7775753445298026,True,4,True,True,2,TSC2
+multicare:PMC7085840_01,multicare,32231836,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.9999999993066104,True,4,True,True,13,
+multicare:PMC10436085_01,multicare,37601129,Tuberous sclerosis,syndrome,2.0,2.0,1.0,1.0,1.0,0.02139971998055685,True,4,True,True,15,
+multicare:PMC9210185_03,multicare,35747782,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.999998757675184,True,8,True,True,10,TSC2;TSC1
+multicare:PMC7719313_01,multicare,33293833,Tuberous sclerosis,syndrome,87.0,1.0,2.0,1.0,1.0,0.029808343766789373,True,3,True,True,4,TSC1;TSC2
+multicare:PMC5829321_01,multicare,29619257,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.582905097537493,True,2,True,True,12,TSC1;TSC2
+multicare:PMC4843954_01,multicare,26703369,Tuberous sclerosis,syndrome,1.0,2.0,199.0,2.0,1.0,0.018780800754059662,True,0,False,True,1,TSC2;TSC1
+multicare:PMC11254673_03,multicare,39026968,Tuberous sclerosis,syndrome,8463.0,8463.0,1261.0,1261.0,86.0,0.0359125812167752,True,1,False,True,0,
+multicare:PMC9990422_02,multicare,36896137,Tuberous sclerosis,syndrome,4.0,4.0,1.0,1.0,1.0,0.4896127064847519,True,4,True,True,6,
+multicare:PMC3513845_01,multicare,23227434,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.543386229883253,True,3,True,True,9,
+multicare:PMC3562616_01,multicare,23401839,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.9918584509241314,True,2,True,True,11,
+multicare:PMC12252377_01,multicare,40655935,Tuberous sclerosis,syndrome,10.0,10.0,1.0,1.0,1.0,3.2386083012219435e-06,False,2,True,True,24,
+multicare:PMC10788076_03,multicare,38217425,Tuberous sclerosis,syndrome,7.0,7.0,1.0,1.0,1.0,0.06505183839615052,True,3,True,True,5,
+multicare:PMC3789394_01,multicare,24159414,Tuberous sclerosis,syndrome,9.0,9.0,1.0,1.0,1.0,0.1594673297214188,True,3,True,True,6,
+multicare:PMC9379948_01,multicare,35959994,Tuberous sclerosis,syndrome,11.0,11.0,1.0,1.0,1.0,1.1681532452245508e-08,False,3,True,True,15,
+multicare:PMC9990422_01,multicare,36896137,Tuberous sclerosis,syndrome,117.0,117.0,1.0,1.0,1.0,0.19118475858315714,True,2,True,True,11,
+multicare:PMC8532233_01,multicare,34692892,Tuberous sclerosis,syndrome,5.0,1.0,1.0,1.0,1.0,0.07935144236654171,True,3,True,True,6,TSC1;TSC2
+multicare:PMC10919150_01,multicare,38455392,Tuberous sclerosis,syndrome,348.0,198.0,3.0,1.0,1.0,0.0003978997436959421,False,2,True,True,14,TSC1
+multicare:PMC11788273_01,multicare,39902087,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.9999775091647166,True,3,True,True,13,TSC2
+multicare:PMC5039348_01,multicare,27703871,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.49412810143397873,True,2,True,True,4,TSC1
+multicare:PMC6666377_01,multicare,31440057,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.6448814891818548,True,6,True,True,5,TSC1;TSC2
+multicare:PMC3952375_01,multicare,24678435,Tuberous sclerosis,syndrome,27.0,27.0,1.0,1.0,1.0,0.00661724653000995,False,4,True,True,9,
+multicare:PMC10788076_01,multicare,38217425,Tuberous sclerosis,syndrome,55.0,55.0,328.0,328.0,2.0,0.003916295461606181,False,0,False,True,3,
+multicare:PMC5570115_01,multicare,28856172,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.999999497566769,True,3,True,True,17,TSC1
+multicare:PMC8532233_02,multicare,34692892,Tuberous sclerosis,syndrome,1.0,1.0,8.0,1.0,7.0,0.276305542384829,True,8,True,True,2,TSC2
+multicare:PMC9343591_01,multicare,35928867,Tuberous sclerosis,syndrome,96.0,10.0,2.0,1.0,1.0,0.6664572713078559,True,6,True,True,4,BRCA1;BAP1;TSC2
+multicare:PMC12977260_01,multicare,41711784,Tuberous sclerosis,syndrome,2.0,2.0,1.0,1.0,1.0,0.07213895989367167,True,2,True,True,15,
+multicare:PMC10788076_06,multicare,38217425,Tuberous sclerosis,syndrome,8463.0,8463.0,1261.0,1261.0,86.0,0.0359125812167752,True,1,False,True,0,
+multicare:PMC11075594_01,multicare,38715902,Tuberous sclerosis,syndrome,295.0,295.0,2.0,2.0,1.0,3.29045589025122e-05,False,2,True,True,12,
+multicare:PMC11419839_01,multicare,39314917,Tuberous sclerosis,syndrome,8.0,8.0,1.0,1.0,1.0,0.5857441910734381,True,4,True,True,5,
+multicare:PMC4843954_02,multicare,26703369,Tuberous sclerosis,syndrome,12.0,1.0,21.0,2.0,2.0,0.06347506196866466,True,1,False,True,4,TSC2;TSC1
+multicare:PMC10139728_01,multicare,34328493,Tuberous sclerosis,syndrome,4.0,4.0,1.0,1.0,1.0,0.5641760342087951,True,4,True,True,6,
+multicare:PMC10597626_01,multicare,37881637,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.9999367173656896,True,5,True,True,4,TSC1;TSC2
+multicare:PMC12582950_01,multicare,41194857,Tuberous sclerosis,syndrome,456.0,456.0,6.0,6.0,3.0,0.03829578015555154,True,4,True,True,11,
+multicare:PMC5622810_01,multicare,28979625,Tuberous sclerosis,syndrome,135.0,135.0,94.0,94.0,11.0,0.008901548185967908,False,0,False,True,8,
+multicare:PMC10788076_07,multicare,38217425,Tuberous sclerosis,syndrome,445.0,445.0,310.0,310.0,2.0,0.0026967559837336305,False,0,False,True,3,
+multicare:PMC11306133_01,multicare,39119187,Tuberous sclerosis,syndrome,65.0,16.0,67.0,1.0,7.0,0.09892227761825598,True,1,False,True,15,TSC2
+multicare:PMC11254673_04,multicare,39026968,Tuberous sclerosis,syndrome,294.0,294.0,232.0,232.0,60.0,0.30584060900241394,True,1,False,True,2,
+multicare:PMC7103033_01,multicare,32256603,Tuberous sclerosis,syndrome,1025.0,1025.0,948.0,948.0,129.0,0.004360657750030526,False,1,False,True,8,
+multicare:PMC5398028_01,multicare,28435768,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.9994864683402269,True,4,True,True,6,
+multicare:PMC5803940_01,multicare,29441296,Tuberous sclerosis,syndrome,15.0,15.0,2.0,2.0,1.0,0.002539709553942757,False,3,True,True,5,
+multicare:PMC7027183_01,multicare,32218621,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.9999792854150036,True,8,True,True,8,TSC2
+multicare:PMC8149899_01,multicare,34055654,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.9999940441826105,True,2,True,True,7,DICER1;TSC1;TSC2
+multicare:PMC9767712_01,multicare,36561726,Tuberous sclerosis,syndrome,47.0,47.0,1.0,1.0,1.0,0.3822910558221551,True,3,True,True,9,
+multicare:PMC4205983_01,multicare,25340101,Tuberous sclerosis,syndrome,151.0,151.0,138.0,138.0,9.0,3.678053227685437e-05,False,0,False,True,11,
+multicare:PMC6732644_01,multicare,31534811,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.889825756713813,True,4,True,True,6,
+multicare:PMC8426085_01,multicare,34513110,Tuberous sclerosis,syndrome,105.0,105.0,142.0,142.0,22.0,0.048019745987337346,True,2,False,True,5,
+multicare:PMC11062765_01,multicare,38694182,Tuberous sclerosis,syndrome,2.0,2.0,1.0,1.0,1.0,0.40316945907290863,True,7,True,True,5,
+multicare:PMC10445650_01,multicare,37621679,Tuberous sclerosis,syndrome,4.0,1.0,1.0,1.0,1.0,0.3660535195422553,True,8,True,True,7,TSC2
+multicare:PMC10788076_04,multicare,38217425,Tuberous sclerosis,syndrome,2132.0,2132.0,1608.0,1608.0,14.0,0.011083148396536081,False,0,False,True,2,
+multicare:PMC8532233_03,multicare,34692892,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.978889512880064,True,3,True,True,6,
+multicare:PMC11254673_02,multicare,39026968,Tuberous sclerosis,syndrome,11.0,11.0,18.0,18.0,15.0,0.5066025293530865,True,13,False,True,1,
+multicare:PMC10788076_05,multicare,38217425,Tuberous sclerosis,syndrome,1.0,1.0,1.0,1.0,1.0,0.4671118286315676,True,7,True,True,3,TSC2
+multicare:PMC5006295_01,multicare,27621808,Tuberous sclerosis,syndrome,1.0,1.0,2.0,2.0,1.0,0.4711100728500542,True,2,True,True,3,
+multicare:PMC6431358_01,multicare,30963017,Tuberous sclerosis,syndrome,94.0,5.0,3.0,1.0,1.0,0.010799693924725835,False,2,True,True,7,TSC1
+multicare:PMC7428957_01,multicare,32832168,VHL,syndrome,464.0,290.0,203.0,8.0,23.0,0.008321202971095107,False,8,True,True,14,RET;VHL
+multicare:PMC9479570_01,multicare,36128137,VHL,syndrome,75.0,29.0,44.0,1.0,2.0,1.7156080240909777e-09,False,0,False,True,13,VHL
+multicare:PMC13051509_01,multicare,41948715,VHL,syndrome,1.0,1.0,1.0,1.0,1.0,0.768998709723357,True,3,True,True,8,VHL
+multicare:PMC9667117_01,multicare,36408156,VHL,syndrome,45.0,2.0,98.0,2.0,6.0,0.052012811227109546,True,0,False,True,4,VHL
+multicare:PMC11225424_04,multicare,38974541,VHL,syndrome,1049.0,1049.0,748.0,748.0,145.0,0.0008213347769780594,False,0,False,True,4,
+multicare:PMC11782811_01,multicare,39809053,VHL,syndrome,766.0,766.0,36.0,36.0,7.0,4.3707863892797935e-05,False,0,False,True,14,
+multicare:PMC3909852_01,multicare,24497809,VHL,syndrome,1.0,1.0,1.0,1.0,1.0,0.9990819440436759,True,9,True,True,8,
+multicare:PMC3994684_01,multicare,24778921,VHL,syndrome,57.0,57.0,12.0,12.0,3.0,0.0020988303617285255,False,2,False,True,8,
+multicare:PMC11225424_02,multicare,38974541,VHL,syndrome,1742.0,1742.0,1801.0,1801.0,165.0,0.052997953824297596,True,0,False,True,4,
+multicare:PMC3676950_01,multicare,23781388,VHL,syndrome,11.0,11.0,8.0,8.0,5.0,0.08444974902468902,True,5,True,True,7,
+multicare:PMC10411570_01,multicare,37564981,VHL,syndrome,1.0,1.0,2.0,1.0,1.0,0.9801488980652835,True,9,True,True,5,SDHB;VHL;KIF1B
+multicare:PMC6168996_01,multicare,30305932,VHL,syndrome,121.0,121.0,5.0,5.0,4.0,0.5757438885178723,True,4,True,True,4,
+multicare:PMC9667117_02,multicare,36408156,VHL,syndrome,2019.0,3.0,1822.0,13.0,73.0,0.045815370955197415,True,0,False,True,1,VHL
+multicare:PMC11263193_01,multicare,39045559,VHL,syndrome,1.0,1.0,11.0,11.0,11.0,0.6553967928915166,True,16,False,True,3,
+multicare:PMC11225424_01,multicare,38974541,VHL,syndrome,7.0,7.0,12.0,12.0,10.0,0.8399846486050144,True,10,True,True,3,
+multicare:PMC11015853_02,multicare,38616993,VHL,syndrome,42.0,14.0,3.0,1.0,1.0,8.953699023432461e-05,False,1,True,True,9,VHL
+multicare:PMC5838845_01,multicare,29527395,VHL,syndrome,3.0,1.0,22.0,1.0,20.0,0.7774121349873128,True,12,False,True,2,VHL
+multicare:PMC3971937_01,multicare,24707167,VHL,syndrome,11.0,4.0,1.0,1.0,1.0,0.011787379800531766,False,8,True,True,11,VHL;RET
+multicare:PMC10882191_01,multicare,38389627,VHL,syndrome,692.0,692.0,233.0,233.0,24.0,0.014081875321106921,True,0,False,True,7,
+multicare:PMC4199185_02,multicare,25324974,VHL,syndrome,75.0,5.0,40.0,1.0,7.0,0.005530445447762319,False,0,False,True,7,VHL
+multicare:PMC11225424_03,multicare,38974541,VHL,syndrome,8465.0,8465.0,1304.0,1304.0,87.0,0.0359125812167752,True,1,False,True,0,
+multicare:PMC12451314_01,multicare,40989257,VHL,syndrome,193.0,95.0,18.0,1.0,2.0,3.0236107353117537e-06,False,0,False,True,12,VHL
+multicare:PMC7154253_01,multicare,32308584,VHL,syndrome,213.0,57.0,5.0,1.0,2.0,0.0022538585719635903,False,2,True,True,8,VHL
+multicare:PMC9430985_01,multicare,36118791,VHL,syndrome,1.0,1.0,5.0,5.0,4.0,0.8209303577598577,True,6,True,True,3,
+multicare:PMC4720105_01,multicare,25715769,VHL,syndrome,8.0,5.0,5.0,1.0,2.0,0.8754151573503586,True,6,True,True,13,VHL
+multicare:PMC9968801_01,multicare,36860339,VHL,syndrome,1195.0,166.0,1108.0,4.0,28.0,0.0014441809882149274,False,0,False,True,5,VHL
+multicare:PMC13175788_01,multicare,42145711,VHL,syndrome,54.0,3.0,225.0,2.0,22.0,0.14161053272511517,True,0,False,True,3,VHL
+multicare:PMC2841381_01,multicare,20029153,VHL,syndrome,61.0,61.0,21.0,21.0,7.0,0.022161412747212225,True,3,False,True,9,
+multicare:PMC6343171_01,multicare,30728892,VHL,syndrome,1.0,1.0,17.0,1.0,7.0,0.8481660382194708,True,2,False,True,3,VHL
+multicare:PMC8180858_01,multicare,34109129,VHL,syndrome,1.0,1.0,1.0,1.0,1.0,0.7247798590372698,True,4,True,True,5,VHL
+multicare:PMC6076969_01,multicare,30105105,VHL,syndrome,35.0,20.0,8.0,2.0,4.0,6.459564920316403e-07,False,5,True,True,18,VHL
+multicare:PMC3676950_02,multicare,23781388,VHL,syndrome,730.0,167.0,84.0,1.0,12.0,0.006460446077054157,False,2,False,True,6,VHL
+multicare:PMC11299040_01,multicare,39105155,VHL,syndrome,41.0,41.0,53.0,53.0,36.0,0.3731479347962261,True,12,True,True,1,
+multicare:PMC10601739_01,multicare,37900808,VHL,syndrome,14.0,2.0,17.0,1.0,9.0,0.05065842299838207,True,10,False,True,3,VHL
+multicare:PMC10756904_01,multicare,38162491,VHL,syndrome,1.0,1.0,1.0,1.0,1.0,0.9947569532478691,True,1,True,True,12,VHL
+multicare:PMC4199185_01,multicare,25324974,VHL,syndrome,5.0,2.0,2.0,1.0,2.0,0.00023039409205652796,False,2,True,True,7,VHL
+multicare:PMC9618664_01,multicare,36324386,VHL,syndrome,10.0,2.0,26.0,1.0,2.0,0.00017751094965315567,False,1,False,True,7,VHL
+multicare:PMC11785519_01,multicare,39897240,VHL,syndrome,1.0,1.0,7.0,7.0,6.0,0.7318450794555214,True,8,True,True,3,
+multicare:PMC10894456_01,multicare,38406059,VHL,syndrome,165.0,57.0,7.0,1.0,1.0,0.0011305055743674832,False,1,True,True,8,VHL
+multicare:PMC11015853_01,multicare,38616993,VHL,syndrome,548.0,66.0,238.0,2.0,42.0,0.900155167566716,True,5,False,True,4,VHL
+multicare:PMC10404985_01,multicare,37555195,VHL,syndrome,1.0,1.0,7.0,7.0,6.0,0.9442058171179009,True,11,True,True,3,
+multicare:PMC9699871_01,multicare,36447864,VHL,syndrome,378.0,378.0,32.0,32.0,9.0,0.030452036504425375,True,7,False,True,4,
+multicare:PMC5588357_01,multicare,26584481,VHL,syndrome,1.0,1.0,1.0,1.0,1.0,0.984108544963643,True,6,True,True,15,VHL
+multicare:PMC6390251_02,multicare,30891318,Werner,syndrome,1.0,1.0,1.0,1.0,1.0,0.9996373255649231,True,1,True,True,21,WRN
+multicare:PMC11809173_01,multicare,39931202,Werner,syndrome,40.0,40.0,12.0,12.0,1.0,0.011728996655220146,False,0,False,True,6,
+multicare:PMC2820261_01,multicare,20168978,Werner,syndrome,1.0,1.0,1.0,1.0,1.0,0.23672225305303687,True,1,True,True,9,
+multicare:PMC9334726_01,multicare,35909544,Werner,syndrome,16.0,11.0,31.0,1.0,1.0,6.503476404707267e-06,False,0,False,True,13,WRN
+multicare:PMC5498902_02,multicare,28717528,Werner,syndrome,325.0,325.0,422.0,422.0,40.0,0.027873590832485987,True,2,False,True,3,
+multicare:PMC5498902_01,multicare,28717528,Werner,syndrome,2.0,2.0,40.0,40.0,1.0,0.420392279417552,True,0,False,True,3,
+multicare:PMC6390251_01,multicare,30891318,Werner,syndrome,1.0,1.0,1.0,1.0,1.0,0.9825646794279045,True,1,True,True,8,
+multicare:PMC4695635_01,multicare,26788395,Werner,syndrome,1712.0,1711.0,1847.0,94.0,54.0,0.270779512716501,True,0,False,True,9,WRN
+multicare:PMC11829512_01,multicare,39958080,Werner,syndrome,213.0,133.0,45.0,1.0,8.0,0.0019198957505876333,False,2,False,True,19,WRN
+multicare:PMC6085819_01,multicare,30123186,Werner,syndrome,3.0,1.0,12.0,1.0,2.0,0.22666427125756083,True,1,False,True,10,WRN
+multicare:PMC8203331_01,multicare,34135938,Xeroderma pigmentosum,syndrome,3.0,3.0,1.0,1.0,1.0,0.9399994538944875,True,7,True,True,6,
+multicare:PMC10349632_01,multicare,37455870,Xeroderma pigmentosum,syndrome,465.0,465.0,591.0,591.0,57.0,0.09013520387053524,True,0,False,True,4,
+multicare:PMC4319291_01,multicare,25713498,Xeroderma pigmentosum,syndrome,88.0,88.0,1.0,1.0,9.0,5.221097911131688e-05,False,0,False,True,16,
+multicare:PMC11310039_01,multicare,39129919,Xeroderma pigmentosum,syndrome,16.0,9.0,2.0,1.0,1.0,0.0063356884721561335,False,2,True,True,11,XPA
+multicare:PMC7501962_01,multicare,32982361,Xeroderma pigmentosum,syndrome,1.0,1.0,7.0,7.0,6.0,0.7453648490033336,True,8,True,True,3,
+multicare:PMC3385169_01,multicare,22754238,Xeroderma pigmentosum,syndrome,637.0,637.0,38.0,38.0,4.0,0.0002127291586026876,False,0,False,True,14,
+multicare:PMC5309409_01,multicare,28255305,Xeroderma pigmentosum,syndrome,15.0,4.0,1.0,1.0,1.0,5.68013904743664e-06,False,3,True,True,20,DDB2;ERCC2;ERCC3;ERCC4;ERCC5;POLH;XPC
+multicare:PMC8415299_01,multicare,34484303,Xeroderma pigmentosum,syndrome,48.0,11.0,16.0,1.0,1.0,0.00014160367669005308,False,0,False,True,10,XPA
+multicare:PMC10902605_01,multicare,38425639,Xeroderma pigmentosum,syndrome,1.0,1.0,1.0,1.0,1.0,0.9515606325351775,True,4,True,True,6,
+multicare:PMC3589216_01,multicare,23479524,Xeroderma pigmentosum,syndrome,22.0,22.0,17.0,17.0,1.0,0.03373406196607013,True,0,False,True,2,
+multicare:PMC10349632_02,multicare,37455870,Xeroderma pigmentosum,syndrome,2911.0,2911.0,2032.0,2032.0,44.0,0.0005385147185297178,False,0,False,True,5,
+multicare:PMC6089094_01,multicare,30127633,Xeroderma pigmentosum,syndrome,237.0,237.0,225.0,225.0,59.0,0.5770017568642424,True,1,False,True,4,
+multicare:PMC10014019_02,multicare,36921168,Xeroderma pigmentosum,syndrome,135.0,135.0,4.0,4.0,4.0,0.09705229367269123,True,4,True,True,9,
+multicare:PMC8203331_02,multicare,34135938,Xeroderma pigmentosum,syndrome,1.0,1.0,1.0,1.0,1.0,0.9216909042657193,True,10,True,True,5,XPA;XPC;POLH;ERCC2;ERCC5;DDB2
+multicare:PMC6543889_01,multicare,31178899,Xeroderma pigmentosum,syndrome,53.0,49.0,32.0,3.0,2.0,0.004140345923388733,False,0,False,True,5,POLH
+multicare:PMC6875256_01,multicare,31781376,Xeroderma pigmentosum,syndrome,2.0,2.0,1.0,1.0,1.0,0.28125770407425643,True,6,True,True,14,
+multicare:PMC11372404_01,multicare,39239625,Xeroderma pigmentosum,syndrome,1.0,1.0,1.0,1.0,1.0,0.9993067596329727,True,4,True,True,10,NF1
+multicare:PMC4000305_01,multicare,24803908,Xeroderma pigmentosum,syndrome,99.0,99.0,47.0,47.0,1.0,2.2992821217191815e-09,False,0,False,True,25,
+multicare:PMC10014811_01,multicare,36937946,,other tumour,,,,,,0.0977297156748483,True,1,,,12,
+multicare:PMC10025383_01,multicare,36950547,,other tumour,,,,,,0.2480979257521804,True,0,,,2,
+multicare:PMC10033756_03,multicare,36969765,,other tumour,,,,,,0.357701727953813,True,7,,,2,
+multicare:PMC10034269_01,multicare,36968990,,other tumour,,,,,,0.011037926896713228,False,0,,,3,
+multicare:PMC10070268_01,multicare,37025534,,other tumour,,,,,,8.263389633815913e-13,False,0,,,17,
+multicare:PMC10075358_01,multicare,37033242,,other tumour,,,,,,0.00934022547549353,False,0,,,7,
+multicare:PMC10080460_01,multicare,37033700,,other tumour,,,,,,0.1801524252257011,True,12,,,3,
+multicare:PMC10080460_02,multicare,37033700,,other tumour,,,,,,0.9405008278796984,True,13,,,4,
+multicare:PMC10157030_01,multicare,37152007,,other tumour,,,,,,0.04047703957309816,True,4,,,5,
+multicare:PMC10159297_01,multicare,37151462,,other tumour,,,,,,0.00012249205127443677,False,0,,,8,
+multicare:PMC10169616_01,multicare,37181595,,other tumour,,,,,,0.0002935673695128445,False,1,,,5,
+multicare:PMC10171766_01,multicare,37180189,,other tumour,,,,,,0.003471559579195268,False,0,,,7,
+multicare:PMC10171769_05,multicare,37180178,,other tumour,,,,,,0.0333768930839757,True,0,,,1,
+multicare:PMC10184606_01,multicare,37197191,,other tumour,,,,,,0.006224186165532072,False,2,,,4,
+multicare:PMC10200991_01,multicare,37223687,,other tumour,,,,,,0.9889105366922669,True,13,,,10,
+multicare:PMC10201373_02,multicare,37223698,,other tumour,,,,,,0.6296489992541218,True,4,,,2,
+multicare:PMC10213227_01,multicare,37251947,,other tumour,,,,,,7.313204280096774e-05,False,0,,,8,
+multicare:PMC10224690_01,multicare,37250909,,other tumour,,,,,,0.00014586179662201041,False,0,,,7,
+multicare:PMC10224690_03,multicare,37250909,,other tumour,,,,,,0.0359125812167752,True,1,,,0,
+multicare:PMC10235763_01,multicare,37274822,,other tumour,,,,,,0.011472334837257639,False,0,,,5,
+multicare:PMC10266344_01,multicare,37325644,,other tumour,,,,,,0.05390709092579825,True,1,,,7,
+multicare:PMC10277559_03,multicare,37342792,,other tumour,,,,,,0.4398761833555602,True,3,,,1,
+multicare:PMC10285495_01,multicare,37361596,,other tumour,,,,,,0.7431966689791105,True,1,,,5,
+multicare:PMC10293938_01,multicare,37384207,,other tumour,,,,,,7.651080647252602e-07,False,0,,,11,
+multicare:PMC10295538_01,multicare,37383111,,other tumour,,,,,,0.8437962376749424,True,14,,,3,
+multicare:PMC10320567_01,multicare,37415609,,other tumour,,,,,,0.8965971929686279,True,9,,,5,
+multicare:PMC10328559_02,multicare,37427136,,other tumour,,,,,,0.027461406579905232,True,1,,,6,
+multicare:PMC10344895_01,multicare,37455824,,other tumour,,,,,,0.002234298010328816,False,0,,,7,
+multicare:PMC10408608_01,multicare,37560590,,other tumour,,,,,,2.512589687875036e-06,False,0,,,9,
+multicare:PMC10408630_01,multicare,37560598,,other tumour,,,,,,7.721375030408898e-05,False,0,,,10,
+multicare:PMC10417012_01,multicare,37575381,,other tumour,,,,,,0.0359125812167752,True,1,,,0,
+multicare:PMC10446963_01,multicare,37621677,,other tumour,,,,,,0.5536739069276845,True,12,,,4,
+multicare:PMC10481705_05,multicare,37667507,,other tumour,,,,,,0.016994050206572887,True,0,,,2,
+multicare:PMC10498687_01,multicare,37711963,,other tumour,,,,,,0.04943507107949539,True,0,,,4,
+multicare:PMC10499513_07,multicare,37711205,,other tumour,,,,,,0.3037844117412051,True,1,,,2,
+multicare:PMC10515214_01,multicare,37746291,,other tumour,,,,,,0.16024794282444024,True,1,,,3,
+multicare:PMC10520460_01,multicare,37766678,,other tumour,,,,,,7.79003180033826e-06,False,0,,,8,
+multicare:PMC10523022_01,multicare,37772081,,other tumour,,,,,,1.8619408424193637e-06,False,3,,,24,
+multicare:PMC10547860_01,multicare,37799464,,other tumour,,,,,,0.4398761833555602,True,3,,,1,
+multicare:PMC10556467_01,multicare,37810433,,other tumour,,,,,,2.1216307708358625e-31,False,0,,,53,
+multicare:PMC10559693_01,multicare,37811349,,other tumour,,,,,,0.00037503580049044185,False,0,,,8,
+multicare:PMC10589407_01,multicare,37869229,,other tumour,,,,,,8.438668142211789e-15,False,0,,,20,
+multicare:PMC10601725_01,multicare,37900827,,other tumour,,,,,,0.8449764389195196,True,12,,,5,
+multicare:PMC10601736_01,multicare,37900799,,other tumour,,,,,,2.3074322581226728e-08,False,0,,,18,
+multicare:PMC10601764_01,multicare,37900789,,other tumour,,,,,,0.9776754280276972,True,2,,,11,
+multicare:PMC10625816_01,multicare,37933311,,other tumour,,,,,,0.0041929425293293025,False,1,,,7,
+multicare:PMC10680028_01,multicare,38023228,,other tumour,,,,,,0.005800915359241803,False,3,,,6,
+multicare:PMC10708901_01,multicare,38078310,,other tumour,,,,,,0.06479219711355748,True,0,,,3,
+multicare:PMC10729623_01,multicare,38105189,,other tumour,,,,,,0.9932808346017726,True,3,,,11,
+multicare:PMC10740371_05,multicare,38143450,,other tumour,,,,,,0.20062198635305623,True,9,,,2,
+multicare:PMC10749716_01,multicare,38146540,,other tumour,,,,,,0.00017555968539755923,False,1,,,10,
+multicare:PMC10758901_01,multicare,38173447,,other tumour,,,,,,0.5335761672972382,True,10,,,2,
+multicare:PMC10761417_01,multicare,38173814,,other tumour,,,,,,0.0043365660177548645,False,1,,,10,
+multicare:PMC10775748_04,multicare,38190848,,other tumour,,,,,,0.4398761833555602,True,3,,,1,
+multicare:PMC10781937_01,multicare,38213404,,other tumour,,,,,,0.004569482467014303,False,0,,,5,
+multicare:PMC10790800_01,multicare,38229695,,other tumour,,,,,,0.3046091128993755,True,3,,,3,
+multicare:PMC10793717_01,multicare,38259676,,other tumour,,,,,,0.2772925068953534,True,8,,,2,
+multicare:PMC10793718_03,multicare,38259675,,other tumour,,,,,,0.6265915241781379,True,7,,,1,
+multicare:PMC10797129_01,multicare,38250555,,other tumour,,,,,,0.11227375424411443,True,0,,,4,
+multicare:PMC10808161_01,multicare,38274469,,other tumour,,,,,,0.4398761833555602,True,3,,,1,
+multicare:PMC10808634_01,multicare,38274353,,other tumour,,,,,,0.320443849783711,True,8,,,3,
+multicare:PMC10824918_05,multicare,38293306,,other tumour,,,,,,0.02902767187058051,True,0,,,1,
+multicare:PMC10832423_03,multicare,38296223,,other tumour,,,,,,2.8231666202115366e-05,False,2,,,9,
+multicare:PMC10834086_01,multicare,38304281,,other tumour,,,,,,0.049735952241641214,True,13,,,5,
+multicare:PMC10839348_01,multicare,38318562,,other tumour,,,,,,7.931157241118193e-05,False,0,,,12,
+multicare:PMC10846500_01,multicare,38328810,,other tumour,,,,,,4.125752653075584e-16,False,0,,,25,
+multicare:PMC10853027_01,multicare,38333478,,other tumour,,,,,,0.00013038292282079017,False,1,,,10,
+multicare:PMC10865152_02,multicare,38357078,,other tumour,,,,,,0.02001839916875165,True,0,,,1,
+multicare:PMC10869450_01,multicare,38370411,,other tumour,,,,,,0.005146083355289033,False,0,,,5,
+multicare:PMC10893774_01,multicare,38406052,,other tumour,,,,,,0.21216546927320673,True,2,,,7,
+multicare:PMC10925680_01,multicare,38468868,,other tumour,,,,,,0.2061631361687447,True,6,,,3,
+multicare:PMC10937743_05,multicare,38486704,,other tumour,,,,,,0.03302996966934047,True,0,,,1,
+multicare:PMC10962323_01,multicare,38529116,,other tumour,,,,,,0.8258600734902622,True,6,,,2,
+multicare:PMC10972574_01,multicare,38545085,,other tumour,,,,,,0.39702272232197505,True,2,,,6,
+multicare:PMC10982341_02,multicare,38562421,,other tumour,,,,,,0.4912761347924051,True,2,,,3,
+multicare:PMC10983085_01,multicare,38566863,,other tumour,,,,,,0.2480979257521804,True,1,,,2,
+multicare:PMC10991726_01,multicare,38577344,,other tumour,,,,,,0.024780754075985113,True,7,,,3,
+multicare:PMC10994698_03,multicare,38577565,,other tumour,,,,,,0.20252409927078688,True,13,,,2,
+multicare:PMC10999613_01,multicare,38590724,,other tumour,,,,,,0.6242409945905542,True,6,,,1,
+multicare:PMC11021568_01,multicare,38634044,,other tumour,,,,,,0.03025527945034448,True,1,,,8,
+multicare:PMC11034507_04,multicare,38650978,,other tumour,,,,,,0.44367623299440806,True,12,,,1,
+multicare:PMC11034507_06,multicare,38650978,,other tumour,,,,,,0.0359125812167752,True,1,,,0,
+multicare:PMC11043509_01,multicare,38665955,,other tumour,,,,,,9.089992743084322e-07,False,1,,,11,
+multicare:PMC11061524_01,multicare,38694785,,other tumour,,,,,,0.19255121999894012,True,6,,,4,
+multicare:PMC11074433_01,multicare,38715785,,other tumour,,,,,,0.04288998486565111,True,1,,,8,
+multicare:PMC11135372_05,multicare,38817715,,other tumour,,,,,,0.44305171493002743,True,3,,,2,
+multicare:PMC11151415_01,multicare,38841341,,other tumour,,,,,,0.0002518333458983226,False,1,,,12,
+multicare:PMC11176462_01,multicare,38883595,,other tumour,,,,,,0.003257860727352714,False,7,,,7,
+multicare:PMC11181713_02,multicare,38993534,,other tumour,,,,,,0.5152495194828778,True,15,,,1,
+multicare:PMC11182251_03,multicare,38984137,,other tumour,,,,,,0.6242409945905542,True,6,,,1,
+multicare:PMC11184913_01,multicare,38895709,,other tumour,,,,,,9.50765593732966e-09,False,0,,,14,
+multicare:PMC11211372_02,multicare,38947891,,other tumour,,,,,,0.04497960900249481,True,9,,,3,
+multicare:PMC11221945_02,multicare,38962686,,other tumour,,,,,,0.44045270068122444,True,3,,,1,
+multicare:PMC11234147_01,multicare,38988706,,other tumour,,,,,,0.30584060900241394,True,1,,,2,
+multicare:PMC11250670_01,multicare,39015648,,other tumour,,,,,,0.005893263338052501,False,9,,,6,
+multicare:PMC11288952_02,multicare,39086956,,other tumour,,,,,,0.00018178712164838477,False,2,,,8,
+multicare:PMC11325453_01,multicare,39148907,,other tumour,,,,,,0.4398761833555602,True,3,,,1,
+multicare:PMC11333216_01,multicare,39165685,,other tumour,,,,,,0.5516852826010619,True,1,,,2,
+multicare:PMC11340849_01,multicare,39184419,,other tumour,,,,,,7.783877300935757e-08,False,0,,,9,
+multicare:PMC11348342_01,multicare,39193550,,other tumour,,,,,,1.939569873301609e-05,False,0,,,5,
+multicare:PMC11372402_02,multicare,39239622,,other tumour,,,,,,0.723955489992738,True,13,,,4,
+multicare:PMC11372402_03,multicare,39239622,,other tumour,,,,,,0.7479127341459224,True,14,,,3,
+multicare:PMC11418105_01,multicare,39314226,,other tumour,,,,,,4.999770569520724e-05,False,0,,,8,
+multicare:PMC11625115_01,multicare,39654569,,other tumour,,,,,,0.0019009263122609157,False,0,,,10,
+multicare:PMC11729272_01,multicare,39792728,,other tumour,,,,,,0.6938715674403143,True,8,,,2,
+multicare:PMC11736962_01,multicare,39819698,,other tumour,,,,,,0.012803879413969637,False,0,,,4,
+multicare:PMC11746038_02,multicare,39839803,,other tumour,,,,,,0.2506694890421833,True,1,,,3,
+multicare:PMC11754233_01,multicare,39850820,,other tumour,,,,,,8.242579451989456e-05,False,0,,,11,
+multicare:PMC11754351_01,multicare,39841248,,other tumour,,,,,,0.00022421248546850538,False,0,,,9,
+multicare:PMC11780152_01,multicare,39787787,,other tumour,,,,,,0.41787683191764863,True,6,,,2,
+multicare:PMC11788011_01,multicare,39894895,,other tumour,,,,,,0.0029352533448887947,False,2,,,15,
+multicare:PMC11799706_01,multicare,39926464,,other tumour,,,,,,4.794521068909475e-05,False,3,,,10,
+multicare:PMC11799895_01,multicare,39917266,,other tumour,,,,,,0.12326830449910696,True,1,,,6,
+multicare:PMC11807797_01,multicare,39931084,,other tumour,,,,,,0.31885020012665843,True,9,,,1,
+multicare:PMC11809602_01,multicare,39935543,,other tumour,,,,,,3.73504016886268e-10,False,5,,,14,
+multicare:PMC11810126_01,multicare,39931074,,other tumour,,,,,,0.010965580425167789,False,0,,,4,
+multicare:PMC11813881_01,multicare,39944600,,other tumour,,,,,,0.4762729883565173,True,2,,,10,
+multicare:PMC11825378_02,multicare,39948704,,other tumour,,,,,,8.509405125463814e-05,False,0,,,11,
+multicare:PMC11827420_01,multicare,39958361,,other tumour,,,,,,3.0837248141706574e-05,False,0,,,14,
+multicare:PMC11828642_01,multicare,39959153,,other tumour,,,,,,0.036270083433067896,True,2,,,6,
+multicare:PMC11830114_02,multicare,39958071,,other tumour,,,,,,0.29334979113611914,True,2,,,4,
+multicare:PMC11835092_01,multicare,39960910,,other tumour,,,,,,0.030143720488113094,True,0,,,3,
+multicare:PMC1199630_01,multicare,16042767,,other tumour,,,,,,0.051798544418863085,True,3,,,9,
+multicare:PMC12158748_01,multicare,40510159,,other tumour,,,,,,0.44616904526645684,True,7,,,1,
+multicare:PMC12222109_01,multicare,40611926,,other tumour,,,,,,0.0008389935165709253,False,0,,,12,
+multicare:PMC12274058_01,multicare,40688803,,other tumour,,,,,,7.030801637274355e-07,False,0,,,13,
+multicare:PMC12331469_01,multicare,40786519,,other tumour,,,,,,0.011068925102688608,False,0,,,4,
+multicare:PMC12380881_01,multicare,40881861,,other tumour,,,,,,0.935130487561442,True,11,,,7,
+multicare:PMC12401621_01,multicare,40900937,,other tumour,,,,,,0.00203175398129186,False,2,,,11,
+multicare:PMC12408584_02,multicare,40918092,,other tumour,,,,,,0.18285045069082842,True,3,,,2,
+multicare:PMC12408584_03,multicare,40918092,,other tumour,,,,,,0.014775071587824753,True,0,,,3,
+multicare:PMC12420201_01,multicare,40936687,,other tumour,,,,,,0.13912649345122888,True,7,,,2,
+multicare:PMC1242220_01,multicare,16171522,,other tumour,,,,,,0.8124454992147916,True,15,,,4,
+multicare:PMC12425744_02,multicare,40951356,,other tumour,,,,,,0.07572997987082361,True,13,,,5,
+multicare:PMC12433790_01,multicare,40958866,,other tumour,,,,,,1.2591227712544724e-07,False,0,,,15,
+multicare:PMC12444923_01,multicare,40979476,,other tumour,,,,,,0.1359390482239469,True,1,,,2,
+multicare:PMC12454057_01,multicare,40994939,,other tumour,,,,,,0.021283189278584486,True,7,,,6,
+multicare:PMC12503850_01,multicare,41063865,,other tumour,,,,,,0.004348094852663364,False,1,,,9,
+multicare:PMC12586032_01,multicare,41199835,,other tumour,,,,,,0.6307559384241229,True,12,,,3,
+multicare:PMC12631611_01,multicare,41280942,,other tumour,,,,,,3.168730519338042e-08,False,0,,,12,
+multicare:PMC12649804_01,multicare,41312093,,other tumour,,,,,,0.5845206983509695,True,10,,,4,
+multicare:PMC12683335_01,multicare,41367870,,other tumour,,,,,,9.008858876092861e-05,False,0,,,15,
+multicare:PMC12711506_01,multicare,41426316,,other tumour,,,,,,0.04413744878501045,True,4,,,7,
+multicare:PMC12731769_01,multicare,41451027,,other tumour,,,,,,0.7528232987171644,True,6,,,5,
+multicare:PMC12848345_01,multicare,41614087,,other tumour,,,,,,0.08571700913687533,True,1,,,2,
+multicare:PMC12868566_01,multicare,41632609,,other tumour,,,,,,0.00838533136335943,False,0,,,2,
+multicare:PMC12926415_01,multicare,41737394,,other tumour,,,,,,9.841028390888101e-05,False,1,,,9,
+multicare:PMC12928715_01,multicare,41737132,,other tumour,,,,,,0.0001032368122303128,False,0,,,16,
+multicare:PMC12960627_01,multicare,41798938,,other tumour,,,,,,0.001265066112306087,False,0,,,6,
+multicare:PMC12962722_01,multicare,41798857,,other tumour,,,,,,7.588627766279549e-15,False,0,,,19,
+multicare:PMC13039583_01,multicare,41906430,,other tumour,,,,,,0.04236573212705998,True,1,,,6,
+multicare:PMC13056348_01,multicare,41953849,,other tumour,,,,,,0.02920399805921299,True,0,,,5,
+multicare:PMC13155392_01,multicare,42110496,,other tumour,,,,,,0.10840262785957674,True,0,,,3,
+multicare:PMC13167971_01,multicare,42136874,,other tumour,,,,,,3.444067121162622e-10,False,0,,,19,
+multicare:PMC1373662_01,multicare,16398940,,other tumour,,,,,,0.021525918540912445,True,1,,,7,
+multicare:PMC1373662_02,multicare,16398940,,other tumour,,,,,,0.3808443815115101,True,8,,,7,
+multicare:PMC1784092_01,multicare,17239242,,other tumour,,,,,,0.03576627194354245,True,3,,,3,
+multicare:PMC2253526_01,multicare,18201386,,other tumour,,,,,,0.011910057883806538,False,2,,,8,
+multicare:PMC2637256_01,multicare,19173712,,other tumour,,,,,,0.011262343699316986,False,0,,,2,
+multicare:PMC2648641_01,multicare,19259336,,other tumour,,,,,,0.11148341054151566,True,3,,,7,
+multicare:PMC2685045_01,multicare,16145297,,other tumour,,,,,,0.32369562449866407,True,13,,,4,
+multicare:PMC2688648_01,multicare,19503798,,other tumour,,,,,,0.161133041140442,True,3,,,2,
+multicare:PMC2782214_01,multicare,15953880,,other tumour,,,,,,0.2636408848765071,True,8,,,4,
+multicare:PMC2816347_01,multicare,15483360,,other tumour,,,,,,0.001674387581586581,False,0,,,5,
+multicare:PMC2818621_01,multicare,20089186,,other tumour,,,,,,0.9801707141058938,True,6,,,4,
+multicare:PMC2821649_01,multicare,20169130,,other tumour,,,,,,0.0026660812411382307,False,0,,,7,
+multicare:PMC2822820_01,multicare,20205765,,other tumour,,,,,,0.43187216853921023,True,1,,,4,
+multicare:PMC2846355_01,multicare,20368789,,other tumour,,,,,,0.014545897803958454,True,1,,,9,
+multicare:PMC2852780_02,multicare,19961270,,other tumour,,,,,,0.7548271438751946,True,6,,,5,
+multicare:PMC2892660_01,multicare,20589090,,other tumour,,,,,,0.08369031808046594,True,0,,,5,
+multicare:PMC2902059_01,multicare,20631905,,other tumour,,,,,,0.5239371716611838,True,2,,,5,
+multicare:PMC2913531_01,multicare,20721275,,other tumour,,,,,,0.07963526917890844,True,8,,,5,
+multicare:PMC2913543_01,multicare,20706546,,other tumour,,,,,,0.002354877214051155,False,1,,,6,
+multicare:PMC2965433_01,multicare,21048931,,other tumour,,,,,,0.45821072125933293,True,14,,,2,
+multicare:PMC2993023_03,multicare,21151693,,other tumour,,,,,,0.20859634042310404,True,0,,,3,
+multicare:PMC3023681_01,multicare,21214920,,other tumour,,,,,,0.32267882061226855,True,1,,,2,
+multicare:PMC3025387_01,multicare,21274457,,other tumour,,,,,,0.0845103272071185,True,11,,,2,
+multicare:PMC3087490_01,multicare,21547223,,other tumour,,,,,,0.5059572363372371,True,2,,,3,
+multicare:PMC3099229_01,multicare,21629817,,other tumour,,,,,,2.7355209944092115e-05,False,3,,,12,
+multicare:PMC3101984_01,multicare,21654876,,other tumour,,,,,,0.6300460853700404,True,7,,,1,
+multicare:PMC3129122_01,multicare,21769234,,other tumour,,,,,,0.16572644519675422,True,2,,,2,
+multicare:PMC3144596_03,multicare,21811702,,other tumour,,,,,,0.34534878397782565,True,2,,,2,
+multicare:PMC3157163_01,multicare,21860625,,other tumour,,,,,,0.010075077923876293,False,1,,,10,
+multicare:PMC3195327_01,multicare,22084707,,other tumour,,,,,,0.008731216209398998,False,2,,,7,
+multicare:PMC3195365_01,multicare,22084793,,other tumour,,,,,,0.30507423599160016,True,2,,,4,
+multicare:PMC3198605_01,multicare,22091421,,other tumour,,,,,,0.00025417571476818614,False,0,,,7,
+multicare:PMC3198615_01,multicare,22084803,,other tumour,,,,,,0.000953202203719858,False,0,,,12,
+multicare:PMC3199123_01,multicare,22028725,,other tumour,,,,,,0.2480979257521804,True,0,,,2,
+multicare:PMC3201062_02,multicare,22084785,,other tumour,,,,,,0.13103220016776265,True,6,,,3,
+multicare:PMC3201602_01,multicare,22121447,,other tumour,,,,,,0.03826630543602885,True,0,,,3,
+multicare:PMC3271620_01,multicare,22346196,,other tumour,,,,,,4.3412591214337995e-05,False,0,,,7,
+multicare:PMC3293075_02,multicare,22222147,,other tumour,,,,,,0.031903775880324295,True,8,,,9,
+multicare:PMC3303504_01,multicare,22438651,,other tumour,,,,,,0.0009066654548486925,False,1,,,5,
+multicare:PMC3303505_01,multicare,22434948,,other tumour,,,,,,0.1474522232971001,True,1,,,3,
+multicare:PMC3303509_01,multicare,22434951,,other tumour,,,,,,0.6699601024656566,True,4,,,2,
+multicare:PMC3335648_01,multicare,22567530,,other tumour,,,,,,0.26405810401476054,True,6,,,1,
+multicare:PMC3347466_01,multicare,22577392,,other tumour,,,,,,0.45737644531891936,True,4,,,20,
+multicare:PMC3350126_01,multicare,22606586,,other tumour,,,,,,0.5411943689300343,True,2,,,5,
+multicare:PMC3350268_01,multicare,22606597,,other tumour,,,,,,0.030514973271908472,True,2,,,7,
+multicare:PMC3350288_02,multicare,22606593,,other tumour,,,,,,0.7759100613182116,True,16,,,2,
+multicare:PMC3361768_01,multicare,22690063,,other tumour,,,,,,0.23851848414411958,True,1,,,5,
+multicare:PMC3368299_01,multicare,22690347,,other tumour,,,,,,0.6511601245002507,True,1,,,3,
+multicare:PMC3385281_02,multicare,22754211,,other tumour,,,,,,0.35000349591050184,True,8,,,1,
+multicare:PMC3388291_01,multicare,22779020,,other tumour,,,,,,4.847902687883016e-05,False,1,,,9,
+multicare:PMC3396865_02,multicare,22826743,,other tumour,,,,,,0.2494267865295649,True,15,,,2,
+multicare:PMC3420371_01,multicare,22937395,,other tumour,,,,,,0.5163241955046066,True,3,,,2,
+multicare:PMC3420532_01,multicare,22937300,,other tumour,,,,,,0.040950925839371446,True,16,,,3,
+multicare:PMC3432386_01,multicare,22956963,,other tumour,,,,,,3.5919547249715944e-06,False,1,,,10,
+multicare:PMC3437693_01,multicare,22973315,,other tumour,,,,,,0.2480979257521804,True,1,,,2,
+multicare:PMC3457601_01,multicare,23024879,,other tumour,,,,,,3.1683479793096984e-05,False,1,,,7,
+multicare:PMC3465873_01,multicare,23056973,,other tumour,,,,,,0.32177057858712915,True,1,,,5,
+multicare:PMC3481158_01,multicare,23112957,,other tumour,,,,,,0.12472788377529381,True,5,,,4,
+multicare:PMC3509421_01,multicare,23251172,,other tumour,,,,,,0.6242425644993843,True,6,,,1,
+multicare:PMC3521634_01,multicare,23251182,,other tumour,,,,,,0.09447272544081392,True,5,,,4,
+multicare:PMC3539113_01,multicare,23323239,,other tumour,,,,,,0.8352810409237919,True,12,,,3,
+multicare:PMC3539345_01,multicare,23320218,,other tumour,,,,,,0.006363466183845713,False,3,,,7,
+multicare:PMC3540696_01,multicare,23320213,,other tumour,,,,,,0.5436651097162828,True,6,,,3,
+multicare:PMC3542424_01,multicare,22903510,,other tumour,,,,,,0.1532964829204977,True,13,,,4,
+multicare:PMC3542944_01,multicare,23326698,,other tumour,,,,,,2.899930136348478e-09,False,0,,,13,
+multicare:PMC3544906_05,multicare,23341990,,other tumour,,,,,,0.5695747271065268,True,0,,,5,
+multicare:PMC3544906_08,multicare,23341990,,other tumour,,,,,,0.0003584472547296633,False,0,,,8,
+multicare:PMC3544906_14,multicare,23341990,,other tumour,,,,,,5.997097377118712e-10,False,0,,,19,
+multicare:PMC3546902_01,multicare,23302373,,other tumour,,,,,,0.001422940570749258,False,0,,,4,
+multicare:PMC3583057_01,multicare,23476855,,other tumour,,,,,,0.00011633648948923687,False,0,,,9,
+multicare:PMC3591278_01,multicare,23505604,,other tumour,,,,,,0.5980837246767315,True,17,,,2,
+multicare:PMC3603195_01,multicare,23533428,,other tumour,,,,,,0.7106214498605723,True,14,,,3,
+multicare:PMC3617536_02,multicare,23580859,,other tumour,,,,,,0.24904008659733107,True,6,,,3,
+multicare:PMC3619631_01,multicare,23634309,,other tumour,,,,,,0.0017101150212699766,False,1,,,8,
+multicare:PMC3622496_01,multicare,23589733,,other tumour,,,,,,0.13462139057616,True,3,,,3,
+multicare:PMC3654354_01,multicare,23710127,,other tumour,,,,,,0.4398761833555602,True,3,,,1,
+multicare:PMC3654716_01,multicare,23710408,,other tumour,,,,,,0.8128248345805442,True,10,,,3,
+multicare:PMC3680894_01,multicare,23772243,,other tumour,,,,,,0.0011865280389847775,False,6,,,5,
+multicare:PMC3681292_01,multicare,23819084,,other tumour,,,,,,3.823675199499139e-11,False,0,,,28,
+multicare:PMC3687175_01,multicare,23798853,,other tumour,,,,,,0.3980083000960089,True,1,,,2,
+multicare:PMC3708421_01,multicare,23878751,,other tumour,,,,,,0.6242409945905542,True,6,,,1,
+multicare:PMC3715981_01,multicare,23878489,,other tumour,,,,,,0.08078340190093132,True,10,,,5,
+multicare:PMC3745635_01,multicare,23961257,,other tumour,,,,,,0.14108063892681807,True,8,,,2,
+multicare:PMC3785343_01,multicare,24179372,,other tumour,,,,,,0.49081619057630255,True,1,,,4,
+multicare:PMC3804805_01,multicare,24179642,,other tumour,,,,,,0.3029957761068906,True,1,,,2,
+multicare:PMC3806398_01,multicare,24194990,,other tumour,,,,,,0.009842265298765581,False,2,,,9,
+multicare:PMC3829233_01,multicare,24250857,,other tumour,,,,,,0.0012416601867737062,False,0,,,9,
+multicare:PMC3882933_01,multicare,24416495,,other tumour,,,,,,0.08430949516693761,True,1,,,7,
+multicare:PMC3891746_01,multicare,24489554,,other tumour,,,,,,0.24808578396637876,True,0,,,2,
+multicare:PMC3896667_03,multicare,24405831,,other tumour,,,,,,0.2138949788509991,True,3,,,2,
+multicare:PMC3913141_01,multicare,24505527,,other tumour,,,,,,5.614408225081901e-07,False,0,,,16,
+multicare:PMC3919916_01,multicare,24527092,,other tumour,,,,,,0.07020787817687071,True,1,,,4,
+multicare:PMC3923505_04,multicare,24387301,,other tumour,,,,,,0.016997265864997096,True,8,,,3,
+multicare:PMC3931217_01,multicare,24600581,,other tumour,,,,,,0.3019376769368106,True,1,,,5,
+multicare:PMC3931243_01,multicare,24600184,,other tumour,,,,,,4.150002473388673e-05,False,1,,,8,
+multicare:PMC3935299_01,multicare,24604983,,other tumour,,,,,,0.0009929465231852607,False,0,,,6,
+multicare:PMC3959316_02,multicare,24713719,,other tumour,,,,,,0.03241331304102258,True,1,,,1,
+multicare:PMC3961941_01,multicare,24678233,,other tumour,,,,,,0.6052540510981615,True,5,,,2,
+multicare:PMC3965717_01,multicare,24678394,,other tumour,,,,,,8.193885640290478e-08,False,0,,,18,
+multicare:PMC3975750_01,multicare,24707262,,other tumour,,,,,,0.00012898420369060245,False,0,,,10,
+multicare:PMC3978918_01,multicare,24041225,,other tumour,,,,,,0.05333485137874721,True,11,,,3,
+multicare:PMC4021862_03,multicare,24422789,,other tumour,,,,,,0.4286580496385387,True,9,,,2,
+multicare:PMC4040044_01,multicare,24891914,,other tumour,,,,,,6.29636449505728e-06,False,2,,,9,
+multicare:PMC4065458_01,multicare,24959046,,other tumour,,,,,,0.2761139424520656,True,6,,,3,
+multicare:PMC4089307_01,multicare,25013652,,other tumour,,,,,,0.0006315476633745113,False,0,,,6,
+multicare:PMC4103487_01,multicare,25075279,,other tumour,,,,,,0.0003681849448051872,False,0,,,7,
+multicare:PMC4112030_03,multicare,25077062,,other tumour,,,,,,0.9969980821141832,True,7,,,5,
+multicare:PMC4139984_02,multicare,25161994,,other tumour,,,,,,0.055239589764578205,True,1,,,7,
+multicare:PMC4150428_01,multicare,25202458,,other tumour,,,,,,0.5721065763798948,True,3,,,3,
+multicare:PMC4153532_01,multicare,25250266,,other tumour,,,,,,1.0799171232608277e-06,False,0,,,12,
+multicare:PMC4172788_01,multicare,25254075,,other tumour,,,,,,8.348942295807457e-05,False,0,,,7,
+multicare:PMC4178366_01,multicare,25298727,,other tumour,,,,,,0.02003795716280374,True,0,,,1,
+multicare:PMC4238166_01,multicare,25431701,,other tumour,,,,,,9.983658578468161e-05,False,2,,,7,
+multicare:PMC4279905_01,multicare,25550707,,other tumour,,,,,,0.035422548184347764,True,3,,,7,
+multicare:PMC4283249_01,multicare,25590028,,other tumour,,,,,,0.022673557510657118,True,2,,,6,
+multicare:PMC4289506_01,multicare,25629072,,other tumour,,,,,,0.00012814120115821047,False,0,,,10,
+multicare:PMC4300487_01,multicare,25648534,,other tumour,,,,,,0.175278407936875,True,4,,,2,
+multicare:PMC4314662_01,multicare,25685326,,other tumour,,,,,,0.3949934909329832,True,2,,,2,
+multicare:PMC4327402_01,multicare,25759655,,other tumour,,,,,,0.4273039246979383,True,2,,,6,
+multicare:PMC4345054_02,multicare,25785223,,other tumour,,,,,,0.3772111839564754,True,8,,,2,
+multicare:PMC4386800_01,multicare,25878507,,other tumour,,,,,,0.0036861081183708214,False,1,,,7,
+multicare:PMC4397510_01,multicare,25914753,,other tumour,,,,,,0.12733804519373595,True,3,,,3,
+multicare:PMC4410591_01,multicare,25960729,,other tumour,,,,,,0.0021971257321323177,False,0,,,14,
+multicare:PMC4430038_01,multicare,25995779,,other tumour,,,,,,0.2662217470635374,True,3,,,2,
+multicare:PMC4439491_01,multicare,26064733,,other tumour,,,,,,0.07293157327969664,True,1,,,6,
+multicare:PMC4458002_01,multicare,26052431,,other tumour,,,,,,0.7830921503721021,True,1,,,4,
+multicare:PMC4483353_01,multicare,26161211,,other tumour,,,,,,0.0019504018909041424,False,0,,,4,
+multicare:PMC4531565_01,multicare,15481612,,other tumour,,,,,,0.00013273634703854937,False,2,,,6,
+multicare:PMC4531653_01,multicare,12014217,,other tumour,,,,,,0.0006564037048152207,False,1,,,10,
+multicare:PMC4560135_02,multicare,26366361,,other tumour,,,,,,0.4414719886967927,True,3,,,1,
+multicare:PMC4615212_01,multicare,26525589,,other tumour,,,,,,0.04681977373261556,True,1,,,9,
+multicare:PMC4629592_01,multicare,26623338,,other tumour,,,,,,0.7400168347271889,True,1,,,8,
+multicare:PMC4631578_01,multicare,26557884,,other tumour,,,,,,0.0027638694313138227,False,11,,,6,
+multicare:PMC4659706_01,multicare,26635896,,other tumour,,,,,,2.272481890445291e-09,False,0,,,11,
+multicare:PMC4691467_01,multicare,26783477,,other tumour,,,,,,0.44085076802422235,True,3,,,1,
+multicare:PMC4694747_03,multicare,26260757,,other tumour,,,,,,0.04690425770126249,True,1,,,2,
+multicare:PMC4698998_01,multicare,26798533,,other tumour,,,,,,0.0038238693571548735,False,0,,,4,
+multicare:PMC4706875_01,multicare,26819793,,other tumour,,,,,,0.0017126801292483326,False,1,,,7,
+multicare:PMC4719501_01,multicare,26834416,,other tumour,,,,,,0.038947300799284226,True,0,,,5,
+multicare:PMC4723090_01,multicare,26800029,,other tumour,,,,,,0.44367623299440806,True,12,,,1,
+multicare:PMC4742036_01,multicare,26889321,,other tumour,,,,,,0.2745551658774052,True,0,,,2,
+multicare:PMC4742481_01,multicare,26866041,,other tumour,,,,,,0.3563149680846747,True,7,,,1,
+multicare:PMC4748782_01,multicare,26933417,,other tumour,,,,,,4.272625349658314e-05,False,1,,,12,
+multicare:PMC4748786_01,multicare,26889157,,other tumour,,,,,,0.0146891319857236,True,2,,,10,
+multicare:PMC4785692_01,multicare,27013859,,other tumour,,,,,,5.851389479983247e-07,False,0,,,12,
+multicare:PMC4821154_01,multicare,27065850,,other tumour,,,,,,0.0015958514732275924,False,2,,,12,
+multicare:PMC4832897_01,multicare,27134483,,other tumour,,,,,,0.17067008911761952,True,9,,,2,
+multicare:PMC4833871_01,multicare,27200273,,other tumour,,,,,,8.019046331181125e-07,False,0,,,15,
+multicare:PMC4844501_01,multicare,27298844,,other tumour,,,,,,0.00626003665257177,False,0,,,4,
+multicare:PMC4860450_01,multicare,27195179,,other tumour,,,,,,0.9710530852083706,True,4,,,7,
+multicare:PMC4872920_01,multicare,26398363,,other tumour,,,,,,0.0074576608770020305,False,0,,,6,
+multicare:PMC4898933_01,multicare,27350790,,other tumour,,,,,,0.000254336163358551,False,1,,,9,
+multicare:PMC4904704_01,multicare,27446861,,other tumour,,,,,,0.5344911515205281,True,5,,,3,
+multicare:PMC4929380_01,multicare,27403121,,other tumour,,,,,,0.76831770748485,True,11,,,2,
+multicare:PMC4973714_01,multicare,27536137,,other tumour,,,,,,0.17967036569295822,True,3,,,5,
+multicare:PMC5012755_01,multicare,27642445,,other tumour,,,,,,0.4788676283286422,True,1,,,2,
+multicare:PMC5124665_01,multicare,27965907,,other tumour,,,,,,0.9875067284687317,True,3,,,7,
+multicare:PMC5139839_01,multicare,27956984,,other tumour,,,,,,0.0044127595413399785,False,1,,,6,
+multicare:PMC5156800_01,multicare,28044111,,other tumour,,,,,,1.643769685020499e-06,False,1,,,12,
+multicare:PMC5234270_01,multicare,28144474,,other tumour,,,,,,0.002833525204992493,False,1,,,8,
+multicare:PMC5237461_01,multicare,28116200,,other tumour,,,,,,0.00026921958145969594,False,0,,,12,
+multicare:PMC5241500_01,multicare,28133561,,other tumour,,,,,,0.20656985438038353,True,2,,,2,
+multicare:PMC524360_01,multicare,15473910,,other tumour,,,,,,2.0737958181301087e-06,False,0,,,13,
+multicare:PMC5266157_01,multicare,28079795,,other tumour,,,,,,0.02054608121635228,True,1,,,5,
+multicare:PMC5266392_01,multicare,27384157,,other tumour,,,,,,0.16901127041561453,True,3,,,2,
+multicare:PMC5266403_01,multicare,27283030,,other tumour,,,,,,1.5825793463312793e-05,False,0,,,10,
+multicare:PMC5290631_03,multicare,28174660,,other tumour,,,,,,0.6223394456871136,True,7,,,4,
+multicare:PMC5299196_02,multicare,28246564,,other tumour,,,,,,0.4398761833555602,True,3,,,1,
+multicare:PMC5301091_01,multicare,28203175,,other tumour,,,,,,0.030675412819220878,True,1,,,4,
+multicare:PMC5317062_02,multicare,28242977,,other tumour,,,,,,0.0385082369370133,True,0,,,1,
+multicare:PMC5340933_01,multicare,28321354,,other tumour,,,,,,0.3281521943921903,True,0,,,2,
+multicare:PMC5345512_01,multicare,28326245,,other tumour,,,,,,0.5092221425984413,True,12,,,3,
+multicare:PMC5346923_01,multicare,28413391,,other tumour,,,,,,0.03991114081739893,True,3,,,3,
+multicare:PMC535804_01,multicare,15546481,,other tumour,,,,,,0.34534878397782565,True,2,,,2,
+multicare:PMC5359792_02,multicare,28491449,,other tumour,,,,,,0.5099440325168176,True,6,,,2,
+multicare:PMC5362717_01,multicare,28377829,,other tumour,,,,,,0.012553223749365622,False,0,,,4,
+multicare:PMC5366774_01,multicare,28386507,,other tumour,,,,,,0.6366088795962699,True,3,,,9,
+multicare:PMC5370478_01,multicare,28396811,,other tumour,,,,,,1.8619349258634267e-05,False,5,,,14,
+multicare:PMC5391981_01,multicare,28469397,,other tumour,,,,,,0.00440114705241503,False,1,,,7,
+multicare:PMC5397295_01,multicare,28469480,,other tumour,,,,,,0.24709673751359812,True,1,,,2,
+multicare:PMC5398108_01,multicare,28469338,,other tumour,,,,,,0.26392485821674927,True,2,,,3,
+multicare:PMC5406223_03,multicare,28487751,,other tumour,,,,,,0.4398761833555602,True,3,,,1,
+multicare:PMC5406802_01,multicare,28479709,,other tumour,,,,,,0.4049483052449627,True,5,,,8,
+multicare:PMC5414488_01,multicare,28503336,,other tumour,,,,,,0.021038889599754272,True,4,,,4,
+multicare:PMC5426149_01,multicare,28566868,,other tumour,,,,,,0.5053402303315879,True,7,,,1,
+multicare:PMC5436013_01,multicare,28559825,,other tumour,,,,,,0.2968669268602587,True,1,,,5,
+multicare:PMC5441222_01,multicare,28584517,,other tumour,,,,,,0.24350009181210328,True,5,,,5,
+multicare:PMC546198_05,multicare,15647117,,other tumour,,,,,,0.2882367959043348,True,3,,,2,
+multicare:PMC5513840_01,multicare,28744165,,other tumour,,,,,,0.39204246825559586,True,0,,,2,
+multicare:PMC5534508_02,multicare,28769137,,other tumour,,,,,,0.3454868398443703,True,9,,,1,
+multicare:PMC5551464_01,multicare,28819574,,other tumour,,,,,,0.00017298502065667923,False,0,,,7,
+multicare:PMC5553242_01,multicare,28919910,,other tumour,,,,,,0.4999411617886228,True,5,,,2,
+multicare:PMC5553488_01,multicare,28825015,,other tumour,,,,,,0.013573407872403723,False,1,,,10,
+multicare:PMC5583647_01,multicare,28900612,,other tumour,,,,,,3.612274043869866e-11,False,0,,,12,
+multicare:PMC5625745_01,multicare,29057137,,other tumour,,,,,,0.25172071531340423,True,6,,,1,
+multicare:PMC5629862_01,multicare,29026675,,other tumour,,,,,,0.000318774820026001,False,2,,,5,
+multicare:PMC5632927_01,multicare,29147589,,other tumour,,,,,,0.0002838921333423038,False,0,,,7,
+multicare:PMC5655760_01,multicare,29119042,,other tumour,,,,,,0.7841184642071446,True,7,,,5,
+multicare:PMC5671977_01,multicare,29163174,,other tumour,,,,,,0.0015716555824702779,False,2,,,7,
+multicare:PMC5674498_02,multicare,29204303,,other tumour,,,,,,0.0027949161335979788,False,0,,,3,
+multicare:PMC5674498_05,multicare,29204303,,other tumour,,,,,,0.5238041587873664,True,10,,,1,
+multicare:PMC5682071_01,multicare,29214088,,other tumour,,,,,,0.8085772209026981,True,8,,,4,
+multicare:PMC5718304_01,multicare,29230288,,other tumour,,,,,,8.597547401632537e-05,False,1,,,9,
+multicare:PMC5738886_01,multicare,29296592,,other tumour,,,,,,0.0031077729897532806,False,0,,,10,
+multicare:PMC5763099_01,multicare,29445556,,other tumour,,,,,,2.0753676281611868e-07,False,0,,,14,
+multicare:PMC5766653_01,multicare,29359120,,other tumour,,,,,,0.004417272570027515,False,0,,,8,
+multicare:PMC5779766_02,multicare,29504997,,other tumour,,,,,,0.7991418403646593,True,6,,,5,
+multicare:PMC5784222_01,multicare,29370509,,other tumour,,,,,,0.5162847870362279,True,4,,,3,
+multicare:PMC5793021_01,multicare,29422732,,other tumour,,,,,,0.9934715512930015,True,8,,,7,
+multicare:PMC5795732_01,multicare,29403174,,other tumour,,,,,,0.4398761833555602,True,3,,,1,
+multicare:PMC5828143_01,multicare,29610695,,other tumour,,,,,,0.003402338635318796,False,0,,,5,
+multicare:PMC5828537_01,multicare,29607236,,other tumour,,,,,,0.08533355648610413,True,6,,,3,
+multicare:PMC5830024_01,multicare,29623227,,other tumour,,,,,,5.093320026812904e-10,False,0,,,19,
+multicare:PMC5841118_02,multicare,29682361,,other tumour,,,,,,0.14030154756493754,True,0,,,2,
+multicare:PMC5843968_01,multicare,29541490,,other tumour,,,,,,0.472044655590712,True,8,,,4,
+multicare:PMC5858677_01,multicare,29568525,,other tumour,,,,,,0.1487399914457452,True,1,,,3,
+multicare:PMC5899877_01,multicare,29805823,,other tumour,,,,,,0.48314395465043364,True,1,,,2,
+multicare:PMC5910524_03,multicare,29692663,,other tumour,,,,,,3.833574456120691e-06,False,1,,,12,
+multicare:PMC5946595_01,multicare,29760871,,other tumour,,,,,,0.7410313433591349,True,3,,,3,
+multicare:PMC5960523_01,multicare,29854508,,other tumour,,,,,,0.001173841229644191,False,0,,,7,
+multicare:PMC5985601_01,multicare,29899986,,other tumour,,,,,,0.01590103038630222,True,0,,,4,
+multicare:PMC5985601_02,multicare,29899986,,other tumour,,,,,,0.007848999778996243,False,0,,,3,
+multicare:PMC6008661_01,multicare,29967702,,other tumour,,,,,,0.00023446792228162954,False,2,,,10,
+multicare:PMC6032668_01,multicare,30034887,,other tumour,,,,,,0.12261203449599072,True,0,,,2,
+multicare:PMC6066556_01,multicare,30087853,,other tumour,,,,,,0.1827190607913153,True,0,,,3,
+multicare:PMC6069027_03,multicare,30083560,,other tumour,,,,,,0.12525781781111317,True,0,,,3,
+multicare:PMC6077566_01,multicare,30112241,,other tumour,,,,,,0.3154256917110808,True,5,,,4,
+multicare:PMC6079559_01,multicare,30123592,,other tumour,,,,,,2.4883002985153125e-10,False,0,,,17,
+multicare:PMC6079617_01,multicare,30123281,,other tumour,,,,,,0.09220427007716969,True,0,,,6,
+multicare:PMC6093066_02,multicare,30155337,,other tumour,,,,,,0.008663043541362509,False,7,,,3,
+multicare:PMC6108165_01,multicare,30186668,,other tumour,,,,,,0.06968663650004402,True,0,,,5,
+multicare:PMC6127913_01,multicare,30202637,,other tumour,,,,,,0.002458075561043185,False,0,,,7,
+multicare:PMC6159154_02,multicare,30363172,,other tumour,,,,,,0.5910208008046107,True,9,,,3,
+multicare:PMC6159232_01,multicare,30363269,,other tumour,,,,,,0.6073914653123604,True,6,,,4,
+multicare:PMC6164205_02,multicare,30305963,,other tumour,,,,,,0.3563149680846747,True,7,,,1,
+multicare:PMC6178136_01,multicare,30337905,,other tumour,,,,,,0.8723232595874288,True,9,,,6,
+multicare:PMC6186371_01,multicare,30363967,,other tumour,,,,,,1.6603841773658855e-09,False,0,,,11,
+multicare:PMC6214677_01,multicare,30483352,,other tumour,,,,,,2.530104173506548e-07,False,0,,,11,
+multicare:PMC6220415_01,multicare,30473898,,other tumour,,,,,,0.023855320541308754,True,0,,,4,
+multicare:PMC6258519_01,multicare,30538938,,other tumour,,,,,,0.2319320301415027,True,2,,,6,
+multicare:PMC6279994_01,multicare,30513494,,other tumour,,,,,,0.15082638652262656,True,4,,,3,
+multicare:PMC6281979_01,multicare,30555799,,other tumour,,,,,,0.0006600075248494949,False,0,,,9,
+multicare:PMC6293603_01,multicare,30603234,,other tumour,,,,,,0.009769733773657287,False,2,,,7,
+multicare:PMC6304521_01,multicare,30627463,,other tumour,,,,,,0.04865292368454097,True,1,,,6,
+multicare:PMC6305443_01,multicare,30619796,,other tumour,,,,,,0.006922965916625636,False,1,,,14,
+multicare:PMC6312573_01,multicare,30619614,,other tumour,,,,,,0.001616805551656251,False,0,,,10,
+multicare:PMC6327331_01,multicare,30671220,,other tumour,,,,,,0.007471555282040069,False,1,,,7,
+multicare:PMC6332744_01,multicare,30656010,,other tumour,,,,,,0.01808248824937166,True,0,,,1,
+multicare:PMC6332978_01,multicare,30693127,,other tumour,,,,,,0.23464423182986988,True,1,,,8,
+multicare:PMC6333076_01,multicare,30656006,,other tumour,,,,,,0.6788332971220593,True,2,,,9,
+multicare:PMC6343255_01,multicare,30693099,,other tumour,,,,,,0.007524624221479514,False,0,,,2,
+multicare:PMC6344925_01,multicare,30697413,,other tumour,,,,,,0.0004494730229915894,False,1,,,11,
+multicare:PMC6348789_02,multicare,30766844,,other tumour,,,,,,0.0016364226618562103,False,1,,,7,
+multicare:PMC6349978_01,multicare,30719317,,other tumour,,,,,,0.5855931950451756,True,9,,,7,
+multicare:PMC6350341_01,multicare,30723703,,other tumour,,,,,,0.00015359168169883748,False,2,,,8,
+multicare:PMC6362783_01,multicare,30787584,,other tumour,,,,,,3.7871759059729945e-05,False,0,,,14,
+multicare:PMC6381922_01,multicare,30792642,,other tumour,,,,,,0.014686802658817728,True,6,,,10,
+multicare:PMC6386336_01,multicare,30858950,,other tumour,,,,,,0.8639178681857667,True,7,,,4,
+multicare:PMC6394358_01,multicare,30863730,,other tumour,,,,,,0.006332444027891942,False,1,,,5,
+multicare:PMC6419248_01,multicare,30899513,,other tumour,,,,,,2.7763054864233045e-05,False,0,,,6,
+multicare:PMC6419255_01,multicare,30899514,,other tumour,,,,,,0.04010723632529713,True,0,,,4,
+multicare:PMC6421763_01,multicare,30944747,,other tumour,,,,,,0.10981880394174216,True,3,,,2,
+multicare:PMC6432679_01,multicare,30791742,,other tumour,,,,,,0.0002485078313953365,False,0,,,11,
+multicare:PMC6437729_01,multicare,31001447,,other tumour,,,,,,0.007777516710479199,False,0,,,7,
+multicare:PMC6458863_01,multicare,31032125,,other tumour,,,,,,0.074719438562256,True,8,,,1,
+multicare:PMC6477485_01,multicare,31043953,,other tumour,,,,,,0.001065439819024929,False,1,,,9,
+multicare:PMC6477498_01,multicare,31043939,,other tumour,,,,,,0.7481833078935285,True,5,,,3,
+multicare:PMC6488255_01,multicare,31065324,,other tumour,,,,,,0.004078459048041721,False,3,,,4,
+multicare:PMC6489092_01,multicare,31097939,,other tumour,,,,,,0.00020430372213333045,False,2,,,9,
+multicare:PMC6489369_01,multicare,31097938,,other tumour,,,,,,1.6764834359611153e-07,False,0,,,13,
+multicare:PMC6501223_01,multicare,31179147,,other tumour,,,,,,0.001070011496128585,False,0,,,10,
+multicare:PMC6525849_02,multicare,31191996,,other tumour,,,,,,0.6300460853700404,True,7,,,1,
+multicare:PMC6557966_01,multicare,31205621,,other tumour,,,,,,0.015658916918071367,True,8,,,3,
+multicare:PMC6578571_02,multicare,31354333,,other tumour,,,,,,0.08440881731542467,True,0,,,4,
+multicare:PMC6580013_01,multicare,31207533,,other tumour,,,,,,0.00014793504662495016,False,0,,,8,
+multicare:PMC6581979_01,multicare,31212095,,other tumour,,,,,,0.024258801046265238,True,3,,,8,
+multicare:PMC6605631_02,multicare,31281430,,other tumour,,,,,,0.19688538891581858,True,6,,,2,
+multicare:PMC6620850_01,multicare,31346479,,other tumour,,,,,,9.611417306212321e-06,False,0,,,18,
+multicare:PMC6629888_03,multicare,31338321,,other tumour,,,,,,0.8105888563000067,True,3,,,3,
+multicare:PMC6636578_01,multicare,31355032,,other tumour,,,,,,0.16714661877199663,True,3,,,6,
+multicare:PMC6700401_01,multicare,31404898,,other tumour,,,,,,0.27667139667297086,True,6,,,5,
+multicare:PMC6735311_01,multicare,31528281,,other tumour,,,,,,7.300020331691297e-10,False,0,,,21,
+multicare:PMC6757244_01,multicare,31612086,,other tumour,,,,,,0.19457361734752301,True,8,,,3,
+multicare:PMC6815480_01,multicare,31692824,,other tumour,,,,,,0.5251672219568235,True,9,,,2,
+multicare:PMC6816004_01,multicare,31737358,,other tumour,,,,,,0.6404873010702767,True,2,,,7,
+multicare:PMC6914894_01,multicare,31885989,,other tumour,,,,,,0.005664925230974144,False,0,,,6,
+multicare:PMC6935963_01,multicare,31893151,,other tumour,,,,,,0.5037824875064051,True,8,,,7,
+multicare:PMC6979547_01,multicare,32015906,,other tumour,,,,,,0.010047085515765358,False,0,,,7,
+multicare:PMC7060918_01,multicare,32180871,,other tumour,,,,,,0.0599885485845421,True,1,,,11,
+multicare:PMC7067137_01,multicare,32190024,,other tumour,,,,,,0.000585233126435521,False,0,,,8,
+multicare:PMC7077045_01,multicare,32206358,,other tumour,,,,,,3.0689225781195387e-07,False,0,,,17,
+multicare:PMC7098965_02,multicare,32266142,,other tumour,,,,,,0.0359125812167752,True,1,,,0,
+multicare:PMC7132345_01,multicare,32274240,,other tumour,,,,,,0.013461357514538372,False,1,,,5,
+multicare:PMC7136772_01,multicare,32273896,,other tumour,,,,,,1.934150016206609e-07,False,1,,,12,
+multicare:PMC7141926_01,multicare,32292860,,other tumour,,,,,,0.0359125812167752,True,1,,,0,
+multicare:PMC7154255_01,multicare,32308603,,other tumour,,,,,,0.5790600237092921,True,14,,,6,
+multicare:PMC7184838_01,multicare,32355497,,other tumour,,,,,,0.00023731731298111465,False,0,,,11,
+multicare:PMC7187677_01,multicare,32224563,,other tumour,,,,,,0.00012914014890034567,False,0,,,7,
+multicare:PMC7229230_01,multicare,32416485,,other tumour,,,,,,0.9826906975371195,True,12,,,5,
+multicare:PMC7234965_01,multicare,32523382,,other tumour,,,,,,0.00021604375784563777,False,1,,,8,
+multicare:PMC7241257_03,multicare,32477944,,other tumour,,,,,,0.02322547510888637,True,0,,,4,
+multicare:PMC7247610_01,multicare,32547077,,other tumour,,,,,,0.9578125177768174,True,6,,,5,
+multicare:PMC7269287_01,multicare,32508468,,other tumour,,,,,,0.32264273045655323,True,2,,,6,
+multicare:PMC7282614_01,multicare,32550974,,other tumour,,,,,,0.22551703783236565,True,1,,,3,
+multicare:PMC7292173_01,multicare,32743462,,other tumour,,,,,,0.21891759371105465,True,0,,,3,
+multicare:PMC7297952_01,multicare,32587568,,other tumour,,,,,,0.00021607160008037723,False,0,,,4,
+multicare:PMC7299698_01,multicare,32566236,,other tumour,,,,,,2.22733963715912e-16,False,0,,,26,
+multicare:PMC7306531_02,multicare,32563832,,other tumour,,,,,,0.08930377770532022,True,3,,,8,
+multicare:PMC7307284_01,multicare,32612680,,other tumour,,,,,,2.3324821663671237e-05,False,4,,,7,
+multicare:PMC7308452_01,multicare,32612948,,other tumour,,,,,,0.6872011241119151,True,4,,,4,
+multicare:PMC7322583_02,multicare,32637183,,other tumour,,,,,,0.7027830371538347,True,8,,,2,
+multicare:PMC7334388_01,multicare,32698301,,other tumour,,,,,,7.241084821748173e-07,False,1,,,17,
+multicare:PMC7339413_02,multicare,32655879,,other tumour,,,,,,1.841787755916572e-05,False,0,,,8,
+multicare:PMC7341039_01,multicare,32650260,,other tumour,,,,,,0.014192757212247656,True,0,,,1,
+multicare:PMC7344120_01,multicare,32684769,,other tumour,,,,,,3.735448354936511e-05,False,1,,,5,
+multicare:PMC7436348_01,multicare,32850165,,other tumour,,,,,,0.005400960394669129,False,2,,,7,
+multicare:PMC7436804_01,multicare,32874586,,other tumour,,,,,,0.20656985438038353,True,2,,,2,
+multicare:PMC7440041_01,multicare,32832932,,other tumour,,,,,,1.0983318575226365e-06,False,0,,,9,
+multicare:PMC7446823_02,multicare,32817627,,other tumour,,,,,,0.0359125812167752,True,1,,,0,
+multicare:PMC7453141_02,multicare,32884884,,other tumour,,,,,,0.3257632031408549,True,0,,,2,
+multicare:PMC7479477_01,multicare,32934855,,other tumour,,,,,,0.32894747720342415,True,13,,,2,
+multicare:PMC7485469_05,multicare,32952979,,other tumour,,,,,,0.4025583686272933,True,12,,,1,
+multicare:PMC7519339_01,multicare,33061665,,other tumour,,,,,,0.0034031606804398114,False,2,,,4,
+multicare:PMC7541700_01,multicare,33072593,,other tumour,,,,,,0.00794965412895175,False,0,,,9,
+multicare:PMC7543121_01,multicare,33088568,,other tumour,,,,,,0.1536057554533104,True,8,,,5,
+multicare:PMC7563037_01,multicare,33083067,,other tumour,,,,,,0.00297305946866053,False,0,,,6,
+multicare:PMC7567027_01,multicare,33123470,,other tumour,,,,,,0.002080147414843306,False,3,,,8,
+multicare:PMC7591277_01,multicare,33133712,,other tumour,,,,,,0.1084634139774324,True,5,,,5,
+multicare:PMC7594217_01,multicare,33193816,,other tumour,,,,,,0.30949780073939126,True,1,,,2,
+multicare:PMC7653469_01,multicare,33207431,,other tumour,,,,,,0.3373210183420117,True,1,,,4,
+multicare:PMC7669359_01,multicare,33224537,,other tumour,,,,,,0.023496115447617514,True,3,,,5,
+multicare:PMC7707955_01,multicare,33299624,,other tumour,,,,,,0.17229247493920616,True,0,,,7,
+multicare:PMC7708326_01,multicare,33312158,,other tumour,,,,,,0.00010040571272226936,False,1,,,9,
+multicare:PMC7728662_01,multicare,33330611,,other tumour,,,,,,0.0006727638579424911,False,5,,,7,
+multicare:PMC7755489_01,multicare,33381334,,other tumour,,,,,,0.5988522453243866,True,5,,,3,
+multicare:PMC7757297_01,multicare,33425130,,other tumour,,,,,,0.01060646092203945,False,0,,,3,
+multicare:PMC7765715_01,multicare,33381332,,other tumour,,,,,,0.046880961502056034,True,3,,,2,
+multicare:PMC7874758_01,multicare,33817194,,other tumour,,,,,,0.16435973148768693,True,1,,,3,
+multicare:PMC7874807_01,multicare,33817192,,other tumour,,,,,,0.5395026618454147,True,2,,,7,
+multicare:PMC7906551_01,multicare,33708299,,other tumour,,,,,,0.0030424384947952982,False,3,,,6,
+multicare:PMC8034788_01,multicare,33850495,,other tumour,,,,,,0.00025094774247077416,False,0,,,4,
+multicare:PMC8071213_02,multicare,33907422,,other tumour,,,,,,0.440434224248692,True,3,,,1,
+multicare:PMC8084685_01,multicare,33976945,,other tumour,,,,,,0.00015130591277595973,False,1,,,7,
+multicare:PMC8101653_01,multicare,34277485,,other tumour,,,,,,0.4461695915156189,True,7,,,1,
+multicare:PMC8105107_01,multicare,34012689,,other tumour,,,,,,0.9083420055681363,True,7,,,3,
+multicare:PMC8130701_01,multicare,34040298,,other tumour,,,,,,0.002358420355984567,False,0,,,5,
+multicare:PMC8164541_01,multicare,34094610,,other tumour,,,,,,0.7814206856554681,True,2,,,3,
+multicare:PMC8177669_01,multicare,34095211,,other tumour,,,,,,0.00022114507829314268,False,0,,,9,
+multicare:PMC8189805_01,multicare,34123451,,other tumour,,,,,,0.000103712379925224,False,2,,,11,
+multicare:PMC8192183_01,multicare,34123439,,other tumour,,,,,,1.2036795089731454e-08,False,0,,,21,
+multicare:PMC8215156_01,multicare,34164414,,other tumour,,,,,,0.009863637075477698,False,2,,,5,
+multicare:PMC8219433_01,multicare,34221518,,other tumour,,,,,,0.008745553448257037,False,0,,,5,
+multicare:PMC8261242_02,multicare,34248850,,other tumour,,,,,,0.6768735291820932,True,2,,,2,
+multicare:PMC8263906_01,multicare,34249705,,other tumour,,,,,,0.02662562229255199,True,1,,,5,
+multicare:PMC8264061_01,multicare,34250042,,other tumour,,,,,,4.53554867694906e-08,False,0,,,11,
+multicare:PMC8272472_01,multicare,34349445,,other tumour,,,,,,0.7801309171781929,True,9,,,4,
+multicare:PMC8272674_01,multicare,34306791,,other tumour,,,,,,0.2708936075141054,True,3,,,4,
+multicare:PMC8275140_03,multicare,34262363,,other tumour,,,,,,0.4398761833555602,True,3,,,1,
+multicare:PMC8284332_01,multicare,34307890,,other tumour,,,,,,0.34207339410478643,True,4,,,3,
+multicare:PMC8302471_01,multicare,34327005,,other tumour,,,,,,0.0010204602030166176,False,1,,,7,
+multicare:PMC8316683_01,multicare,34336692,,other tumour,,,,,,0.00020114314796383095,False,0,,,15,
+multicare:PMC8323426_01,multicare,34377488,,other tumour,,,,,,0.004287051513750884,False,0,,,5,
+multicare:PMC8326907_02,multicare,34349766,,other tumour,,,,,,0.2042475867282874,True,7,,,2,
+multicare:PMC8352713_01,multicare,34381623,,other tumour,,,,,,0.003925972812067085,False,4,,,8,
+multicare:PMC8358150_06,multicare,34401318,,other tumour,,,,,,0.0359125812167752,True,1,,,0,
+multicare:PMC8387079_01,multicare,34458177,,other tumour,,,,,,0.8939448952429746,True,13,,,4,
+multicare:PMC8418191_01,multicare,34553076,,other tumour,,,,,,0.07150016226794656,True,2,,,6,
+multicare:PMC8423354_01,multicare,34504425,,other tumour,,,,,,0.009072457765845544,False,0,,,13,
+multicare:PMC8440875_01,multicare,34540914,,other tumour,,,,,,4.1168032952856674e-05,False,1,,,7,
+multicare:PMC8443791_01,multicare,34540689,,other tumour,,,,,,2.7413657656927743e-11,False,0,,,16,
+multicare:PMC8493334_02,multicare,34631784,,other tumour,,,,,,0.5053402303315879,True,7,,,1,
+multicare:PMC8559658_01,multicare,34760115,,other tumour,,,,,,3.6192170409339284e-06,False,1,,,10,
+multicare:PMC8580041_01,multicare,34805530,,other tumour,,,,,,0.025045446503776953,True,0,,,1,
+multicare:PMC8597804_01,multicare,34805006,,other tumour,,,,,,0.1561223095472666,True,5,,,6,
+multicare:PMC8601830_02,multicare,34804623,,other tumour,,,,,,0.24815363515229485,True,1,,,2,
+multicare:PMC8627137_02,multicare,34887984,,other tumour,,,,,,0.13028653348743544,True,1,,,4,
+multicare:PMC8627336_01,multicare,34845432,,other tumour,,,,,,8.584015223662963e-05,False,2,,,10,
+multicare:PMC8645834_03,multicare,34881311,,other tumour,,,,,,0.01969588125652358,True,0,,,6,
+multicare:PMC8648006_01,multicare,34881350,,other tumour,,,,,,0.8526581679986825,True,12,,,3,
+multicare:PMC8717010_01,multicare,34984229,,other tumour,,,,,,2.8052530028629496e-06,False,0,,,15,
+multicare:PMC8720449_01,multicare,34992928,,other tumour,,,,,,0.37082019861967647,True,7,,,5,
+multicare:PMC8720759_01,multicare,34987310,,other tumour,,,,,,0.25248064754808797,True,2,,,4,
+multicare:PMC8725212_01,multicare,34939449,,other tumour,,,,,,9.334750288441602e-07,False,0,,,22,
+multicare:PMC8822337_01,multicare,35145722,,other tumour,,,,,,0.21021463509115884,True,0,,,2,
+multicare:PMC8826103_02,multicare,35154775,,other tumour,,,,,,0.2480979257521804,True,0,,,2,
+multicare:PMC8841587_01,multicare,35174067,,other tumour,,,,,,0.33503805749777665,True,10,,,1,
+multicare:PMC9035940_01,multicare,35529298,,other tumour,,,,,,0.002174918158650494,False,0,,,8,
+multicare:PMC9046988_01,multicare,35493500,,other tumour,,,,,,1.283317799965386e-08,False,0,,,12,
+multicare:PMC9062895_01,multicare,35509530,,other tumour,,,,,,6.551073421255889e-15,False,0,,,23,
+multicare:PMC9062964_01,multicare,35509569,,other tumour,,,,,,0.002688250781345895,False,0,,,15,
+multicare:PMC9082281_01,multicare,35548709,,other tumour,,,,,,0.2741807444992895,True,1,,,3,
+multicare:PMC9098343_01,multicare,35572481,,other tumour,,,,,,8.093692865781767e-10,False,1,,,12,
+multicare:PMC9132464_03,multicare,35634539,,other tumour,,,,,,0.0838658871826225,True,0,,,4,
+multicare:PMC9136437_01,multicare,35646373,,other tumour,,,,,,0.009441991764834888,False,0,,,4,
+multicare:PMC9178785_01,multicare,35692391,,other tumour,,,,,,3.875917729121398e-05,False,0,,,7,
+multicare:PMC9200563_01,multicare,35719719,,other tumour,,,,,,0.45845643014949145,True,9,,,3,
+multicare:PMC9243496_01,multicare,35784237,,other tumour,,,,,,0.08855093557918695,True,1,,,8,
+multicare:PMC9259372_01,multicare,35813000,,other tumour,,,,,,0.2158973662508945,True,1,,,3,
+multicare:PMC9285534_01,multicare,35845223,,other tumour,,,,,,0.006391951936544804,False,0,,,6,
+multicare:PMC9288148_04,multicare,35910051,,other tumour,,,,,,0.35452041555109665,True,5,,,2,
+multicare:PMC9300412_01,multicare,35919220,,other tumour,,,,,,0.9450815001879339,True,5,,,8,
+multicare:PMC9355247_02,multicare,35936693,,other tumour,,,,,,0.005649385560147033,False,1,,,4,
+multicare:PMC9357382_01,multicare,35945923,,other tumour,,,,,,0.4671054395703662,True,2,,,7,
+multicare:PMC9364696_11,multicare,35965526,,other tumour,,,,,,0.44367623299440806,True,12,,,1,
+multicare:PMC9366044_01,multicare,35967405,,other tumour,,,,,,2.6480682300340167e-06,False,0,,,13,
+multicare:PMC9379252_05,multicare,35982972,,other tumour,,,,,,0.23736393431799857,True,1,,,6,
+multicare:PMC9403894_01,multicare,36034453,,other tumour,,,,,,8.780238174453967e-08,False,0,,,10,
+multicare:PMC9427307_01,multicare,36051651,,other tumour,,,,,,0.963810781419385,True,11,,,5,
+multicare:PMC9443576_01,multicare,16446897,,other tumour,,,,,,0.5170400250297402,True,0,,,2,
+multicare:PMC9462540_01,multicare,36133509,,other tumour,,,,,,0.10831210287097855,True,0,,,6,
+multicare:PMC9463753_01,multicare,36160280,,other tumour,,,,,,0.0532814599488539,True,1,,,6,
+multicare:PMC9479627_01,multicare,36128123,,other tumour,,,,,,0.00026533227183188503,False,1,,,10,
+multicare:PMC9529642_01,multicare,36262499,,other tumour,,,,,,0.0013679443614644398,False,1,,,13,
+multicare:PMC9534663_01,multicare,36212629,,other tumour,,,,,,7.184406421540545e-09,False,0,,,15,
+multicare:PMC9541422_02,multicare,36212644,,other tumour,,,,,,0.008626753960643871,False,4,,,4,
+multicare:PMC9574441_01,multicare,36263212,,other tumour,,,,,,0.029516380357086185,True,0,,,6,
+multicare:PMC9576937_03,multicare,36267663,,other tumour,,,,,,0.4398761833555602,True,3,,,1,
+multicare:PMC9582243_01,multicare,36276154,,other tumour,,,,,,0.5516852826010619,True,1,,,2,
+multicare:PMC9582520_01,multicare,36277753,,other tumour,,,,,,0.004580173941084256,False,0,,,9,
+multicare:PMC9597019_02,multicare,36313588,,other tumour,,,,,,0.08308780697321544,True,2,,,4,
+multicare:PMC9618801_01,multicare,36325041,,other tumour,,,,,,0.059867256837894255,True,2,,,8,
+multicare:PMC9634959_02,multicare,36338680,,other tumour,,,,,,0.25719721200545276,True,7,,,2,
+multicare:PMC9635034_03,multicare,36171097,,other tumour,,,,,,0.1004913628761543,True,2,,,2,
+multicare:PMC9641636_01,multicare,36387206,,other tumour,,,,,,0.25422564192748487,True,8,,,3,
+multicare:PMC9674408_01,multicare,36407789,,other tumour,,,,,,0.0026004296595980763,False,2,,,12,
+multicare:PMC9699834_01,multicare,36447854,,other tumour,,,,,,0.0005924920816264952,False,3,,,6,
+multicare:PMC9699836_01,multicare,36447897,,other tumour,,,,,,1.1096440706143987e-06,False,2,,,13,
+multicare:PMC9709304_05,multicare,36465368,,other tumour,,,,,,0.4398761833555602,True,3,,,1,
+multicare:PMC9716014_01,multicare,36465404,,other tumour,,,,,,0.36408829370878637,True,7,,,6,
+multicare:PMC9742587_01,multicare,36518317,,other tumour,,,,,,1.833333481892802e-06,False,0,,,11,
+multicare:PMC9800515_01,multicare,36591464,,other tumour,,,,,,0.028443008327508987,True,0,,,4,
+multicare:PMC9836818_01,multicare,36643720,,other tumour,,,,,,3.891973078044146e-05,False,0,,,16,
+multicare:PMC9841843_01,multicare,36654733,,other tumour,,,,,,2.0982438101237176e-08,False,1,,,22,
+multicare:PMC9849586_01,multicare,36684231,,other tumour,,,,,,0.23920348548398485,True,1,,,4,
+multicare:PMC9877286_01,multicare,36713531,,other tumour,,,,,,7.51011799914395e-12,False,0,,,26,
+multicare:PMC9881437_02,multicare,36742441,,other tumour,,,,,,0.09527163256834578,True,5,,,4,
+multicare:PMC9902694_01,multicare,34275257,,other tumour,,,,,,0.31461387859076656,True,12,,,4,
+multicare:PMC9930372_01,multicare,36819315,,other tumour,,,,,,8.493820670892615e-16,False,0,,,30,
+multicare:PMC9970112_01,multicare,36860225,,other tumour,,,,,,0.6399443708852345,True,0,,,9,
+multicare:PMC9971810_01,multicare,36865792,,other tumour,,,,,,8.926605507361344e-05,False,0,,,10,
+multicare:PMC9971949_01,multicare,36865793,,other tumour,,,,,,0.008044963124028711,False,0,,,10,
+multicare:PMC9975287_01,multicare,36874750,,other tumour,,,,,,0.00023720032713047114,False,1,,,5,
+multicare:PMC9978590_01,multicare,36874139,,other tumour,,,,,,0.0016880041582190996,False,2,,,7,
+multicare:PMC9979098_03,multicare,36874657,,other tumour,,,,,,0.7740191009526273,True,11,,,2,
+multicare:PMC9983128_01,multicare,36876294,,other tumour,,,,,,0.2049996478977207,True,2,,,8,
+multicare:PMC9999043_01,multicare,36910624,,other tumour,,,,,,0.4398761833555602,True,3,,,1,

@@ -232,6 +232,29 @@ entry only lower; one tumour alone never puts Li-Fraumeni first. Chompret criter
 (47.6 to 52.6) of carriers, 65.6% with two or more tumours. TP53 is among the suggested genes for 76.7%. The referral
 flag fires for every carrier, but every profile here is tumours only, so this says nothing about its specificity.
 
+## Case-report notes: MultiCaRe (`eval_cancer_sets.py notes`)
+
+MultiCaRe v3 (open-access PMC case reports): 738 notes whose title names one of 36 predisposition syndromes (589
+papers, up to 60 per syndrome), and 600 tumour notes that name no syndrome or predisposition gene. Syndrome names and
+gene symbols are masked; the rules reader (no LLM, no spaCy lemma matching) reads the rest; each note's paper is
+removed from the knowledge base. A hit is any disease in the named syndrome's family. Top-1 / Top-10, %; intervals
+(bootstrap over syndromes) and the per-syndrome table are in `results/cancer_sets/notes.md`.
+
+| method | Top-1 | Top-10 |
+|---|---|---|
+| ranker | 16.9 | 35.9 |
+| combined | 27.5 | 49.1 |
+| combined, rank among syndromes only | 35.0 | 63.3 |
+| ranker + gene | 24.8 | 45.9 |
+| combined + gene | 40.9 | 68.6 |
+
+Median findings read per note: 6. Referral flag: sensitivity 73.0% (68.9 to 76.9) on syndrome notes, specificity
+40.5% (36.5 to 44.5) on other tumour notes, far below the Phenopacket Store estimate (60%), so the 1.4% threshold is
+too low for notes. The suggested genes contain the syndrome's gene for 52.0% (42.4 to 60.8). Best: Peutz-Jeghers
+95% Top-10, MEN1 85%, NF1 78%, tuberous sclerosis 77%. Worst: rhabdoid predisposition 10%, DICER1 19%, Lynch 25%,
+HBOC 28%, where the note mostly describes the tumour. The tumour notes are labelled from their titles only, so some
+may be undiagnosed syndromes.
+
 ## Accuracy by organ system
 
 `eval_systems.py` splits the saved ranks of the 2,164 test cases by organ system; nothing is ranked again. A case belongs

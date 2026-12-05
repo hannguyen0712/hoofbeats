@@ -206,26 +206,43 @@ def _col(df, *names):
     return next((low[n] for n in names if n in low), None)
 
 
-def multicare(folder):
+def _str(v) -> str:
+    return "" if v is None or (isinstance(v, float) and v != v) else str(v).strip()
+
+
+def _multicare_rows(folder):
     import pandas as pd
     folder = Path(folder)
-    cases = pd.read_parquet(folder / "cases.parquet") if (folder / "cases.parquet").exists() else pd.read_csv(folder / "cases.csv")
-    meta_path = folder / "metadata.parquet"
-    meta = pd.read_parquet(meta_path) if meta_path.exists() else (pd.read_csv(folder / "metadata.csv") if (folder / "metadata.csv").exists() else None)
-    a_case, a_text, a_art = _col(cases, "case_id", "patient_id", "id"), _col(cases, "case_text", "text", "clinical_case"), _col(cases, "article_id", "pmcid")
-    a_age, a_sex = _col(cases, "age"), _col(cases, "gender", "sex")
+    read = lambda name: pd.read_parquet(folder / f"{name}.parquet") if (folder / f"{name}.parquet").exists() else (
+        pd.read_csv(folder / f"{name}.csv") if (folder / f"{name}.csv").exists() else None)
+    cases, meta = read("cases"), read("metadata")
     info = {}
-    if meta is not None:
-        m_art, m_title, m_pmid = _col(meta, "article_id", "pmcid"), _col(meta, "title"), _col(meta, "pmid")
-        for _, row in meta.iterrows():
-            info[str(row[m_art])] = (str(row[m_title]) if m_title else "", str(row[m_pmid]) if m_pmid else "")
-    for _, row in cases.iterrows():
-        art = str(row[a_art]) if a_art else ""
-        title, pmid = info.get(art, ("", ""))
-        sex = str(row[a_sex]).lower() if a_sex and row[a_sex] is not None else ""
-        yield {"id": f"multicare:{row[a_case]}", "pmid": pmid.split(".")[0] if pmid not in ("", "nan", "None") else "",
-               "pmcid": art if art.startswith("PMC") else "", "title": title, "text": str(row[a_text] or ""),
-               "age": _num(row[a_age]) if a_age else None,
+    if meta is not None and "article_metadata" in meta.columns:
+        for art, m in zip(meta["article_id"], meta["article_metadata"]):
+            info[_str(art)] = dict(m or {})
+    elif meta is not None:
+        art = _col(meta, "article_id", "pmcid")
+        for row in meta.to_dict("records"):
+            info[_str(row.get(art))] = {k.lower(): v for k, v in row.items()}
+    if "cases" in cases.columns:
+        for art, xs in zip(cases["article_id"], cases["cases"]):
+            for x in (xs if xs is not None else []):
+                yield _str(art), dict(x), info.get(_str(art), {})
+    else:
+        art = _col(cases, "article_id", "pmcid")
+        for row in cases.to_dict("records"):
+            x = {k.lower(): v for k, v in row.items()}
+            yield _str(row.get(art)), x, info.get(_str(row.get(art)), {})
+
+
+def multicare(folder):
+    for art, x, m in _multicare_rows(folder):
+        sex = _str(x.get("gender") or x.get("sex")).lower()
+        pmid = _str(m.get("pmid")).split(".")[0]
+        yield {"id": f"multicare:{_str(x.get('case_id') or x.get('patient_id')) or art}",
+               "pmid": pmid if pmid.isdigit() else "", "pmcid": _str(m.get("pmcid")) or (art if art.startswith("PMC") else ""),
+               "title": _str(m.get("title")), "text": _str(x.get("case_text") or x.get("text")),
+               "age": _num(_str(x.get("age"))) if _str(x.get("age")) else None,
                "sex": "male" if sex.startswith("m") else "female" if sex.startswith("f") else None, "source": "multicare"}
 
 
