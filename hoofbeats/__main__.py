@@ -495,7 +495,7 @@ def diagnose_one(a, r: LRRanker, path, reader, s1: dict, out: Path, describer=No
         cr = getattr(a, "combined_ranker", None) if combined else None
         bare = replace(c, genes=[])
         order = [cr.r.diseases[i] for i in cr.order(bare, ex)] if cr else [ranking.diseases[i] for i in ranking.order]
-        onc = oncology.check(r, c, ranking.probs, order, ex, a.k)
+        onc = oncology.check(r, c, order, ex, a.k)
         oncology.print_check(r, onc)
     pm, lit = get_pubmed(a), {}
     if pm:

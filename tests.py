@@ -359,7 +359,10 @@ class Tests(unittest.TestCase):
         try:
             self.assertEqual(on.predisposition_diseases(r), {"OMIM:1"})
             c = Case("x", P("HP:0000098"))
-            x = on.check(r, c, r.score(c).probs, ["OMIM:4", "OMIM:1"], k=2)
+            x = on.check(r, c, ["OMIM:4", "OMIM:1"], k=2)
+            r.relevance, r.most_specific = 0.4, True            # the referral uses the settings it was fitted with
+            self.assertEqual(on.referral(r, c, ["OMIM:4", "OMIM:1"]), x["referral"])
+            self.assertEqual((r.relevance, r.most_specific), (0.4, True))
             self.assertEqual((x["panel"], x["tumours"], [d["id"] for d in x["diseases"]]), (["FBN1"], ["HP:0000098"], ["OMIM:1"]))
             self.assertTrue(x["diseases"][0]["spectrum"][0]["present"])
             self.assertIn(x["referral"]["level"], ("low", "possible", "germline review suggested", "likely"))

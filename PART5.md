@@ -368,6 +368,9 @@ website's results page now report these four levels. Below "possible" ("low") ar
 was fitted on cancer case reports only and scores some non-cancer patients high (the Marfan example), so it is applied
 only when a tumour is read or at least 1.4% of the probability is on syndromes; otherwise the level is "low". This
 gate was added after the test run: on the test half it lowers sensitivity to 51.4% and leaves specificity at 74.7%.
+The ranker now mixes each finding toward 1 and drops broader duplicates; the referral model's inputs are still computed
+with the settings it was fitted with (`oncology.REFERRAL_RANKER`: relevance 1, every present term), so these numbers
+hold for the website card and `diagnose --oncology`.
 
 ## Accuracy by organ system
 

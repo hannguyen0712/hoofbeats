@@ -393,7 +393,6 @@ def oncology_card(case, ex):
                                                   series_prior=C.SERIES)), lib)
     rr, cr, C = ONC["r"], ONC["cr"], ONC["C"]
     bare = replace(case, genes=[])
-    ranking0 = rr.score(bare, ex)
 
     def order_of(c):
         if cr is None:
@@ -401,7 +400,7 @@ def oncology_card(case, ex):
         with ONC["using"](cr.r, **C.RANKER):
             return [cr.r.diseases[i] for i in cr.order(c, ex)]
     order = order_of(bare)
-    x = oncology.check(rr, bare, ranking0.probs, order, ex, 10)
+    x = oncology.check(rr, bare, order, ex, 10)
     cps = oncology.predisposition_diseases(rr)
     pos = {d: i for i, d in enumerate(order, 1)}
     lead = [d for d in order if d in cps][:5]
