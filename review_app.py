@@ -19,10 +19,10 @@ PUBLIC_DEMO = os.environ.get("PUBLIC_DEMO") == "1"   # shows the "no real patien
 RELATIVES = ["mother", "father", "sister", "brother", "daughter", "son", "maternal grandmother", "maternal grandfather",
              "paternal grandmother", "paternal grandfather", "maternal aunt", "maternal uncle", "paternal aunt",
              "paternal uncle", "half-sister", "half-brother", "niece", "nephew", "cousin"]
-ONCOLOGY_EXAMPLES = {"examples/published/men2a.json": "Thyroid nodule, high calcitonin, pheochromocytoma",
+ONCOLOGY_EXAMPLES = {"examples/published/carney_complex.json": "Cardiac myxoma, Cushing syndrome, lip pigmentation",
+                     "examples/published/men2a.json": "Thyroid nodule, high calcitonin, pheochromocytoma",
                      "examples/published/men1.json": "Pituitary macroadenoma, gastrinoma, thymoma",
                      "examples/published/peutz_jeghers.json": "Lip and mouth freckles, hamartomatous polyps",
-                     "examples/published/carney_complex.json": "Cardiac myxoma, Cushing syndrome, lip pigmentation",
                      "examples/published/rhabdoid_predisposition.json": "Atypical teratoid/rhabdoid tumour, schwannoma"}
 EXAMPLES = {"": "(start empty)", **ONCOLOGY_EXAMPLES}
 GENE_DEMO = {"examples/published/men2a.json": ("RET", "RET gene testing (sequencing and deletion/duplication analysis)"),
