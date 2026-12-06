@@ -1,63 +1,5 @@
 {
  "case_id": "PMID_39050568_Case_report",
- "hpo_terms": [
-  {
-   "id": "HP:0001580",
-   "status": "present"
-  },
-  {
-   "id": "HP:0003118",
-   "status": "present"
-  },
-  {
-   "id": "HP:0011748",
-   "status": "present"
-  },
-  {
-   "id": "HP:0012030",
-   "status": "present"
-  },
-  {
-   "id": "HP:0100816",
-   "status": "present"
-  },
-  {
-   "id": "HP:0500011",
-   "status": "present"
-  },
-  {
-   "id": "HP:0002094",
-   "status": "present"
-  },
-  {
-   "id": "HP:0012743",
-   "status": "present"
-  },
-  {
-   "id": "HP:0025383",
-   "status": "present"
-  },
-  {
-   "id": "HP:0001065",
-   "status": "present"
-  },
-  {
-   "id": "HP:0000963",
-   "status": "present"
-  },
-  {
-   "id": "HP:0010648",
-   "status": "present"
-  },
-  {
-   "id": "HP:0003546",
-   "status": "present"
-  },
-  {
-   "id": "HP:0011672",
-   "status": "present"
-  }
- ],
  "truth": [
   "OMIM:160980"
  ],
@@ -69,6 +11,15 @@
   "dataset": "Phenopacket Store 0.1.27",
   "phenopacket": "PMID_39050568_Case_report",
   "pmid": "39050568",
-  "note": "De-identified published patient; findings as curated by Phenopacket Store from the paper."
- }
+  "note": "De-identified published patient. Case text from the PubMed Central open-access article, unchanged except that syndrome names and gene symbols are masked.",
+  "pmcid": "PMC11266075",
+  "licence": "CC BY",
+  "paragraphs": [
+   12,
+   17
+  ],
+  "text_sha1": "7f4d5811c907ac3edce8272673aa757aa59e96f8",
+  "masked": true
+ },
+ "note_text": "A 23-year-old Chinese male was admitted to our Endocrinology Department of Zhangzhou Municipal Hospital due to obesity and hyperpigmentation. Physical examination revealed that a maximum blood pressure 150/93mmHg, waist circumference 102cm, weight 70kg, height 170cm, BMI 24.22kg/m2, full moon face, several spotty skin pigmentation on the lip mucosa ( Figure\u00a02A ), Buffalo hump ( Figure\u00a02B ), central obesity and purple striae of the abdomen ( Figure\u00a02C ), thin skin on both legs and bare veins ( Figure\u00a02D ). The patient\u2019s signs and symptoms suggest Cushing\u2019s syndrome and should be further evaluated. He had medical history of recurrent cardiac myxoma and underwent cardiac myxoma surgery in 2006 and 2012 respectively, and recovered well after surgery. His father has a history of cardiac myxoma and underwent cardiac myxoma surgery in July 2018. The lab report indicates elevated serum cortisol levels, decreased serum adrenocorticotropic hormone (ACTH) levels, and elevated urinary free cortisol levels. The classic low-dose dexamethasone suppression test (1mg) shows no suppression of cortisol. Similarly, the high-dose dexamethasone suppression test (8mg) also indicates no suppression. Serum sex hormones and thyroid function tests are within normal limits ( Table\u00a01  \u201cBefore diagnosis\u201d). These findings suggest an abnormal elevation in cortisol rhythm with reduced ACTH levels, and both the low-dose and high-dose dexamethasone suppression tests indicate that cortisol is not suppressed, suggesting a non-ACTH-dependent Cushing\u2019s syndrome.\n\nThe magnetic resonance imaging (MRI) scan revealed multiple small nodules in the bilateral adrenal glands, with the larger one measuring about 0.8cmX0.6cm ( Figure\u00a02F ). The lumbar L3-4 vertebral body was occupied retroperitoneally, suggesting neurogenic tumor ( Figure\u00a02G ). Echocardiography (post-cardiac myxoma surgery) indicates an ejection fraction of 58%, with mild mitral and tricuspid regurgitation. In October 2020, the patient underwent laparoscopic-assisted right adrenalectomy and retroperitoneal neoplasms resection in the 900th Hospital. After right adrenalectomy, postoperative pathology showed irregular tissue, medium texture, gray-brown section, golden yellow foci, and nodular hyperplasia of the adrenal cortex. Combined with blood test results, the patient was diagnosed with primary pigmented nodular adrenal diseases (PPNAD). After retroperitoneal neoplasms resection, postoperative pathology showed a nodule measuring about 3.7cm\u00d73.1cm\u00d72.3cm, gray-black section, soft texture, clear boundary, spindle cell tumor rich in pigment and fat. Immunohistochemical staining showed: HMB45 +++, S-100 +, Ki-67 <1%, Melan A ++, SOX10 +++, P16 +, H3K27ME3 +, PAS + (positive for lamellar calcification bodies), diagnosed as psammomatous melanotic schwannoma (PMS). Plain and enhanced MRI scans of the brain showed bilateral paraventricular infarction, with no abnormalities in the pituitary gland. Color Doppler ultrasound showed abnormal echo nodules in the left testis and calcified plaques in the right testis. Cardiac color Doppler ultrasound showed a small amount of regurgitation in the mitral and tricuspid valves, with no abnormalities in the overall systolic and diastolic function of the left ventricle. Thyroid ultrasound showed no obvious abnormalities."
 }
