@@ -24,6 +24,8 @@ DATA = Path("data/cancer_sets")
 class Engine:
     def __init__(self):
         self.r, rc = er.kb("2,0.5"), er.kb(C.SERIES)
+        for k, v in on.REFERRAL_RANKER.items():          # the settings the saved results and the referral model used
+            setattr(self.r, k, v)
         self.library = er.usable(self.r)
         self.cr = C(rc, self.library)
         self.cps = on.predisposition_diseases(self.r)
