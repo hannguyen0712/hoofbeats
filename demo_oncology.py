@@ -37,7 +37,7 @@ def main(ids=CASES, out="results/oncology/demo.json"):
                 "combined": [{"id": x["id"], "name": x["name"], "cps": x["id"] in on.predisposition_diseases(r),
                               "similar": x["similar_patient"] and {k: x["similar_patient"][k] for k in ("case_id", "papers", "similarity")}
                               | {"shared": [r.ont.name(t) for t in x["similar_patient"]["shared"]]}} for x in top],
-                "oncology": on.check(r, bare, ranking.probs, before, ex, 10),
+                "oncology": on.check(r, bare, before, ex, 10),
                 "next_checks": [{"term": r.ont.name(t), "bits": float(b)} for t, b, _ in hb.suggest_tests(r, ranking, bare, ex)[:4]],
                 "after_gene": [{"id": d, "name": r.db.names[d]} for d in after[:3]],
                 "rank": {"ranker": ranking.rank_of(c.truth), "combined": pos(before), "combined + gene": pos(after)}})

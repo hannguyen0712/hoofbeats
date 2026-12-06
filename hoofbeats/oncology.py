@@ -24,6 +24,9 @@ REFERRAL = {"mean": [-2.93385, -6.38693, -4.21204, 1.67603, 1.40699, 1.82658, 0.
             "sd": [5.13371, 4.52777, 4.6428, 1.14544, 1.17108, 0.636067, 0.371212, 0.211324],
             "coef": [1.66277, -0.110636, -0.931403, -0.28585, -0.148098, 0.841906, 0.339501, -0.143088],
             "intercept": 0.088144, "possible": 0.323854, "suggested": 0.528733, "likely": 0.634949}
+# the referral model was fitted on probabilities from the ranker with these settings (results/cancer_sets/flag.md, before
+# findings were mixed toward 1 and broader duplicates dropped), so its inputs are always computed with them
+REFERRAL_RANKER = {"relevance": 1.0, "most_specific": False}
 LEVELS = (("likely", "likely"), ("suggested", "germline review suggested"), ("possible", "possible"))
 
 
@@ -101,12 +104,15 @@ def _age(c):
         return math.nan
 
 
-def referral(r, c, probs, order: list[str], exclude: frozenset[str] = frozenset()) -> dict:
+def referral(r, c, order: list[str], exclude: frozenset[str] = frozenset()) -> dict:
+    from .evaluate import using
     cps = predisposition_diseases(r)
     tum = set(tumour_findings(r, c))
     rest = replace(c, findings=[f for f in c.findings if r.ont.resolve(f.hpo_id) not in tum], genes=[])
+    with using(r, **REFERRAL_RANKER):
+        probs = r.score(replace(c, genes=[]), exclude).probs
+        rest_share = cps_share(r, r.score(rest, exclude).probs) if rest.present else 0.0
     share = cps_share(r, probs)
-    rest_share = cps_share(r, r.score(rest, exclude).probs) if rest.present else 0.0
     top = max((p for d, p in zip(r.diseases, probs) if d in cps), default=0.0)
     first = next((i for i, d in enumerate(order, 1) if d in cps), len(order))
     lg = lambda v: math.log(min(max(v, 1e-6), 1 - 1e-6) / (1 - min(max(v, 1e-6), 1 - 1e-6)))
@@ -121,8 +127,8 @@ def referral(r, c, probs, order: list[str], exclude: frozenset[str] = frozenset(
             "in_scope": scope}
 
 
-def check(r, c, probs, order: list[str], exclude: frozenset[str] = frozenset(), k: int = 10) -> dict:
-    cps, ref = predisposition_diseases(r), referral(r, c, probs, order, exclude)
+def check(r, c, order: list[str], exclude: frozenset[str] = frozenset(), k: int = 10) -> dict:
+    cps, ref = predisposition_diseases(r), referral(r, c, order, exclude)
     return {"cps_share": ref["share"], "flag": ref["refer"], "referral": ref, "tumours": tumour_findings(r, c),
             "diseases": [{"id": d, "name": r.db.names[d], "genes": sorted(genes(r, d)),
                           "spectrum": spectrum(r, d, c, exclude)} for d in order[:k] if d in cps],
