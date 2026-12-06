@@ -147,11 +147,11 @@ results page is identical to before. The ranking is not used when common disease
   right 88% of the time (they understate). The exome-first rule keeps its threshold (0.37).
 - **Example cases** (true disease's rank, ranker -> combined): Marfan 1 -> 1, MEN2A 1 -> 1, tuberous sclerosis 2 -> 1,
   Wilson 1 -> 3, myotonic dystrophy 15 -> 6, Fabry 50 -> 31, HHT 11 -> 10.
-- **Oncology examples** (made-up patients; combined rank of the true syndrome): MEN2A 1, Peutz-Jeghers 1, von
-  Hippel-Lindau 1. The Li-Fraumeni child (adrenocortical carcinoma, family history not scored) has Li-Fraumeni at 60
-  and pediatric adrenocortical carcinoma (TP53) at 4; the one-click TP53 result moves them to 2 and 1. A sporadic
-  colon cancer example (74 years, MMR retained, no family history) was not added: the check rates it "germline review
-  suggested", with juvenile polyposis first.
+- **Oncology examples**: five de-identified published patients from Phenopacket Store (`examples/published/`), each
+  scored with its own paper removed from the knowledge base and the patient library (`source_pmids`). Combined rank
+  of the true syndrome: MEN2A (PMID 24331334) 8, and 2 after the paper's RET result (MEN2B first); MEN1 (PMID
+  26239674) 1; Peutz-Jeghers (PMID 15200509) 1; Carney complex (PMID 39050568) 1; rhabdoid tumour predisposition 1
+  (PMID 39117932) 3, and 1 after SMARCB1. The site shows no made-up patients.
 - **Oncology views.** A "Cancer syndromes only" tab lists the top 10 of the 304 syndromes from the same ranking (66.3%
   Top-10 on the masked notes). The findings page takes a family history table (relative, cancer, age at diagnosis),
   also filled from Epic's FamilyMemberHistory; it feeds only the Chompret criteria shown on the card, not the ranking

@@ -30,3 +30,4 @@ results/_case_without_images.json
 /data/kb/.cache/
 oci_launch.log
 .env
+results/case_notes_review.md

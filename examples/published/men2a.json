@@ -1,0 +1,34 @@
+{
+ "case_id": "PMID_24331334_DM_patient",
+ "hpo_terms": [
+  {
+   "id": "HP:0025388",
+   "status": "present"
+  },
+  {
+   "id": "HP:0003528",
+   "status": "present"
+  },
+  {
+   "id": "HP:0002666",
+   "status": "present"
+  },
+  {
+   "id": "HP:0100735",
+   "status": "present"
+  }
+ ],
+ "truth": [
+  "OMIM:171400"
+ ],
+ "source_pmids": [
+  "PMID:24331334"
+ ],
+ "policy": "open",
+ "source": {
+  "dataset": "Phenopacket Store 0.1.27",
+  "phenopacket": "PMID_24331334_DM_patient",
+  "pmid": "24331334",
+  "note": "De-identified published patient; findings as curated by Phenopacket Store from the paper."
+ }
+}

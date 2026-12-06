@@ -164,6 +164,21 @@ python eval_cancer_sets.py pairs
 - `pairs`: compares what the reader takes from a note with the curated phenopacket of the same patient, and the
   ranking from each.
 
+### Case notes for the published examples
+
+The website's examples (`examples/published/`) are de-identified published patients from Phenopacket Store. To show
+their case text instead of the curated findings, fetch it from PubMed Central open access (needs internet; articles
+with a no-derivatives licence or outside open access are skipped and keep their curated findings):
+
+```bash
+python scripts/add_case_notes.py                    # shows what it found in results/case_notes_review.md
+python scripts/add_case_notes.py --write --check    # saves note_text and prints each example's rank
+python scripts/add_case_notes.py examples/published/men2a.json --paragraphs men2a.json=4,5 --write --check
+```
+
+Syndrome names and gene symbols are masked (`--no-mask` keeps them); `--keep-terms` keeps the curated findings beside
+the note. Each patient's own paper stays excluded from the knowledge base.
+
 ### Epic (SMART on FHIR)
 
 `hoofbeats/fhir.py` reads one patient from Epic over FHIR R4 into a case file. It reads the patient, problem list and

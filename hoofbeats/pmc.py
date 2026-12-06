@@ -259,6 +259,24 @@ def multi_patient_paragraphs(doc: dict, keys: dict[str, set]) -> dict[str, list[
     return out
 
 
+def subject_of(phenopacket_id: str) -> str:
+    return re.sub(r"^PMID_\d+_", "", phenopacket_id).replace("_", " ").strip()
+
+
+def example_paragraphs(doc: dict, phenopacket_id: str, paper_ids: list[str]) -> tuple[list[int], str]:
+    if len(set(paper_ids) | {phenopacket_id}) == 1:
+        return [p["index"] for p, _ in single_patient_paragraphs(doc)], "single patient"
+    keys = {i: subject_keys(subject_of(i)) for i in set(paper_ids) | {phenopacket_id}}
+    if not keys[phenopacket_id]:
+        return [], "patient id not found in the paper's wording"
+    found = multi_patient_paragraphs(doc, keys).get(phenopacket_id, [])
+    return [p["index"] for p, _ in found], "paragraphs naming only this patient"
+
+
+def adaptable(lic: str | None) -> bool:
+    return open_licence(lic) and "ND" not in lic.upper().replace("-", " ").split()
+
+
 def case_text(doc: dict, indexes: list[int]) -> str:
     ps = doc.get("passages", [])
     return "\n\n".join(ps[i]["text"].strip() for i in indexes)

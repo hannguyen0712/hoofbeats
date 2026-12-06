@@ -1650,6 +1650,14 @@ class TestImageContext(unittest.TestCase):
         self.assertEqual(render_context(None, "free text reply", "Image 1"), "Image 1: free text reply")
         self.assertEqual(render_context(None, "", "Image 1"), "")
 
+    def test_source_paper_and_family_history_are_kept(self):
+        from hoofbeats.intake import load_case
+        path = self.root / "pub.json"
+        path.write_text(json.dumps({"case_id": "pub", "note_text": "Tall stature.", "source_pmids": ["PMID:1"],
+                                    "family_history": [{"relative": "mother", "cancer": "breast cancer", "age": 29}],
+                                    "source": {"pmid": "1"}}))
+        self.assertEqual(load_case(path, self.ont, self.ext).source_pmids, ["PMID:1"])
+
     def test_images_go_through_stage_a_into_stage1(self):
         from hoofbeats.grounding import level_of
         from hoofbeats.intake import load_case
@@ -2837,6 +2845,16 @@ class TestPmcLocator(unittest.TestCase):
                      ("DISCUSS", "title_1", "Clinical description"), ("DISCUSS", "paragraph", "Others report ataxia."))
         self.assertEqual([(p["text"], r) for p, r in single_patient_paragraphs(d)],
                          [("A 5-year-old boy had seizures.", "case_section"), ("He had ataxia.", "case_heading")])
+
+    def test_example_paragraphs_and_licences(self):
+        from hoofbeats import pmc
+        d = self.doc(("INTRO", "paragraph", "Background."), ("CASE", "paragraph", "Patient 1 is a girl with polyps."),
+                     ("CASE", "paragraph", "Patient 2 had a thymoma."), ("CASE", "paragraph", "Patients 1 and 2 are sisters."))
+        self.assertEqual(pmc.example_paragraphs(d, "PMID_9_Case", []), ([1, 2, 3], "single patient"))
+        self.assertEqual(pmc.example_paragraphs(d, "PMID_9_Patient_2", ["PMID_9_Patient_1", "PMID_9_Patient_2"])[0], [2])
+        self.assertEqual(pmc.example_paragraphs(d, "PMID_9_DM_patient", ["PMID_9_father"])[0], [])
+        self.assertEqual([pmc.adaptable(x) for x in ("CC BY", "CC BY-NC-SA", "CC BY-NC-ND", "CC0", None, "NO-CC CODE")],
+                         [True, True, False, True, False, False])
 
     def test_multi_patient_paragraphs(self):
         from hoofbeats.pmc import multi_patient_paragraphs, subject_keys

@@ -93,6 +93,7 @@ class IntakeCase(BaseModel):
     image_findings: list[ImageFinding] = []
     images: list[Image] = []    # Stage A describes them; the description is read like image_context
     family_history: list[Relative] = []
+    source_pmids: list[str] = []
     details: dict[str, Union[str, int, float]] = {}   # other patient details, given to the image-context model
     truth: list[str] = []      # gold disease ids, for evaluation only
     policy: Literal["open", "local_only"] = "local_only"
@@ -345,7 +346,8 @@ def parse_case(obj, ont: Ontology, ext: Extractor | None = None, *, drop_ancesto
     if path:
         meta["path"] = str(path)
     case = Case(d.case_id, findings, list(dict.fromkeys(d.truth)),
-                list(dict.fromkeys(g.strip() for g in d.genes if g.strip())), meta=meta)
+                list(dict.fromkeys(g.strip() for g in d.genes if g.strip())),
+                list(dict.fromkeys(d.source_pmids)), meta=meta)
     warnings += [f"provenance: {p}" for p in verify_provenance(case, original_texts(d, pos))]
     return case
 

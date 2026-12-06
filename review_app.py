@@ -19,16 +19,15 @@ PUBLIC_DEMO = os.environ.get("PUBLIC_DEMO") == "1"   # shows the "no real patien
 RELATIVES = ["mother", "father", "sister", "brother", "daughter", "son", "maternal grandmother", "maternal grandfather",
              "paternal grandmother", "paternal grandfather", "maternal aunt", "maternal uncle", "paternal aunt",
              "paternal uncle", "half-sister", "half-brother", "niece", "nephew", "cousin"]
-ONCOLOGY_EXAMPLES = {"examples/men2_oncology.json": "Thyroid nodule with episodic spells",
-                     "examples/lfs_child_oncology.json": "Toddler with a virilising adrenal tumour",
-                     "examples/pjs_oncology.json": "Teenager with polyps and lip freckles",
-                     "examples/vhl_oncology.json": "Young man with a cerebellar cyst"}
-OTHER_EXAMPLES = {"examples/marfan_note.json": "Genetics: tall teenager with lens problems",
-                  "examples/tsc_imaging.json": "Neurology: child with seizures and brain MRI",
-                  "examples/wilson_labs.json": "Hepatology: young adult with liver problems"}
-EXAMPLES = {"": "(start empty)", **ONCOLOGY_EXAMPLES, **OTHER_EXAMPLES}
-GENE_DEMO = {"examples/men2_oncology.json": ("RET", "RET gene testing (sequencing and deletion/duplication analysis)"),
-             "examples/lfs_child_oncology.json": ("TP53", "TP53 gene testing (sequencing and deletion/duplication analysis)")}
+ONCOLOGY_EXAMPLES = {"examples/published/men2a.json": "Thyroid nodule, high calcitonin, pheochromocytoma",
+                     "examples/published/men1.json": "Pituitary macroadenoma, gastrinoma, thymoma",
+                     "examples/published/peutz_jeghers.json": "Lip and mouth freckles, hamartomatous polyps",
+                     "examples/published/carney_complex.json": "Cardiac myxoma, Cushing syndrome, lip pigmentation",
+                     "examples/published/rhabdoid_predisposition.json": "Atypical teratoid/rhabdoid tumour, schwannoma"}
+EXAMPLES = {"": "(start empty)", **ONCOLOGY_EXAMPLES}
+GENE_DEMO = {"examples/published/men2a.json": ("RET", "RET gene testing (sequencing and deletion/duplication analysis)"),
+             "examples/published/rhabdoid_predisposition.json":
+                 ("SMARCB1", "SMARCB1 gene testing (sequencing and deletion/duplication analysis)")}
 # where a piece of evidence comes from, shown on every checked sentence and in the evidence popovers
 SOURCE_STYLE = {"patient record": ("Patient record", "#B45309", "#FEF3C7"),
                 "HPO annotation": ("HPO annotation", "#1D4ED8", "#DBEAFE"),
@@ -361,13 +360,14 @@ def page_patient():
     st.markdown("<span class='muted'>Enter who the patient is and what you found. Hoofbeats lists the likely "
                 "diseases, the evidence for each and the test to do next.</span>", unsafe_allow_html=True)
     f = ss.form
-    for title, group in (("Try an oncology example", ONCOLOGY_EXAMPLES), ("Other examples", OTHER_EXAMPLES)):
-        st.markdown(f"<div class='sub'>{title}</div>", unsafe_allow_html=True)
-        for col, (ex, label) in zip(st.columns(len(group)), group.items()):
-            if col.button(label, key=f"ex-{ex}", width="stretch"):
-                fill_form(load_json(ex, {}), Path(ex).parent, example=ex)
-                go("clinical")
-    st.caption("All examples are made-up patients.")
+    st.markdown("<div class='sub'>Try a published patient with a cancer predisposition syndrome</div>", unsafe_allow_html=True)
+    for col, (ex, label) in zip(st.columns(len(ONCOLOGY_EXAMPLES)), ONCOLOGY_EXAMPLES.items()):
+        if col.button(label, key=f"ex-{ex}", width="stretch"):
+            fill_form(load_json(ex, {}), Path(ex).parent, example=ex)
+            go("clinical")
+    st.caption("De-identified patients from published case reports, with the findings curated by Phenopacket Store. "
+               "Each patient's own paper is removed from the knowledge base before scoring, so the system cannot "
+               "recognise the paper instead of the patient.")
     if st.button("How well does the cancer predisposition check work?"):
         ss.back_to = "patient"
         go("validation")
@@ -523,7 +523,9 @@ def page_clinical():
         if f["vitals"]:
             case["vitals"] = f["vitals"]
         if f["example"]:
-            case["truth"] = load_json(f["example"], {}).get("truth", [])
+            ex_case = load_json(f["example"], {})
+            case["truth"] = ex_case.get("truth", [])
+            case["source_pmids"] = ex_case.get("source_pmids", [])
         CASE_DIR.mkdir(parents=True, exist_ok=True)
         path = CASE_DIR / f"{f['case_id']}.json"
         path.write_text(json.dumps({k: x for k, x in case.items() if x not in (None, "", [], {})}, indent=1))
@@ -728,14 +730,15 @@ def gene_demo(data, case_key, entered):
     label = f"{gene}: pathogenic variant"
     with st.container(border=True):
         c1, c2 = st.columns([3, 1])
-        c1.markdown(f"**Try a gene result.** See how the list changes when the lab reports a pathogenic {gene} variant "
-                    "(made-up result for this example).")
+        c1.markdown(f"**Try the gene result.** The paper reports a pathogenic {gene} variant in this patient. Add it to "
+                    "see how the list changes.")
         if c2.button(f"Add {gene}: pathogenic", type="primary", width="stretch"):
             before = data["lists"]["rare"]
             ss.gene_demo = {"case": case_key, "label": label,
                             "before": [{"id": x["id"], "name": x["name"], "probability": x["probability"]} for x in before],
                             "ranks": {x["id"]: i for i, x in enumerate(before, 1)}}
-            for s in (data.get("oncology") or {}).get("syndromes", []):
+            onc = data.get("oncology") or {}
+            for s in onc.get("syndromes", []) + onc.get("syndromes_only", []):
                 ss.gene_demo["ranks"].setdefault(s["id"], s["rank"])
             allr = load_json(RESULTS, {})
             allr.setdefault(case_key, []).append({"test": test, "result": "positive", "details": "example result",
@@ -779,10 +782,16 @@ def page_results():
     present = [f for f in data["findings"] if f["status"] == "present"]
     absent = [f for f in data["findings"] if f["status"] == "absent"]
 
+    src = (load_json(ss.form["example"], {}).get("source") or {}) if ss.form.get("example") else {}
+    cite = (f" · published patient, <a href='https://pubmed.ncbi.nlm.nih.gov/{html.escape(src['pmid'])}/' target='_blank'>"
+            f"PMID {html.escape(src['pmid'])}</a> ({html.escape(src.get('dataset', ''))})") if src.get("pmid") else ""
+    if src.get("licence"):
+        cite += (f" · case text from PubMed Central open access ({html.escape(src['licence'])})"
+                 + (", syndrome names and gene symbols masked" if src.get("masked") else ""))
     h1, h2, h3 = st.columns([5, 1.5, 1.1], vertical_alignment="center")
     h1.markdown(f"<div class='pt'><h2>{html.escape(who.capitalize() or 'Patient')}</h2>"
                 f"<span class='muted'>Patient {html.escape(data['case'])}: {len(present)} finding{'' if len(present) == 1 else 's'} present, "
-                f"{len(absent)} checked and absent</span></div>", unsafe_allow_html=True)
+                f"{len(absent)} checked and absent{cite}</span></div>", unsafe_allow_html=True)
     with h2.popover("How to read this page", width="stretch"):
         st.markdown("- **The %** is the model's estimate for each disease, given only the findings entered, "
                     "calibrated on held-out rare-disease cases. It ranks the diseases; it is not a clinical "
@@ -1273,9 +1282,8 @@ def page_validation():
     c1.markdown(md_table(["Level", "Sensitivity %", "Specificity %"], e["levels"]))
     c2.markdown("Tested once on 1,506 held-out case reports: 897 with a syndrome and 609 with a tumour but no syndrome.\n\n"
                 "- **False flags.** One in four patients with a sporadic tumour reaches *germline review suggested*, and "
-                "one in eleven reaches *likely*. The model knows only whether a patient is a child, not how old an adult "
-                "is: a made-up 74-year-old with sporadic colon cancer, retained mismatch-repair staining and no family "
-                "history is rated *germline review suggested*, with juvenile polyposis first.\n"
+                "one in eleven reaches *likely*. The model uses only whether a patient is a child, not an adult's age, "
+                "and family history is not part of it.\n"
                 "- **Missed syndromes.** About half of syndrome patients do not reach *germline review suggested*. "
                 "*Low* is reached by about one in ten.\n"
                 "- The level is a prompt to look closer, not a screening test.")

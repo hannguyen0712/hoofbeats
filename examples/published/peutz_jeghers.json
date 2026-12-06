@@ -1,0 +1,30 @@
+{
+ "case_id": "PMID_15200509_Case_report",
+ "hpo_terms": [
+  {
+   "id": "HP:0032451",
+   "status": "present"
+  },
+  {
+   "id": "HP:0032454",
+   "status": "present"
+  },
+  {
+   "id": "HP:0004390",
+   "status": "present"
+  }
+ ],
+ "truth": [
+  "OMIM:175200"
+ ],
+ "source_pmids": [
+  "PMID:15200509"
+ ],
+ "policy": "open",
+ "source": {
+  "dataset": "Phenopacket Store 0.1.27",
+  "phenopacket": "PMID_15200509_Case_report",
+  "pmid": "15200509",
+  "note": "De-identified published patient; findings as curated by Phenopacket Store from the paper."
+ }
+}

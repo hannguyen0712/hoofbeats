@@ -1,0 +1,86 @@
+{
+ "case_id": "PMID_26239674_proband_III_3",
+ "hpo_terms": [
+  {
+   "id": "HP:0002315",
+   "status": "present"
+  },
+  {
+   "id": "HP:0100570",
+   "status": "present"
+  },
+  {
+   "id": "HP:0025693",
+   "status": "present"
+  },
+  {
+   "id": "HP:0011748",
+   "status": "present"
+  },
+  {
+   "id": "HP:0100522",
+   "status": "present"
+  },
+  {
+   "id": "HP:0500167",
+   "status": "present"
+  },
+  {
+   "id": "HP:0003165",
+   "status": "present"
+  },
+  {
+   "id": "HP:0000870",
+   "status": "present"
+  },
+  {
+   "id": "HP:0008200",
+   "status": "present"
+  },
+  {
+   "id": "HP:0012587",
+   "status": "present"
+  },
+  {
+   "id": "HP:0000869",
+   "status": "present"
+  },
+  {
+   "id": "HP:0002588",
+   "status": "present"
+  },
+  {
+   "id": "HP:0003418",
+   "status": "present"
+  },
+  {
+   "id": "HP:0100829",
+   "status": "present"
+  },
+  {
+   "id": "HP:0002014",
+   "status": "present"
+  },
+  {
+   "id": "HP:0034953",
+   "status": "present"
+  },
+  {
+   "id": "HP:0000819",
+   "status": "present"
+  }
+ ],
+ "truth": [
+  "OMIM:131100"
+ ],
+ "source_pmids": [
+  "PMID:26239674"
+ ],
+ "policy": "open",
+ "source": {
+  "dataset": "Phenopacket Store 0.1.27",
+  "phenopacket": "PMID_26239674_proband_III_3",
+  "pmid": "26239674",
+  "note": "De-identified published patient; findings as curated by Phenopacket Store from the paper."
+ }
+}

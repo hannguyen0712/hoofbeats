@@ -1,0 +1,30 @@
+{
+ "case_id": "PMID_39117932_individual_1",
+ "hpo_terms": [
+  {
+   "id": "HP:0034401",
+   "status": "present"
+  },
+  {
+   "id": "HP:0034557",
+   "status": "present"
+  },
+  {
+   "id": "HP:0100008",
+   "status": "present"
+  }
+ ],
+ "truth": [
+  "OMIM:609322"
+ ],
+ "source_pmids": [
+  "PMID:39117932"
+ ],
+ "policy": "open",
+ "source": {
+  "dataset": "Phenopacket Store 0.1.27",
+  "phenopacket": "PMID_39117932_individual_1",
+  "pmid": "39117932",
+  "note": "De-identified published patient; findings as curated by Phenopacket Store from the paper."
+ }
+}

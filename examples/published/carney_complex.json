@@ -1,0 +1,74 @@
+{
+ "case_id": "PMID_39050568_Case_report",
+ "hpo_terms": [
+  {
+   "id": "HP:0001580",
+   "status": "present"
+  },
+  {
+   "id": "HP:0003118",
+   "status": "present"
+  },
+  {
+   "id": "HP:0011748",
+   "status": "present"
+  },
+  {
+   "id": "HP:0012030",
+   "status": "present"
+  },
+  {
+   "id": "HP:0100816",
+   "status": "present"
+  },
+  {
+   "id": "HP:0500011",
+   "status": "present"
+  },
+  {
+   "id": "HP:0002094",
+   "status": "present"
+  },
+  {
+   "id": "HP:0012743",
+   "status": "present"
+  },
+  {
+   "id": "HP:0025383",
+   "status": "present"
+  },
+  {
+   "id": "HP:0001065",
+   "status": "present"
+  },
+  {
+   "id": "HP:0000963",
+   "status": "present"
+  },
+  {
+   "id": "HP:0010648",
+   "status": "present"
+  },
+  {
+   "id": "HP:0003546",
+   "status": "present"
+  },
+  {
+   "id": "HP:0011672",
+   "status": "present"
+  }
+ ],
+ "truth": [
+  "OMIM:160980"
+ ],
+ "source_pmids": [
+  "PMID:39050568"
+ ],
+ "policy": "open",
+ "source": {
+  "dataset": "Phenopacket Store 0.1.27",
+  "phenopacket": "PMID_39050568_Case_report",
+  "pmid": "39050568",
+  "note": "De-identified published patient; findings as curated by Phenopacket Store from the paper."
+ }
+}
