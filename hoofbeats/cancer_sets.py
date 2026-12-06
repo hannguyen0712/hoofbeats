@@ -119,14 +119,36 @@ def load_tp53(path, log=print) -> list[dict]:
         if not p["tumours"] or not re.match(r"confirmed|obligat", p["carrier"]):
             continue
         relatives = [people[q] for q in fam[p["family"]] if q != pid]
+        kin = [relative_meta(p, q) for q in relatives if q["tumours"]]
         c = Case(f"TP53:{pid}", [Finding(t, Status.PRESENT) for t in dict.fromkeys(x["hpo"] for x in p["tumours"])],
                  truth=[LFS], genes=["TP53"], source_pmids=[f"PMID:{x}" for x in p["pmids"]],
                  meta={"age": min((x["age"] for x in p["tumours"] if x["age"] is not None), default=None),
-                       "sex": p["sex"]})
+                       "sex": p["sex"], "family": kin})
         out.append({"case": c, "family": p["family"], "proband": p["role"].lower().startswith("proband"),
                     "class": p["cls"], "tumours": p["tumours"], "chompret": chompret(p, relatives),
-                    "relatives_with_tumour": sum(bool(q["tumours"]) for q in relatives)})
+                    "relatives_with_tumour": sum(bool(q["tumours"]) for q in relatives), "relatives": kin})
     return out
+
+
+def _degree_of(text: str) -> int | None:
+    t = (text or "").lower()
+    for pat, d in ((r"\b(1|first)", 1), (r"\b(2|second)", 2), (r"\b(3|third)", 3)):
+        if re.search(pat, t):
+            return d
+    return on.degree(t)
+
+
+def relative_meta(p, q) -> dict:
+    proband = lambda x: (x.get("role") or "").lower().startswith("proband")
+    if proband(p):
+        d, sib = _degree_of(q.get("degree")) or on.degree(q.get("role")), bool(re.search(r"brother|sister|sib", q.get("role") or "", re.I))
+    elif proband(q):
+        d, sib = _degree_of(p.get("degree")) or on.degree(p.get("role")), bool(re.search(r"brother|sister|sib", p.get("role") or "", re.I))
+    else:
+        d, sib = None, False
+    ages = [t["age"] for t in q["tumours"] if t["age"] is not None]
+    return {"degree": d, "sibling": sib, "terms": list(dict.fromkeys(t["hpo"] for t in q["tumours"])),
+            "age": min(ages) if ages else None, "tumours": q["tumours"]}
 
 
 def _close(rel) -> bool:

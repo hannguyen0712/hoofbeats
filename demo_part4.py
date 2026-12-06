@@ -392,15 +392,19 @@ def oncology_card(case, ex):
                                                   absent_min_freq=0.8, use_onset=False, use_sex=False,
                                                   series_prior=C.SERIES)), lib)
     rr, cr, C = ONC["r"], ONC["cr"], ONC["C"]
-    bare = replace(case, genes=[])
+    raw = json.loads(Path(a.case).read_text()) if Path(a.case).suffix == ".json" else {}
+    family = oncology.family_meta(raw.get("family_history") or [])
+    fam = dict(oncology.FAMILY_RANKER, use_family=True) if family and oncology.FAMILY_RANKER else {}
+    bare = replace(case, genes=[], meta={**(case.meta or {}), "family": family})
 
     def order_of(c):
         if cr is None:
-            return [rr.diseases[i] for i in rr.score(c, ex).order]
-        with ONC["using"](cr.r, **C.RANKER):
+            with ONC["using"](rr, **fam):
+                return [rr.diseases[i] for i in rr.score(c, ex).order]
+        with ONC["using"](cr.r, **C.RANKER, **fam):
             return [cr.r.diseases[i] for i in cr.order(c, ex)]
     order = order_of(bare)
-    x = oncology.check(rr, bare, order, ex, 10)
+    x = oncology.check(rr, bare, order, ex, 10, family)
     cps = oncology.predisposition_diseases(rr)
     pos = {d: i for i, d in enumerate(order, 1)}
     lead = [d for d in order if d in cps][:5]
@@ -412,7 +416,12 @@ def oncology_card(case, ex):
     card["syndromes_only"] = [{"id": d, "name": rr.db.names[d], "rank": pos[d], "genes": sorted(oncology.genes(rr, d)),
                                "spectrum": oncology.spectrum(rr, d, bare, ex, n=4)}
                               for d in [d for d in order if d in cps][:10]]
-    raw = json.loads(Path(a.case).read_text()) if Path(a.case).suffix == ".json" else {}
+    card["family_rules"], card["family_ranked"] = x["referral"]["family_rules"], bool(fam)
+    for rule in card["family_rules"]:
+        extra = [g for g in rule["genes"] if g not in card["panel"]]
+        if extra:
+            card["panel"] = sorted(card["panel"] + extra)
+            card["panel_groups"] = card["panel_groups"] + [{"family": rule["rule"], "genes": extra}]
     ch = oncology.chompret_check(rr, bare, raw.get("family_history") or [], raw.get("age"))
     if ch["relatives"] or ch["patient_tumours"]:
         card["chompret"] = ch
@@ -421,7 +430,7 @@ def oncology_card(case, ex):
             card["panel_groups"] = card["panel_groups"] + [{"family": "Li-Fraumeni (Chompret criteria)", "genes": ["TP53"]}]
     if case.genes:
         card["genes"] = list(case.genes)
-        card["with_gene"] = [{"id": d, "name": rr.db.names[d]} for d in order_of(case)[:3]]
+        card["with_gene"] = [{"id": d, "name": rr.db.names[d]} for d in order_of(replace(bare, genes=case.genes))[:3]]
     return card
 
 

@@ -486,8 +486,9 @@ def page_clinical():
                                 column_config={"relative": st.column_config.SelectboxColumn("Relative", options=RELATIVES),
                                                "cancer": st.column_config.TextColumn("Cancer", help="e.g. breast cancer, osteosarcoma"),
                                                "age": st.column_config.NumberColumn("Age at diagnosis", min_value=0, max_value=120)})
-        st.caption("Used for the Chompret criteria for TP53 testing. It does not change the disease ranking or the "
-                   "referral level, which were validated without family history.")
+        st.caption("Checked against the Chompret, Amsterdam II-style and NCCN-style criteria; meeting one raises the "
+                   "referral level to at least germline review suggested. The disease ranking uses it only once family "
+                   "scoring has passed its held-out test on the TP53 database.")
 
     b2, b1, _gap = st.columns([1.1, 0.5, 5])
     back = b1.button("Back")
@@ -682,6 +683,16 @@ def oncology_card(onc):
                     for x in ch["relatives"]) + "</div>", unsafe_allow_html=True)
         elif ch and ch["patient_tumours"]:
             st.caption("Add the family history on the findings page to check the Chompret criteria for TP53 testing.")
+        rules = onc.get("family_rules") or []
+        if rules:
+            st.markdown("<div class='sub'>Family history criteria met</div><ul style='margin:0;padding-left:20px'>"
+                        + "".join(f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['reason'])} "
+                                  f"<span class='muted'>({html.escape(', '.join(x['genes']))})</span></li>" for x in rules)
+                        + "</ul><div class='muted' style='font-size:0.85rem'>Approximations without a pedigree "
+                          "(generations and sides of the family are not checked). Meeting one raises the level to at "
+                          "least germline review suggested.</div>", unsafe_allow_html=True)
+        if onc.get("family_ranked"):
+            st.caption("The ranking above includes the relatives' cancers.")
         if onc.get("with_gene"):
             c2.markdown(f"<div class='sub'>With the reported gene ({html.escape(', '.join(onc['genes']))})</div><ol style='margin:0;padding-left:20px'>"
                         + "".join(f"<li>{html.escape(x['name'])}</li>" for x in onc["with_gene"]) + "</ol>", unsafe_allow_html=True)
@@ -1282,8 +1293,8 @@ def page_validation():
     c1.markdown(md_table(["Level", "Sensitivity %", "Specificity %"], e["levels"]))
     c2.markdown("Tested once on 1,506 held-out case reports: 897 with a syndrome and 609 with a tumour but no syndrome.\n\n"
                 "- **False flags.** One in four patients with a sporadic tumour reaches *germline review suggested*, and "
-                "one in eleven reaches *likely*. The model uses only whether a patient is a child, not an adult's age, "
-                "and family history is not part of it.\n"
+                "one in eleven reaches *likely*. The model uses only whether a patient is a child, not an adult's age. "
+                "Family history raises the level only through the criteria rules, which were not part of this test.\n"
                 "- **Missed syndromes.** About half of syndrome patients do not reach *germline review suggested*. "
                 "*Low* is reached by about one in ten.\n"
                 "- The level is a prompt to look closer, not a screening test.")
@@ -1292,8 +1303,8 @@ def page_validation():
     st.markdown(f"- **Syndromes where the note mostly describes the tumour** (Top-10 on case reports): {e['worst']}.\n"
                 "- **One tumour alone never puts Li-Fraumeni first.** The TP53 tumour entries usually come first instead; "
                 "entering a TP53 result or the family history (Chompret criteria) is what settles it.\n"
-                "- **Family history is not scored** in the ranking or the referral level; it is used only for the "
-                "Chompret criteria.\n"
+                "- **Family history criteria are approximations**: without a pedigree, generations and sides of the "
+                "family are not checked, and their false-flag rate has not been measured.\n"
                 "- **Syndromes known from a single paper** cannot be found once that paper is removed (the SMAD4 case "
                 "below).\n"
                 "- **Published cases are richer and more typical than everyday notes**, and language models may have "

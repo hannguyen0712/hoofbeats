@@ -235,6 +235,102 @@ def cmd_pairs(a):
     print("\n\n".join(parts))
 
 
+FAMILY_GRID = [{"family_weight": w, "family_late": l} for w in (0.25, 0.5, 1.0, 2.0, 4.0, 8.0) for l in (0.5, 1.0)]
+
+def family_ranks(e, c, ex, settings) -> dict:
+    bare = replace(c, genes=[])
+    with using(e.r, **settings), using(e.cr.r, **C.RANKER, **settings):
+        rank = e.r.score(bare, ex).rank_of(c.truth)
+        order = [e.cr.r.diseases[i] for i in e.cr.order(bare, ex)]
+    pos = lambda o: next((i for i, d in enumerate(o, 1) if d in c.truth), math.nan)
+    return {"ranker": rank, "combined": pos(order), "among syndromes": pos([d for d in order if d in e.cps])}
+
+
+def _top10(df, m):
+    return float(hit(df[m], 10).mean()), float(rr(df[m]).mean())
+
+
+def cmd_family(a):
+    e = Engine()
+    people = cs.load_tp53(a.csv)
+    for x in people:
+        x["half"] = _half(x["family"])
+    model_path, guard = OUT / "family_model.json", OUT / "family_test_started.json"
+    off = {"use_family": False}
+    if a.step == "tune":
+        if guard.exists():
+            raise SystemExit("the test families have been used; the family settings are frozen")
+        tune = [x for x in people if x["half"] == "tune"]
+        res = {}
+        for k, st in enumerate([off] + [dict(g, use_family=True) for g in FAMILY_GRID]):
+            df = pd.DataFrame([family_ranks(e, x["case"], hb.leak(x["case"]), st) for x in tune])
+            res[k] = (st, _top10(df, "combined"), _top10(df, "ranker"))
+            print(f"[family] {st}: combined Top-10 {res[k][1][0]:.1%}, MRR {res[k][1][1]:.3f}; "
+                  f"ranker Top-10 {res[k][2][0]:.1%}", flush=True)
+        best = max((v for k, v in res.items() if k > 0), key=lambda v: v[1])
+        if best[0]["family_weight"] in (FAMILY_GRID[0]["family_weight"], FAMILY_GRID[-1]["family_weight"]):
+            print("[family] note: the chosen weight is at the edge of the grid")
+        out = {"time": time.strftime("%Y-%m-%d %H:%M"), "settings": best[0], "tune_families": len({x["family"] for x in tune}),
+               "tune_carriers": len(tune), "tune_combined_top10": best[1][0], "tune_combined_top10_without": res[0][1][0],
+               "grid": [{"settings": v[0], "combined_top10": v[1][0], "combined_mrr": v[1][1], "ranker_top10": v[2][0]}
+                        for v in res.values()],
+               "rule": "family_weight and family_late chosen on the tune families (md5 parity of the family id) by "
+                       "combined Top-10, then MRR; run once on the test families"}
+        model_path.write_text(json.dumps(out, indent=1))
+        print(json.dumps({k: v for k, v in out.items() if k != "grid"}, indent=1))
+        return
+    mdl = json.loads(model_path.read_text())
+    if not guard.exists():
+        guard.write_text(json.dumps({"time": time.strftime("%Y-%m-%d %H:%M"), "model": mdl}, indent=1))
+    test = [x for x in people if x["half"] == "test"]
+    rows = []
+    for i, x in enumerate(test):
+        c, ex = x["case"], hb.leak(x["case"])
+        base, fam = family_ranks(e, c, ex, off), family_ranks(e, c, ex, mdl["settings"])
+        bare = replace(c, genes=[])
+        with using(e.cr.r, **C.RANKER):
+            order = [e.cr.r.diseases[i] for i in e.cr.order(bare, ex)]
+        ref = on.referral(e.r, bare, order, ex)
+        rules = on.family_rules(e.r, bare, x["relatives"], tumours=x["tumours"])
+        names = {y["rule"] for y in rules}
+        rows.append({"case": c.case_id, "family": x["family"], "proband": x["proband"],
+                     "relatives_with_tumour": x["relatives_with_tumour"],
+                     "relatives_known_degree": sum(r["degree"] is not None for r in x["relatives"]),
+                     **{m: base[m] for m in base}, **{f"{m} + family": fam[m] for m in fam},
+                     "level": ref["level"], "refer": ref["refer"], "chompret": "Chompret (Li-Fraumeni)" in names,
+                     "rules": "; ".join(sorted(names)), "any_rule": bool(rules)})
+        if i % 200 == 0:
+            print(f"[family] {i}/{len(test)}", flush=True)
+    df = pd.DataFrame(rows)
+    df.to_csv(OUT / "family_cases.csv", index=False)
+    methods = ("ranker", "ranker + family", "combined", "combined + family", "among syndromes", "among syndromes + family")
+    parts = [f"# Family history on the TP53 database ({time.strftime('%Y-%m-%d')})",
+             f"Settings {mdl['settings']} were chosen on {mdl['tune_carriers']} carriers in {mdl['tune_families']} tune "
+             f"families and run once on the {len(df)} carriers in {df.family.nunique()} test families (split by md5 "
+             "parity of the family id). Findings: the carrier's tumours; with family, also each relative's tumours, "
+             "weighted by degree of relationship (degrees are to the proband, so a non-proband's relatives other than "
+             "the proband count as unknown degree). Truth: Li-Fraumeni syndrome (OMIM:151623); the families' papers "
+             "are removed from the knowledge base. Intervals: bootstrap over families. Referral rules are "
+             "approximations without pedigree structure (no generations, no sides, no male breast cancer). All "
+             "carriers have Li-Fraumeni, so only sensitivity is measured here."]
+    for name, sub in (("all test carriers", df), ("probands", df[df.proband]),
+                      ("with a relative with a tumour", df[df.relatives_with_tumour > 0])):
+        if not len(sub):
+            continue
+        g = list(sub.family)
+        diff = lambda m: pct(ci(hit(sub[f"{m} + family"], 10) - hit(sub[m], 10), g), True)
+        parts.append(f"## {name} ({len(sub)} carriers, {sub.family.nunique()} families)\n\n" + rank_rows(sub, g, methods)
+                     + "\n\n" + table(["Top-10 change with family", "difference"],
+                                       [[m, diff(m)] for m in ("ranker", "combined", "among syndromes")])
+                     + "\n\n" + table(["referral", "sensitivity"], [
+                         ["referral model alone (germline review suggested or higher)", pct(ci(sub.refer.astype(float), g))],
+                         ["Chompret criteria", pct(ci(sub.chompret.astype(float), g))],
+                         ["any family rule (Chompret, Amsterdam II-style, NCCN-style)", pct(ci(sub.any_rule.astype(float), g))],
+                         ["referral model or any family rule (the site's level)", pct(ci((sub.refer | sub.any_rule).astype(float), g))]]))
+    (OUT / "family.md").write_text("\n\n".join(parts) + "\n")
+    print("\n\n".join(parts))
+
+
 def _half(paper) -> str:
     import hashlib
     return "tune" if int(hashlib.md5(str(paper).encode()).hexdigest(), 16) % 2 == 0 else "test"
@@ -354,8 +450,11 @@ def main():
     s.add_argument("--no-rewrites", action="store_true", help="turn off the reader's rewording rules")
     s = sub.add_parser("flag")
     s.add_argument("step", choices=["tune", "test"])
+    s = sub.add_parser("family")
+    s.add_argument("step", choices=["tune", "test"])
+    s.add_argument("csv")
     a = p.parse_args()
-    {"tp53": cmd_tp53, "filter": cmd_filter, "notes": cmd_notes, "pairs": cmd_pairs, "flag": cmd_flag}[a.cmd](a)
+    {"tp53": cmd_tp53, "filter": cmd_filter, "notes": cmd_notes, "pairs": cmd_pairs, "flag": cmd_flag, "family": cmd_family}[a.cmd](a)
 
 
 if __name__ == "__main__":

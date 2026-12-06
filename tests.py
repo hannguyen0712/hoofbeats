@@ -382,6 +382,35 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.r.score(Case("y", P("HP:0001250"), genes=["ALPL"])).rank_of(["OMIM:3"]), 1)
         self.r.use_genes = False
 
+    def test_family_history_term(self):
+        from hoofbeats.model import DOMINANT, RECESSIVE, kinship
+        self.assertEqual([kinship({DOMINANT}, d) for d in (1, 2, 3, None)], [0.5, 0.25, 0.125, 0.25])
+        self.assertEqual((kinship({RECESSIVE}, 1, sibling=True), kinship({RECESSIVE}, 1), kinship(set(), 1)), (0.25, 0.0, 0.25))
+        self.assertEqual(kinship({DOMINANT, RECESSIVE}, 1), 0.5)
+        fam = {"family": [{"degree": 1, "terms": ["HP:0001083"], "age": 30}]}
+        c = Case("x", P("HP:0000098"), ["OMIM:1"], source_pmids=["PMID:100"], meta=fam)
+        base = self.r.score(c).log_scores
+        try:
+            self.r.use_family = True
+            on = self.r.score(c).log_scores
+            self.assertGreater(on[self.r.d_index["OMIM:1"]] - base[self.r.d_index["OMIM:1"]], 0)
+            self.assertAlmostEqual(on[self.r.d_index["OMIM:2"]] - base[self.r.d_index["OMIM:2"]],
+                                   math.log(0.25 * self.r.lr_floor + 0.75))
+            for d in self.r.diseases:
+                self.assertAlmostEqual(on[self.r.d_index[d]] - base[self.r.d_index[d]], self.r.family_lr(c, d), places=6)
+            ex = frozenset(c.source_pmids)
+            clean = self.r.score(c, ex).log_scores[self.r.d_index["OMIM:1"]]
+            self.assertAlmostEqual(clean, sum(x.log_lr for x in self.r.contributions(c, "OMIM:1", ex))
+                                   + sum(v for _, v in self.r.context(c, "OMIM:1", ex)))
+            self.r.family_late = 0.5
+            late = Case("y", P("HP:0000098"), meta={"family": [{"degree": 1, "terms": ["HP:0001083"], "age": 60}]})
+            self.assertLess(self.r.score(late).log_scores[self.r.d_index["OMIM:1"]], on[self.r.d_index["OMIM:1"]])
+            f = Case("z", P("HP:0000098") + [Finding("HP:0001083", Status.FAMILY)])
+            self.assertEqual(self.r.relatives(f), [{"degree": None, "sibling": False, "terms": ["HP:0001083"], "age": None}])
+        finally:
+            self.r.use_family, self.r.family_late = False, 1.0
+        np.testing.assert_allclose(self.r.score(c).log_scores, base)
+
     def test_not_annotation(self):
         c = Case("x", P("HP:0001987"))
         self.assertAlmostEqual(self.orpha.score(c).log_scores[self.orpha.d_index["ORPHA:10"]], math.log(0.05))
@@ -3620,6 +3649,39 @@ class TestCancerSets(unittest.TestCase):
         from hoofbeats import oncology as on
         self.assertEqual([on.degree(x) for x in ("Mother", "maternal uncle", "half-sister", "first cousin", "great-aunt", "friend")],
                          [1, 2, 2, 3, 3, None])
+
+    def test_family_rules(self):
+        from types import SimpleNamespace
+        from hoofbeats import cancer_sets as cs, oncology as on
+        par = {"HP:0003003": {"HP:0100273", "HP:0100834"}, "HP:0012114": set(), "HP:0025318": set(), "HP:0003002": set(),
+               "HP:0002669": set(), "HP:0030448": set(), "HP:0012125": set()}
+        r = SimpleNamespace(ont=SimpleNamespace(ancestors=lambda t: frozenset({t} | par.get(t, set()))))
+        c = Case("x", [], meta={})
+        rel = lambda d, t, a: {"degree": d, "terms": [t], "age": a}
+        rules = lambda fam, *ts: [x["rule"] for x in on.family_rules(r, c, fam, tumours=[{"hpo": t, "age": a} for t, a in ts])]
+        lynch = [rel(1, "HP:0003003", 45), rel(2, "HP:0012114", 60)]
+        self.assertEqual(rules(lynch, ("HP:0003003", 55)), ["Amsterdam II-style (Lynch)"])
+        self.assertEqual(rules(lynch[:1], ("HP:0003003", 55)), [])
+        self.assertEqual(rules([rel(2, "HP:0003003", 45), rel(2, "HP:0012114", 60)], ("HP:0003003", 55)), [])
+        self.assertEqual(rules([rel(3, "HP:0025318", 70)]), ["NCCN-style (hereditary breast and ovarian cancer)"])
+        self.assertEqual(rules([rel(2, "HP:0003002", 45)]), [])
+        self.assertEqual(rules([rel(1, "HP:0003002", 45)]), ["NCCN-style (hereditary breast and ovarian cancer)"])
+        self.assertEqual(rules([rel(1, "HP:0003002", 60), rel(3, "HP:0012125", 70)], ("HP:0003002", 65)),
+                         ["NCCN-style (hereditary breast and ovarian cancer)"])
+        self.assertEqual(rules([rel(1, "HP:0030448", 50)], ("HP:0002669", 20)), ["Chompret (Li-Fraumeni)"])
+        self.assertEqual(rules([rel(None, "HP:0030448", 50)], ("HP:0002669", 20)), [])
+        self.assertEqual(on.family_rules(r, c, [rel(1, "HP:0030448", 50)], tumours=[{"hpo": "HP:0002669", "age": 20}])[0]["genes"], ["TP53"])
+        self.assertEqual(on.family_meta([{"relative": "Sister", "cancer": "osteosarcoma", "age": "33"}, {"relative": "aunt", "cancer": ""}]),
+                         [{"relative": "Sister", "degree": 1, "sibling": True, "terms": ["HP:0002669"], "age": 33.0}])
+        t = lambda h, a: {"hpo": h, "age": a}
+        pro = {"role": "Proband", "degree": "", "tumours": [t("HP:0002669", 12)]}
+        mum = {"role": "Mother", "degree": "1st degree", "tumours": [t("HP:0003002", 40), t("HP:0003002", 52)]}
+        cousin = {"role": "cousin", "degree": "3rd degree", "tumours": [t("HP:0030448", 30)]}
+        self.assertEqual(cs.relative_meta(pro, mum),
+                         {"degree": 1, "sibling": False, "terms": ["HP:0003002"], "age": 40, "tumours": mum["tumours"]})
+        self.assertEqual(cs.relative_meta(mum, pro)["degree"], 1)
+        self.assertIsNone(cs.relative_meta(mum, cousin)["degree"])
+        self.assertEqual(cs.relative_meta(pro, cousin)["degree"], 3)
 
     def test_notes_helpers(self):
         from hoofbeats import cancer_sets as cs

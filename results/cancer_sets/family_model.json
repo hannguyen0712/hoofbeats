@@ -1,0 +1,143 @@
+{
+ "time": "2026-12-05 22:43",
+ "settings": {
+  "family_weight": 4.0,
+  "family_late": 1.0,
+  "use_family": true
+ },
+ "tune_families": 704,
+ "tune_carriers": 937,
+ "tune_combined_top10": 0.37353255069370334,
+ "tune_combined_top10_without": 0.2006403415154749,
+ "grid": [
+  {
+   "settings": {
+    "use_family": false
+   },
+   "combined_top10": 0.2006403415154749,
+   "combined_mrr": 0.08308261633980582,
+   "ranker_top10": 0.29989327641408753
+  },
+  {
+   "settings": {
+    "family_weight": 0.25,
+    "family_late": 0.5,
+    "use_family": true
+   },
+   "combined_top10": 0.31590181430096054,
+   "combined_mrr": 0.13770461275036594,
+   "ranker_top10": 0.5602988260405549
+  },
+  {
+   "settings": {
+    "family_weight": 0.25,
+    "family_late": 1.0,
+    "use_family": true
+   },
+   "combined_top10": 0.32017075773745995,
+   "combined_mrr": 0.13958298218959564,
+   "ranker_top10": 0.5613660618996799
+  },
+  {
+   "settings": {
+    "family_weight": 0.5,
+    "family_late": 0.5,
+    "use_family": true
+   },
+   "combined_top10": 0.3319103521878335,
+   "combined_mrr": 0.148803606823234,
+   "ranker_top10": 0.5613660618996799
+  },
+  {
+   "settings": {
+    "family_weight": 0.5,
+    "family_late": 1.0,
+    "use_family": true
+   },
+   "combined_top10": 0.33938100320170755,
+   "combined_mrr": 0.15232944593101652,
+   "ranker_top10": 0.5624332977588047
+  },
+  {
+   "settings": {
+    "family_weight": 1.0,
+    "family_late": 0.5,
+    "use_family": true
+   },
+   "combined_top10": 0.35538954108858056,
+   "combined_mrr": 0.15983443326969438,
+   "ranker_top10": 0.5570971184631803
+  },
+  {
+   "settings": {
+    "family_weight": 1.0,
+    "family_late": 1.0,
+    "use_family": true
+   },
+   "combined_top10": 0.35645677694770544,
+   "combined_mrr": 0.1603204422103357,
+   "ranker_top10": 0.5570971184631803
+  },
+  {
+   "settings": {
+    "family_weight": 2.0,
+    "family_late": 0.5,
+    "use_family": true
+   },
+   "combined_top10": 0.3639274279615795,
+   "combined_mrr": 0.1680315537593866,
+   "ranker_top10": 0.5570971184631803
+  },
+  {
+   "settings": {
+    "family_weight": 2.0,
+    "family_late": 1.0,
+    "use_family": true
+   },
+   "combined_top10": 0.3649946638207044,
+   "combined_mrr": 0.1707465731102276,
+   "ranker_top10": 0.5570971184631803
+  },
+  {
+   "settings": {
+    "family_weight": 4.0,
+    "family_late": 0.5,
+    "use_family": true
+   },
+   "combined_top10": 0.37246531483457845,
+   "combined_mrr": 0.17703095456465928,
+   "ranker_top10": 0.5560298826040555
+  },
+  {
+   "settings": {
+    "family_weight": 4.0,
+    "family_late": 1.0,
+    "use_family": true
+   },
+   "combined_top10": 0.37353255069370334,
+   "combined_mrr": 0.17792832608388917,
+   "ranker_top10": 0.5560298826040555
+  },
+  {
+   "settings": {
+    "family_weight": 8.0,
+    "family_late": 0.5,
+    "use_family": true
+   },
+   "combined_top10": 0.37246531483457845,
+   "combined_mrr": 0.17744150464478087,
+   "ranker_top10": 0.5549626467449307
+  },
+  {
+   "settings": {
+    "family_weight": 8.0,
+    "family_late": 1.0,
+    "use_family": true
+   },
+   "combined_top10": 0.37246531483457845,
+   "combined_mrr": 0.17681737434287825,
+   "ranker_top10": 0.5549626467449307
+  }
+ ],
+ "rule": "family_weight and family_late chosen on the tune families (md5 parity of the family id) by combined Top-10, then MRR; run once on the test families"
+}

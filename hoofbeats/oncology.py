@@ -26,7 +26,8 @@ REFERRAL = {"mean": [-2.93385, -6.38693, -4.21204, 1.67603, 1.40699, 1.82658, 0.
             "intercept": 0.088144, "possible": 0.323854, "suggested": 0.528733, "likely": 0.634949}
 # the referral model was fitted on probabilities from the ranker with these settings (results/cancer_sets/flag.md, before
 # findings were mixed toward 1 and broader duplicates dropped), so its inputs are always computed with them
-REFERRAL_RANKER = {"relevance": 1.0, "most_specific": False}
+REFERRAL_RANKER = {"relevance": 1.0, "most_specific": False, "use_family": False}
+FAMILY_RANKER: dict | None = {"family_weight": 4.0, "family_late": 1.0}
 LEVELS = (("likely", "likely"), ("suggested", "germline review suggested"), ("possible", "possible"))
 
 
@@ -104,7 +105,7 @@ def _age(c):
         return math.nan
 
 
-def referral(r, c, order: list[str], exclude: frozenset[str] = frozenset()) -> dict:
+def referral(r, c, order: list[str], exclude: frozenset[str] = frozenset(), family: list[dict] | None = None) -> dict:
     from .evaluate import using
     cps = predisposition_diseases(r)
     tum = set(tumour_findings(r, c))
@@ -123,12 +124,15 @@ def referral(r, c, order: list[str], exclude: frozenset[str] = frozenset()) -> d
     score = 1 / (1 + math.exp(-z))
     scope = bool(tum) or share >= FLAG
     level = next((name for key, name in LEVELS if score >= REFERRAL[key]), "low") if scope else "low"
-    return {"score": score, "level": level, "refer": scope and score >= REFERRAL["suggested"], "share": share,
-            "in_scope": scope}
+    rules = family_rules(r, c, family) if family else []
+    if rules and level in ("low", "possible"):
+        level = "germline review suggested"
+    return {"score": score, "level": level, "refer": bool(rules) or (scope and score >= REFERRAL["suggested"]),
+            "share": share, "in_scope": scope, "family_rules": rules}
 
 
-def check(r, c, order: list[str], exclude: frozenset[str] = frozenset(), k: int = 10) -> dict:
-    cps, ref = predisposition_diseases(r), referral(r, c, order, exclude)
+def check(r, c, order: list[str], exclude: frozenset[str] = frozenset(), k: int = 10, family: list[dict] | None = None) -> dict:
+    cps, ref = predisposition_diseases(r), referral(r, c, order, exclude, family)
     return {"cps_share": ref["share"], "flag": ref["refer"], "referral": ref, "tumours": tumour_findings(r, c),
             "diseases": [{"id": d, "name": r.db.names[d], "genes": sorted(genes(r, d)),
                           "spectrum": spectrum(r, d, c, exclude)} for d in order[:k] if d in cps],
@@ -174,6 +178,65 @@ def chompret_check(r, c, family: list[dict], age=None) -> dict:
     reason = chompret_reason(patient, [q for q in relatives if q["degree"] != "unknown"])
     return {"met": bool(reason), "reason": reason, "relatives": rows, "patient_age": age,
             "patient_tumours": [r.ont.name(t["hpo"]) for t in patient["tumours"]]}
+
+
+def family_meta(family_history: list[dict]) -> list[dict]:
+    from .cancer_sets import tumour_term
+    out = []
+    for x in family_history or []:
+        cancer, who = str(x.get("cancer") or "").strip(), str(x.get("relative") or "").strip()
+        hpo = tumour_term(cancer, cancer) if cancer else None
+        if hpo:
+            out.append({"relative": who, "degree": degree(who), "sibling": bool(re.search(r"brother|sister|sibling", who, re.I)),
+                        "terms": [hpo], "age": _num(x.get("age"))})
+    return out
+
+
+LYNCH = ("HP:0003003", "HP:0012114", "HP:0100833", "HP:0100516")
+HBOC_ANY = ("HP:0025318", "HP:0002894")
+BREAST, PROSTATE = "HP:0003002", "HP:0012125"
+RULE_GENES = {"Chompret (Li-Fraumeni)": ["TP53"], "Amsterdam II-style (Lynch)": ["EPCAM", "MLH1", "MSH2", "MSH6", "PMS2"],
+              "NCCN-style (hereditary breast and ovarian cancer)": ["BRCA1", "BRCA2", "PALB2", "TP53"]}
+
+
+def family_rules(r, c, family: list[dict], age=None, tumours: list[dict] | None = None) -> list[dict]:
+    from .cancer_sets import LFS_SPECTRUM, chompret_reason
+    age = _num(age if age is not None else (c.meta or {}).get("age"))
+    under = lambda t, roots: any(a in roots for a in r.ont.ancestors(t))
+
+    def spec(t):
+        hits = [a for a in r.ont.ancestors(t) if a in LFS_SPECTRUM]
+        return max(hits, key=lambda a: len(r.ont.ancestors(a))) if hits else t
+    me = tumours if tumours is not None else [{"hpo": t, "age": age} for t in tumour_findings(r, c)]
+    rel = [x for x in family or [] if x.get("terms")]
+    close = [x for x in rel if x.get("degree") in (1, 2)]
+    people = [[(t["hpo"], t["age"]) for t in me]] + [[(t, x.get("age")) for t in x["terms"]] for x in close]
+    out = []
+    reason = chompret_reason({"tumours": [dict(t, hpo=spec(t["hpo"])) for t in me]},
+                             [{"degree": f"{x['degree']} degree", "tumours": [{"hpo": spec(t), "age": x.get("age")} for t in x["terms"]]}
+                              for x in close])
+    if reason:
+        out.append({"rule": "Chompret (Li-Fraumeni)", "reason": reason})
+    lynch = [p for p in people if any(under(t, LYNCH) for t, _ in p)]
+    if (len(lynch) >= 3 and any(x.get("degree") == 1 and any(under(t, LYNCH) for t in x["terms"]) for x in close)
+            and any(a is not None and a < 50 for p in lynch for t, a in p if under(t, LYNCH))):
+        out.append({"rule": "Amsterdam II-style (Lynch)",
+                    "reason": "three or more Lynch-spectrum cancers among the patient and close relatives, one in a "
+                              "first-degree relative and one before 50"})
+    near = [[(t["hpo"], t["age"]) for t in me]] + [[(t, x.get("age")) for t in x["terms"]] for x in rel if x.get("degree") in (1, 2, 3)]
+    first = [[(t["hpo"], t["age"]) for t in me]] + [[(t, x.get("age")) for t in x["terms"]] for x in rel if x.get("degree") == 1]
+    bp = sum(under(t, (BREAST, PROSTATE)) for p in near for t, _ in p)
+    if any(under(t, HBOC_ANY) for p in near for t, _ in p):
+        why = "ovarian or pancreatic cancer in the patient or a relative up to third degree"
+    elif any(under(t, (BREAST,)) and a is not None and a <= 50 for p in first for t, a in p):
+        why = "breast cancer at 50 or younger in the patient or a first-degree relative"
+    elif bp >= 3:
+        why = "three or more breast or prostate cancers among the patient and relatives up to third degree"
+    else:
+        why = ""
+    if why:
+        out.append({"rule": "NCCN-style (hereditary breast and ovarian cancer)", "reason": why})
+    return [dict(x, genes=RULE_GENES[x["rule"]]) for x in out]
 
 
 def print_check(r, x: dict):

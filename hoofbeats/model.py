@@ -247,6 +247,20 @@ class AnnotationDB:
 ONSET = [("HP:0030674", -1.0), ("HP:0003577", 0.0), ("HP:0003623", 0.003), ("HP:0003593", 0.077),
          ("HP:0011463", 1.0), ("HP:0003621", 5.0), ("HP:0011462", 16.0), ("HP:0003596", 40.0), ("HP:0003584", 60.0)]
 X_RECESSIVE, X_LINKED, Y_LINKED = "HP:0001419", "HP:0001417", "HP:0001450"
+DOMINANT, RECESSIVE = "HP:0000006", "HP:0000007"
+
+
+def kinship(modes: set[str], degree: int | None, sibling: bool = False) -> float:
+    k = 0.5 ** (degree or 2)
+    out = []
+    for m in modes or {None}:
+        if m == RECESSIVE:
+            out.append(0.25 if sibling else 0.05 if degree is None else 0.0)
+        elif m == DOMINANT:
+            out.append(k)
+        else:
+            out.append(0.5 * k)
+    return max(out)
 
 
 def onset_classes(ont: Ontology, t: str) -> set[int]:
@@ -381,6 +395,8 @@ class LRRanker:
                                    for d in self.diseases]) if db.prior else np.zeros(len(self.diseases))
 
         self.use_onset, self.use_sex = False, False
+        self.use_family, self.family_weight, self.family_late = False, 1.0, 1.0
+        self._kin_cache: dict = {}
         self.partial_weight = 1.0
         self.relevance = 1.0         # chance that a finding belongs to the patient's rare disease rather than being incidental
                                      # or misread; every LR is mixed toward 1 by it (mix), so one stray finding cannot sink
@@ -433,6 +449,8 @@ class LRRanker:
             out.append(("age of onset", math.log(lr)))
         if self.use_sex and case.meta.get("sex"):
             out.append(("sex", math.log(self._sex_lr(case.meta.get("sex"), d, exclude))))
+        if self.use_family and self.relatives(case):
+            out.append(("family history", self.family_lr(case, d, exclude)))
         return out
 
     def in_scope(self, t: str, d: str) -> bool:
@@ -498,17 +516,7 @@ class LRRanker:
         s = np.zeros(n)
         rel_p, rel_a = self._reliability(case, Status.PRESENT), self._reliability(case, Status.ABSENT)
         for t in self._present(case):
-            anc = [self.t_index[u] for u in self.ont.ancestors(t) if u in self.t_index]
-            lr = np.full(n, self.lr_floor)
-            if anc:
-                ratio = self.M[anc].toarray() / self.bg[anc][:, None]
-                if self.partial_weight != 1.0:
-                    w = np.array([1.0 if i == self.t_index.get(t) else self.partial_weight for i in anc])[:, None]
-                    ratio = np.where(ratio > 0, ratio ** w, 0.0)
-                lr = np.maximum(ratio.max(axis=0), self.lr_floor)
-            if t in self.t_index:
-                lr[self.NEG[self.t_index[t]].toarray().ravel()] = self.lr_floor
-            s += np.log(self._unscope(t, mix(lr, rel_p.get(t, 1.0) * self.relevance)))
+            s += np.log(self._unscope(t, mix(self._term_lr(t), rel_p.get(t, 1.0) * self.relevance)))
         for t in self._terms(case, Status.ABSENT):
             i = self.t_index.get(t)
             if i is None:
@@ -530,6 +538,8 @@ class LRRanker:
             s += np.log(self._onset_lr(case, self._onset_P))
         if self.use_sex and self._xlr is not None and case.meta.get("sex") == "female":
             s += np.log(self._xlr)
+        if self.use_family:
+            s += self._family_vec(case)
         # recompute exactly the diseases whose profile changes once leaked references are removed
         for d in {d for r in exclude for d in self.db.ref_index.get(r, ())}:
             j = self.d_index[d]
@@ -540,6 +550,69 @@ class LRRanker:
         z = s / self.temperature
         p = np.exp(z - z.max())
         return Ranking(self.diseases, s, p / p.sum(), np.lexsort((np.arange(n), -s)))
+
+    def _term_lr(self, t: str) -> np.ndarray:
+        n = len(self.diseases)
+        anc = [self.t_index[u] for u in self.ont.ancestors(t) if u in self.t_index]
+        lr = np.full(n, self.lr_floor)
+        if anc:
+            ratio = self.M[anc].toarray() / self.bg[anc][:, None]
+            if self.partial_weight != 1.0:
+                w = np.array([1.0 if i == self.t_index.get(t) else self.partial_weight for i in anc])[:, None]
+                ratio = np.where(ratio > 0, ratio ** w, 0.0)
+            lr = np.maximum(ratio.max(axis=0), self.lr_floor)
+        if t in self.t_index:
+            lr[self.NEG[self.t_index[t]].toarray().ravel()] = self.lr_floor
+        return lr
+
+    def _term_lr_one(self, t: str, freq: dict, lacks: set) -> tuple[float, str | None]:
+        best, u_best = self.lr_floor, None
+        for u in sorted(self.ont.ancestors(t)):
+            if u in freq and (v := (freq[u] / self.bg_of(u)) ** (1.0 if u == t else self.partial_weight)) > best:
+                best, u_best = v, u
+        return (self.lr_floor, None) if t in lacks else (best, u_best)
+
+    def relatives(self, case: Case) -> list[dict]:
+        out = []
+        for x in (case.meta or {}).get("family") or []:
+            ts = [u for u in dict.fromkeys(self.ont.resolve(t) for t in x.get("terms", ())) if u]
+            if ts:
+                out.append({"degree": x.get("degree"), "sibling": bool(x.get("sibling")), "terms": ts, "age": x.get("age")})
+        fam = [u for u in dict.fromkeys(self.ont.resolve(t) for t in case.terms(Status.FAMILY)) if u]
+        if fam:
+            out.append({"degree": None, "sibling": False, "terms": fam, "age": None})
+        return out
+
+    def _modes(self, d: str, exclude: frozenset[str] = frozenset()) -> set[str]:
+        return {t for t, refs in self.db.inherit.get(d, []) if not refs or not refs <= exclude}
+
+    def _family_p(self, rel: dict) -> float:
+        late = rel["age"] is not None and rel["age"] >= 50
+        return self.family_weight * (self.family_late if late else 1.0)
+
+    def _kin_vec(self, degree, sibling) -> np.ndarray:
+        key = (degree, sibling)
+        if key not in self._kin_cache:
+            self._kin_cache[key] = np.array([kinship(self._modes(d), degree, sibling) for d in self.diseases])
+        return self._kin_cache[key]
+
+    def _family_vec(self, case: Case) -> np.ndarray:
+        out = np.zeros(len(self.diseases))
+        for rel in self.relatives(case):
+            p = np.minimum(self._kin_vec(rel["degree"], rel["sibling"]) * self._family_p(rel), 1.0)
+            for t in rel["terms"]:
+                out += np.log(p * self._term_lr(t) + 1.0 - p)
+        return out
+
+    def family_lr(self, case: Case, d: str, exclude: frozenset[str] = frozenset()) -> float:
+        freq, _, neg = self.implied(d, exclude)
+        lacks = set().union(*(self.ont.descendants(t) for t in neg)) if neg else set()
+        modes, out = self._modes(d, exclude), 0.0
+        for rel in self.relatives(case):
+            p = min(kinship(modes, rel["degree"], rel["sibling"]) * self._family_p(rel), 1.0)
+            for t in rel["terms"]:
+                out += math.log(mix(self._term_lr_one(t, freq, lacks)[0], p))
+        return out
 
     # a negative gene test (follow-up, case.meta["genes_negative"]): each disease of those genes is multiplied by
     # GENE_NEG_LR, the likelihood ratio of a negative result for a test that finds 90% of causal variants
@@ -563,12 +636,7 @@ class LRRanker:
             if not self.in_scope(t, d):
                 out.append(Contribution(t, Status.PRESENT, 0.0))
                 continue
-            best, u_best = self.lr_floor, None
-            for u in sorted(self.ont.ancestors(t)):     # sorted: same tie-break in every run
-                if u in freq and (v := (freq[u] / self.bg_of(u)) ** (1.0 if u == t else self.partial_weight)) > best:
-                    best, u_best = v, u
-            if t in lacks:
-                best, u_best = self.lr_floor, None
+            best, u_best = self._term_lr_one(t, freq, lacks)
             p = rel_p.get(t, 1.0)
             out.append(Contribution(t, Status.PRESENT, math.log(mix(best, p * self.relevance)), u_best, freq.get(u_best),
                                     tuple(sorted(refs.get(u_best, ()))), p))
