@@ -14,6 +14,10 @@
   "vitals": {"bp": "168/102", "temp_c": 36.9, "hr": 112, "rr": 16, "spo2": 99},
   "age": 34,
   "sex": "female",
+  "family_history": [
+    {"relative": "father", "cancer": "thyroid cancer", "age": 41},
+    {"relative": "paternal aunt", "cancer": "adrenal tumour", "age": 35}
+  ],
   "truth": ["OMIM:171400"],
   "policy": "open"
 }

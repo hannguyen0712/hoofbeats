@@ -71,6 +71,12 @@ class Image(_Item):
     location: Optional[str] = None        # body region, e.g. head
 
 
+class Relative(_Item):
+    relative: str = ""
+    cancer: str = ""
+    age: Optional[Union[int, float, str]] = None
+
+
 class IntakeCase(BaseModel):
     model_config = ConfigDict(extra="ignore")
     case_id: str = Field(min_length=1)
@@ -86,6 +92,7 @@ class IntakeCase(BaseModel):
     hpo_terms: list[HpoTerm] = []
     image_findings: list[ImageFinding] = []
     images: list[Image] = []    # Stage A describes them; the description is read like image_context
+    family_history: list[Relative] = []
     details: dict[str, Union[str, int, float]] = {}   # other patient details, given to the image-context model
     truth: list[str] = []      # gold disease ids, for evaluation only
     policy: Literal["open", "local_only"] = "local_only"

@@ -324,6 +324,23 @@ def family_lines(fmh: list[dict]) -> list[str]:
     return out
 
 
+def family_history(fmh: list[dict]) -> list[dict]:
+    out = []
+    for f in fmh:
+        if f.get("status") == "entered-in-error":
+            continue
+        who = (_text(f.get("relationship")) or "relative").lower()
+        for c in f.get("condition", []) or []:
+            name = _text(c.get("code"))
+            if not name:
+                continue
+            onset = c.get("onsetAge") or {}
+            age = onset.get("value") if str(onset.get("code") or onset.get("unit") or "a").lower() in ("a", "yr", "year", "years") else None
+            out.append({k: v for k, v in {"relative": who, "cancer": name,
+                                          "age": age if isinstance(age, (int, float)) else None}.items() if v is not None})
+    return out
+
+
 def to_case(rec: dict, iss: str, today: date | None = None) -> dict:
     p = rec["Patient"]
     pid = p.get("id", "")
@@ -361,7 +378,8 @@ def to_case(rec: dict, iss: str, today: date | None = None) -> dict:
             "labs": labs, "vitals": vitals([o for o in obs if "vital-signs" in cat(o)]),
             "age": age_years(p.get("birthDate"), today),
             "sex": p.get("gender") if p.get("gender") in ("male", "female", "other") else "unknown",
-            "genes": genes, "details": {"ehr": "epic", "fhir_server": urllib.parse.urlparse(iss).hostname or ""},
+            "genes": genes, "family_history": family_history(rec.get("FamilyMemberHistory", [])),
+            "details": {"ehr": "epic", "fhir_server": urllib.parse.urlparse(iss).hostname or ""},
             "policy": policy_for(iss)}
     return {k: v for k, v in case.items() if v not in (None, "", [], {})}
 

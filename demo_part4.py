@@ -410,6 +410,16 @@ def oncology_card(case, ex):
             "tumours": names(x["tumours"]), "panel": x["panel"], "panel_groups": x["panel_groups"], "ranking": "combined" if cr else "ranker",
             "syndromes": [{"id": d, "name": rr.db.names[d], "rank": pos[d], "genes": sorted(oncology.genes(rr, d)),
                            "spectrum": oncology.spectrum(rr, d, bare, ex)} for d in lead]}
+    card["syndromes_only"] = [{"id": d, "name": rr.db.names[d], "rank": pos[d], "genes": sorted(oncology.genes(rr, d)),
+                               "spectrum": oncology.spectrum(rr, d, bare, ex, n=4)}
+                              for d in [d for d in order if d in cps][:10]]
+    raw = json.loads(Path(a.case).read_text()) if Path(a.case).suffix == ".json" else {}
+    ch = oncology.chompret_check(rr, bare, raw.get("family_history") or [], raw.get("age"))
+    if ch["relatives"] or ch["patient_tumours"]:
+        card["chompret"] = ch
+        if ch["met"] and "TP53" not in card["panel"]:
+            card["panel"] = sorted(card["panel"] + ["TP53"])
+            card["panel_groups"] = card["panel_groups"] + [{"family": "Li-Fraumeni (Chompret criteria)", "genes": ["TP53"]}]
     if case.genes:
         card["genes"] = list(case.genes)
         card["with_gene"] = [{"id": d, "name": rr.db.names[d]} for d in order_of(case)[:3]]

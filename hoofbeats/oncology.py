@@ -129,6 +129,47 @@ def check(r, c, probs, order: list[str], exclude: frozenset[str] = frozenset(), 
             "panel": panel(r, order, k), "panel_groups": panel_groups(r, order, k)}
 
 
+DEGREES = ((r"great|cousin", 3), (r"half|grand|aunt|uncle|niece|nephew", 2),
+           (r"mother|father|parent|brother|sister|sibling|son|daughter|child", 1))
+
+
+def degree(relative: str) -> int | None:
+    return next((d for pat, d in DEGREES if re.search(pat, relative or "", re.I)), None)
+
+
+def _num(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def chompret_check(r, c, family: list[dict], age=None) -> dict:
+    from .cancer_sets import LFS_SPECTRUM, chompret_reason, tumour_term
+    age = _num(age)
+
+    def spec(t):
+        if t in LFS_SPECTRUM:
+            return t
+        hits = [a for a in r.ont.ancestors(t) if a in LFS_SPECTRUM]
+        return max(hits, key=lambda a: len(r.ont.ancestors(a))) if hits else t
+    patient = {"tumours": [{"hpo": spec(t), "age": age} for t in tumour_findings(r, c)]}
+    rows, relatives = [], []
+    for x in family or []:
+        cancer, who = str(x.get("cancer") or "").strip(), str(x.get("relative") or "").strip()
+        if not cancer:
+            continue
+        hpo, d = tumour_term(cancer, cancer), degree(who)
+        rows.append({"relative": who or "relative", "cancer": cancer, "age": _num(x.get("age")), "degree": d,
+                     "term": r.ont.name(hpo) if hpo else None, "lfs": hpo in LFS_SPECTRUM})
+        if hpo:
+            relatives.append({"degree": f"{d} degree" if d else "unknown",
+                              "tumours": [{"hpo": hpo, "age": _num(x.get("age"))}]})
+    reason = chompret_reason(patient, [q for q in relatives if q["degree"] != "unknown"])
+    return {"met": bool(reason), "reason": reason, "relatives": rows, "patient_age": age,
+            "patient_tumours": [r.ont.name(t["hpo"]) for t in patient["tumours"]]}
+
+
 def print_check(r, x: dict):
     ref = x["referral"]
     print(f"\nCancer predisposition check: {ref['level']} (referral score {ref['score']:.2f}; "

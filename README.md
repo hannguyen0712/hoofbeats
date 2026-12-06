@@ -190,6 +190,12 @@ scopes in `fhir.SCOPE_EHR`. Then set these for `review_app.py`:
 Epic opens the app with `iss` and `launch`. The app signs in with PKCE, reads that patient and opens the findings
 page already filled in.
 
+Demo from Epic's sandbox, once the app is registered: set the variables above on the demo server, open the app from
+a sandbox test patient in Epic's launchpad, check that the findings page shows the notes, labs, gene results and the
+family history table, then run the diagnosis; the cancer predisposition card uses all of them. Choose a test patient
+with a tumour or a family history of cancer, or the card stays low. The same path is tested offline on an
+Epic-shaped record (`TestFhir`).
+
 Data policy. Patients from Epic's sandbox (`EPIC_SANDBOX_HOSTS`, default `fhir.epic.com`) are public test data and
 marked `open`. Patients from any other Epic system are `local_only`: no online LLM or image model. The public demo
 (`PUBLIC_DEMO=1`) refuses launches from anything but the sandbox.

@@ -16,6 +16,9 @@ try:                                                  # root-level Streamlit sec
 except Exception:                                     # no secrets file: nothing to load
     pass
 PUBLIC_DEMO = os.environ.get("PUBLIC_DEMO") == "1"   # shows the "no real patient data" banner on every page
+RELATIVES = ["mother", "father", "sister", "brother", "daughter", "son", "maternal grandmother", "maternal grandfather",
+             "paternal grandmother", "paternal grandfather", "maternal aunt", "maternal uncle", "paternal aunt",
+             "paternal uncle", "half-sister", "half-brother", "niece", "nephew", "cousin"]
 ONCOLOGY_EXAMPLES = {"examples/men2_oncology.json": "Thyroid nodule with episodic spells",
                      "examples/lfs_child_oncology.json": "Toddler with a virilising adrenal tumour",
                      "examples/pjs_oncology.json": "Teenager with polyps and lip freckles",
@@ -44,7 +47,7 @@ DOTS = {"very strong": "●●●", "strong": "●●○", "moderate": "●○�
 MODALITIES = ["X-ray", "CT", "MRI", "Ultrasound", "Photo", "Other"]
 FORM = {"case_id": "", "age": None, "sex": "unknown", "setting": "", "example": "", "note": "", "present": [],
         "absent": [], "other_terms": [], "labs": [], "vitals": {}, "genes": "", "image_report": "", "images": [],
-        "image_findings": [], "policy": "local_only", "ehr": {}}
+        "image_findings": [], "policy": "local_only", "ehr": {}, "family": []}
 DOC_NAMES = {"note_text": "Clinical note", "image_context": "Imaging report", "structured_data": "Lab results and other entered values"}
 
 st.set_page_config(page_title="Hoofbeats · diagnosis support", page_icon="🦓", layout="wide")
@@ -94,6 +97,7 @@ h1{font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
 .genefam{font-size:0.8rem;color:var(--muted);margin:6px 0 0 0}
 .ba{font-size:0.9rem;margin:4px 0 0 0;padding-left:20px}
 .ba li{margin:2px 0}
+.synrow{padding:7px 0;border-bottom:1px solid var(--line)}
 .sub .muted{font-weight:400}
 .sect{font-weight:700;color:var(--ink);font-size:1.05rem;margin:22px 0 6px 2px}
 .lit{border-left:3px solid var(--hema);padding:4px 0 4px 10px;margin:6px 0 4px 0;font-size:0.92rem;line-height:1.5}
@@ -200,6 +204,7 @@ def fill_form(c, base, example=""):
              image_report=c.get("image_context", ""), image_findings=c.get("image_findings", []),
              images=[{"path": str((Path(base) / i["path"]).resolve()), "modality": i.get("modality") or "Other"}
                      for i in c.get("images", [])],
+             family=[dict(x) for x in c.get("family_history", [])],
              policy=c.get("policy", "local_only"), ehr=c.get("details", {}) if c.get("details", {}).get("ehr") else {})
 
 
@@ -363,6 +368,9 @@ def page_patient():
                 fill_form(load_json(ex, {}), Path(ex).parent, example=ex)
                 go("clinical")
     st.caption("All examples are made-up patients.")
+    if st.button("How well does the cancer predisposition check work?"):
+        ss.back_to = "patient"
+        go("validation")
     st.markdown("<div class='sub'>Or enter a new patient</div>", unsafe_allow_html=True)
     with st.form("patient"):
         c1, c2, c3 = st.columns(3)
@@ -471,11 +479,22 @@ def page_clinical():
         spo2 = v5.number_input("SpO2 %", value=v.get("spo2"), placeholder="98")
         genes = st.text_input("Known gene results", value=f["genes"], placeholder="e.g. FBN1")
 
+    with st.expander("Family history of cancer (optional)" + (" · entered" if f["family"] else ""),
+                     expanded=bool(f["family"])):
+        family = st.data_editor(f["family"] or [{"relative": None, "cancer": None, "age": None}],
+                                num_rows="dynamic", width="stretch", key="family_editor",
+                                column_config={"relative": st.column_config.SelectboxColumn("Relative", options=RELATIVES),
+                                               "cancer": st.column_config.TextColumn("Cancer", help="e.g. breast cancer, osteosarcoma"),
+                                               "age": st.column_config.NumberColumn("Age at diagnosis", min_value=0, max_value=120)})
+        st.caption("Used for the Chompret criteria for TP53 testing. It does not change the disease ranking or the "
+                   "referral level, which were validated without family history.")
+
     b2, b1, _gap = st.columns([1.1, 0.5, 5])
     back = b1.button("Back")
     submit = b2.button("Find likely diagnoses", type="primary")
     if back:
-        f.update(note=note, present=present, absent=absent, image_report=report, genes=genes)
+        f.update(note=note, present=present, absent=absent, image_report=report, genes=genes,
+                 family=[x for x in family if x.get("cancer")])
         go("patient")
     if submit:
         if not (note.strip() or report.strip() or present or absent or f["images"] or any(r.get("name") for r in labs)):
@@ -486,6 +505,7 @@ def page_clinical():
             st.error("Marked both present and absent: " + ", ".join(both) + ". Keep each finding in one list.")
             return
         f.update(note=note, present=present, absent=absent, genes=genes, image_report=report,
+                 family=[{k: x for k, x in r.items() if x not in (None, "")} for r in family if r.get("cancer")],
                  labs=[r for r in labs if r.get("name") and r.get("value") is not None],
                  vitals={k: x for k, x in {"bp": bp.strip() or None, "temp_c": temp, "hr": hr, "rr": rr,
                                            "spo2": spo2}.items() if x not in (None, "")})
@@ -497,6 +517,7 @@ def page_clinical():
                 "images": [{"path": x["path"], "modality": x["modality"]} for x in f["images"]],
                 "labs": [{k: x for k, x in r.items() if x not in (None, "")} for r in f["labs"]],
                 "genes": [g.strip().upper() for g in genes.split(",") if g.strip()],
+                "family_history": f["family"],
                 "details": {**f["ehr"], **({"setting": f["setting"]} if f["setting"] else {})},
                 "policy": f["policy"] if f["ehr"] else "local_only"}
         if f["vitals"]:
@@ -643,10 +664,43 @@ def oncology_card(onc):
                                + "<div class='chips' style='margin:0 0 4px 0'>"
                                + "".join(f"<span class='chip'>{html.escape(x)}</span>" for x in g["genes"]) + "</div>"
                                for g in groups) or "<span class='muted'>none</span>"), unsafe_allow_html=True)
+        ch = onc.get("chompret")
+        if ch and (ch["met"] or ch["relatives"]):
+            met = "<span class='pill' style='color:#A93A63;background:#F8EAF0'>met</span>" if ch["met"] else "not met"
+            why = html.escape(ch["reason"].capitalize() + ".") if ch["met"] else "From the tumours read and the family history entered."
+            st.markdown(f"<div class='sub'>Chompret criteria for TP53 testing: {met}</div>"
+                        f"<div class='muted'>{why} "
+                        "Met by half of TP53 carriers in the NCI TP53 Database (65% of those with two or more tumours)."
+                        + (" The patient's tumours are taken as diagnosed at their current age." if ch["patient_tumours"] else "")
+                        + "</div>", unsafe_allow_html=True)
+            if ch["relatives"]:
+                st.markdown("<div class='muted' style='font-size:0.85rem'>" + "; ".join(
+                    f"{html.escape(x['relative'])}: {html.escape(x['cancer'])}" + (f" at {x['age']:g}" if x["age"] is not None else "")
+                    + ("" if x["lfs"] else " <i>(not a Li-Fraumeni tumour type)</i>" if x["term"] else " <i>(not recognised)</i>")
+                    for x in ch["relatives"]) + "</div>", unsafe_allow_html=True)
+        elif ch and ch["patient_tumours"]:
+            st.caption("Add the family history on the findings page to check the Chompret criteria for TP53 testing.")
         if onc.get("with_gene"):
             c2.markdown(f"<div class='sub'>With the reported gene ({html.escape(', '.join(onc['genes']))})</div><ol style='margin:0;padding-left:20px'>"
                         + "".join(f"<li>{html.escape(x['name'])}</li>" for x in onc["with_gene"]) + "</ol>", unsafe_allow_html=True)
-        st.caption("Validated on published case reports (PART5.md), not on clinic patients. Decision support only.")
+        st.caption("Validated on published case reports, not on clinic patients. Decision support only.")
+        if st.button("See the evidence and the weak spots", key="to-validation"):
+            ss.back_to = "results"
+            go("validation")
+
+
+def syndromes_only(onc):
+    st.caption("The same ranking, keeping only the 304 cancer predisposition syndromes. On masked case reports this "
+               "puts the right syndrome in the top 10 for 66% of patients, against 50% in the full list.")
+    for n, x in enumerate(onc["syndromes_only"], 1):
+        spec = ", ".join(("<b>" + html.escape(s["term"]) + "</b>") if s["present"] else
+                         ("<s>" + html.escape(s["term"]) + "</s>") if s["absent"] else html.escape(s["term"])
+                         for s in x["spectrum"])
+        st.markdown(f"<div class='synrow'><b>{n}. {html.escape(x['name'])}</b> <span class='muted'>#{x['rank']} in the full "
+                    f"list · {html.escape(', '.join(x['genes']) or 'no gene')}</span><br>"
+                    f"<span class='muted'>{spec or 'no tumour types annotated'}</span></div>", unsafe_allow_html=True)
+    st.markdown("<div class='how'>Tumour types annotated in HPO, not lifetime risks: <b>bold</b> = present in this "
+                "patient, <s>struck</s> = recorded absent.</div>", unsafe_allow_html=True)
 
 
 def gene_demo(data, case_key, entered):
@@ -1034,7 +1088,13 @@ def page_results():
     with left:
         has_common = bool(data["lists"]["common"])
         loaded = data.get("common_loaded", has_common)
-        tab_rare, tab_common = st.tabs(["Rare diseases", "Common diseases" + ("" if loaded else " (not loaded)")])
+        onc = data.get("oncology") or {}
+        tabs = st.tabs(["Rare diseases", "Common diseases" + ("" if loaded else " (not loaded)")]
+                       + (["Cancer syndromes only"] if onc.get("syndromes_only") and (onc["level"] != "low" or onc["tumours"]) else []))
+        tab_rare, tab_common = tabs[:2]
+        if len(tabs) > 2:
+            with tabs[2]:
+                syndromes_only(onc)
         with tab_rare:
             if data["lists"]["rare"]:
                 disease_list("rare")
@@ -1164,7 +1224,96 @@ def page_evidence():
     """, height=520, scrolling=True)
     st.caption("Yellow: the words the system read this finding from · red: a word saying the finding is absent.")
 
+EVIDENCE = {
+    "tp53": [("Li-Fraumeni entry, tumours only", "7.1", "29.8"), ("Li-Fraumeni entry, two or more tumours (584)", "22.1", "54.8"),
+             ("Li-Fraumeni entry, TP53 result entered", "21.3", "88.7"),
+             ("Any TP53 disease, combined ranking", "48.1", "76.7")],
+    "notes": [("Full list", "25.8", "50.3"), ("Cancer syndromes only", "35.9", "66.3"),
+              ("Full list, gene named in the note", "40.8", "70.2")],
+    "held": [("Tumour already reported (42 patients, 10 syndromes)", "26.2", "66.7", "57.1", "76.2"),
+             ("No tumour yet (23 patients, 7 syndromes)", "34.8", "47.8", "56.5", "91.3")],
+    "levels": [("Possible", "90.5", "16.4"), ("Germline review suggested", "54.5", "74.5"), ("Likely", "37.1", "91.3")],
+    "best": "Peutz-Jeghers 85%, MEN1 81%, tuberous sclerosis 81%, NF1 78%",
+    "worst": "rhabdoid tumour predisposition 5%, DICER1 17%, ataxia-telangiectasia 25%, Lynch 27%, FAP 28%"}
+
+
+def md_table(head, rows):
+    return ("| " + " | ".join(head) + " |\n|" + "---|" * len(head) + "\n"
+            + "\n".join("| " + " | ".join(r) + " |" for r in rows))
+
+
+def page_validation():
+    if st.button("Back"):
+        go(ss.get("back_to", "patient"))
+    st.title("Evidence: how well the cancer predisposition check works")
+    st.markdown("<span class='muted'>All results come from published patients, not clinic patients. Before a published "
+                "patient is scored, every fact backed only by that patient's own paper is removed, so the system cannot "
+                "recognise the paper instead of the patient. Top-1 / Top-10: how often the right syndrome is first / "
+                "in the first ten of 8,465 rare diseases.</span>", unsafe_allow_html=True)
+    e = EVIDENCE
+    c1, c2 = st.columns(2)
+    with c1:
+        st.markdown("<div class='sub'>1,827 TP53 carriers (NCI TP53 Database), from their tumours alone</div>",
+                    unsafe_allow_html=True)
+        st.markdown(md_table(["", "Top-1 %", "Top-10 %"], e["tp53"]))
+        st.caption("OMIM files several Li-Fraumeni tumours as separate TP53 entries (e.g. pediatric adrenocortical "
+                   "carcinoma), so the last row counts any of them. TP53 is among the suggested genes for 77%. The "
+                   "Chompret criteria, which use tumour ages and relatives, are met by 50%.")
+    with c2:
+        st.markdown("<div class='sub'>1,750 case-report notes (PMC-Patients, MultiCaRe), syndrome names and genes masked</div>",
+                    unsafe_allow_html=True)
+        st.markdown(md_table(["", "Top-1 %", "Top-10 %"], e["notes"]))
+        st.caption(f"Found best: {e['best']}. The suggested genes contain the right one for 54%.")
+    st.markdown("<div class='sub'>Phenopacket Store patients whose syndromes were never used for tuning</div>",
+                unsafe_allow_html=True)
+    st.markdown(md_table(["", "Top-1 %", "Top-10 %", "with gene: Top-1 %", "with gene: Top-10 %"], e["held"]))
+
+    st.markdown("<div class='sect'>Referral level</div>", unsafe_allow_html=True)
+    c1, c2 = st.columns([2, 3])
+    c1.markdown(md_table(["Level", "Sensitivity %", "Specificity %"], e["levels"]))
+    c2.markdown("Tested once on 1,506 held-out case reports: 897 with a syndrome and 609 with a tumour but no syndrome.\n\n"
+                "- **False flags.** One in four patients with a sporadic tumour reaches *germline review suggested*, and "
+                "one in eleven reaches *likely*. The model knows only whether a patient is a child, not how old an adult "
+                "is: a made-up 74-year-old with sporadic colon cancer, retained mismatch-repair staining and no family "
+                "history is rated *germline review suggested*, with juvenile polyposis first.\n"
+                "- **Missed syndromes.** About half of syndrome patients do not reach *germline review suggested*. "
+                "*Low* is reached by about one in ten.\n"
+                "- The level is a prompt to look closer, not a screening test.")
+
+    st.markdown("<div class='sect'>Where it is weak</div>", unsafe_allow_html=True)
+    st.markdown(f"- **Syndromes where the note mostly describes the tumour** (Top-10 on case reports): {e['worst']}.\n"
+                "- **One tumour alone never puts Li-Fraumeni first.** The TP53 tumour entries usually come first instead; "
+                "entering a TP53 result or the family history (Chompret criteria) is what settles it.\n"
+                "- **Family history is not scored** in the ranking or the referral level; it is used only for the "
+                "Chompret criteria.\n"
+                "- **Syndromes known from a single paper** cannot be found once that paper is removed (the SMAD4 case "
+                "below).\n"
+                "- **Published cases are richer and more typical than everyday notes**, and language models may have "
+                "read them. Results on clinic patients are not yet available.")
+
+    st.markdown("<div class='sect'>Six reviewed cases</div>", unsafe_allow_html=True)
+    demo = load_json("results/oncology/demo.json", {}).get("cases", [])
+    if not demo:
+        st.info("The reviewed cases are not available on this server.")
+    rows = []
+    for c in demo:
+        pmid = c["paper"][0].split(":")[-1] if c.get("paper") else ""
+        rk = c.get("rank") or {}
+        note = ("known only from this case's own paper, so nothing is left to match once it is removed"
+                if not c.get("evaluable", True) else
+                "the combined ranking places it lower than the ranker alone; the gene result fixes it"
+                if (rk.get("combined") or 0) > (rk.get("ranker") or 0) > 0 and (rk.get("combined + gene") or 99) <= 3 else
+                "found first" if rk.get("combined") == 1 else
+                "the gene result puts it first" if rk.get("combined + gene") == 1 else "")
+        rows.append((f"[PMID {pmid}](https://pubmed.ncbi.nlm.nih.gov/{pmid}/)" if pmid else c["case"],
+                     c["truth"]["name"], ", ".join(c.get("genes") or []),
+                     *(str(rk.get(k, "–")) for k in ("ranker", "combined", "combined + gene")), note))
+    if rows:
+        st.markdown(md_table(["Case", "Syndrome", "Gene", "Ranker", "Combined", "Combined + gene", "Note"], rows))
+        st.caption("Rank of the right syndrome among 8,465 rare diseases, from the curated findings of each published "
+                   "patient.")
+
 
 ehr_launch()
 {"patient": page_patient, "clinical": page_clinical, "results": page_results,
- "evidence": page_evidence}.get(ss.page, page_patient)()
+ "evidence": page_evidence, "validation": page_validation}.get(ss.page, page_patient)()

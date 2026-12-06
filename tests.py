@@ -3593,6 +3593,12 @@ class TestCancerSets(unittest.TestCase):
         self.assertTrue(cs.chompret(p(t("HP:0002669", 20)), [p(t("HP:0030448", 50), d="1st degree")]))
         self.assertFalse(cs.chompret(p(t("HP:0003002", 40)), [p(t("HP:0003002", 50), d="1st degree")]))
         self.assertFalse(cs.chompret(p(t("HP:0002669", 20)), [p(t("HP:0030448", 50), d="3rd degree")]))
+        self.assertEqual(cs.chompret_reason(p(t("HP:0002669", 20)), [p(t("HP:0030448", 50), d="1st degree")]),
+                         "a Li-Fraumeni tumour before 46 and a first- or second-degree relative with one before 56 or with several tumours")
+        self.assertEqual(cs.chompret_reason(p(t("HP:0003002", 35)), []), "")
+        from hoofbeats import oncology as on
+        self.assertEqual([on.degree(x) for x in ("Mother", "maternal uncle", "half-sister", "first cousin", "great-aunt", "friend")],
+                         [1, 2, 2, 3, 3, None])
 
     def test_notes_helpers(self):
         from hoofbeats import cancer_sets as cs
@@ -3696,6 +3702,7 @@ class TestFhir(unittest.TestCase):
         self.assertEqual(case["labs"], [{"name": "Calcium", "value": 10.7, "unit": "mg/dL", "ref_low": 8.5, "ref_high": 10.2}])
         self.assertEqual(case["vitals"], {"temp_c": 37.0, "bp": "168/102"})
         self.assertEqual(case["genes"], ["RET"])
+        self.assertEqual(case["family_history"], [{"relative": "father", "cancer": "Medullary thyroid carcinoma", "age": 41}])
         note = case["note_text"]
         self.assertLess(note.index("episodes of headache & palpitations"), note.index("Earlier visit: sweating spells"))
         for line in ("Problem list:\n- Thyroid nodule", "Past medical history:\n- Kidney stone",

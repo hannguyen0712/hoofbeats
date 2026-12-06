@@ -135,23 +135,27 @@ def _close(rel) -> bool:
 
 
 def chompret(p, relatives) -> bool:
+    return bool(chompret_reason(p, relatives))
+
+
+def chompret_reason(p, relatives) -> str:
     ts = p["tumours"]
     spectrum = [t for t in ts if t["hpo"] in LFS_SPECTRUM]
     early = [t for t in spectrum if t["age"] is not None and t["age"] < 46]
     ages = [t["age"] for t in ts if t["age"] is not None]
     if any(t["hpo"] in ("HP:0006744", "HP:0030392", "HP:0200022") for t in ts):
-        return True
+        return "adrenocortical carcinoma or choroid plexus tumour, at any age"
     if any(t["hpo"] == "HP:0003002" and t["age"] is not None and t["age"] < 31 for t in ts):
-        return True
+        return "breast cancer before 31"
     if len(ts) >= 2 and len(spectrum) >= 2 and any(t["hpo"] != "HP:0003002" for t in ts) and ages and min(ages) < 46:
-        return True
+        return "two or more Li-Fraumeni tumours, the first before 46"
     if early:
         breast = any(t["hpo"] == "HP:0003002" for t in early)
         for q in relatives:
             hits = [t for t in q["tumours"] if t["hpo"] in LFS_SPECTRUM and not (breast and t["hpo"] == "HP:0003002")]
             if _close(q) and hits and (any(t["age"] is not None and t["age"] < 56 for t in hits) or len(q["tumours"]) >= 2):
-                return True
-    return False
+                return "a Li-Fraumeni tumour before 46 and a first- or second-degree relative with one before 56 or with several tumours"
+    return ""
 
 
 def iter_json_array(path, chunk=1 << 20):

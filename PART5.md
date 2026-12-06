@@ -152,6 +152,10 @@ results page is identical to before. The ranking is not used when common disease
   and pediatric adrenocortical carcinoma (TP53) at 4; the one-click TP53 result moves them to 2 and 1. A sporadic
   colon cancer example (74 years, MMR retained, no family history) was not added: the check rates it "germline review
   suggested", with juvenile polyposis first.
+- **Oncology views.** A "Cancer syndromes only" tab lists the top 10 of the 304 syndromes from the same ranking (66.3%
+  Top-10 on the masked notes). The findings page takes a family history table (relative, cancer, age at diagnosis),
+  also filled from Epic's FamilyMemberHistory; it feeds only the Chompret criteria shown on the card, not the ranking
+  or the referral level. An Evidence page shows the tables above, the weak spots and the six reviewed cases.
 - The explanations, strength dots and test suggestions still come from the ranker's per-finding likelihood ratios.
   Each disease also shows its most similar published patient and the findings they share. Scripts:
   `scratch/combined/` (not in the repository); the unit test is `test_website_ranking_follows_the_combined_order_with_calibrated_probabilities`.
