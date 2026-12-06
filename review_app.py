@@ -16,11 +16,16 @@ try:                                                  # root-level Streamlit sec
 except Exception:                                     # no secrets file: nothing to load
     pass
 PUBLIC_DEMO = os.environ.get("PUBLIC_DEMO") == "1"   # shows the "no real patient data" banner on every page
-EXAMPLES = {"": "(start empty)",
-            "examples/men2_oncology.json": "Oncology: thyroid nodule with episodic spells",
-            "examples/marfan_note.json": "Genetics: tall teenager with lens problems",
-            "examples/tsc_imaging.json": "Neurology: child with seizures and brain MRI",
-            "examples/wilson_labs.json": "Hepatology: young adult with liver problems"}
+ONCOLOGY_EXAMPLES = {"examples/men2_oncology.json": "Thyroid nodule with episodic spells",
+                     "examples/lfs_child_oncology.json": "Toddler with a virilising adrenal tumour",
+                     "examples/pjs_oncology.json": "Teenager with polyps and lip freckles",
+                     "examples/vhl_oncology.json": "Young man with a cerebellar cyst"}
+OTHER_EXAMPLES = {"examples/marfan_note.json": "Genetics: tall teenager with lens problems",
+                  "examples/tsc_imaging.json": "Neurology: child with seizures and brain MRI",
+                  "examples/wilson_labs.json": "Hepatology: young adult with liver problems"}
+EXAMPLES = {"": "(start empty)", **ONCOLOGY_EXAMPLES, **OTHER_EXAMPLES}
+GENE_DEMO = {"examples/men2_oncology.json": ("RET", "RET gene testing (sequencing and deletion/duplication analysis)"),
+             "examples/lfs_child_oncology.json": ("TP53", "TP53 gene testing (sequencing and deletion/duplication analysis)")}
 # where a piece of evidence comes from, shown on every checked sentence and in the evidence popovers
 SOURCE_STYLE = {"patient record": ("Patient record", "#B45309", "#FEF3C7"),
                 "HPO annotation": ("HPO annotation", "#1D4ED8", "#DBEAFE"),
@@ -84,6 +89,11 @@ h1{font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
         background:var(--ok-wash);margin:0 12px 6px 0}
 .ratio{color:var(--hema);font-size:0.88rem;font-weight:700}
 .sub{font-weight:700;color:var(--ink);margin:12px 0 4px 0}
+.sharebar{height:10px;background:var(--panel);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin:8px 0 2px 0}
+.sharebar > div{height:100%}
+.genefam{font-size:0.8rem;color:var(--muted);margin:6px 0 0 0}
+.ba{font-size:0.9rem;margin:4px 0 0 0;padding-left:20px}
+.ba li{margin:2px 0}
 .sub .muted{font-weight:400}
 .sect{font-weight:700;color:var(--ink);font-size:1.05rem;margin:22px 0 6px 2px}
 .lit{border-left:3px solid var(--hema);padding:4px 0 4px 10px;margin:6px 0 4px 0;font-size:0.92rem;line-height:1.5}
@@ -346,12 +356,13 @@ def page_patient():
     st.markdown("<span class='muted'>Enter who the patient is and what you found. Hoofbeats lists the likely "
                 "diseases, the evidence for each and the test to do next.</span>", unsafe_allow_html=True)
     f = ss.form
-    st.markdown("<div class='sub'>Try an example</div>", unsafe_allow_html=True)
-    cols = st.columns(len(EXAMPLES) - 1)
-    for col, (ex, label) in zip(cols, [(k, v) for k, v in EXAMPLES.items() if k]):
-        if col.button(label, key=f"ex-{ex}", width="stretch"):
-            fill_form(load_json(ex, {}), Path(ex).parent, example=ex)
-            go("clinical")
+    for title, group in (("Try an oncology example", ONCOLOGY_EXAMPLES), ("Other examples", OTHER_EXAMPLES)):
+        st.markdown(f"<div class='sub'>{title}</div>", unsafe_allow_html=True)
+        for col, (ex, label) in zip(st.columns(len(group)), group.items()):
+            if col.button(label, key=f"ex-{ex}", width="stretch"):
+                fill_form(load_json(ex, {}), Path(ex).parent, example=ex)
+                go("clinical")
+    st.caption("All examples are made-up patients.")
     st.markdown("<div class='sub'>Or enter a new patient</div>", unsafe_allow_html=True)
     with st.form("patient"):
         c1, c2, c3 = st.columns(3)
@@ -612,6 +623,9 @@ def oncology_card(onc):
                     f"cancer predisposition syndromes"
                     + (f"; tumours read: {html.escape(', '.join(onc['tumours']))}" if onc["tumours"] else "; no tumour read")
                     + ".</div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='sharebar'><div style='width:{max(1, onc['share'] * 100):.0f}%;background:{fg}'></div></div>"
+                    f"<div class='muted' style='font-size:0.82rem'>Share of probability on cancer predisposition "
+                    f"syndromes: <b>{onc['share']:.0%}</b></div>", unsafe_allow_html=True)
         c1, c2 = st.columns([3, 2])
         rows = []
         for x in onc["syndromes"]:
@@ -623,13 +637,58 @@ def oncology_card(onc):
         c1.markdown("<div class='sub'>Leading syndromes</div><ol style='margin:0;padding-left:20px'>" + "".join(rows) + "</ol>"
                     "<div class='how' style='margin-top:6px'>Tumour types annotated in HPO, not lifetime risks: "
                     "<b>bold</b> = present in this patient, <s>struck</s> = recorded absent.</div>", unsafe_allow_html=True)
-        c2.markdown("<div class='sub'>Germline genes to consider</div><div class='chips'>"
-                    + ("".join(f"<span class='chip'>{html.escape(g)}</span>" for g in onc["panel"]) or "<span class='muted'>none</span>")
-                    + "</div>", unsafe_allow_html=True)
+        groups = onc.get("panel_groups") or ([{"family": "", "genes": onc["panel"]}] if onc["panel"] else [])
+        c2.markdown("<div class='sub'>Germline genes to consider</div>"
+                    + ("".join(f"<div class='genefam'>{html.escape(g['family'])}</div>" * bool(g["family"])
+                               + "<div class='chips' style='margin:0 0 4px 0'>"
+                               + "".join(f"<span class='chip'>{html.escape(x)}</span>" for x in g["genes"]) + "</div>"
+                               for g in groups) or "<span class='muted'>none</span>"), unsafe_allow_html=True)
         if onc.get("with_gene"):
             c2.markdown(f"<div class='sub'>With the reported gene ({html.escape(', '.join(onc['genes']))})</div><ol style='margin:0;padding-left:20px'>"
                         + "".join(f"<li>{html.escape(x['name'])}</li>" for x in onc["with_gene"]) + "</ol>", unsafe_allow_html=True)
         st.caption("Validated on published case reports (PART5.md), not on clinic patients. Decision support only.")
+
+
+def gene_demo(data, case_key, entered):
+    demo = GENE_DEMO.get(ss.form.get("example"))
+    shown = ss.get("gene_demo")
+    if shown and shown["case"] == case_key and entered:
+        after = data["lists"]["rare"]
+        with st.container(border=True):
+            st.markdown(f"<div class='sect' style='margin-top:0'>Before and after: {html.escape(shown['label'])}</div>",
+                        unsafe_allow_html=True)
+            b, a = st.columns(2)
+            b.markdown("<div class='sub'>Findings only</div><ol class='ba'>" + "".join(
+                f"<li>{html.escape(x['name'])} <span class='muted'>{pct(x['probability'])}</span></li>"
+                for x in shown["before"]) + "</ol>", unsafe_allow_html=True)
+            a.markdown(f"<div class='sub'>With {html.escape(shown['label'])}</div><ol class='ba'>" + "".join(
+                f"<li>{html.escape(x['name'])} <span class='muted'>{pct(x['probability'])}"
+                + (f" · was #{shown['ranks'][x['id']]}" if shown["ranks"].get(x["id"]) not in (None, i) else "")
+                + "</span></li>" for i, x in enumerate(after, 1)) + "</ol>", unsafe_allow_html=True)
+            st.caption("A pathogenic variant supports a diagnosis but does not confirm it on its own: check the report "
+                       "against the findings. Clear results (right) to go back.")
+        return
+    if not demo or not data.get("can_enter_results") or entered or ss.get("last_case") != case_key:
+        return
+    gene, test = demo
+    label = f"{gene}: pathogenic variant"
+    with st.container(border=True):
+        c1, c2 = st.columns([3, 1])
+        c1.markdown(f"**Try a gene result.** See how the list changes when the lab reports a pathogenic {gene} variant "
+                    "(made-up result for this example).")
+        if c2.button(f"Add {gene}: pathogenic", type="primary", width="stretch"):
+            before = data["lists"]["rare"]
+            ss.gene_demo = {"case": case_key, "label": label,
+                            "before": [{"id": x["id"], "name": x["name"], "probability": x["probability"]} for x in before],
+                            "ranks": {x["id"]: i for i, x in enumerate(before, 1)}}
+            for s in (data.get("oncology") or {}).get("syndromes", []):
+                ss.gene_demo["ranks"].setdefault(s["id"], s["rank"])
+            allr = load_json(RESULTS, {})
+            allr.setdefault(case_key, []).append({"test": test, "result": "positive", "details": "example result",
+                                                  "genes": [gene], "classification": "pathogenic"})
+            RESULTS.write_text(json.dumps(allr, indent=1))
+            if run(case_key, data["dropped"]):
+                st.rerun()
 
 
 def page_results():
@@ -707,6 +766,7 @@ def page_results():
         st.warning(f"Insufficient evidence: only {len(present)} finding{'' if len(present) == 1 else 's'} present. "
                    "The list below is a weak starting point, not a differential; add more findings.")
     oncology_card(data.get("oncology"))
+    gene_demo(data, case_key, entered)
 
     e1, e2 = st.columns([1, 1]) if data.get("images") else (st.container(), None)
     with e1.expander(f"Check and correct what was read ({len(data['findings'])} finding{'' if len(data['findings']) == 1 else 's'}"

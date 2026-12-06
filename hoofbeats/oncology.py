@@ -62,6 +62,30 @@ def panel(r, order: list[str], k: int = 10) -> list[str]:
     return sorted(set().union(*(genes(r, d) for d in order[:k] if d in cps)))
 
 
+def family(name: str, gene_set=()) -> str:
+    from .cancer_sets import ALIASES
+    for label, _, kb in ALIASES:
+        if re.search(kb, name, re.I):
+            return label
+    if set(gene_set) == {"TP53"}:
+        return "Li-Fraumeni"
+    base = re.sub(r",?\s+(?:type\s+|group\s+|complementation group\s+)?(?:[0-9]+[a-z]?|[ivx]+[ab]?)$", "", name.split(";")[0], flags=re.I)
+    return base.strip(" ,") or name
+
+
+def panel_groups(r, order: list[str], k: int = 10) -> list[dict]:
+    cps, groups, seen = predisposition_diseases(r), {}, set()
+    for d in order[:k]:
+        if d not in cps:
+            continue
+        gs = genes(r, d)
+        new = sorted(gs - seen)
+        seen |= set(new)
+        g = groups.setdefault(family(r.db.names[d], gs), [])
+        g += [x for x in new if x not in g]
+    return [{"family": f, "genes": g} for f, g in groups.items() if g]
+
+
 def spectrum(r, d: str, c, exclude: frozenset[str] = frozenset(), n: int = 6) -> list[dict]:
     neo, has = neoplasm_terms(r), set(tumour_findings(r, c))
     absent = {r.ont.resolve(t) for t in c.absent}
@@ -102,7 +126,7 @@ def check(r, c, probs, order: list[str], exclude: frozenset[str] = frozenset(), 
     return {"cps_share": ref["share"], "flag": ref["refer"], "referral": ref, "tumours": tumour_findings(r, c),
             "diseases": [{"id": d, "name": r.db.names[d], "genes": sorted(genes(r, d)),
                           "spectrum": spectrum(r, d, c, exclude)} for d in order[:k] if d in cps],
-            "panel": panel(r, order, k)}
+            "panel": panel(r, order, k), "panel_groups": panel_groups(r, order, k)}
 
 
 def print_check(r, x: dict):

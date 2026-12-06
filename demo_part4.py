@@ -407,7 +407,7 @@ def oncology_card(case, ex):
     lead = [d for d in order if d in cps][:5]
     names = lambda ts: [rr.ont.name(t) for t in ts]
     card = {"level": x["referral"]["level"], "score": x["referral"]["score"], "share": x["cps_share"],
-            "tumours": names(x["tumours"]), "panel": x["panel"], "ranking": "combined" if cr else "ranker",
+            "tumours": names(x["tumours"]), "panel": x["panel"], "panel_groups": x["panel_groups"], "ranking": "combined" if cr else "ranker",
             "syndromes": [{"id": d, "name": rr.db.names[d], "rank": pos[d], "genes": sorted(oncology.genes(rr, d)),
                            "spectrum": oncology.spectrum(rr, d, bare, ex)} for d in lead]}
     if case.genes:

@@ -1,0 +1,15 @@
+{
+  "case_id": "example-peutz-jeghers",
+  "note_text": "Gastroenterology clinic\n\nHPI: 14 y/o girl referred after two admissions in a year with colicky abdominal pain and vomiting. The second admission was a small-bowel intussusception, reduced at laparotomy, where a 3 cm jejunal polyp was removed. She has felt tired for months.\n\nFHx: father had 'bowel polyps' removed in his 20s. No known cancers.\n\nExam: Dark brown-blue freckles on the lips, inside the cheeks and on the fingertips, present since early childhood. Pale. Abdomen soft, healed midline scar.\n\nPathology of the jejunal polyp: hamartomatous polyp with arborising smooth muscle, no dysplasia.\n\nPlan: upper endoscopy and colonoscopy, capsule endoscopy.",
+  "image_context": "CAPSULE ENDOSCOPY\nFindings: at least eight pedunculated polyps in the jejunum and ileum, the largest about 2 cm. No active bleeding.",
+  "labs": [
+    {"name": "Hemoglobin", "value": 8.9, "unit": "g/dL", "ref_low": 12.0, "ref_high": 15.5},
+    {"name": "MCV", "value": 68, "unit": "fL", "ref_low": 80, "ref_high": 96},
+    {"name": "Ferritin", "value": 4, "unit": "ng/mL", "ref_low": 15, "ref_high": 150}
+  ],
+  "vitals": {"bp": "104/66", "temp_c": 36.7, "hr": 96, "rr": 16, "spo2": 99},
+  "age": 14,
+  "sex": "female",
+  "truth": ["OMIM:175200"],
+  "policy": "open"
+}

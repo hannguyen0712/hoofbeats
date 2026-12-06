@@ -147,6 +147,11 @@ results page is identical to before. The ranking is not used when common disease
   right 88% of the time (they understate). The exome-first rule keeps its threshold (0.37).
 - **Example cases** (true disease's rank, ranker -> combined): Marfan 1 -> 1, MEN2A 1 -> 1, tuberous sclerosis 2 -> 1,
   Wilson 1 -> 3, myotonic dystrophy 15 -> 6, Fabry 50 -> 31, HHT 11 -> 10.
+- **Oncology examples** (made-up patients; combined rank of the true syndrome): MEN2A 1, Peutz-Jeghers 1, von
+  Hippel-Lindau 1. The Li-Fraumeni child (adrenocortical carcinoma, family history not scored) has Li-Fraumeni at 60
+  and pediatric adrenocortical carcinoma (TP53) at 4; the one-click TP53 result moves them to 2 and 1. A sporadic
+  colon cancer example (74 years, MMR retained, no family history) was not added: the check rates it "germline review
+  suggested", with juvenile polyposis first.
 - The explanations, strength dots and test suggestions still come from the ranker's per-finding likelihood ratios.
   Each disease also shows its most similar published patient and the findings they share. Scripts:
   `scratch/combined/` (not in the repository); the unit test is `test_website_ranking_follows_the_combined_order_with_calibrated_probabilities`.

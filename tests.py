@@ -353,7 +353,7 @@ class Tests(unittest.TestCase):
         np.testing.assert_allclose(half, rk.log_scores / 2)
 
     def test_oncology_check(self):
-        from hoofbeats import oncology as on
+        from hoofbeats import cancer_sets, oncology as on
         r, old = LRRanker(self.ont, self.db), on.CPS_GENES
         r._neoplasm, on.CPS_GENES = frozenset({"HP:0000098"}), frozenset({"FBN1"})
         try:
@@ -364,6 +364,11 @@ class Tests(unittest.TestCase):
             self.assertTrue(x["diseases"][0]["spectrum"][0]["present"])
             self.assertIn(x["referral"]["level"], ("low", "possible", "germline review suggested", "likely"))
             self.assertEqual(x["flag"], x["referral"]["score"] >= on.REFERRAL["suggested"])
+            self.assertEqual(x["panel_groups"], [{"family": on.family(self.db.names["OMIM:1"], {"FBN1"}), "genes": ["FBN1"]}])
+            self.assertEqual((on.family("Multiple endocrine neoplasia IIA"), on.family("Paragangliomas 4"),
+                              on.family("Erythrocytosis, familial, 2"), on.family("Adrenal hyperplasia"),
+                              on.family("Adrenocortical carcinoma, pediatric", {"TP53"})),
+                             ("MEN2", "Hereditary PGL/PCC", "Erythrocytosis, familial", "Adrenal hyperplasia", "Li-Fraumeni"))
         finally:
             on.CPS_GENES = old
 
