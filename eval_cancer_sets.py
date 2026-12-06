@@ -48,7 +48,10 @@ class Engine:
         mask = np.array([d in self.cps for d in self.r.diseases])
         first_cps = next((i for i, d in enumerate(order, 1) if d in self.cps), len(order))
         truth_genes = set().union(*(on.genes(self.r, d) for d in c.truth)) if c.truth else set()
+        fr = lambda o, keep=None: on.family_rank(self.r, o, c.truth, keep) if c.truth else math.nan
         return {"ranker": p.rank_of(c.truth) if c.truth else math.nan,
+                "ranker, by family": fr([self.r.diseases[i] for i in p.order]), "combined, by family": fr(order),
+                "among syndromes, by family": fr(order, self.cps),
                 "ranker + gene": pg.rank_of(c.truth) if c.truth else math.nan,
                 "combined": pos(order), "combined + gene": pos(order_g), "among syndromes": pos(only),
                 "cps_share": share, "flag": share >= on.FLAG, "panel_size": len(panel),
@@ -57,6 +60,11 @@ class Engine:
                 "n_present": len(c.present), "genes": ";".join(c.genes), "share_nontumour": share_rest,
                 "n_tumour": len(tum), "top_cps_prob": float(p.probs[mask].max()), "first_cps_rank": first_cps,
                 "age": c.meta.get("age") if isinstance(c.meta.get("age"), (int, float)) else math.nan}
+
+
+BY_FAMILY = ("ranker, by family", "combined, by family", "among syndromes, by family")
+MARKER_METHODS = ("combined", "combined + markers", "among syndromes", "among syndromes + markers", "combined, by family",
+                  "combined + markers, by family", "among syndromes, by family", "among syndromes + markers, by family")
 
 
 def rank_rows(df, groups, methods=("ranker", "combined", "among syndromes", "ranker + gene", "combined + gene")):
@@ -90,7 +98,9 @@ def cmd_tp53(a):
              "families' papers are removed from the knowledge base. Intervals: bootstrap over families. 'Any TP53 "
              f"disease' counts a hit on any of the {len(tp53)} OMIM diseases linked to TP53, several of which are LFS "
              "tumours listed separately (pediatric adrenocortical carcinoma, choroid plexus papilloma, glioma "
-             "susceptibility 1). Every carrier here has only tumour findings, so the referral flag is shown for "
+             "susceptibility 1), but also multi-gene cancer entries such as breast cancer, so it overstates hits. 'By "
+             "family' groups catalogue entries into syndrome families, with only Li-Fraumeni syndrome and those three "
+             "entries as Li-Fraumeni. Every carrier here has only tumour findings, so the referral flag is shown for "
              "completeness; its specificity has to come from tumour patients without a predisposition syndrome."]
     subsets = [("all carriers", df), ("probands", df[df.proband]), ("one tumour", df[df.n_tumours == 1]),
                ("two or more tumours", df[df.n_tumours >= 2]), ("first tumour before 18", df[df.first_age < 18])]
@@ -99,6 +109,7 @@ def cmd_tp53(a):
             g = list(s.family)
             parts.append(f"## {name} ({len(s)} carriers, {s.family.nunique()} families)\n\n" + rank_rows(s, g) + "\n\n"
                          + rank_rows(s, g, tuple(f"{m}, any TP53 disease" for m in ("ranker", "combined", "combined + gene")))
+                         + "\n\n" + rank_rows(s, g, BY_FAMILY)
                          + "\n\n" + table(
                 ["referral", "share flagged"],
                 [["phenotype flag (CPS share ≥ %.1f%%)" % (100 * on.FLAG), pct(ci(s.flag.astype(float), g))],
@@ -148,41 +159,75 @@ def cmd_notes(a):
             continue
         papers[k] = x["source"]
         recs.append(x)
+    tag, lock_note = "", ""
+    if a.half != "all":
+        recs = [x for x in recs if _half(x.get("paper") or x["id"]) == ("tune" if a.half == "dev" else "test")]
+        tag = f"_{a.half}"
+        if a.half == "test":
+            lock_note = notes_test_lock()
     for i, x in enumerate(recs):
         c = cs.note_case(x, e.r.ont, ext, e.r.db.names)
+        mk = family_ranks(e, c, hb.leak(c), {"use_markers": True}) if c.truth and c.meta.get("markers") else {}
         rows.append({"id": x["id"], "source": x["source"], "paper": x.get("paper"), "label": x["label"] or "",
-                     "group": "syndrome" if x["label"] else "other tumour", **e.score(c, hb.leak(c))})
+                     "group": "syndrome" if x["label"] else "other tumour", **e.score(c, hb.leak(c)),
+                     "markers": "; ".join(m["marker"] for m in c.meta.get("markers", [])),
+                     "marker_context": "; ".join(f"{m['context']} ({m['p']:g})" for m in c.meta.get("markers", [])),
+                     "marker_evidence": " | ".join(m["evidence"] for m in c.meta.get("markers", [])),
+                     **{f"{k.split(',')[0]} + markers{k[len(k.split(',')[0]):]}": v for k, v in mk.items() if k != "ranker"}})
         if i % 100 == 0:
             print(f"[notes] {i}/{len(recs)}", flush=True)
     df = pd.DataFrame(rows)
+    df["markers"] = df["markers"].fillna("")
+    for m in MARKER_METHODS:
+        if m.replace(" + markers", "") != m:
+            df[m] = df[m].where(df[m].notna(), df[m.replace(" + markers", "")]) if m in df else df[m.replace(" + markers", "")]
+    df["flag or marker"] = df.flag | (df.markers != "")
     OUT.mkdir(parents=True, exist_ok=True)
-    df.to_csv(OUT / "notes_cases.csv", index=False)
+    df.to_csv(OUT / f"notes{tag}_cases.csv", index=False)
     pos, neg = df[df.group == "syndrome"], df[df.group == "other tumour"]
-    parts = [f"# Case-report notes: cancer predisposition syndromes ({time.strftime('%Y-%m-%d')})",
+    parts = [f"# Case-report notes: cancer predisposition syndromes{' (' + a.half + ' half)' if tag else ''} "
+             f"({time.strftime('%Y-%m-%d')})" + (f"\n\n{lock_note}" if lock_note else ""),
              f"Sources: {', '.join(sorted(df.source.unique()))}. {len(pos)} notes whose title names one syndrome "
              f"({pos.label.nunique()} syndromes), {len(neg)} tumour notes that name no syndrome or predisposition gene. "
              "Syndrome names and predisposition gene symbols are masked in the text; the rules reader turns the rest into "
              "findings; the note's own paper is removed from the knowledge base. A hit is any disease in the named "
-             "syndrome's family. '+ gene' uses predisposition genes the note reports as mutated. Intervals: bootstrap "
-             "over syndromes for syndrome notes."]
+             "syndrome's family. '+ gene' uses predisposition genes the note reports as mutated. 'By family' ranks syndrome "
+             "families (cancer_sets.ALIASES, plus pediatric adrenocortical carcinoma, choroid plexus papilloma and glioma "
+             "susceptibility 1 as Li-Fraumeni) by their best entry. "
+             "'+ markers' adds tumour results read from the unmasked text outside germline sentences (mismatch repair "
+             "deficiency, SDHB, SMARCB1/INI1 or SMARCA4 loss, DICER1 hotspot), each weighted by the germline fraction "
+             "for that tumour type in hoofbeats/tumour_markers.tsv (cited; not tuned here), and ignored for tumour types "
+             "without a row. Other tumour notes were selected for naming no predisposition gene, "
+             "so notes reporting e.g. 'loss of MLH1' are under-represented and marker specificity is optimistic. "
+             "Intervals: bootstrap over syndromes for syndrome notes."]
     for src in ["all", *sorted(df.source.unique())]:
         s = pos if src == "all" else pos[pos.source == src]
         n = neg if src == "all" else neg[neg.source == src]
         if not len(s):
             continue
         g = list(s.label)
-        parts.append(f"## {src}: {len(s)} syndrome notes, {len(n)} other tumour notes\n\n" + rank_rows(s, g) + "\n\n" + table(
+        parts.append(f"## {src}: {len(s)} syndrome notes, {len(n)} other tumour notes\n\n" + rank_rows(s, g) + "\n\n"
+                     + rank_rows(s, g, MARKER_METHODS) + "\n\n" + table(
             ["measure", "value"],
             [["flag sensitivity (syndrome notes)", pct(ci(s.flag.astype(float), g))],
              ["flag specificity (other tumour notes)", pct(ci((~n.flag).astype(float), list(n.id))) if len(n) else "–"],
+             ["flag or tumour marker, sensitivity", pct(ci(s["flag or marker"].astype(float), g))],
+             ["flag or tumour marker, specificity", pct(ci((~n["flag or marker"]).astype(float), list(n.id))) if len(n) else "–"],
+             ["syndrome notes with a tumour marker read", f"{(s.markers != '').sum()}"],
+             ["other tumour notes with a tumour marker read", f"{(n.markers != '').sum()}"],
              ["causal gene family among suggested genes", pct(ci(s.panel_hit.astype(float), g))],
              ["median findings read per note", f"{s.n_present.median():.0f}"]]))
-    by = pos.groupby("label").agg(n=("id", "size"), top10=("combined", lambda v: np.mean(v <= 10)),
-                                  among=("among syndromes", lambda v: np.mean(v <= 10)), flag=("flag", "mean")).reset_index()
-    parts.append("## By syndrome (combined Top-10, Top-10 among syndromes, flag)\n\n" + table(
-        ["syndrome", "notes", "Top-10", "Top-10 among syndromes", "flagged"],
-        [[r.label, r.n, f"{100 * r.top10:.0f}", f"{100 * r.among:.0f}", f"{100 * r.flag:.0f}"] for r in by.itertuples()]))
-    (OUT / "notes.md").write_text("\n\n".join(parts) + "\n")
+    t10 = lambda v: np.mean(v <= 10)
+    by = pos.groupby("label").agg(n=("id", "size"), top10=("combined", t10), among=("among syndromes", t10),
+                                  fam=("among syndromes, by family", t10), mk=("among syndromes + markers, by family", t10),
+                                  with_mk=("markers", lambda v: int((v != "").sum())), flag=("flag", "mean"),
+                                  flag_mk=("flag or marker", "mean")).reset_index()
+    parts.append("## By syndrome (Top-10)\n\n" + table(
+        ["syndrome", "notes", "combined", "among syndromes", "among syndromes, by family", "+ tumour markers, by family",
+         "notes with a marker", "flagged", "flagged or marker"],
+        [[r.label, r.n, f"{100 * r.top10:.0f}", f"{100 * r.among:.0f}", f"{100 * r.fam:.0f}", f"{100 * r.mk:.0f}",
+          r.with_mk, f"{100 * r.flag:.0f}", f"{100 * r.flag_mk:.0f}"] for r in by.itertuples()]))
+    (OUT / f"notes{tag}.md").write_text("\n\n".join(parts) + "\n")
     print("\n\n".join(parts))
 
 
@@ -240,10 +285,12 @@ FAMILY_GRID = [{"family_weight": w, "family_late": l} for w in (0.25, 0.5, 1.0, 
 def family_ranks(e, c, ex, settings) -> dict:
     bare = replace(c, genes=[])
     with using(e.r, **settings), using(e.cr.r, **C.RANKER, **settings):
-        rank = e.r.score(bare, ex).rank_of(c.truth)
+        p = e.r.score(bare, ex)
         order = [e.cr.r.diseases[i] for i in e.cr.order(bare, ex)]
     pos = lambda o: next((i for i, d in enumerate(o, 1) if d in c.truth), math.nan)
-    return {"ranker": rank, "combined": pos(order), "among syndromes": pos([d for d in order if d in e.cps])}
+    fr = lambda o, keep=None: on.family_rank(e.r, o, c.truth, keep)
+    return {"ranker": p.rank_of(c.truth), "combined": pos(order), "among syndromes": pos([d for d in order if d in e.cps]),
+            "combined, by family": fr(order), "among syndromes, by family": fr(order, e.cps)}
 
 
 def _top10(df, m):
@@ -329,6 +376,30 @@ def cmd_family(a):
                          ["referral model or any family rule (the site's level)", pct(ci((sub.refer | sub.any_rule).astype(float), g))]]))
     (OUT / "family.md").write_text("\n\n".join(parts) + "\n")
     print("\n\n".join(parts))
+
+
+def _reader_hash() -> str:
+    import hashlib
+    from hoofbeats import markers
+    files = [Path(markers.__file__), markers.TABLE]
+    return hashlib.sha256(b"".join(f.read_bytes() for f in files)).hexdigest()[:12]
+
+
+def notes_test_lock() -> str:
+    lock = OUT / "notes_test_started.json"
+    OUT.mkdir(parents=True, exist_ok=True)
+    now, h = time.strftime("%Y-%m-%d %H:%M"), _reader_hash()
+    if not lock.exists():
+        lock.write_text(json.dumps({"first_run": now, "reader": h, "reruns": []}, indent=1))
+        return f"First run on the test half (reader and table version {h})."
+    x = json.loads(lock.read_text())
+    x["reruns"].append({"time": now, "reader": h})
+    lock.write_text(json.dumps(x, indent=1))
+    if h == x["reader"]:
+        return f"Re-run on the test half with the same reader and table as the first run ({x['first_run']}, version {h})."
+    print("[notes] warning: the reader or the tumour-marker table changed since the first test run", flush=True)
+    return (f"**Re-test:** the reader or tumour-marker table changed since the first test-half run ({x['first_run']}, "
+            f"version {x['reader']}; now {h}). Report this as a re-test, not a held-out result.")
 
 
 def _half(paper) -> str:
@@ -445,6 +516,8 @@ def main():
     s.add_argument("--min-words", type=int, default=60)
     s = sub.add_parser("notes")
     s.add_argument("files", nargs="+")
+    s.add_argument("--half", choices=["all", "dev", "test"], default="all",
+                   help="dev: papers in the tuning half, for changing the reader or the table; test: the other half")
     s = sub.add_parser("pairs")
     s.add_argument("file", nargs="?", default=str(DATA / "pmc_phenopacket_pairs.jsonl"))
     s.add_argument("--no-rewrites", action="store_true", help="turn off the reader's rewording rules")

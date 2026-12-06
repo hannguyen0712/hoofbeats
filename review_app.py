@@ -634,6 +634,20 @@ ONC_LEVEL = {"likely": ("Likely", "#A93A63", "#F8EAF0", "On held-out case report
                                                   "case reports, so it makes a syndrome less likely but does not rule it out.")}
 
 
+def syndrome_row(x, k):
+    spec = ", ".join(("<b>" + html.escape(t["term"]) + "</b>") if t["present"] else
+                     ("<s>" + html.escape(t["term"]) + "</s>") if t["absent"] else html.escape(t["term"])
+                     for t in x["spectrum"][:k])
+    title = x.get("family") or x["name"]
+    members = x.get("members") or [{"name": x["name"], "rank": x["rank"]}]
+    more = x.get("n_members", len(members)) - len(members)
+    entries = "; ".join(f"{html.escape(m['name'])} (#{m['rank']})" for m in members) + (f"; {more} more" if more > 0 else "")
+    return (f"<b>{html.escape(title)}</b> <span class='muted'>#{x['rank']} in the full list · "
+            f"{html.escape(', '.join(x['genes']) or 'no gene')}</span><br>"
+            f"<span class='muted' style='font-size:0.85rem'>{entries}</span><br>"
+            f"<span class='muted'>{spec or 'no tumour types annotated'}</span>")
+
+
 def oncology_card(onc):
     if not onc:
         return
@@ -651,15 +665,10 @@ def oncology_card(onc):
                     f"<div class='muted' style='font-size:0.82rem'>Share of probability on cancer predisposition "
                     f"syndromes: <b>{onc['share']:.0%}</b></div>", unsafe_allow_html=True)
         c1, c2 = st.columns([3, 2])
-        rows = []
-        for x in onc["syndromes"]:
-            spec = "; ".join(("<b>" + html.escape(t["term"]) + "</b>") if t["present"] else
-                             ("<s>" + html.escape(t["term"]) + "</s>") if t["absent"] else html.escape(t["term"])
-                             for t in x["spectrum"][:5])
-            rows.append(f"<li><b>{html.escape(x['name'])}</b> <span class='muted'>#{x['rank']} in the full list · "
-                        f"{html.escape(', '.join(x['genes']) or 'no gene')}</span><br><span class='muted'>{spec or 'no tumour types annotated'}</span></li>")
+        rows = [f"<li>{syndrome_row(x, 5)}</li>" for x in onc["syndromes"]]
         c1.markdown("<div class='sub'>Leading syndromes</div><ol style='margin:0;padding-left:20px'>" + "".join(rows) + "</ol>"
-                    "<div class='how' style='margin-top:6px'>Tumour types annotated in HPO, not lifetime risks: "
+                    "<div class='how' style='margin-top:6px'>Grouped by syndrome family, with the catalogue entries "
+                    "underneath. Tumour types annotated in HPO, not lifetime risks: "
                     "<b>bold</b> = present in this patient, <s>struck</s> = recorded absent.</div>", unsafe_allow_html=True)
         groups = onc.get("panel_groups") or ([{"family": "", "genes": onc["panel"]}] if onc["panel"] else [])
         c2.markdown("<div class='sub'>Germline genes to consider</div>"
@@ -693,6 +702,20 @@ def oncology_card(onc):
                           "least germline review suggested.</div>", unsafe_allow_html=True)
         if onc.get("family_ranked"):
             st.caption("The ranking above includes the relatives' cancers.")
+        marks = onc.get("markers") or []
+        if marks:
+            st.markdown("<div class='sub'>Tumour results that point to a germline cause</div><ul style='margin:0;padding-left:20px'>"
+                        + "".join(f"<li><b>{html.escape(m['marker'].capitalize())}</b> "
+                                  f"<span class='muted'>({html.escape(', '.join(m['families']))}; about {m['p']:.0%} of such "
+                                  f"tumours are germline)</span><br><span class='muted' style='font-size:0.85rem'>"
+                                  f"“{html.escape(m['evidence'])}”<br>{html.escape(m.get('basis', ''))} "
+                                  f"<i>{html.escape(m.get('source', ''))}</i></span></li>" for m in marks)
+                        + "</ul><div class='muted' style='font-size:0.85rem'>Read from the note and weighted by tumour type; "
+                          "results in tumour types without a cited germline fraction are not used. A tumour result raises "
+                          "the level to at least germline review suggested; for MLH1 loss, MLH1 promoter methylation or "
+                          "BRAF testing usually comes first."
+                        + (" The ranking above includes these results." if onc.get("markers_ranked") else "")
+                        + "</div>", unsafe_allow_html=True)
         if onc.get("with_gene"):
             c2.markdown(f"<div class='sub'>With the reported gene ({html.escape(', '.join(onc['genes']))})</div><ol style='margin:0;padding-left:20px'>"
                         + "".join(f"<li>{html.escape(x['name'])}</li>" for x in onc["with_gene"]) + "</ol>", unsafe_allow_html=True)
@@ -703,15 +726,11 @@ def oncology_card(onc):
 
 
 def syndromes_only(onc):
-    st.caption("The same ranking, keeping only the 304 cancer predisposition syndromes. On masked case reports this "
-               "puts the right syndrome in the top 10 for 66% of patients, against 50% in the full list.")
+    st.caption("The same ranking, keeping only the 304 cancer predisposition syndromes and grouping their catalogue "
+               "entries into syndrome families. On masked case reports, keeping only syndromes puts the right one in "
+               "the top 10 for 66% of patients, against 50% in the full list.")
     for n, x in enumerate(onc["syndromes_only"], 1):
-        spec = ", ".join(("<b>" + html.escape(s["term"]) + "</b>") if s["present"] else
-                         ("<s>" + html.escape(s["term"]) + "</s>") if s["absent"] else html.escape(s["term"])
-                         for s in x["spectrum"])
-        st.markdown(f"<div class='synrow'><b>{n}. {html.escape(x['name'])}</b> <span class='muted'>#{x['rank']} in the full "
-                    f"list · {html.escape(', '.join(x['genes']) or 'no gene')}</span><br>"
-                    f"<span class='muted'>{spec or 'no tumour types annotated'}</span></div>", unsafe_allow_html=True)
+        st.markdown(f"<div class='synrow'>{n}. {syndrome_row(x, 4)}</div>", unsafe_allow_html=True)
     st.markdown("<div class='how'>Tumour types annotated in HPO, not lifetime risks: <b>bold</b> = present in this "
                 "patient, <s>struck</s> = recorded absent.</div>", unsafe_allow_html=True)
 

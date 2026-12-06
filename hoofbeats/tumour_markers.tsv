@@ -1,0 +1,14 @@
+marker	context	families	p	basis	source
+mmr	sporadic	Lynch;CMMRD;Muir-Torre	0	MLH1 promoter hypermethylation or BRAF V600E in the tumour explains the deficiency in most cases; constitutional MLH1 methylation is rare	Genet Med 2016, doi:10.1038/gim.2015.184
+mmr	normal_cells	CMMRD	0.9	loss also in non-neoplastic cells (endothelium, stroma, normal crypts) is a recognised CMMRD feature; value is expert judgement, not a measured fraction	Mod Pathol 2020, doi:10.1038/s41379-020-0455-x (normal-tissue loss specific to the germline defect); CMMRD consortium guidance to be added
+mmr	methylation_excluded	Lynch;CMMRD;Muir-Torre	0.5	about half of MMR-deficient colorectal or endometrial cancers without MLH1 hypermethylation have a germline variant (65/134 for MLH1 loss)	J Med Genet 2022, PMID 33452216; Mod Pathol 2020, doi:10.1038/s41379-020-0455-x
+mmr	sebaceous	Muir-Torre;Lynch;CMMRD	0.3	positive predictive value of abnormal MMR immunohistochemistry in sebaceous neoplasms for Lynch syndrome 22% to 37%	J Genet Couns 2013, doi:10.1007/s10897-012-9552-4; JAMA Dermatol 2014, PMID 25006859
+mmr	endometrial	Lynch;CMMRD;Muir-Torre	0.12	Lynch syndrome in 3.2% of unselected endometrial cancers, 26% to 27% of which are MMR-deficient	PETALS, PLoS Med 2020, PMC7497985; Genet Med 2019, PMC8076013
+mmr	colorectal	Lynch;CMMRD;Muir-Torre	0.2	MMR deficiency in 15% of colorectal cancers, Lynch syndrome in 3%	Genet Med 2016, doi:10.1038/gim.2015.184
+mmr	any	Lynch;CMMRD;Muir-Torre	0.2	assumption: other tumour types set equal to colorectal until a source is added	none
+sdhb	paraganglioma	Hereditary PGL/PCC	0.8	SDH-deficient paragangliomas and phaeochromocytomas: SDH mutations are virtually always germline	Hum Pathol 2010, doi:10.1016/j.humpath.2009.12.005
+sdhb	gist	Hereditary PGL/PCC	0.55	SDH-deficient GIST: 67% have an SDHx mutation, 82% of those germline; about a fifth are SDHC epimutations	JAMA Oncol 2016, PMID 27011036
+smarcb1	rhabdoid	Rhabdoid predisposition	0.3	25% to 35% of newly diagnosed malignant rhabdoid tumours carry a germline SMARCB1 variant	consensus statement on rhabdoid tumour predisposition, PMC8484234
+smarca4	sccoht	Rhabdoid predisposition	0.43	small cell carcinoma of the ovary, hypercalcaemic type: 26 of 60 tested patients carried a germline SMARCA4 variant	Gynecol Oncol 2016, PMID 26975901
+dicer1	slct	DICER1	0.6	ovarian Sertoli-Leydig cell tumour: 60% of 162 registry patients had a germline DICER1 variant	Nelson et al., International PPB/DICER1 Registry, PMC12781502
+dicer1	ppb	DICER1	0.6	assumption: pleuropulmonary blastoma set equal to Sertoli-Leydig cell tumour until a measured fraction is added	none

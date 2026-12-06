@@ -397,6 +397,7 @@ class LRRanker:
         self.use_onset, self.use_sex = False, False
         self.use_family, self.family_weight, self.family_late = False, 1.0, 1.0
         self._kin_cache: dict = {}
+        self.use_markers, self._alias = False, None
         self.partial_weight = 1.0
         self.relevance = 1.0         # chance that a finding belongs to the patient's rare disease rather than being incidental
                                      # or misread; every LR is mixed toward 1 by it (mix), so one stray finding cannot sink
@@ -451,6 +452,8 @@ class LRRanker:
             out.append(("sex", math.log(self._sex_lr(case.meta.get("sex"), d, exclude))))
         if self.use_family and self.relatives(case):
             out.append(("family history", self.family_lr(case, d, exclude)))
+        if self.use_markers and (v := sum(math.log(mix(self.gene_lr, p)) for ds, p, _ in self.markers(case) if d in ds)):
+            out.append(("tumour markers", v))
         return out
 
     def in_scope(self, t: str, d: str) -> bool:
@@ -540,6 +543,10 @@ class LRRanker:
             s += np.log(self._xlr)
         if self.use_family:
             s += self._family_vec(case)
+        if self.use_markers:
+            for ds, p, _ in self.markers(case):
+                for d in ds:
+                    s[self.d_index[d]] += math.log(mix(self.gene_lr, p))
         # recompute exactly the diseases whose profile changes once leaked references are removed
         for d in {d for r in exclude for d in self.db.ref_index.get(r, ())}:
             j = self.d_index[d]
@@ -582,6 +589,13 @@ class LRRanker:
         if fam:
             out.append({"degree": None, "sibling": False, "terms": fam, "age": None})
         return out
+
+    def markers(self, case: Case) -> list[tuple[set[str], float, str]]:
+        ms = (case.meta or {}).get("markers") or []
+        if ms and self._alias is None:
+            from .cancer_sets import alias_truth
+            self._alias = {k: set(v) for k, v in alias_truth(self).items()}
+        return [(set().union(*(self._alias.get(f, set()) for f in m["families"])), float(m["p"]), m["marker"]) for m in ms]
 
     def _modes(self, d: str, exclude: frozenset[str] = frozenset()) -> set[str]:
         return {t for t, refs in self.db.inherit.get(d, []) if not refs or not refs <= exclude}

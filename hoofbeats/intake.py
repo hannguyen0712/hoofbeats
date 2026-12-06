@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from .data import DiseaseNames, Extractor, Mention
 from .fusion import fuse
 from .grounding import GroundedFinding, level_of, verify_provenance
+from .markers import read as tumour_markers
 from .numbers import age_from_text, age_years, read_numbers, read_structured_labs, read_structured_vitals
 from .model import Case, Finding, Ontology, Status
 
@@ -337,6 +338,7 @@ def parse_case(obj, ont: Ontology, ext: Extractor | None = None, *, drop_ancesto
     warnings += [f"{c['hpo_id']} {ont.name(c['hpo_id'])}: {c['reason']} "
                  f"({', '.join(c['contradicted_by'])}); {c['status']} {c['action']}" for c in prov["conflicts"]]
     meta = {"input_format": FORMAT, "policy": d.policy, "images": images, "age": d.age, "sex": d.sex,
+            "markers": tumour_markers("\n".join(x for x in (d.note_text, d.followup_text) if x)),
             "genes_negative": list(dict.fromkeys(g.strip() for g in d.genes_negative if g.strip())),
             "details": dict(d.details), "history": d.note_text or "", "image_context": d.image_context or "",
             "followup": d.followup_text or "",

@@ -1,0 +1,111 @@
+from __future__ import annotations
+
+import csv
+import re
+from functools import lru_cache
+from pathlib import Path
+
+TABLE = Path(__file__).with_name("tumour_markers.tsv")
+CONTEXTS = {
+    "sebaceous": r"sebaceous (?:adenoma|carcinoma|epithelioma|neoplasm|tumou?r|lesion)|sebaceoma",
+    "endometrial": r"endometri(?:al|um|oid) (?:carcinoma|cancer|adenocarcinoma|tumou?r)|uterine (?:carcinoma|cancer)",
+    "colorectal": r"colo-?rectal|\bcolon (?:cancer|carcinoma|adenocarcinoma|mass|tumou?r)|rectal (?:cancer|carcinoma|adenocarcinoma)|caec|cecum|cecal",
+    "paraganglioma": r"paraganglioma|ph(?:a)?eochromocytoma|\bP?PGL\b",
+    "gist": r"gastrointestinal stromal|\bGISTs?\b",
+    "rhabdoid": r"rhabdoid tumou?r|\bAT/?RTs?\b|atypical teratoid|malignant rhabdoid",
+    "sccoht": r"small cell carcinoma of the ovary|hypercalc(?:a)?emic type|\bSCCOHT\b|\bSCCHT\b",
+    "slct": r"sertoli[- ]leydig|\bSLCTs?\b|gynandroblastoma",
+    "ppb": r"pleuropulmonary blastoma|\bPPB\b",
+}
+NORMAL_TOO = re.compile(r"\b(?:and|as well as|both)\b[^.;]{0,60}(?:(?:normal|non-?neoplastic|surrounding|background)(?: \w+){0,2} "
+                        r"(?:cells|tissue|elements|mucosa|crypts|glands|epithelium)|endothelial|mesenchymal)", re.I)
+
+
+@lru_cache(maxsize=None)
+def table() -> dict[str, list[dict]]:
+    out = {}
+    with TABLE.open() as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            out.setdefault(row["marker"], []).append(dict(row, p=float(row["p"]), families=row["families"].split(";")))
+    return out
+
+GERMLINE = re.compile(r"germ ?line|germinal|constitutional|peripheral blood|blood (sample|DNA)|lymphocyte|inherited|heterozyg|"
+                      r"carrier|famil|mother|father|parent|sibling|brother|sister|proband|pedigree|segregat", re.I)
+NEG = re.compile(r"\b(no|not|without|absence of|negative for|retained|intact|preserved|normal|rule out|ruled out|exclude)\b[^.;]{0,60}$", re.I)
+KEPT = re.compile(r"positive|retained|intact|preserved|\+|gain|copy number|\bCNV", re.I)
+LIST = re.compile(r"\((?:gain|loss)\)|copy number|\bCNV", re.I)
+OWN = {"MLH1", "MSH2", "MSH6", "PMS2", "MMR", "IHC", "SDH", "SDHA", "SDHB", "INI1", "INI", "SMARCB1", "BAF47", "SMARCA4",
+       "BRG1", "DICER1", "DNA", "RNA", "MSI", "H", "HSNF5"}
+AFTER = re.compile(r"^[^.;]{0,40}\b(syndrome|negative|not (?:detected|found|identified)|wild[- ]type)\b", re.I)
+MMR = r"(?:MLH1|MSH2|MSH6|PMS2)"
+LOST = r"(?:loss|lost|absent|absence|negative|deficien\w*|not expressed|no expression)"
+SPORADIC = re.compile(r"MLH1?[- ](?:gene )?promoter (?:hyper)?methylat|MLH1 (?:promoter )?(?:hyper)?methylated|"
+                      r"hypermethylation of (?:the )?MLH1|BRAF[- ]?(?:p\.)?V600E", re.I)
+BAD = re.compile(r"mutat|variant|sequenc|testing|syndrome|predisposition", re.I)
+BAD_DICER1 = re.compile(r"syndrome|predisposition", re.I)
+NOT_SPORADIC = re.compile(r"(?:no|without|absence of|negative for|unmethylated)[^.;]{0,30}(?:methylation|BRAF)|"
+                          r"BRAF[^.;]{0,20}(?:wild[- ]type|negative|not detected)|unmethylated MLH1", re.I)
+
+MARKERS = [
+    {"marker": "mismatch repair deficiency in the tumour", "key": "mmr",
+     "rx": re.compile(r"\bMSI[- ]?H\b|\bMSI[- ]high\b|high[- ]level microsatellite instab|microsatellite instab\w*[- ]high|"
+                      r"microsatellite[- ]unstable|\bd ?MMR\b|\bMMR[- ]?(?:protein )?deficien|mismatch repair[- ](?:protein )?deficien|"
+                      r"deficient mismatch repair|loss of (?:nuclear )?(?:immuno)?(?:expression|staining)? ?(?:of )?(?:the )?" + MMR
+                      + r"|" + MMR + r"(?:(?:\s*(?:/|,|and)\s*)" + MMR + r")*(?: proteins?)?[^.;]{0,25}\b" + LOST, re.I)},
+    {"marker": "SDHB loss in the tumour", "key": "sdhb",
+     "rx": re.compile(r"SDHB[^.;]{0,40}\b" + LOST + r"|loss of (?:\w+ )?SDHB|\bSDH[- ]?(?:B[- ])?deficien", re.I)},
+    {"marker": "SMARCB1 (INI1) loss in the tumour", "key": "smarcb1",
+     "rx": re.compile(r"(?:INI[- ]?1|SMARCB1|BAF47|hSNF5)[^.;]{0,40}\b" + LOST + r"|loss of (?:\w+ )?(?:INI[- ]?1|SMARCB1|BAF47)",
+                      re.I)},
+    {"marker": "SMARCA4 (BRG1) loss in the tumour", "key": "smarca4",
+     "rx": re.compile(r"(?:SMARCA4|BRG1)[^.;]{0,40}\b" + LOST + r"|loss of (?:\w+ )?(?:SMARCA4|BRG1)", re.I)},
+    {"marker": "DICER1 hotspot variant in the tumour", "key": "dicer1",
+     "rx": re.compile(r"DICER1[^.;]{0,60}(?:hot ?spot|RNase ?III ?b|somatic|E1705|D1709|G1809|D1810|E1813)|somatic[^.;]{0,40}DICER1|"
+                      r"tumou?r (?:DNA|tissue|sample|sequencing)[^.;]{0,60}DICER1[^.;]{0,30}(?:mutation|variant)", re.I)},
+]
+
+
+def contexts(text: str) -> set[str]:
+    return {k for k, rx in CONTEXTS.items() if re.search(rx, text or "", re.I)}
+
+
+def _normal_cells(s: str, start: int) -> bool:
+    hit = NORMAL_TOO.search(s[start:])
+    return bool(hit) and not re.search(r"positive|control|intact|retained|preserved", s[start:start + hit.end()], re.I)
+
+
+def read(text: str, weigh: bool = True) -> list[dict]:
+    if not text:
+        return []
+    sents = re.split(r"(?<=[.;])\s+|\n+", text)
+    note = contexts(text)
+    sporadic = any(SPORADIC.search(s) and not NOT_SPORADIC.search(s) for s in sents)
+    unmethylated = any(NOT_SPORADIC.search(s) for s in sents)
+    out = {}
+    for s in sents:
+        if GERMLINE.search(s) or LIST.search(s):
+            continue
+        for m in MARKERS:
+            dicer = m["key"] == "dicer1"
+            bad = BAD_DICER1 if dicer else BAD
+            hit = next((h for h in m["rx"].finditer(s) if not NEG.search(s[:h.start()]) and not bad.search(h.group(0))
+                        and not KEPT.search(h.group(0)) and not AFTER.search(s[h.end():])
+                        and (dicer or set(re.findall(r"\b[A-Z][A-Z0-9]{1,7}\b", h.group(0))) <= OWN)), None)
+            if not hit or m["marker"] in out:
+                continue
+            have = set(note) | {"any"}
+            if m["key"] == "mmr":
+                isolated = re.search(r"MSH2|MSH6|PMS2", hit.group(0)) and not re.search("MLH1", hit.group(0))
+                flags = {"sporadic": sporadic, "normal_cells": _normal_cells(s, hit.start()),
+                         "methylation_excluded": bool(unmethylated or isolated) and bool(note & {"colorectal", "endometrial"})}
+                have |= {k for k, v in flags.items() if v}
+            row = next((x for x in table().get(m["key"], []) if x["context"] in have), None)
+            if not weigh and row is not None and row["p"] <= 0:
+                continue
+            if not weigh:
+                row = {"families": [], "p": None, "context": row["context"] if row else None, "basis": "", "source": ""}
+            elif row is None or row["p"] <= 0:
+                continue
+            out[m["marker"]] = {"marker": m["marker"], "families": row["families"], "p": row["p"], "context": row["context"],
+                                "basis": row["basis"], "source": row["source"], "evidence": s.strip()[:300]}
+    return list(out.values())

@@ -394,7 +394,10 @@ def oncology_card(case, ex):
     rr, cr, C = ONC["r"], ONC["cr"], ONC["C"]
     raw = json.loads(Path(a.case).read_text()) if Path(a.case).suffix == ".json" else {}
     family = oncology.family_meta(raw.get("family_history") or [])
+    markers = (case.meta or {}).get("markers") or []
     fam = dict(oncology.FAMILY_RANKER, use_family=True) if family and oncology.FAMILY_RANKER else {}
+    if markers and oncology.USE_MARKERS:
+        fam["use_markers"] = True
     bare = replace(case, genes=[], meta={**(case.meta or {}), "family": family})
 
     def order_of(c):
@@ -404,19 +407,30 @@ def oncology_card(case, ex):
         with ONC["using"](cr.r, **C.RANKER, **fam):
             return [cr.r.diseases[i] for i in cr.order(c, ex)]
     order = order_of(bare)
-    x = oncology.check(rr, bare, order, ex, 10, family)
+    x = oncology.check(rr, bare, order, ex, 10, family, markers)
     cps = oncology.predisposition_diseases(rr)
     pos = {d: i for i, d in enumerate(order, 1)}
-    lead = [d for d in order if d in cps][:5]
+    groups = oncology.grouped(rr, order, cps)
     names = lambda ts: [rr.ont.name(t) for t in ts]
+
+    def group_row(n, g, k):
+        d = g["members"][0]
+        return {"id": d, "name": rr.db.names[d], "family": g["family"], "family_rank": n, "rank": pos[d],
+                "genes": sorted(set().union(*(oncology.genes(rr, m) for m in g["members"]))),
+                "members": [{"id": m, "name": rr.db.names[m], "rank": pos[m]} for m in g["members"][:6]],
+                "n_members": len(g["members"]), "spectrum": oncology.spectrum(rr, d, bare, ex, n=k)}
     card = {"level": x["referral"]["level"], "score": x["referral"]["score"], "share": x["cps_share"],
             "tumours": names(x["tumours"]), "panel": x["panel"], "panel_groups": x["panel_groups"], "ranking": "combined" if cr else "ranker",
-            "syndromes": [{"id": d, "name": rr.db.names[d], "rank": pos[d], "genes": sorted(oncology.genes(rr, d)),
-                           "spectrum": oncology.spectrum(rr, d, bare, ex)} for d in lead]}
-    card["syndromes_only"] = [{"id": d, "name": rr.db.names[d], "rank": pos[d], "genes": sorted(oncology.genes(rr, d)),
-                               "spectrum": oncology.spectrum(rr, d, bare, ex, n=4)}
-                              for d in [d for d in order if d in cps][:10]]
-    card["family_rules"], card["family_ranked"] = x["referral"]["family_rules"], bool(fam)
+            "syndromes": [group_row(n, g, 6) for n, g in enumerate(groups[:5], 1)]}
+    card["syndromes_only"] = [group_row(n, g, 4) for n, g in enumerate(groups[:10], 1)]
+    card["markers"], card["markers_ranked"] = markers, bool(fam.get("use_markers"))
+    for m in markers:
+        for f in m["families"]:
+            extra = [g for g in oncology.MARKER_GENES.get(f, []) if g not in card["panel"]]
+            if extra:
+                card["panel"] = sorted(card["panel"] + extra)
+                card["panel_groups"] = card["panel_groups"] + [{"family": f"{f} ({m['marker']})", "genes": extra}]
+    card["family_rules"], card["family_ranked"] = x["referral"]["family_rules"], bool(fam.get("use_family"))
     for rule in card["family_rules"]:
         extra = [g for g in rule["genes"] if g not in card["panel"]]
         if extra:

@@ -38,6 +38,9 @@ history or uncertain), where it came from, and the words or value behind it.
 - `f` is how often the disease shows the feature (from `phenotype.hpoa`), and `bg` is how often diseases show it
   on average
 - a reported causal gene, and a prevalence prior when common diseases are loaded, add their own terms
+- optional, for the cancer predisposition check: relatives' tumours, weighted by degree of relationship and mode of
+  inheritance (`use_family`), and tumour results read from the note, weighted by the germline fraction for that
+  tumour type (`use_markers`, `hoofbeats/tumour_markers.tsv`)
 
 Before a Phenopacket Store case is scored, we remove every annotation supported only by that case's own paper.
 This is our leakage control. Without it, the ranker recognises the paper instead of diagnosing the patient.
@@ -79,6 +82,10 @@ hoofbeats/followup.py   follow-up: before and after, confirmation status
 hoofbeats/common_hpo.py symptom-based common-disease profiles (HPO common-disease annotations)
 hoofbeats/grounding.py  Stage 3: evidence packs and sentence checks
 hoofbeats/pubmed.py     PubMed evidence
+hoofbeats/oncology.py   cancer predisposition check: syndrome families, referral level, family-history rules
+hoofbeats/markers.py    tumour results in notes (MMR, SDHB, SMARCB1/SMARCA4, DICER1)
+hoofbeats/tumour_markers.tsv  germline fraction by marker and tumour type, with sources
+hoofbeats/cancer_sets.py      TP53 database, PMC-Patients and MultiCaRe loaders
 hoofbeats/report.py     figures, tables and notes from saved runs
 hoofbeats/__main__.py   command line
 review_app.py           review screen (Streamlit)
@@ -86,7 +93,7 @@ grounding.py, *_part4.py   Stage 3 scripts: demo, model explanations, adversaria
 eval_part5.py           report tables with 95% intervals from saved runs (PART5.md)
 scripts/run_part5.sh    re-runs every Part 5 number
 docs/index.html         local results viewer
-tests.py                147 offline tests
+tests.py                202 offline tests
 ```
 
 ## Setup
@@ -149,7 +156,10 @@ no real patient data. Anywhere else, images only go to a model on the same compu
 python eval_cancer_sets.py tp53 GermlineDownload_r21.csv
 python eval_cancer_sets.py filter pmc PMC-Patients-V2.json
 python eval_cancer_sets.py filter multicare multicare/
-python eval_cancer_sets.py notes data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl
+python eval_cancer_sets.py family tune GermlineDownload_r21.csv
+python eval_cancer_sets.py family test GermlineDownload_r21.csv
+python eval_cancer_sets.py notes data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl --half dev
+python eval_cancer_sets.py notes data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl --half test
 python eval_cancer_sets.py pairs
 ```
 
@@ -159,8 +169,13 @@ python eval_cancer_sets.py pairs
 - `filter`: streams the large files and keeps notes whose title names one predisposition syndrome (up to 60 per
   syndrome), plus a sample of tumour notes that name no syndrome or predisposition gene. It also keeps PMC-Patients
   notes from Phenopacket Store papers. MultiCaRe needs `cases.parquet` and `metadata.parquet` (pyarrow).
-- `notes`: masks syndrome names and gene symbols, reads the note with the rules reader, and scores the ranking, flag
-  and suggested genes. A paper found in both sources is used once.
+- `family`: adds relatives' tumours to the ranking. `tune` picks the weight on half the families; `test` runs once
+  on the other half and locks the settings. Also reports referral with the family-history rules (Chompret, Amsterdam
+  II-style, NCCN-style).
+- `notes`: masks syndrome names and gene symbols, reads the note with the rules reader, and scores the ranking (per
+  catalogue entry and by syndrome family, with and without tumour results), flag and suggested genes. A paper found
+  in both sources is used once. Change the reader or `tumour_markers.tsv` on `--half dev` only; the first
+  `--half test` run records the reader version, and later runs with a changed reader are marked as re-tests.
 - `pairs`: compares what the reader takes from a note with the curated phenopacket of the same patient, and the
   ranking from each.
 
@@ -438,6 +453,15 @@ Phenopacket Store 0.1.27, HPO 2026-09-01, seed 13. Intervals are 95% and resampl
   rare diagnosis reaches the top ten when ranked with common ones.
 - **Stage 1** (172 PMC test cases): all readers together find 74.7% of the gold terms stated in the text, at about
   76% estimated precision.
+- **Cancer predisposition, TP53 database** (890 carriers in 714 held-out families): relatives' tumours raise
+  Li-Fraumeni Top-10 from 19.6% to 35.7% (+16.2, +12.9 to +19.6); the family-history rules raise referral
+  sensitivity from 59.3% to 74.5%. Ranking by syndrome family raises Top-10 from 19.8% to 64.4% (all 1,827
+  carriers).
+- **Cancer predisposition, case reports** (test half: 897 syndrome notes, 609 tumour notes without one): Top-10
+  among syndromes is 65.0% per entry and 69.0% by family (Li-Fraumeni 34% → 66%). Tumour results add 0.7 points
+  to ranking and raise referral for Lynch from 78% to 90%, CMMRD 88% → 100% and Muir-Torre 90% → 100%, with
+  specificity 40.6% → 40.4%. About 11 of 135 tumour-result reads were wrong on manual review (before weighting by
+  tumour type).
 - **Grounding** (314 model-written sentences on 30 held-out cases): wrong sentences among those shown fell from
   6.4% to 0.3%. On an adversarial set of 1,168 sentences, the new checks remove every wrong sentence and keep 98.6%
   of the correct ones.
@@ -463,6 +487,11 @@ Phenopacket Store 0.1.27, HPO 2026-09-01, seed 13. Intervals are 95% and resampl
 - The grounding labels: one sheet was made with AI help and checked by one of us; a second sheet was labelled by
   hand by two other team members together, blind to the checks (Cohen's kappa 0.95). Both cover 30 test cases.
 - External baselines (LIRICAL, RareBench, DeepRare) are not set up yet.
+- Case-report labels come from note titles. Most notes labelled rhabdoid predisposition are adult SMARCA4- or
+  SMARCB1-deficient carcinomas, not predisposition cases. The tumour-result reader and table were set after reading
+  results on all notes, before the dev/test split existed.
+- The family-history rules approximate guidelines without a pedigree, and their false-flag rate is unmeasured: every
+  TP53 carrier has the syndrome. The TP53 family test was run twice (the weight range was widened after the first).
 - Phenopacket Store cases arrive already coded in HPO, so the ranking results leave out reading errors. The
   end-to-end evaluation on PMC cases is next.
 

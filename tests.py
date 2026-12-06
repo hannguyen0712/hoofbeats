@@ -411,6 +411,23 @@ class Tests(unittest.TestCase):
             self.r.use_family, self.r.family_late = False, 1.0
         np.testing.assert_allclose(self.r.score(c).log_scores, base)
 
+    def test_tumour_marker_term(self):
+        c = Case("x", P("HP:0000098"), ["OMIM:2"], source_pmids=["PMID:300"],
+                 meta={"markers": [{"marker": "m", "families": ["Lynch"], "p": 0.5}]})
+        base = self.r.score(c).log_scores
+        try:
+            self.r.use_markers, self.r._alias = True, {"Lynch": {"OMIM:2"}}
+            on = self.r.score(c).log_scores
+            diff = on - base
+            self.assertAlmostEqual(diff[self.r.d_index["OMIM:2"]], math.log(0.5 * self.r.gene_lr + 0.5))
+            self.assertEqual(sum(abs(diff) > 1e-9), 1)
+            ex = frozenset(c.source_pmids)
+            self.assertAlmostEqual(self.r.score(c, ex).log_scores[self.r.d_index["OMIM:2"]],
+                                   sum(x.log_lr for x in self.r.contributions(c, "OMIM:2", ex))
+                                   + sum(v for _, v in self.r.context(c, "OMIM:2", ex)))
+        finally:
+            self.r.use_markers, self.r._alias = False, None
+
     def test_not_annotation(self):
         c = Case("x", P("HP:0001987"))
         self.assertAlmostEqual(self.orpha.score(c).log_scores[self.orpha.d_index["ORPHA:10"]], math.log(0.05))
@@ -3649,6 +3666,77 @@ class TestCancerSets(unittest.TestCase):
         from hoofbeats import oncology as on
         self.assertEqual([on.degree(x) for x in ("Mother", "maternal uncle", "half-sister", "first cousin", "great-aunt", "friend")],
                          [1, 2, 2, 3, 3, None])
+
+    def test_tumour_markers(self):
+        from hoofbeats.markers import read, table
+        got = lambda t: [(m["marker"].split()[0], m["context"], m["p"]) for m in read(t)]
+        self.assertEqual(got("A colon adenocarcinoma. Loss of MLH1 and PMS2 expression."), [("mismatch", "colorectal", 0.2)])
+        self.assertEqual(got("Rectal cancer. Loss of MSH2 and MSH6 expression."), [("mismatch", "methylation_excluded", 0.5)])
+        self.assertEqual(got("Colon cancer, MSI-H, with no MLH1 promoter hypermethylation."), [("mismatch", "methylation_excluded", 0.5)])
+        self.assertEqual(got("Colon cancer, MSI-H. MLH1 promoter hypermethylation was detected."), [])
+        self.assertEqual(got("An endometrial carcinoma. Loss of MLH1 and PMS2 expression."), [("mismatch", "endometrial", 0.12)])
+        self.assertEqual(got("A sebaceous adenoma. There was a complete loss of PMS2 staining."), [("mismatch", "sebaceous", 0.3)])
+        self.assertEqual(got("A glioblastoma. The tumour was MSI-H."), [("mismatch", "any", 0.2)])
+        self.assertEqual(got("Loss of PMS2 expression in both neoplastic epithelial and normal mesenchymal elements."),
+                         [("mismatch", "normal_cells", 0.9)])
+        self.assertEqual(got("Loss of MSH2 and MSH6 expression but normal MLH1 and PMS2 expression."), [("mismatch", "any", 0.2)])
+        self.assertEqual(got("Gastric GIST. Immunohistochemistry for SDHB was negative."), [("SDHB", "gist", 0.55)])
+        self.assertEqual(got("A carotid paraganglioma. SDHB staining was negative."), [("SDHB", "paraganglioma", 0.8)])
+        self.assertEqual(got("An atypical teratoid/rhabdoid tumour. Tumor cells showed a loss of INI1 expression."),
+                         [("SMARCB1", "rhabdoid", 0.3)])
+        for t in ("SMARCA4-deficient thoracic sarcoma. Complete loss of BRG1 was observed in the tumor nuclei.",
+                  "Sinonasal carcinoma. Tumor cells showed a loss of INI1 expression.",
+                  "Malignant epithelioid neoplasm with focal rhabdoid features and loss of BRG-1.",
+                  "Papillary thyroid carcinoma. A somatic DICER1 E1705K mutation was found."):
+            self.assertEqual(got(t), [], t)
+        self.assertEqual(got("Small cell carcinoma of the ovary, hypercalcemic type. BRG1 expression was absent."),
+                         [("SMARCA4", "sccoht", 0.43)])
+        self.assertEqual(got("Ovarian Sertoli-Leydig cell tumour. Tumour sequencing showed a DICER1 hotspot variant (p.E1813K)."),
+                         [("DICER1", "slct", 0.6)])
+        self.assertEqual(len(read("Colon cancer. Loss of MLH1. The tumour was MSI-high.")), 1)
+        rows = [r for rs in table().values() for r in rs]
+        self.assertTrue(all(r["basis"] and r["source"] for r in rows))
+        self.assertTrue(all(0 <= r["p"] <= 1 for r in rows))
+
+    def test_tumour_markers_case_report_sentences(self):
+        from hoofbeats.markers import read
+        cases = {
+            "On the basis of a history of multiple cancers, the physician decided to rule out MMR deficiency syndrome.": 0,
+            "However, PMS2 additionally showed a loss of nuclear expression increasing the probability of Lynch syndrome.": 1,
+            "We excluded a germinal mutation in DICER1, demonstrating that tumor DICER1 alterations were caused by two somatic events.": 0,
+            "The DICER1 protein immunostaining was extensively positive in the tumor cells.": 0,
+            "Mutation analysis was performed on frozen tumor tissue and showed DICER1 nonsense mutation in exon 14.": 1,
+            "The 14 additional sarcomas screened for DICER1 somatic hot-spot mutations were negative.": 0,
+            "Other tumor-related gene variants include NF1 (p.Q589X), SMARCA4 (gain), SMARCB1 (loss), and TP53 (gain).": 0,
+            "Nuclear expression was MLH1-, PMS2-, MSH2+, and MSH6+, indicating microsatellite instability-high (MSI-H).": 1,
+            "There was no loss of mismatch repair (MMR) and no evidence of microsatellite instability-high (MSI-H).": 0,
+            "Further positive immunohistochemistry results for SDHA and subunit B (SDHB) confirmed FH deficiency (Fig.": 0,
+            "A further IHC staining of tyrosine hydroxylase (TH) and SDHB was negative.": 1,
+            "Immunohistochemistry for GIST demonstrated loss of SDHB staining without loss of SDHA staining.": 1,
+            "Postoperative pathology confirmed that the gastric mass was an SDH-deficient GIST.": 1,
+            "MMR deficient with loss of nuclear expression of MLH1 and PMS2, MLH promoter hypermethylated.": 0,
+            "The results of IHC were ER (30% +), MLH1( +), PMS2( +), MSH2( +), MSH6( +) and NapsinA negative (Table ).": 0,
+            "MMR proteins showed a consistent loss of MSH6 protein expression in the colon mass, with positive PMS2.": 1,
+            "Molecular testing of the lesion revealed a DICER1 missense mutation (DICER1pE1813Q).": 1,
+            "The colorectal adenocarcinoma was classified as MSI-high (4/5).": 1,
+        }
+        for text, n in cases.items():
+            self.assertEqual(len(read(text, weigh=False)), n, text)
+
+    def test_syndrome_families(self):
+        from types import SimpleNamespace
+        from hoofbeats import oncology as on
+        names = {"A": "Li-Fraumeni syndrome", "B": "Adrenocortical carcinoma, pediatric", "C": "Lynch syndrome I",
+                 "D": "Noonan syndrome 1", "E": "Noonan syndrome 3", "F": "Lynch syndrome II", "G": "Bone marrow failure syndrome 5"}
+        genes = {"A": {"TP53"}, "B": {"TP53"}, "C": {"MSH2"}, "D": {"PTPN11"}, "E": {"KRAS"}, "F": {"MLH1"}, "G": {"TP53"}}
+        r = SimpleNamespace(diseases=list(names), db=SimpleNamespace(names=names, disease_genes=genes))
+        g = on.grouped(r, ["D", "B", "C", "E", "A", "F"])
+        self.assertEqual([(x["family"], x["members"]) for x in g],
+                         [("Noonan syndrome", ["D", "E"]), ("Li-Fraumeni", ["B", "A"]), ("Lynch", ["C", "F"])])
+        self.assertEqual(on.family_rank(r, ["D", "B", "C", "E", "A", "F"], ["A"]), 2)
+        self.assertEqual(on.family_rank(r, ["D", "B", "C", "E", "A", "F"], ["F"], keep={"A", "B", "C", "F"}), 2)
+        self.assertTrue(math.isnan(on.family_rank(r, ["D"], ["A"])))
+        self.assertEqual(on.family_index(r)["G"], "Bone marrow failure syndrome")
 
     def test_family_rules(self):
         from types import SimpleNamespace

@@ -375,6 +375,7 @@ def select(records, r, per_label=60, negatives=600, seed=7, min_words=60):
 
 def note_case(rec, ont, ext, names) -> Case:
     from .intake import parse_case
+    from .markers import read as tumour_markers
     obj = {"case_id": rec["id"].replace(":", "_"), "note_text": mask(rec["text"]), "policy": "open"}
     if rec.get("age") is not None and 0 <= rec["age"] < 120:
         obj["age"] = rec["age"]
@@ -383,4 +384,5 @@ def note_case(rec, ont, ext, names) -> Case:
     c = parse_case(obj, ont, ext, disease_names=names)
     c.truth, c.source_pmids = list(rec["truth"]), [f"PMID:{rec['pmid']}"] if rec.get("pmid") else []
     c.genes = genes_mentioned(rec["text"])
+    c.meta["markers"] = tumour_markers(rec["text"])
     return c

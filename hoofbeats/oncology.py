@@ -26,7 +26,8 @@ REFERRAL = {"mean": [-2.93385, -6.38693, -4.21204, 1.67603, 1.40699, 1.82658, 0.
             "intercept": 0.088144, "possible": 0.323854, "suggested": 0.528733, "likely": 0.634949}
 # the referral model was fitted on probabilities from the ranker with these settings (results/cancer_sets/flag.md, before
 # findings were mixed toward 1 and broader duplicates dropped), so its inputs are always computed with them
-REFERRAL_RANKER = {"relevance": 1.0, "most_specific": False, "use_family": False}
+REFERRAL_RANKER = {"relevance": 1.0, "most_specific": False, "use_family": False, "use_markers": False}
+USE_MARKERS = False
 FAMILY_RANKER: dict | None = {"family_weight": 4.0, "family_late": 1.0}
 LEVELS = (("likely", "likely"), ("suggested", "germline review suggested"), ("possible", "possible"))
 
@@ -66,12 +67,15 @@ def panel(r, order: list[str], k: int = 10) -> list[str]:
     return sorted(set().union(*(genes(r, d) for d in order[:k] if d in cps)))
 
 
+LFS_ENTRIES = r"^adrenocortical carcinoma, pediatric|^papilloma of choroid plexus|^glioma susceptibility 1$"
+
+
 def family(name: str, gene_set=()) -> str:
     from .cancer_sets import ALIASES
     for label, _, kb in ALIASES:
         if re.search(kb, name, re.I):
             return label
-    if set(gene_set) == {"TP53"}:
+    if set(gene_set) == {"TP53"} and re.search(LFS_ENTRIES, name, re.I):
         return "Li-Fraumeni"
     base = re.sub(r",?\s+(?:type\s+|group\s+|complementation group\s+)?(?:[0-9]+[a-z]?|[ivx]+[ab]?)$", "", name.split(";")[0], flags=re.I)
     return base.strip(" ,") or name
@@ -105,7 +109,8 @@ def _age(c):
         return math.nan
 
 
-def referral(r, c, order: list[str], exclude: frozenset[str] = frozenset(), family: list[dict] | None = None) -> dict:
+def referral(r, c, order: list[str], exclude: frozenset[str] = frozenset(), family: list[dict] | None = None,
+             markers: list[dict] | None = None) -> dict:
     from .evaluate import using
     cps = predisposition_diseases(r)
     tum = set(tumour_findings(r, c))
@@ -125,14 +130,15 @@ def referral(r, c, order: list[str], exclude: frozenset[str] = frozenset(), fami
     scope = bool(tum) or share >= FLAG
     level = next((name for key, name in LEVELS if score >= REFERRAL[key]), "low") if scope else "low"
     rules = family_rules(r, c, family) if family else []
-    if rules and level in ("low", "possible"):
+    if (rules or markers) and level in ("low", "possible"):
         level = "germline review suggested"
-    return {"score": score, "level": level, "refer": bool(rules) or (scope and score >= REFERRAL["suggested"]),
-            "share": share, "in_scope": scope, "family_rules": rules}
+    return {"score": score, "level": level, "refer": bool(rules or markers) or (scope and score >= REFERRAL["suggested"]),
+            "share": share, "in_scope": scope, "family_rules": rules, "markers": list(markers or [])}
 
 
-def check(r, c, order: list[str], exclude: frozenset[str] = frozenset(), k: int = 10, family: list[dict] | None = None) -> dict:
-    cps, ref = predisposition_diseases(r), referral(r, c, order, exclude, family)
+def check(r, c, order: list[str], exclude: frozenset[str] = frozenset(), k: int = 10, family: list[dict] | None = None,
+          markers: list[dict] | None = None) -> dict:
+    cps, ref = predisposition_diseases(r), referral(r, c, order, exclude, family, markers)
     return {"cps_share": ref["share"], "flag": ref["refer"], "referral": ref, "tumours": tumour_findings(r, c),
             "diseases": [{"id": d, "name": r.db.names[d], "genes": sorted(genes(r, d)),
                           "spectrum": spectrum(r, d, c, exclude)} for d in order[:k] if d in cps],
@@ -178,6 +184,37 @@ def chompret_check(r, c, family: list[dict], age=None) -> dict:
     reason = chompret_reason(patient, [q for q in relatives if q["degree"] != "unknown"])
     return {"met": bool(reason), "reason": reason, "relatives": rows, "patient_age": age,
             "patient_tumours": [r.ont.name(t["hpo"]) for t in patient["tumours"]]}
+
+
+def family_index(r) -> dict[str, str]:
+    fi = getattr(r, "_family_index", None)
+    if fi is None:
+        fi = {d: family(r.db.names[d], genes(r, d)) for d in r.diseases}
+        r._family_index = fi
+    return fi
+
+
+def grouped(r, order: list[str], keep=None) -> list[dict]:
+    fi, out, at = family_index(r), [], {}
+    for d in order:
+        if keep is not None and d not in keep:
+            continue
+        f = fi.get(d, d)
+        if f not in at:
+            at[f] = len(out)
+            out.append({"family": f, "members": []})
+        out[at[f]]["members"].append(d)
+    return out
+
+
+def family_rank(r, order: list[str], truth, keep=None) -> float:
+    fi = family_index(r)
+    want = {fi[d] for d in truth if d in fi}
+    return next((i for i, g in enumerate(grouped(r, order, keep), 1) if g["family"] in want), math.nan)
+
+
+MARKER_GENES = {"Lynch": ["EPCAM", "MLH1", "MSH2", "MSH6", "PMS2"], "Hereditary PGL/PCC": ["SDHA", "SDHAF2", "SDHB", "SDHC", "SDHD"],
+                "Rhabdoid predisposition": ["SMARCA4", "SMARCB1"], "DICER1": ["DICER1"]}
 
 
 def family_meta(family_history: list[dict]) -> list[dict]:
