@@ -44,6 +44,7 @@ COMMON_PROFILES=none streamlit run review_app.py      # without the common-disea
 python walkthrough_part4.py examples/marfan_note.json   # one case, stage by stage (Enter for the next)
 python eval_part4.py 200                             # checks against planted errors (no model needed; --basic: old checks)
 python adversarial_part4.py 200                      # adversarial test set: build part4_adversarial.jsonl and score it
+python eval_common_part4.py 500 --profiles data/kb/common_profiles.json   # the same checks on common diseases
 python recheck_part4.py results/part4_llm_sentences_v3_test.jsonl   # saved model sentences, old vs new checks
 PROMPT_VERSION=v3 python llm_part4.py part4_cases_test.txt    # model explanations (needs the model server)
 ```
@@ -127,6 +128,18 @@ as premise, sentence without citations as hypothesis, entailment >= 0.5) on the 
 - It removed all 60 correct family-finding sentences and about half the correct synonym and uncertain-finding ones.
 - It kept 2 of the 6 hand-written paraphrases V3 removes, but it also kept all 60 broader-term errors V3 catches,
   so it cannot safely overrule V3.
+
+**Common diseases (Dec 7).** The review screen also explains the top 3 common diseases, whose numbers come from
+the MIMIC-IV demo lab profiles (63 diseases; a frequency is the share of admissions with that diagnosis that had the
+lab result). The planted-error test above, run on the top 3 common diseases of 500 Phenopacket Store cases
+(`eval_common_part4.py`; 286 cases had a common disease in the top 400; 852 explanations in all): 2,896 of 2,896 correct
+template sentences kept and 11,918 of 11,918 planted errors caught (no citation, unknown ID, wrong number, wrong
+citation, negated finding). The first run found a bug: the evidence text was cut at the first " [" to drop the
+references, which also cut diagnosis-group names that contain a bracket ("Septicemia due to escherichia coli [E. coli];
+..."), so those items lost their frequency and LR and V6 read "due to" as a causal claim (50 correct sentences
+removed, 98.3% kept). The cut is now at the last " [". Rare diseases are unchanged (adversarial set 756/756 and
+455/462; tests pass). Model-written explanations for common diseases are not evaluated yet; symptom profiles (HPO
+common-disease annotations) were not loaded in this run.
 
 **Prompt development** (Qwen2.5-7B-Instruct; prompts tuned on 31 dev cases, then run once on 30 test cases; scored
 with the original V1-V4, before the Nov 9 scoring change; "kept" is an acceptance rate, not accuracy):
@@ -261,3 +274,5 @@ removed, 455 of 462 correct kept (98.5%).
   shown to the clinician as highlights but are not in the evidence pack the model cites; many annotations cite no
   paper, and abstracts often leave out features reported only in the full text or tables.
 - The common-disease list stays empty until common-disease profiles are loaded (Part 2).
+- Common diseases are tested with template sentences and planted errors only, on lab profiles; model-written
+  explanations for them and the symptom profiles are not evaluated.
