@@ -68,7 +68,7 @@ def knowledge_items(r, case, d, claims, ex, start=1):
         # cannot (a lacking hallmark with LR 0.45 is evidence against the disease)
         role = "for" if lr_of.get(cl.patient_term, 0.0) > 0 else "against"
         kid = f"K{n}"
-        text = cl.text.split(" [")[0]
+        text = cl.text[:cl.text.rfind(" [")] if cl.refs else cl.text
         # matched through a broader annotation: the frequency is the broader finding's, so the text names that
         # finding as the thing the disease shows, not the patient's narrower one
         via = r.ont.resolve(cl.kb_term) if cl.kb_term else None
