@@ -463,7 +463,7 @@ Phenopacket Store 0.1.27, HPO 2026-09-01, seed 13. Intervals are 95% and resampl
   specificity 40.6% → 40.4%. About 11 of 135 tumour-result reads were wrong on manual review (before weighting by
   tumour type).
 - **Grounding** (314 model-written sentences on 30 held-out cases): wrong sentences among those shown fell from
-  6.4% to 0.3%. On an adversarial set of 1,168 sentences, the new checks remove every wrong sentence and keep 98.6%
+  6.4% to 0.3%. On an adversarial set of 1,218 sentences, the new checks remove every wrong sentence and keep 98.5%
   of the correct ones.
 
 ## Rules we keep

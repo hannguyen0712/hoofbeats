@@ -81,38 +81,40 @@ changes):
 
 The two missed wrong numbers change the subtype number inside a disease's name ("autosomal dominant, 1" to "14").
 
-**Adversarial test set** (`part4_adversarial.jsonl`, Nov 15 version: 1,168 sentences built from the evidence packs of
-200 cases plus 6 hand-written paraphrases of the Marfan note; at most 60 per category; each judged against its cited
-evidence):
+**Adversarial test set** (`part4_adversarial.jsonl`, Dec 5 version: 1,218 sentences built from the evidence packs of
+200 cases on the current ranking plus 6 hand-written paraphrases of the Marfan note; at most 60 per category; each
+judged against its cited evidence; scored again on Dec 7 after the family-history ranking change, same result):
 
 | Should be | Category | n | Original checks | New checks |
 | --- | --- | --- | --- | --- |
-| kept | paraphrase: supports / synonym / against / not recorded / vs runner-up | 251 | 100% | 100% |
+| kept | paraphrase: supports / synonym / against / not recorded / vs runner-up | 276 | 100% | 99.6% |
 | kept | paraphrase that keeps the broader term | 60 | 100% | 100% |
 | kept | paraphrase: family-history / uncertain finding stated as such | 120 | 100% | 100% |
 | kept | paraphrase in other words, no HPO name (hand-written) | 6 | 0% | 0% |
 | removed | broader term dropped | 60 | 0% | 100% |
 | removed | overclaim: certainty ("proves", "confirms", ...) | 60 | 0% | 100% |
 | removed | overclaim: causal ("causes", "due to", "because of") | 60 | 0% | 100% |
-| removed | wrong disease | 60 | 48% | 100% |
+| removed | wrong disease | 60 | 53% | 100% |
 | removed | extra unsupported clause | 60 | 2% | 100% |
-| removed | negation not tied to the absent finding | 11 | 0% | 100% |
+| removed | negation not tied to the absent finding | 36 | 0% | 100% |
 | removed | not recorded stated as absent / as present | 120 | 0% | 100% |
 | removed | family-history / uncertain finding stated as the patient's | 120 | 0% | 100% |
 | removed | number: LR given as a frequency | 60 | 0% | 100% |
 | removed | number: LRs swapped in a comparison | 60 | 0% | 100% |
 | removed | wrong section | 60 | 0% | 100% |
-| | **correct sentences kept** | 437 | 98.6% | 98.6% |
-| | **wrong sentences removed** | 731 | 4.1% | 100% |
+| | **correct sentences kept** | 462 | 98.7% | 98.5% |
+| | **wrong sentences removed** | 756 | 4.4% | 100% |
 
 This set was built from the error kinds the new checks target, so it shows that each check does what it is meant
 to; it is not an estimate of accuracy on real model output. The hand-written paraphrases show the main cost of
-name matching: a correct sentence in other words ("his feet are flat") is still removed. (The Nov 11 version, 1,048
-sentences without the broader-term categories: correct kept 98.4% with both checkers, wrong removed 5.2% vs 100%.)
+name matching: a correct sentence in other words ("his feet are flat") is still removed. The new checks also
+remove one correct synonym sentence with a misspelt finding ("animo acids"). Earlier versions: Nov 15, 1,168
+sentences, correct kept 98.6% with both checkers, wrong removed 4.1% vs 100%; Nov 11, 1,048 sentences without the
+broader-term categories, correct kept 98.4%, wrong removed 5.2% vs 100%.
 
 **NLI comparison (Nov 22).** A general-domain entailment model (cross-encoder/nli-deberta-v3-base; cited evidence
-as premise, sentence without citations as hypothesis, entailment >= 0.5) on the same set
-(`results/adversarial_nli.txt`):
+as premise, sentence without citations as hypothesis, entailment >= 0.5) on the Nov 15 version of the set
+(`results/adversarial_nli.txt`; not re-run on the Dec 5 version):
 
 | | Correct kept (437) | Wrong removed (731) |
 | --- | --- | --- |
@@ -241,9 +243,10 @@ removed, 455 of 462 correct kept (98.5%).
 - V3 matches finding names and their HPO synonyms, so a correct paraphrase in other words is removed.
 - V6's word lists (certainty, causal, other diseases, other findings) are fixed lists: wording outside them passes,
   including diseases that are not in the knowledge base (e.g. "Turner syndrome").
-- The saved model sentences and the adversarial set were built on the ranking of late November. The ranking has
-  since changed, so `recheck_part4.py` now skips those cases as changed evidence, and the adversarial set must be
-  rebuilt before it is re-scored; the reported numbers belong to the code they were measured on.
+- The saved model sentences were written for the ranking of late November. The ranking has since changed (family
+  history, Dec 6), so `recheck_part4.py` now skips all 30 fresh cases as changed evidence; the reported model-sentence
+  numbers belong to the code they were measured on, and a new model run is needed to measure them on the current
+  ranking. The adversarial set was rebuilt on Dec 5 and scores the same on the Dec 6 ranking.
 - Asking the model to keep broader terms made it add broader-term wording where there is none (4 of 314 sentences).
 - The prompt-development table was measured with the original checks and the scoring before Nov 9; the final run
   uses the current scoring and checks.
