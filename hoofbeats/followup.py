@@ -29,8 +29,22 @@ import json
 import re
 from pathlib import Path
 
-POSITIVE = re.compile(r"^\s*(positive|abnormal|detected|present|yes|confirmed|(likely )?pathogenic)\b", re.I)
-NEGATIVE = re.compile(r"^\s*(negative|normal|not detected|absent|no|unremarkable|within normal limits)\b", re.I)
+# how a written result reads. Checked in this order, so "pathogenic variant not detected" is negative and "not done"
+# is neither. Negations count anywhere in the text; words of a finding only when nothing negates them
+NOT_DONE = re.compile(r"^\s*(not (done|performed|available|tested)|pending|declined|cancell?ed)\b|"
+                      r"\b(suspicious|suggestive|concerning) (for|of)\b|\b(equivocal|indeterminate|inconclusive)\b", re.I)
+NEGATIVE = re.compile(r"^\s*(normal|no|absent)\b|\bnegative\b|\bunremarkable\b|\bwithin normal limits\b|"
+                      r"\bnot (\w+ ){0,2}?(detected|identified|found|seen|present|observed)\b|"
+                      r"\bno (\w+ ){0,3}?(variants?|mutations?|alterations?|deletions?|duplications?|evidence|polyps?|"
+                      r"lesions?|abnormalit\w+|tumou?rs?|masses|mass)\b|"
+                      r"\b(mmr|mismatch repair)[- ]proficient\b|\bintact\b|\bretained\b|\bmicrosatellite stable\b|"
+                      r"\bmss\b|\bmsi[- ]low\b", re.I)
+POSITIVE = re.compile(r"^\s*yes\b|\b(positive|abnormal|detected|identified|found|present|confirmed|pathogenic|"
+                      r"elevated|raised|increased|high|loss|lost|deficient|dmmr|msi[- ]h(igh)?)\b|"
+                      r"\b[1-9][0-9]*\s+(\w+\s+)?(polyps?|lesions?|nodules?|tumou?rs?|masses|cysts?|adenomas?)\b", re.I)
+# a value with its reference range: "Calcitonin 450 pg/mL (ref <10)", "PTH 95 (15-65)"
+VALUE_REF = re.compile(r"(?P<v>-?\d+(\.\d+)?)[^()\d]*\((ref(erence)?( range)?[:\s]*)?"
+                       r"(?:(?P<op>[<>]=?)\s*(?P<lim>\d+(\.\d+)?)|(?P<lo>\d+(\.\d+)?)\s*[-\u2013]\s*(?P<hi>\d+(\.\d+)?))", re.I)
 CAUSAL = {"pathogenic", "likely pathogenic"}
 STRONG = 0.90
 MAX_IMPLIED = 5     # a result with no details marks at most this many findings; a vaguer one must say which
@@ -54,8 +68,25 @@ def vague(wk, tid: str | None, n_found: int) -> bool:
     return n_found > MAX_IMPLIED or bool(test and (is_generic(test.name) or test.kind == "specialist"))
 
 
+def outside_range(text: str):
+    # True / False when the result is a value with a reference range, else None
+    m = VALUE_REF.search(text)
+    if not m:
+        return None
+    v = float(m["v"])
+    if m["op"]:
+        lim = float(m["lim"])
+        return not {"<": v < lim, "<=": v <= lim, ">": v > lim, ">=": v >= lim}[m["op"]]
+    return not float(m["lo"]) <= v <= float(m["hi"])
+
+
 def result_kind(result) -> str:
-    text = str(result or "")
+    text = re.sub(r"^\s*(result|results|finding|findings|impression|conclusion)\s*:\s*", "", str(result or ""), flags=re.I)
+    if NOT_DONE.search(text):
+        return "other"
+    out = outside_range(text)
+    if out is not None:
+        return "positive" if out else "negative"
     return "negative" if NEGATIVE.search(text) else "positive" if POSITIVE.search(text) else "other"
 
 
@@ -97,6 +128,11 @@ def merge(orig: dict, new: dict, orig_dir: Path, new_dir: Path) -> dict:
         if new.get(k):
             m[k] = list(orig.get(k) or []) + list(new[k])
     m["genes"] = list(dict.fromkeys(list(orig.get("genes") or []) + list(new.get("genes") or [])))
+    neg = [g for g in list(orig.get("genes_negative") or []) + list(new.get("genes_negative") or []) if g not in m["genes"]]
+    if neg:
+        m["genes_negative"] = list(dict.fromkeys(neg))
+    if new.get("family_history"):
+        m["family_history"] = list(orig.get("family_history") or []) + list(new["family_history"])
     if new.get("vitals"):
         m["vitals"] = {**(orig.get("vitals") or {}), **new["vitals"]}
     if new.get("details"):

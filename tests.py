@@ -1586,6 +1586,18 @@ class TestFollowup(unittest.TestCase):
                          ["positive", "negative", "negative", "other", "other"])
         self.assertEqual(result_line({"test": "Echo", "result": "abnormal", "details": "root 4.6 cm"}),
                          "Echo: abnormal (root 4.6 cm).")
+        # negations anywhere win, so a negated "pathogenic" or "detected" is not read as a positive result
+        for x, kind in (("Pathogenic variant not detected", "negative"), ("No pathogenic variant detected", "negative"),
+                        ("Result: negative for pathogenic variants", "negative"), ("Not done", "other"),
+                        ("Heterozygous pathogenic variant in MLH1", "positive"), ("Loss of MLH1 expression", "positive"),
+                        ("Microsatellite stable", "negative"), ("Calcitonin 450 pg/mL (ref <10)", "positive"),
+                        ("PTH 40 (15-65)", "negative"), ("Suspicious for carcinoma", "other"),
+                        ("Colonoscopy: 120 adenomatous polyps", "positive"), ("Colonoscopy: no polyps", "negative")):
+            self.assertEqual(result_kind(x), kind, x)
+        # a negative gene test and new relatives are kept; a gene found causal is not also negative
+        m = merge({"case_id": "c", "genes_negative": ["A"], "family_history": [{"relation": "mother"}]},
+                  {"genes_negative": ["B"], "genes": ["A"], "family_history": [{"relation": "sister"}]}, Path("/c"), Path("/f"))
+        self.assertEqual((m["genes_negative"], len(m["family_history"])), (["B"], 2))
 
 
     def test_body_part_filter_and_series_prior(self):
@@ -3947,4 +3959,4 @@ class TestFhir(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    unittest.main()
