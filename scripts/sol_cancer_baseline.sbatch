@@ -11,6 +11,7 @@
 # Submit from the repo root, with the hoofbeats env active:
 #   sbatch --export=ALL,PY=$CONDA_PREFIX/bin/python scripts/sol_cancer_baseline.sbatch
 # Paths (set when submitting if yours differ): MEDPIX, LABELS, CACHE, NOTES (space-separated), TP53, TAG (output name).
+# PARTS: which parts to run, any of sets,ranking,next_tests,images,scorecard (default: all), e.g. PARTS=images,scorecard
 #SBATCH -J hoofbeats-cancer-base
 #SBATCH -p public
 #SBATCH -q class
@@ -36,6 +37,9 @@ CACHE=${CACHE:-results/vision_models/llm_cache}
 NOTES=${NOTES:-data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl}
 TP53=${TP53:-GermlineDownload_r21.csv}
 TAG=${TAG:-$(date +%Y-%m-%d)_$(git rev-parse --short HEAD)}
+PARTS=${PARTS:-sets,ranking,next_tests,images,scorecard}
+want() { [[ ",$PARTS," == *",$1,"* ]]; }
+ORPHA=data/kb/ORPHA_ICD10_mapping_en.xml     # Orphanet synonyms: the case lists were matched with them
 O=results/baseline_cancer/$TAG
 READER=Qwen/Qwen2.5-7B-Instruct
 QWEN35=Qwen/Qwen3.5-9B
@@ -51,11 +55,12 @@ step() {    # name, command...: log to $O/logs/<name>.txt, keep going on failure
 }
 
 # ---- 0. frozen case lists (made once; kept for later runs)
-step sets "$PY" scripts/cancer_baseline_sets.py --medpix "$MEDPIX" --labels "$LABELS"
+want sets && step sets "$PY" scripts/cancer_baseline_sets.py --medpix "$MEDPIX" --labels "$LABELS"
 cp data/cancer_baseline/sets.json data/cancer_baseline/medpix_oncology.csv $O/
 
 # ---- 1. CPU parts first (a few minutes)
 # eval_cancer_sets.py writes into results/cancer_sets/; keep the saved files and move the new ones here
+if want ranking; then
 keep=$(mktemp -d); cp -r results/cancer_sets "$keep/"
 notes_ok=1; for f in $NOTES; do [ -f "$f" ] || notes_ok=0; done
 if [ $notes_ok = 1 ]; then
@@ -71,8 +76,9 @@ else
     echo "[base] $TP53 not found: TP53 ranking skipped (set TP53=)"
 fi
 rm -rf results/cancer_sets && cp -r "$keep/cancer_sets" results/ && rm -rf "$keep"
+fi
 
-step next_tests "$PY" -m hoofbeats --common none workup-eval --phenopackets data/cancer_baseline/phenopackets \
+want next_tests && step next_tests "$PY" -m hoofbeats --common none workup-eval --phenopackets data/cancer_baseline/phenopackets \
     --calibration-cases 0 --sample 1000 --out $O/next_tests
 
 # ---- 2. images (GPU)
@@ -102,17 +108,17 @@ images() {  # name, ranker options...
         --context-model "$QWEN35" --context-endpoint "$URL" --context-max-tokens 4096 --context-extra "$NOTHINK" \
         --context-samples 5 --context-agree 2 \
         medpix-context --conditions text,context,consensus,reference --max-images 2 --images-per-call 2 \
-        --medpix "$MEDPIX" --labels "$LABELS" --cases "$CASES" --out "$O/images_$name"
+        --medpix "$MEDPIX" --labels "$LABELS" --orphadata-xml "$ORPHA" --cases "$CASES" --out "$O/images_$name"
 }
-if [ -n "$CASES" ] && RURL=$(serve reader "$READER" 0.30) && URL=$(serve qwen35 "$QWEN35" 0.40 --limit-mm-per-prompt '{"image": 2}'); then
+if want images && [ -n "$CASES" ] && RURL=$(serve reader "$READER" 0.30) && URL=$(serve qwen35 "$QWEN35" 0.40 --limit-mm-per-prompt '{"image": 2}'); then
     images a_none --no-image-region-filter
     images e_all --reliability '{"image_context": 0.2}' --series-prior 4,0.3
-else
+elif want images; then
     echo "[base] image models did not start: images skipped"
 fi
 
 # ---- 3. follow-ups and the scorecard
-step scorecard "$PY" results/baseline_2026-12-07/baseline_parts.py --out $O/scorecard --workup $O/next_tests
+want scorecard && step scorecard "$PY" results/baseline_2026-12-07/baseline_parts.py --out $O/scorecard --workup $O/next_tests
 
 echo "[base] $(date +%H:%M) done -> $O"
 for f in $O/logs/images_*.txt $O/logs/next_tests.txt $O/ranking/*.md; do
