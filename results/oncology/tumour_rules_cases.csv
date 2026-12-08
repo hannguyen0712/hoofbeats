@@ -1,0 +1,320 @@
+split,group,case,truth,name,gene,fires,rules,gene_in_rules
+dev,other + tumour,PMID_35923690_50_1,OMIM:105650,Diamond-Blackfan anemia 1,RPS19,False,,False
+dev,other + tumour,PMID_35923690_50_6,OMIM:105650,Diamond-Blackfan anemia 1,RPS19,False,,False
+dev,cps + tumour,PMID_26239674_proband_III_3,OMIM:131100,Multiple endocrine neoplasia 1,MEN1,False,,False
+dev,cps,PMID_27259050_III_5,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps,PMID_28202457_F1_II_4,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps,PMID_28202457_F1_1_2,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps,PMID_28202457_F2_II_1,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps,PMID_28202457_F2_1_2,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps,PMID_27259050_III_3,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps,PMID_27259050_III_8,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps,PMID_28202457_F1_II_2,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps,PMID_27259050_III_6,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps + tumour,PMID_28202457_F1_III_2,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps + tumour,PMID_28202457_F1_III_1,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps + tumour,PMID_28202457_F2_II_4,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps + tumour,PMID_29217778_P1_D084,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps + tumour,PMID_29217778_P5_D637,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps + tumour,PMID_29217778_P3_US1,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps + tumour,PMID_29217778_P4_US2,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps + tumour,PMID_33884299_Case_Presentation,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps + tumour,PMID_29217778_P2_D154,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps + tumour,PMID_29217778_P7_SC054,OMIM:159550,Ataxia-Pancytopenia syndrome,SAMD9L,False,,False
+dev,cps + tumour,PMID_36213268_Case_presentation,OMIM:160980,"Carney complex, type 1",PRKAR1A,False,,False
+dev,cps + tumour,PMID_39050568_Case_report,OMIM:160980,"Carney complex, type 1",PRKAR1A,False,,False
+dev,cps,PMID_26178382_UAB_R704_I1,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps,PMID_29290338_Family_UAB_R9962_individual_RS,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps,PMID_29290338_Family_CAR_R66800_individual_RS,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps,PMID_29290338_Family_UAB_R2837_C2_individual_F,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps,PMID_26178382_UAB_R8575,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps,PMID_26178382_UAB_R6365_II1,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps,PMID_26178382_UAB_R1583,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps,PMID_26178382_UAB_R6636,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps,PMID_17160901_family_J_individual_1,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps,PMID_26178382_BARC_123_II1,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps + tumour,PMID_29290338_Family_UAB_R3618_M_individual_F,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps + tumour,PMID_20513137_individual_LAP_GSM_GSM492706,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps + tumour,PMID_38596211_individual_7,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps + tumour,PMID_17160901_family_A_individual_7,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps + tumour,PMID_26178382_UAB_R3773,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps + tumour,PMID_29290338_Family_UAB_R5776_individual_RS,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps + tumour,PMID_29290338_Family_UAB_R1928_individual_RS,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps + tumour,PMID_29290338_Family_UG_R665_individual_F,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps + tumour,PMID_17160901_family_A_individual_2,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps + tumour,PMID_29290338_Family_UAB_R5794_individual_RS,OMIM:162200,"Neurofibromatosis, type 1",NF1,False,,False
+dev,cps,PMID_17661820_5,OMIM:163950,Noonan syndrome 1,PTPN11,False,,False
+dev,cps,PMID_36544606_male_infant,OMIM:163950,Noonan syndrome 1,PTPN11,False,,False
+dev,cps,PMID_28074573_KK1,OMIM:163950,Noonan syndrome 1,PTPN11,False,,False
+dev,cps,PMID_28074573_ST1,OMIM:163950,Noonan syndrome 1,PTPN11,False,,False
+dev,cps,PMID_28074573_ADL1,OMIM:163950,Noonan syndrome 1,PTPN11,False,,False
+dev,cps,PMID_28074573_HC6,OMIM:163950,Noonan syndrome 1,PTPN11,False,,False
+dev,cps,PMID_28074573_HC2,OMIM:163950,Noonan syndrome 1,PTPN11,False,,False
+dev,cps,PMID_17661820_7,OMIM:163950,Noonan syndrome 1,PTPN11,False,,False
+dev,cps,PMID_28074573_GC1,OMIM:163950,Noonan syndrome 1,PTPN11,False,,False
+dev,cps,PMID_28074573_HC3,OMIM:163950,Noonan syndrome 1,PTPN11,False,,False
+dev,other + tumour,PMID_38325380_Patient_9,OMIM:301118,"Intellectual developmental disorder, X-linked syndromic 37",ZFX,False,,False
+dev,other + tumour,PMID_39056049_Case_Presentation,OMIM:301118,"Intellectual developmental disorder, X-linked syndromic 37",ZFX,False,,False
+dev,other + tumour,PMID_37843278_proband_II_1,OMIM:301137,"Spermatogenic failure, X-linked, 9",RBBP7,False,,False
+dev,cps,PMID_30368668_NS659,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps,PMID_38982897_Case_report,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps,PMID_30368668_Individual_NS659,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps,PMID_31182298_Case_1,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps,PMID_29469822_Family_7_II_1,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps,PMID_29469822_Family_3_II_1,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps,PMID_29469822_Family_3_II_4,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps,PMID_30859559_Patient_O1409410,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps,PMID_29469822_Family_5_II_4,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps,PMID_29469822_Family_11_II_6,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps + tumour,PMID_29469822_Family_4_II_1,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps + tumour,PMID_29469822_Family_1_II_1,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps + tumour,PMID_29469822_Family_1_II_3,OMIM:605275,Noonan syndrome 2,LZTR1,False,,False
+dev,cps,PMID_26590883_Patient_NCI_253_1,OMIM:609053,"Fanconi anemia, complementation group I",FANCI,False,,False
+dev,cps,PMID_26590883_Patient_NCI_309_1,OMIM:609053,"Fanconi anemia, complementation group I",FANCI,False,,False
+dev,cps,PMID_17460694_F010191,OMIM:609053,"Fanconi anemia, complementation group I",FANCI,False,,False
+dev,cps,PMID_26590883_Patient_NCI_82_1,OMIM:609053,"Fanconi anemia, complementation group I",FANCI,False,,False
+dev,cps + tumour,PMID_39117932_individual_3,OMIM:609322,Rhabdoid tumor predisposition syndrome 1,SMARCB1,True,Atypical teratoid/rhabdoid tumor at any age; Rhabdoid tumor at any age,True
+dev,cps + tumour,PMID_39117932_individual_7,OMIM:609322,Rhabdoid tumor predisposition syndrome 1,SMARCB1,True,Atypical teratoid/rhabdoid tumor at any age,True
+dev,cps + tumour,PMID_39117932_individual_11,OMIM:609322,Rhabdoid tumor predisposition syndrome 1,SMARCB1,True,Atypical teratoid/rhabdoid tumor at any age,True
+dev,cps + tumour,PMID_34101994_III_1,OMIM:609322,Rhabdoid tumor predisposition syndrome 1,SMARCB1,True,Atypical teratoid/rhabdoid tumor at any age,True
+dev,cps + tumour,PMID_39117932_individual_10,OMIM:609322,Rhabdoid tumor predisposition syndrome 1,SMARCB1,True,Atypical teratoid/rhabdoid tumor at any age,True
+dev,cps + tumour,PMID_39117932_individual_4,OMIM:609322,Rhabdoid tumor predisposition syndrome 1,SMARCB1,True,Atypical teratoid/rhabdoid tumor at any age,True
+dev,cps + tumour,PMID_39117932_individual_5,OMIM:609322,Rhabdoid tumor predisposition syndrome 1,SMARCB1,True,Atypical teratoid/rhabdoid tumor at any age,True
+dev,cps + tumour,PMID_39117932_individual_12,OMIM:609322,Rhabdoid tumor predisposition syndrome 1,SMARCB1,True,Rhabdoid tumor at any age,True
+dev,cps + tumour,PMID_39117932_individual_8,OMIM:609322,Rhabdoid tumor predisposition syndrome 1,SMARCB1,True,Atypical teratoid/rhabdoid tumor at any age; Rhabdoid tumor at any age,True
+dev,cps + tumour,PMID_39117932_individual_1,OMIM:609322,Rhabdoid tumor predisposition syndrome 1,SMARCB1,True,Atypical teratoid/rhabdoid tumor at any age; Rhabdoid tumor at any age,True
+dev,cps,PMID_26467218_individual_12_Present_study,OMIM:613224,Noonan syndrome 6,NRAS,False,,False
+dev,cps,PMID_26467218_individual_7_Cirstea_et_al_14,OMIM:613224,Noonan syndrome 6,NRAS,False,,False
+dev,cps,PMID_26467218_individual_12_F_Present_study,OMIM:613224,Noonan syndrome 6,NRAS,False,,False
+dev,cps,PMID_26467218_individual_6_Cirstea_et_al_14,OMIM:613224,Noonan syndrome 6,NRAS,False,,False
+dev,cps,PMID_26467218_individual_11_Kraoua_et_al_23,OMIM:613224,Noonan syndrome 6,NRAS,False,,False
+dev,cps,PMID_26467218_individual_3_Denayer_et_al_22,OMIM:613224,Noonan syndrome 6,NRAS,False,,False
+dev,cps,PMID_26467218_individual_5_Denayer_et_al_22,OMIM:613224,Noonan syndrome 6,NRAS,False,,False
+dev,cps,PMID_26467218_individual_8_Cirstea_et_al_14,OMIM:613224,Noonan syndrome 6,NRAS,False,,False
+dev,cps,PMID_26467218_individual_10_Kraoua_et_al_23,OMIM:613224,Noonan syndrome 6,NRAS,False,,False
+dev,cps,PMID_26467218_individual_2_Runtuwene_et_al_21,OMIM:613224,Noonan syndrome 6,NRAS,False,,False
+dev,cps + tumour,PMID_26467218_individual_1_De_Filippi_et_al_20,OMIM:613224,Noonan syndrome 6,NRAS,False,,False
+dev,cps,PMID_27939403_B_1,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps,PMID_26981933_Family_C_individual_C2,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps,PMID_38734037_proband,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps,PMID_26981933_Family_A_individual_A2,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps,PMID_31089937_case_2_II_2,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps,PMID_33122583_patient,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps,PMID_26981933_Family_F_individual_F6,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps,PMID_31057532_Family_A_individual_A_II_1,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps,PMID_26981933_Family_F_individual_F8,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps,PMID_31057532_Family_A_individual_A_I_2,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps + tumour,PMID_31057532_Family_G_individual_G_II_2,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps + tumour,PMID_26981933_Family_F_individual_F12,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps + tumour,PMID_29889099_Family_F,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps + tumour,PMID_26981933_Family_B_individual_B7,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps + tumour,PMID_28096536_patient,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,cps + tumour,PMID_30965037_Patient_4,OMIM:616873,"Immunodeficiency, common variable, 13",IKZF1,False,,False
+dev,other + tumour,PMID_32376980_Patient_36,OMIM:618164,"Cardiac, facial, and digital anomalies with developmental delay",TRAF7,False,,False
+dev,other + tumour,PMID_31124279_Patient_3,OMIM:618505,Stolerman neurodevelopmental syndrome,KDM6B,False,,False
+dev,other + tumour,PMID_38230350_Proband_P2_family_A_II_2,OMIM:620777,"Pulmonary hypertension, primary, 6",CAPNS1,False,,False
+dev,other + tumour,PMID_38230350_Proband_P3_family_A_II_3,OMIM:620777,"Pulmonary hypertension, primary, 6",CAPNS1,False,,False
+dev,other + tumour,PMID_30498080_patient_1,OMIM:620825,Immunodeficiency 119,ICOSLG,False,,False
+dev,other + tumour,PMID_38991538_Individual_28_UDN135254,OMIM:620851,ReNU syndrome,RNU4-2,False,,False
+dev,other + tumour,PMID_38422122_Patient_7_kindred_E,OMIM:620931,Immunodeficiency 126,PTCRA,False,,False
+dev,other + tumour,PMID_38479391_Individual_13,OMIM:621049,Pan-Chung-Bellen syndrome,FRYL,False,,False
+dev,other + tumour,PMID_39962046_A_III_2,OMIM:621154,"Neurodevelopmental disorder with poor growth, seizures, and brain abnormalities",SPOUT1,False,,False
+dev,cps + tumour,PMID_29912901_case_37,OMIM:621332,Wilms tumor 7,TRIM28,False,,False
+dev,cps + tumour,PMID_29912901_W117,OMIM:621332,Wilms tumor 7,TRIM28,False,,False
+dev,cps + tumour,PMID_29912901_case_399,OMIM:621332,Wilms tumor 7,TRIM28,False,,False
+dev,cps + tumour,PMID_29912901_cases_249,OMIM:621332,Wilms tumor 7,TRIM28,False,,False
+dev,cps + tumour,PMID_29912901_case_39,OMIM:621332,Wilms tumor 7,TRIM28,False,,False
+dev,other + tumour,PMID_35304602_Family_1_individual_1_2,OMIM:621384,Developmental delay with variable cardiac and renal congenital anomalies and dysmorphic facies,PAN2,False,,False
+dev,other + tumour,PMID_40455867_P4,OMIM:621475,Developmental and epileptic encephalopathy 121,LGI1,False,,False
+dev,other + tumour,PMID_40965981_Individual_11,OMIM:621495,STAD syndrome,PTBP1,False,,False
+held,cps,PMID_24800029_boy,OMIM:115150,Cardiofaciocutaneous syndrome 1,BRAF,False,,False
+held,cps,PMID_18456719_Patient_7,OMIM:115150,Cardiofaciocutaneous syndrome 1,BRAF,False,,False
+held,cps + tumour,PMID_18456719_Patient_2,OMIM:115150,Cardiofaciocutaneous syndrome 1,BRAF,False,,False
+held,other + tumour,PMID_21358634_Family_13,OMIM:132800,"Multiple self-healing squamous epithelioma, susceptibility to",TGFBR1,False,,False
+held,other + tumour,PMID_21358634_Family_7,OMIM:132800,"Multiple self-healing squamous epithelioma, susceptibility to",TGFBR1,False,,False
+held,other + tumour,PMID_21358634_Family_5,OMIM:132800,"Multiple self-healing squamous epithelioma, susceptibility to",TGFBR1,False,,False
+held,other + tumour,PMID_21358634_Family_12,OMIM:132800,"Multiple self-healing squamous epithelioma, susceptibility to",TGFBR1,False,,False
+held,other + tumour,PMID_21358634_Family_3,OMIM:132800,"Multiple self-healing squamous epithelioma, susceptibility to",TGFBR1,False,,False
+held,other + tumour,PMID_21358634_Family_6,OMIM:132800,"Multiple self-healing squamous epithelioma, susceptibility to",TGFBR1,False,,False
+held,other + tumour,PMID_21358634_Family_17,OMIM:132800,"Multiple self-healing squamous epithelioma, susceptibility to",TGFBR1,False,,False
+held,other + tumour,PMID_21358634_Family_18,OMIM:132800,"Multiple self-healing squamous epithelioma, susceptibility to",TGFBR1,False,,False
+held,other + tumour,PMID_21358634_Family_11,OMIM:132800,"Multiple self-healing squamous epithelioma, susceptibility to",TGFBR1,False,,False
+held,other + tumour,PMID_21358634_Family_4,OMIM:132800,"Multiple self-healing squamous epithelioma, susceptibility to",TGFBR1,False,,False
+held,other + tumour,PMID_17935235_affected_daughter_III_1,OMIM:140000,Hand-foot-genital syndrome,HOXA13,False,,False
+held,other + tumour,PMID_24736735_GBUL,OMIM:146510,Pallister-Hall syndrome,GLI3,False,,False
+held,other + tumour,PMID_24736735_G081,OMIM:146510,Pallister-Hall syndrome,GLI3,False,,False
+held,other + tumour,PMID_24736735_G097,OMIM:146510,Pallister-Hall syndrome,GLI3,False,,False
+held,other + tumour,PMID_24736735_G082,OMIM:146510,Pallister-Hall syndrome,GLI3,False,,False
+held,other + tumour,PMID_24736735_G012_F,OMIM:146510,Pallister-Hall syndrome,GLI3,False,,False
+held,other + tumour,PMID_24736735_G044,OMIM:146510,Pallister-Hall syndrome,GLI3,False,,False
+held,other + tumour,PMID_24736735_G080_F,OMIM:146510,Pallister-Hall syndrome,GLI3,False,,False
+held,other + tumour,PMID_24736735_G024_F,OMIM:146510,Pallister-Hall syndrome,GLI3,False,,False
+held,other + tumour,PMID_24736735_G001,OMIM:146510,Pallister-Hall syndrome,GLI3,False,,False
+held,other + tumour,PMID_24736735_P15112,OMIM:146510,Pallister-Hall syndrome,GLI3,False,,False
+held,other + tumour,PMID_31727177_patient_5,OMIM:147920,Kabuki syndrome 1,KMT2D,False,,False
+held,cps + tumour,PMID_20577567_Family_1_III_1,OMIM:156250,Metachondromatosis,PTPN11,False,,False
+held,cps + tumour,PMID_21533187_family_F,OMIM:156250,Metachondromatosis,PTPN11,False,,False
+held,cps + tumour,PMID_20577567_Family_2_III_4,OMIM:156250,Metachondromatosis,PTPN11,False,,False
+held,cps + tumour,PMID_21533187_family_H,OMIM:156250,Metachondromatosis,PTPN11,False,,False
+held,cps + tumour,PMID_21533187_family_B,OMIM:156250,Metachondromatosis,PTPN11,False,,False
+held,cps + tumour,PMID_21533187_family_A,OMIM:156250,Metachondromatosis,PTPN11,False,,False
+held,cps + tumour,PMID_21533187_family_G,OMIM:156250,Metachondromatosis,PTPN11,False,,False
+held,cps + tumour,PMID_21533187_family_C,OMIM:156250,Metachondromatosis,PTPN11,False,,False
+held,cps + tumour,PMID_21533187_family_D,OMIM:156250,Metachondromatosis,PTPN11,False,,False
+held,cps + tumour,PMID_21533187_family_I,OMIM:156250,Metachondromatosis,PTPN11,False,,False
+held,cps + tumour,PMID_24331334_DM_patient,OMIM:171400,Multiple endocrine neoplasia IIA,RET,True,Pheochromocytoma at any age,True
+held,cps + tumour,PMID_24331334_father,OMIM:171400,Multiple endocrine neoplasia IIA,RET,True,Medullary thyroid carcinoma at any age,True
+held,cps,PMID_15031030_Family_211_individual_III_1,OMIM:175050,Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome,SMAD4,False,,False
+held,cps + tumour,PMID_15031030_Family_234_individual_III_1,OMIM:175050,Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome,SMAD4,False,,False
+held,cps + tumour,PMID_15031030_Individual_2616,OMIM:175050,Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome,SMAD4,False,,False
+held,cps + tumour,PMID_15031030_Family_230_individual_II_2,OMIM:175050,Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome,SMAD4,False,,False
+held,cps + tumour,PMID_15031030_Family_153_individual_III_2,OMIM:175050,Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome,SMAD4,False,,False
+held,cps + tumour,PMID_15031030_Family_211_individual_II_4,OMIM:175050,Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome,SMAD4,False,,False
+held,cps + tumour,PMID_15031030_Family_211_individual_I_2,OMIM:175050,Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome,SMAD4,False,,False
+held,cps + tumour,PMID_15031030_Family_25_individual_I_1,OMIM:175050,Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome,SMAD4,False,,False
+held,cps + tumour,PMID_15031030_Family_153_individual_IV_1,OMIM:175050,Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome,SMAD4,False,,False
+held,cps + tumour,PMID_15031030_Family_211_individual_II_3,OMIM:175050,Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome,SMAD4,False,,False
+held,cps + tumour,PMID_15031030_Family_153_individual_II_2,OMIM:175050,Juvenile polyposis/hereditary hemorrhagic telangiectasia syndrome,SMAD4,False,,False
+held,cps + tumour,PMID_15200509_Case_report,OMIM:175200,Peutz-Jeghers syndrome,STK11,False,,False
+held,cps + tumour,PMID_29196670_Patient_10,OMIM:191100,Tuberous sclerosis-1,TSC1,False,,False
+held,cps + tumour,PMID_29196670_Patient_6,OMIM:191100,Tuberous sclerosis-1,TSC1,False,,False
+held,cps + tumour,PMID_29196670_Patient_14,OMIM:191100,Tuberous sclerosis-1,TSC1,False,,False
+held,cps + tumour,PMID_29196670_Patient_7,OMIM:191100,Tuberous sclerosis-1,TSC1,False,,False
+held,cps + tumour,PMID_29196670_Patient_4,OMIM:191100,Tuberous sclerosis-1,TSC1,False,,False
+held,other + tumour,PMID_30968594_individual_14,OMIM:201910,"Adrenal hyperplasia, congenital, due to 21-hydroxylase deficiency",CYP21A2,False,,False
+held,cps,PMID_22701786_proband,OMIM:227645,"Fanconi anemia, complementation group C",FANCC,False,,False
+held,cps,PMID_16429406_second_patient,OMIM:227645,"Fanconi anemia, complementation group C",FANCC,False,,False
+held,cps,PMID_31044565_proband,OMIM:227645,"Fanconi anemia, complementation group C",FANCC,False,,False
+held,cps,PMID_16429406_first_patient,OMIM:227645,"Fanconi anemia, complementation group C",FANCC,False,,False
+held,other + tumour,PMID_19776401_Patient_5_2,OMIM:243700,"Hyper-IgE syndrome 2, autosomal recessive, with recurrent infections",DOCK8,False,,False
+held,other + tumour,PMID_19776401_Patient_6_1,OMIM:243700,"Hyper-IgE syndrome 2, autosomal recessive, with recurrent infections",DOCK8,False,,False
+held,other + tumour,PMID_19776401_Patient_5_1,OMIM:243700,"Hyper-IgE syndrome 2, autosomal recessive, with recurrent infections",DOCK8,False,,False
+held,other + tumour,PMID_19776401_Patient_7_1,OMIM:243700,"Hyper-IgE syndrome 2, autosomal recessive, with recurrent infections",DOCK8,False,,False
+held,other + tumour,PMID_19776401_Patient_2_1,OMIM:243700,"Hyper-IgE syndrome 2, autosomal recessive, with recurrent infections",DOCK8,False,,False
+held,other + tumour,PMID_19776401_Patient_4_2,OMIM:243700,"Hyper-IgE syndrome 2, autosomal recessive, with recurrent infections",DOCK8,False,,False
+held,other + tumour,PMID_19776401_Patient_3_1,OMIM:243700,"Hyper-IgE syndrome 2, autosomal recessive, with recurrent infections",DOCK8,False,,False
+held,other + tumour,PMID_16909392_Patient_6_II_1_in_family_5,OMIM:256810,Mitochondrial DNA depletion syndrome 6 (hepatocerebral type),MPV17,False,,False
+held,cps,PMID_30568144_Case_Report,OMIM:277700,Werner syndrome,WRN,False,,False
+held,cps + tumour,PMID_30891318_case,OMIM:277700,Werner syndrome,WRN,False,,False
+held,other + tumour,PMID_33674768_Patient_31_This_study,OMIM:300867,Kabuki syndrome 2,KDM6A,False,,False
+held,other + tumour,PMID_39314582_Case_presentation,OMIM:301000,Wiskott-Aldrich syndrome,WAS,False,,False
+held,other + tumour,PMID_28371217_proband,OMIM:301040,Alpha-thalassemia/impaired intellectual development syndrome,ATRX,False,,False
+held,other + tumour,PMID_28371217_brother,OMIM:301040,Alpha-thalassemia/impaired intellectual development syndrome,ATRX,False,,False
+held,other + tumour,PMID_38158857_Family_6_PATIENT_8,OMIM:301132,Orofaciodigital syndrome XXI,ZRSR2,False,,False
+held,other + tumour,PMID_38158857_Family_3_PATIENT_4,OMIM:301132,Orofaciodigital syndrome XXI,ZRSR2,False,,False
+held,other + tumour,PMID_38158857_Family_1_PATIENT_1,OMIM:301132,Orofaciodigital syndrome XXI,ZRSR2,False,,False
+held,other + tumour,PMID_11950863_Individual_I_2,OMIM:311200,Orofaciodigital syndrome I,OFD1,False,,False
+held,other + tumour,PMID_11950863_Individual_IV,OMIM:311200,Orofaciodigital syndrome I,OFD1,False,,False
+held,other + tumour,PMID_11179005_Family_1,OMIM:311200,Orofaciodigital syndrome I,OFD1,False,,False
+held,other + tumour,PMID_11179005_Family_3,OMIM:311200,Orofaciodigital syndrome I,OFD1,False,,False
+held,other + tumour,PMID_11179005_Family_6,OMIM:311200,Orofaciodigital syndrome I,OFD1,False,,False
+held,other + tumour,PMID_11950863_Individual_II_2,OMIM:311200,Orofaciodigital syndrome I,OFD1,False,,False
+held,other + tumour,PMID_11950863_Individual_II_3,OMIM:311200,Orofaciodigital syndrome I,OFD1,False,,False
+held,other + tumour,PMID_11950863_Individual_I_3,OMIM:311200,Orofaciodigital syndrome I,OFD1,False,,False
+held,other + tumour,PMID_12229880_Case_2,OMIM:603553,"Hemophagocytic lymphohistiocytosis, familial, 2",PRF1,False,,False
+held,other + tumour,PMID_26706854_Subject_2,OMIM:603671,Acromelic frontonasal dysostosis,ZSWIM6,False,,False
+held,other + tumour,PMID_25105228_Individual_1,OMIM:603671,Acromelic frontonasal dysostosis,ZSWIM6,False,,False
+held,other + tumour,PMID_25105228_Individual_2,OMIM:603671,Acromelic frontonasal dysostosis,ZSWIM6,False,,False
+held,other + tumour,PMID_26706854_Subject_1_2,OMIM:603671,Acromelic frontonasal dysostosis,ZSWIM6,False,,False
+held,other + tumour,PMID_25105228_Individual_3,OMIM:603671,Acromelic frontonasal dysostosis,ZSWIM6,False,,False
+held,other + tumour,PMID_25105228_Individual_4,OMIM:603671,Acromelic frontonasal dysostosis,ZSWIM6,False,,False
+held,cps,PMID_17056636_Patient_No_9,OMIM:609942,Noonan syndrome 3,KRAS,False,,False
+held,cps,PMID_17056636_Patient_No_10,OMIM:609942,Noonan syndrome 3,KRAS,False,,False
+held,cps,PMID_17056636_Patient_No_2,OMIM:609942,Noonan syndrome 3,KRAS,False,,False
+held,cps,PMID_17056636_Patient_No_4,OMIM:609942,Noonan syndrome 3,KRAS,False,,False
+held,cps,PMID_17056636_Patient_No_6,OMIM:609942,Noonan syndrome 3,KRAS,False,,False
+held,cps,PMID_17056636_Patient_No_7,OMIM:609942,Noonan syndrome 3,KRAS,False,,False
+held,cps,PMID_17056636_Patient_No_5,OMIM:609942,Noonan syndrome 3,KRAS,False,,False
+held,other + tumour,PMID_35812385_Case_Report,OMIM:611291,"Immunodeficiency 124, severe combined",NHEJ1,False,,False
+held,other + tumour,PMID_35190816_STX_EG1192P,OMIM:612164,Developmental and epileptic encephalopathy 4,STXBP1,False,,False
+held,cps + tumour,PMID_8825048_father,OMIM:613254,Tuberous sclerosis-2,TSC2,False,,False
+held,cps + tumour,PMID_29196670_Patient_2,OMIM:613254,Tuberous sclerosis-2,TSC2,False,,False
+held,cps + tumour,PMID_29196670_Patient_9,OMIM:613254,Tuberous sclerosis-2,TSC2,False,,False
+held,cps + tumour,PMID_29196670_Patient_19,OMIM:613254,Tuberous sclerosis-2,TSC2,False,,False
+held,cps + tumour,PMID_29196670_Patient_11,OMIM:613254,Tuberous sclerosis-2,TSC2,False,,False
+held,cps + tumour,PMID_29196670_Patient_1,OMIM:613254,Tuberous sclerosis-2,TSC2,False,,False
+held,cps + tumour,PMID_29196670_Patient_8,OMIM:613254,Tuberous sclerosis-2,TSC2,False,,False
+held,cps + tumour,PMID_29196670_Patient_5,OMIM:613254,Tuberous sclerosis-2,TSC2,False,,False
+held,cps + tumour,PMID_8825048_index_case,OMIM:613254,Tuberous sclerosis-2,TSC2,False,,False
+held,other + tumour,PMID_23495017_Patient_29,OMIM:614332,Chromosome 2p16.3 deletion syndrome,NRXN1,False,,False
+held,other + tumour,PMID_39170644_Case_presentation,OMIM:614608,Coffin-Siris syndrome 3,SMARCB1,False,,False
+held,other + tumour,PMID_26364901_33_year_old_man,OMIM:614608,Coffin-Siris syndrome 3,SMARCB1,False,,False
+held,cps + tumour,PMID_23246288_CCF03121_01_001DG,OMIM:615109,Cowden syndrome 6,AKT1,True,Breast carcinoma before 51,False
+held,cps + tumour,PMID_23246288_CCF04333_01_001LM,OMIM:615109,Cowden syndrome 6,AKT1,False,,False
+held,other + tumour,PMID_24623842_T23532,OMIM:615744,Developmental and epileptic encephalopathy 19,GABRA1,False,,False
+held,other + tumour,PMID_30225196_Patient_1_V_3,OMIM:616276,"Coenzyme Q10 deficiency, primary, 7",COQ4,False,,False
+held,other + tumour,PMID_25851998_Sibling_2,OMIM:616638,Smith-Kingsmore syndrome,MTOR,False,,False
+held,other + tumour,PMID_27753196_index_patient,OMIM:616638,Smith-Kingsmore syndrome,MTOR,False,,False
+held,other + tumour,PMID_29174093_proband,OMIM:616973,"Intellectual developmental disorder, autosomal dominant 42",GNB1,False,,False
+held,other + tumour,PMID_39641441_F1p1,OMIM:617516,Stankiewicz-Isidor syndrome,PSMD12,False,,False
+held,other + tumour,PMID_39641441_F2p1,OMIM:617516,Stankiewicz-Isidor syndrome,PSMD12,False,,False
+held,other + tumour,PMID_33087723_B1,OMIM:619375,"Autoinflammatory syndrome, familial, with or without immunodeficiency",SOCS1,False,,False
+held,other + tumour,PMID_33087723_B2,OMIM:619375,"Autoinflammatory syndrome, familial, with or without immunodeficiency",SOCS1,False,,False
+held,other + tumour,PMID_33087723_C1,OMIM:619375,"Autoinflammatory syndrome, familial, with or without immunodeficiency",SOCS1,False,,False
+held,other + tumour,PMID_32710489_Group_1_Patient_11,OMIM:620155,Rabin-Pappas syndrome,SETD2,False,,False
+held,other + tumour,PMID_36440963_IV_3,OMIM:620459,Birt-Hogg-Dube syndrome 2,PRDM10,False,,False
+held,other + tumour,PMID_36440963_IV_4,OMIM:620459,Birt-Hogg-Dube syndrome 2,PRDM10,False,,False
+held,other + tumour,PMID_36440963_III_3,OMIM:620459,Birt-Hogg-Dube syndrome 2,PRDM10,False,,False
+held,other + tumour,PMID_36440963_III_2,OMIM:620459,Birt-Hogg-Dube syndrome 2,PRDM10,False,,False
+held,other + tumour,PMID_36440963_IV_2,OMIM:620459,Birt-Hogg-Dube syndrome 2,PRDM10,False,,False
+held,other + tumour,PMID_36440963_IV_1,OMIM:620459,Birt-Hogg-Dube syndrome 2,PRDM10,False,,False
+held,other + tumour,PMID_36440963_III_4,OMIM:620459,Birt-Hogg-Dube syndrome 2,PRDM10,False,,False
+held,other + tumour,PMID_37962958_Individual_24,OMIM:620535,"Developmental delay, dysmorphic facies, and brain anomalies",U2AF2,False,,False
+held,other + tumour,PMID_26008899_patient,OMIM:620632,Immunodeficiency 115 with autoinflammation,RNF31,False,,False
+held,other + tumour,PMID_32325141_index_patient,OMIM:620674,"Neutropenia, severe congenital, 11, autosomal dominant",SEC61A1,False,,False
+held,other + tumour,PMID_30573562_Patient_1,OMIM:620748,Megalencephaly-polydactyly syndrome,MYCN,False,,False
+held,other + tumour,PMID_37710961_Patient_2,OMIM:620748,Megalencephaly-polydactyly syndrome,MYCN,False,,False
+held,other + tumour,PMID_37947183_Family_F12_individual_P16,OMIM:620771,Jeffries-Lakhani neurodevelopmental syndrome,CRELD1,False,,False
+held,cps,PMID_31629014_Patient_P1,OMIM:620836,Immunodeficiency 120,POLD1,False,,False
+held,cps,PMID_31629014_Patient_P3,OMIM:620836,Immunodeficiency 120,POLD1,False,,False
+held,cps,PMID_31629014_Patient_P2,OMIM:620836,Immunodeficiency 120,POLD1,False,,False
+held,cps + tumour,PMID_31449058_Patient_2,OMIM:620836,Immunodeficiency 120,POLD1,False,,False
+held,other + tumour,PMID_34214472_patient_P3,OMIM:620901,Immunodeficiency 123 with HPV-related verrucosis,CD28,False,,False
+held,other + tumour,PMID_34214472_patient_P1,OMIM:620901,Immunodeficiency 123 with HPV-related verrucosis,CD28,False,,False
+held,other + tumour,PMID_34214472_patient_P2,OMIM:620901,Immunodeficiency 123 with HPV-related verrucosis,CD28,False,,False
+held,other + tumour,PMID_38858457_F9_individual_12,OMIM:620923,"Parkinson disease 26, autosomal dominant, susceptibility to",RAB32,False,,False
+held,other + tumour,PMID_38701783_P2,OMIM:620926,Immunodeficiency 125 ,FLT3LG,False,,False
+held,other + tumour,PMID_38701783_P3,OMIM:620926,Immunodeficiency 125 ,FLT3LG,False,,False
+held,other + tumour,PMID_38701783_P1,OMIM:620926,Immunodeficiency 125 ,FLT3LG,False,,False
+held,other + tumour,PMID_24443441_P_3,OMIM:620969,"Anemia, congenital dyserythropoietic, type IVb",KLF1,False,,False
+held,other + tumour,PMID_38128568_Patient_FI_2,OMIM:620987,"Neurodegeneration, infantile-onset, with optic atrophy and brain abnormalities",BORCS8,False,,False
+held,other + tumour,PMID_35142290_IV_5,OMIM:620999,"Fibromatosis, gingival 6 ",ZNF862,False,,False
+held,other + tumour,PMID_35142290_II_2,OMIM:620999,"Fibromatosis, gingival 6 ",ZNF862,False,,False
+held,other + tumour,PMID_35142290_II_3,OMIM:620999,"Fibromatosis, gingival 6 ",ZNF862,False,,False
+held,other + tumour,PMID_35142290_IV_2,OMIM:620999,"Fibromatosis, gingival 6 ",ZNF862,False,,False
+held,other + tumour,PMID_35142290_II_8,OMIM:620999,"Fibromatosis, gingival 6 ",ZNF862,False,,False
+held,other + tumour,PMID_35142290_III_6,OMIM:620999,"Fibromatosis, gingival 6 ",ZNF862,False,,False
+held,other + tumour,PMID_35142290_III_7,OMIM:620999,"Fibromatosis, gingival 6 ",ZNF862,False,,False
+held,other + tumour,PMID_35142290_III_4,OMIM:620999,"Fibromatosis, gingival 6 ",ZNF862,False,,False
+held,other + tumour,PMID_35142290_IV_1,OMIM:620999,"Fibromatosis, gingival 6 ",ZNF862,False,,False
+held,other + tumour,PMID_35142290_III_3,OMIM:620999,"Fibromatosis, gingival 6 ",ZNF862,False,,False
+held,other + tumour,PMID_34183838_patient,OMIM:621004,Autoimmune disease with susceptibility to mycobacterium tuberculosis,PDCD1,False,,False
+held,other + tumour,PMID_39753129_Family_4_I_2,OMIM:621080,"Heterotaxy, visceral, 14",CIROZ,False,,False
+held,other + tumour,PMID_33450762_P3_son,OMIM:621091,Ocular pterygium-digital keloid dysplasia syndrome,PDGFRB,False,,False
+held,other + tumour,PMID_33450762_P1_Mother,OMIM:621091,Ocular pterygium-digital keloid dysplasia syndrome,PDGFRB,False,,False
+held,other + tumour,PMID_33450762_P2_son,OMIM:621091,Ocular pterygium-digital keloid dysplasia syndrome,PDGFRB,False,,False
+held,other + tumour,PMID_40215970_F4_II_2,OMIM:621184,Tayoun-Maawali syndrome,FBXO22,False,,False
+held,other + tumour,PMID_39978342_P25,OMIM:621185,Houge-Janssens syndrome 4,PPP2R5C,False,,False
+held,other + tumour,PMID_39978342_P12,OMIM:621185,Houge-Janssens syndrome 4,PPP2R5C,False,,False
+held,other + tumour,PMID_38489591_Family_A_individual_1,OMIM:621214,"Leukodystrophy, adult-onset, autosomal dominant, without amyloid angiopathy",CST3,False,,False
+held,other + tumour,PMID_40081376_Individual_1,OMIM:621220,Guillouet-Gordon syndrome,MED16,False,,False
+held,other + tumour,PMID_34826260_Patient_2,OMIM:621233,Immunodysregulation with variable immunodeficiency and autoimmunity,IKZF2,False,,False
+held,other + tumour,PMID_37895315_Patient_4_HTP964,OMIM:621248,"Pulmonary hypertension, primary, 7",SOX17,False,,False
+held,other + tumour,PMID_39560673_P3,OMIM:621254,Immunodeficiency 133 with ectodermal dysplasia with or without peripheral neuropathy,ITPR3,False,,False
+held,other + tumour,PMID_39560673_P4,OMIM:621254,Immunodeficiency 133 with ectodermal dysplasia with or without peripheral neuropathy,ITPR3,False,,False
+held,other + tumour,PMID_39560673_P5,OMIM:621254,Immunodeficiency 133 with ectodermal dysplasia with or without peripheral neuropathy,ITPR3,False,,False
+held,other + tumour,PMID_39560673_P1,OMIM:621254,Immunodeficiency 133 with ectodermal dysplasia with or without peripheral neuropathy,ITPR3,False,,False
+held,cps,PMID_40232843_III_2_ID_no_1176,OMIM:621258,"Fanconi anemia, complementation group X",FAAP100,False,,False
+held,cps,PMID_40244696_Subject_C,OMIM:621258,"Fanconi anemia, complementation group X",FAAP100,False,,False
+held,cps,PMID_40244696_Subject_B,OMIM:621258,"Fanconi anemia, complementation group X",FAAP100,False,,False
+held,cps,PMID_40244696_Subject_D,OMIM:621258,"Fanconi anemia, complementation group X",FAAP100,False,,False
+held,cps,PMID_40244696_Subject_A,OMIM:621258,"Fanconi anemia, complementation group X",FAAP100,False,,False
+held,other + tumour,PMID_39088281_I_1,OMIM:621262,Diamond-Blackfan anemia 22,RPL17,False,,False
+held,other + tumour,PMID_39191170_Family_F1_patient_P1,OMIM:621295,"Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1",NOTCH3,False,,False
+held,other + tumour,PMID_39191170_Family_F3_patient_P11,OMIM:621295,"Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1",NOTCH3,False,,False
+held,other + tumour,PMID_39191170_Family_F3_patient_P10,OMIM:621295,"Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1",NOTCH3,False,,False
+held,other + tumour,PMID_39191170_Family_F10_patient_P18,OMIM:621295,"Cerebral arteriopathy, autosomal recessive, with subcortical infarcts and leukoencephalopathy 1",NOTCH3,False,,False
+held,other + tumour,PMID_40379786_Patient_155,OMIM:621302,Neurodevelopmental disorder with seizures and joint laxity,RNU5B-1,False,,False
+held,other + tumour,PMID_40615527_Patient_5,OMIM:621337,Cranioectodermal dysplasia 6,CILK1,False,,False
+held,other + tumour,PMID_40615527_Patient_4,OMIM:621337,Cranioectodermal dysplasia 6,CILK1,False,,False
+held,other + tumour,PMID_38513146_Patient,OMIM:621390,"Neurodevelopmental disorder with early-onset seizures, facial dysmorphism, and behavioral abnormalities",KLHL20,False,,False
