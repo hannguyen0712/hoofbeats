@@ -1,0 +1,104 @@
+case,title,truth,consensus,context,reference,text,oncology_title,context_precision,context_recall
+MPX1020,Neuroblastoma with intraspinal extension,ORPHA:635,292,88,30,4847,True,0.3333333333333333,1.0
+MPX1028,"Neurofibromatosis Type 1 (NF1) with optic glioma, dural ectasia, thoracic syrinx.",OMIM:162200;ORPHA:636,266,239,9,12819,True,0.0,0.0
+MPX1033,Idiopathic Pulmonary Hemosiderosis,ORPHA:99931,11,10,23,81,False,0.3333333333333333,0.5
+MPX1043,Disseminated Coccidioidomycosis,ORPHA:228123,487,495,477,439,False,0.4,0.25
+MPX1067,Takayasu&#34;s Arteritis,OMIM:207600;ORPHA:3287,9,9,2,29,False,0.0,0.0
+MPX1102,Primary sclerosing cholangitis,ORPHA:171,22,30,24,161,False,0.6666666666666666,0.6
+MPX1123,Wilms’ Tumor (nephroblastoma).  Negative left renal involvement.  Negative mesenteric lymph node pathology.,ORPHA:654,4,4,4,33,True,0.25,0.6666666666666666
+MPX1134,Brain biopsy confirmed patient has glioblastoma multiforme.,ORPHA:360,180,180,139,322,True,0.3333333333333333,0.25
+MPX1135,Pheochromocytoma,OMIM:171300,378,190,132,167,True,0.0,0.0
+MPX1152,Sarcoidosis.,ORPHA:797,52,179,5,74,False,0.0,0.0
+MPX1154,Cysticercosis,ORPHA:1560,690,1260,290,972,False,0.2,0.2
+MPX1159,Burkitt's Lymphoma,OMIM:113970;ORPHA:543,1630,1945,2562,2810,True,0.2,0.25
+MPX1165,"Juvenile Nasopharyngeal Angiofibroma (JNA)
+Diagnosis confirmed at histology after first resection.",ORPHA:289596,73,513,162,12820,True,0.3333333333333333,0.1428571428571428
+MPX1169,PHEOCHROMOCYTOMA,OMIM:171300,887,1227,656,784,True,0.0,0.0
+MPX1185,"Lhermitte Duclos disease, Cowden disease",ORPHA:65285,2,1,1,16,False,0.0,0.0
+MPX1195,"Diprosopus (conjoined) twins, Anencephaly",ORPHA:1681;OMIM:206500;ORPHA:563609,12804,12804,3445,12818,False,0.0,0.0
+MPX1220,Hemangioblastoma (WHO Grade I),ORPHA:252054,12779,1418,215,12820,True,0.0,0.0
+MPX1229,Annular Pancreas,OMIM:167750;ORPHA:675,3572,2478,604,5221,False,0.0,0.0
+MPX1231,Osteochondritis Dissecans,ORPHA:2764,282,48,1169,282,False,0.0,0.0
+MPX1236,Agenesis of the Corpus Callosum,OMIM:217990;ORPHA:200,3385,3180,904,3960,False,0.0,0.0
+MPX1309,Juvenile Dermatomyositis,ORPHA:93672,593,1480,3,593,False,0.0,0.0
+MPX1321,Coarctation of the Aorta,OMIM:120000;ORPHA:1457,1806,1806,2007,4634,False,0.0,0.0
+MPX1335,Acromegaly from pituitary macroadenoma,ORPHA:963,30,15,1499,12820,True,0.3333333333333333,0.5
+MPX1355,Nodular Sclerosing Hodgkin’s Lymphoma,OMIM:236000;ORPHA:391,2,2,1,2,True,0.0,0.0
+MPX1363,Alzheimer disease,OMIM:104300,839,792,444,424,False,0.2857142857142857,1.0
+MPX1381,Cholangiocarcinoma - radiographic appearance and biopsy,ORPHA:70567,973,1079,1091,1685,True,0.0,0.0
+MPX1384,Multiple Myeloma,OMIM:254500;ORPHA:29073,1307,3227,605,12819,True,0.0,0.0
+MPX1420,Ependymoma,ORPHA:251636,352,349,810,1562,True,0.0,0.0
+MPX1429,Glioblastoma multiforme,ORPHA:360,553,405,164,621,True,0.1666666666666666,0.2857142857142857
+MPX1463,Optic Neuritis (imaging and clinical findings combined to verify diagnosis),ORPHA:499096,11,18,3,2,False,0.2,0.5
+MPX1473,Usual Interstitial Pneumonia,OMIM:178500;ORPHA:2032,15,47,7,367,False,0.0,0.0
+MPX1515,Spinal meningioma,ORPHA:2495,483,605,18,388,True,0.3333333333333333,0.25
+MPX1529,Maple syrup urine disease,OMIM:248600;ORPHA:511,1,1,1,1,False,0.0,0.0
+MPX1550,Adamantinomatous craniopharyngioma,ORPHA:54595,30,4,1,47,True,0.3333333333333333,0.5
+MPX1561,Scheuermann Disease with Kyphosis,OMIM:181440,1184,571,946,2705,False,0.1666666666666666,1.0
+MPX1575,Metastatic Squamous Cell Lung Cancer with Underlying Idiopathic Pulmonary Fibrosis,OMIM:178500;ORPHA:2032,877,1417,784,1448,True,0.2,0.1428571428571428
+MPX1596,Meningioma,ORPHA:2495,260,95,227,185,True,0.0,0.0
+MPX1604,Budd-Chiari Syndrome,OMIM:600880;ORPHA:131,13,12,1,13,False,0.25,0.3333333333333333
+MPX1609,Cysticercosis,ORPHA:1560,33,915,192,933,False,0.0,0.0
+MPX1613,"Alexander  Disease, Rosenthal Fiber Encephalopathy",OMIM:203450;ORPHA:58,53,11,10,2,False,0.0,0.0
+MPX1643,Optic nerve sheath meningioma.,ORPHA:2495,251,783,129,254,True,0.1428571428571428,0.5
+MPX1652,Neurofibroma,ORPHA:252183,213,213,8,913,True,1.0,0.3333333333333333
+MPX1675,Atrial Septal Defect (ASD).Ostium primum.,ORPHA:99106,1,2,2,5,False,0.0,0.0
+MPX1683,Pheochromocytoma with metastases to the left celiac lymph node,OMIM:171300,213,213,213,213,True,0.0,
+MPX1697,Hodgkin's Lymphoma,OMIM:236000;ORPHA:391,31,60,55,27,True,0.5,0.4
+MPX1705,Pheochromocytoma (Path proven),OMIM:171300,49,73,24,32,True,0.3333333333333333,0.3333333333333333
+MPX1713,Pulmonary Sarcoidosis,ORPHA:797,20,40,33,43,False,0.0,0.0
+MPX1751,Osteochondritis Dissecans Stage IV,ORPHA:2764,1,1,1180,12820,False,0.0,0.0
+MPX1788,Creutzfeldt-Jakob Disease,OMIM:123400,96,114,89,89,False,0.0,
+MPX1815,Lymphangioleiomyomatosis (LAM),ORPHA:538,14,106,71,44,False,0.5,0.3333333333333333
+MPX1825,Parosteal osteosarcoma,OMIM:259500;ORPHA:668,1073,1074,1719,12819,True,0.5,0.3333333333333333
+MPX1836,Optic neuritis (NOS),ORPHA:499096,6,22,8,1,False,0.3333333333333333,0.5
+MPX1860,Osteopoikilosis,ORPHA:166119,1582,1219,1332,1583,False,0.0,0.0
+MPX1873,Coarctation of the Aorta,OMIM:120000;ORPHA:1457,142,142,727,3089,False,0.0,0.0
+MPX1892,Sarcoidosis,ORPHA:797,17,18,34,189,False,0.0,0.0
+MPX1908,Chiari I malformation,OMIM:118420,249,16,4,250,False,0.5,0.5
+MPX1936,Osteochondritis Dissecans of the Tarsal Navicular,ORPHA:2764,181,300,271,226,False,0.2,0.5
+MPX1965,"Classical Hodgkin's Lymphoma, nodular sclerosing type",OMIM:236000;ORPHA:391,50,97,32,42,True,0.2,0.3333333333333333
+MPX1996,"Autosomal Dominant ""Adult"" Polycystic Kidney Disease (ADPKD).  
+
+Family Hx revealed PT's father with history of HTN, RF, and subarachnoid hemmorhage.",ORPHA:730,3,1,17,215,False,0.25,1.0
+MPX2000,Myxopapillary Ependymomas,ORPHA:251643,31,65,11,691,False,0.5,0.6666666666666666
+MPX2016,"Pulmonary manifestations of Neurofibromatosis 1. However, pulmonary fibrosis with bullous formation from smoking related pulmonary diseases can’t be ruled out.",OMIM:162200;ORPHA:636,77,75,31,52,False,0.0,0.0
+MPX2041,Plantar Fibromatosis (Ledderhose Disease),ORPHA:199251,685,684,585,507,False,0.3333333333333333,0.6666666666666666
+MPX2055,Ependymoma,ORPHA:251636,12809,9144,12820,12820,True,0.0,
+MPX2067,Pseudomyxoma Peritonei,ORPHA:26790,80,80,62,849,True,0.5,0.4
+MPX2083,Cervical Cord hemangioblastoma,ORPHA:252054,97,98,109,470,True,0.5,0.5
+MPX2139,Myxopapillary ependymoma.,ORPHA:251643,6060,6065,542,6085,True,0.0,0.0
+MPX2146,Chiari II Malformation,OMIM:207950,14,27,11,11,False,0.0,0.0
+MPX2190,Angioinvasive aspergillosis,ORPHA:1163,48,48,35,866,False,1.0,0.5
+MPX2199,Takayasu Arteritis,ORPHA:3287,3,1,3,3,False,0.0,0.0
+MPX2225,"Osteochondritis Dissecans, juvenile-type",ORPHA:2764,19,1,17,283,False,0.8,0.5
+MPX2233,Congenital Lobar Emphysema- Radiographic findings,OMIM:130710;ORPHA:1928,3,4,1,2,False,0.25,0.25
+MPX2234,Chiari I Malformation,OMIM:118420,752,767,67,701,False,0.0,0.0
+MPX2239,Choroid Plexus Papilloma,OMIM:260500;ORPHA:2807,20,196,19,241,True,0.0,0.0
+MPX2261,"Multiple Myeloma
+Diagnosis was confirmed by biopsy of humeral lesion and bone marrow aspirate.",OMIM:254500;ORPHA:29073,651,644,131,651,True,,0.0
+MPX2266,Glioblastoma Multiforme,ORPHA:360,2334,3123,918,4298,True,0.25,0.6666666666666666
+MPX2269,Single Kidney - Renal Agenesis,ORPHA:411709,3323,7262,1705,12820,False,0.0,0.0
+MPX2275,"Neurofibroma, likely neurofibromatosis type I.",ORPHA:252183;OMIM:162200;ORPHA:636,30,63,37,19,True,0.0,0.0
+MPX2292,Acute Appendicitis in Cystic Fibrosis Patient,OMIM:219700;ORPHA:586,689,642,441,582,False,0.0,0.0
+MPX2305,Pseudohypoparathyroidism,OMIM:103580;OMIM:603233;OMIM:612462;ORPHA:79443,19,30,24,12817,False,0.2,1.0
+MPX2325,Situs Inversus with Dextrocardia,ORPHA:1666,58,1391,23,668,False,0.25,0.2222222222222222
+MPX2336,Cerebellar hemangioblastoma,ORPHA:252054,48,25,3,46,True,0.0,0.0
+MPX2338,Pulmonary Arteriovenous Malformation,ORPHA:2038,226,226,227,200,False,1.0,1.0
+MPX2344,Medulloblastoma,ORPHA:616,84,84,369,366,True,0.3333333333333333,0.2
+MPX2345,Thoracic Neuroblastoma,ORPHA:635,1561,617,2694,2685,True,0.0,0.0
+MPX2399,PANK 2 (Hallervorden-Spatz) PKAN (Pantothenate Kinase Associated Neurodegeneration),ORPHA:157850,4,3,2,2,False,0.0,0.0
+MPX2402,Myxopapillary Ependymoma,ORPHA:251643,6219,6219,6073,6219,True,0.0,0.0
+MPX2421,Tuberous Sclerosis Complex (TSC),ORPHA:805,176,288,1,230,False,0.0,0.0
+MPX2425,Cerebellar hemangioblastoma,ORPHA:252054,1,1,1,5,True,0.0,0.0
+MPX2441,Sturge-Weber Syndrome,OMIM:185300;ORPHA:3205,15,113,68,140,False,0.0,0.0
+MPX2444,Autosomal Dominant (Adult) Polycystic Kidney Disease (ADPKD),ORPHA:730,35,37,61,12820,False,0.1111111111111111,1.0
+MPX2453,Cerebellopontine angle meningioma,ORPHA:2495,183,196,3,185,True,0.0,0.0
+MPX2466,Pulmonary arteriovenous malformations in hereditary hemorrhagic telangiectasia.,ORPHA:774;ORPHA:2038,3,3,3,3,False,1.0,1.0
+MPX2488,Silent Sinus Syndrome,ORPHA:71276,12820,12820,12820,12820,False,0.5,0.125
+MPX2497,Medulloblastoma confirmed by pathology.,OMIM:155255;ORPHA:616,610,445,369,575,True,0.6666666666666666,1.0
+MPX2533,glioblastoma,ORPHA:360,59,791,288,12820,True,0.0,0.0
+MPX2536,"Neurofibromatosis type 1 (NF1), right orbital plexiform neurofibroma, sphenoid wing hypoplasia, possible optic nerve glioma.",OMIM:162200;ORPHA:636,194,232,1,128,True,0.0,0.0
+MPX2547,Classic Nodular Sclerosing Hodgkin’s Lymphoma (Stage II),OMIM:236000;ORPHA:391,9,9,25,9,True,1.0,0.5
+MPX2554,Autosomal Recessive Polycystic Kidney Disease,ORPHA:731,107,3,1,1255,False,0.0,0.0
+MPX2607,"Subependymoma, lateral ventricle",ORPHA:251639,325,145,185,185,True,0.0,

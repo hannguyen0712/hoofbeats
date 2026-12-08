@@ -1,0 +1,39 @@
+set,result,extra,kind,classification,got,expected,correct,warning
+gene,positive,"{""classification"": ""pathogenic""}",positive,pathogenic,add_causal,add_causal,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Pathogenic variant detected,{},positive,pathogenic,add_causal,add_causal,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Pathogenic variant not detected,{},positive,pathogenic,add_causal,negative,False,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Pathogenic variant was not identified,{},positive,pathogenic,add_causal,negative,False,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,No pathogenic variant detected,{},negative,pathogenic,negative,negative,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Result: negative for pathogenic variants,{},other,pathogenic,no_effect,negative,False,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Negative,{},negative,,negative,negative,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,No variants detected,{},negative,,negative,negative,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Not detected,{},negative,,negative,negative,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Normal,{},negative,,negative,negative,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,positive,"{""classification"": ""VUS""}",positive,vus,no_effect,no_effect,True,a positive gene result counts only with a classification of pathogenic or likely pathogenic (given: vus)
+gene,Variant of uncertain significance identified,{},other,uncertain significance,no_effect,no_effect,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,positive,"{""details"": ""VUS c.1234A>G""}",positive,uncertain significance,no_effect,no_effect,True,a positive gene result counts only with a classification of pathogenic or likely pathogenic (given: uncertain significance)
+gene,Likely pathogenic variant c.3261dup,{},positive,likely pathogenic,add_causal,add_causal,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Heterozygous pathogenic variant in MLH1,{},other,pathogenic,no_effect,add_causal,False,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Positive for a pathogenic BRCA2 variant,{},positive,pathogenic,add_causal,add_causal,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Detected: pathogenic deletion of exons 3-5,{},positive,pathogenic,add_causal,add_causal,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Benign variant detected,{},other,benign,no_effect,no_effect,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Likely benign,{},other,likely benign,no_effect,no_effect,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,Positive,{},positive,,no_effect,no_effect,True,a positive gene result counts only with a classification of pathogenic or likely pathogenic
+gene,"Pathogenic variant in TP53 (mosaic, 8% VAF)",{},positive,pathogenic,add_causal,add_causal,True,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+gene,A pathogenic CHEK2 variant was found,{},other,pathogenic,no_effect,add_causal,False,not one of the suggested tests: the result is read from the note only (give the test's name or id as shown in the suggestions)
+result_kind,4.6 cm,,other,,other,other,True,
+result_kind,abnormal: dilated aortic root,,positive,,positive,positive,True,
+result_kind,unremarkable,,negative,,negative,negative,True,
+result_kind,No evidence of pheochromocytoma,,negative,,negative,negative,True,
+result_kind,Elevated plasma metanephrines,,other,,other,positive,False,
+result_kind,within normal limits,,negative,,negative,negative,True,
+result_kind,Suspicious for medullary thyroid carcinoma,,other,,other,other,True,
+result_kind,Loss of MLH1 and PMS2 expression,,other,,other,positive,False,
+result_kind,MMR proficient (intact expression of all four proteins),,other,,other,negative,False,
+result_kind,MSI-high,,other,,other,positive,False,
+result_kind,Microsatellite stable,,other,,other,negative,False,
+result_kind,SDHB staining retained,,other,,other,negative,False,
+result_kind,Calcitonin 450 pg/mL (ref <10),,other,,other,positive,False,
+result_kind,Colonoscopy: 120 adenomatous polyps,,other,,other,positive,False,
+result_kind,Colonoscopy: no polyps,,other,,other,negative,False,
+result_kind,Not done,,other,,other,other,True,

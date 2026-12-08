@@ -1,0 +1,56 @@
+[kb] HPO hp/releases/2026-09-01, annotations 2026-09-02: 8465 rare + 0 common diseases
+[workup] GTR (last change 2026-10-28): 32426 current clinical tests for 6591 OMIM conditions
+[workup-eval] calibration on 0 cases: T=2.18, the diagnosis is in the top 20 for 59.0% (-> /tmp/p2/cancer_workup/calibration.json, use with workup --calibration)
+[workup-eval] 76 other evaluable cases; half the observed findings and all excluded ones hidden; 3 tests each; gene tests off; 741 tests
+[workup-eval] 1/76[workup-eval] 2/76[workup-eval] 3/76[workup-eval] 4/76[workup-eval] 5/76[workup-eval] 6/76[workup-eval] 7/76[workup-eval] 8/76[workup-eval] 9/76[workup-eval] 10/76[workup-eval] 11/76[workup-eval] 12/76[workup-eval] 13/76[workup-eval] 14/76[workup-eval] 15/76[workup-eval] 16/76[workup-eval] 17/76[workup-eval] 18/76[workup-eval] 19/76[workup-eval] 20/76[workup-eval] 21/76[workup-eval] 22/76[workup-eval] 23/76[workup-eval] 24/76[workup-eval] 25/76[workup-eval] 26/76[workup-eval] 27/76[workup-eval] 28/76[workup-eval] 29/76[workup-eval] 30/76[workup-eval] 31/76[workup-eval] 32/76[workup-eval] 33/76[workup-eval] 34/76[workup-eval] 35/76[workup-eval] 36/76[workup-eval] 37/76[workup-eval] 38/76[workup-eval] 39/76[workup-eval] 40/76[workup-eval] 41/76[workup-eval] 42/76[workup-eval] 43/76[workup-eval] 44/76[workup-eval] 45/76[workup-eval] 46/76[workup-eval] 47/76[workup-eval] 48/76[workup-eval] 49/76[workup-eval] 50/76[workup-eval] 51/76[workup-eval] 52/76[workup-eval] 53/76[workup-eval] 54/76[workup-eval] 55/76[workup-eval] 56/76[workup-eval] 57/76[workup-eval] 58/76[workup-eval] 59/76[workup-eval] 60/76[workup-eval] 61/76[workup-eval] 62/76[workup-eval] 63/76[workup-eval] 64/76[workup-eval] 65/76[workup-eval] 66/76[workup-eval] 67/76[workup-eval] 68/76[workup-eval] 69/76[workup-eval] 70/76[workup-eval] 71/76[workup-eval] 72/76[workup-eval] 73/76[workup-eval] 74/76[workup-eval] 75/76[workup-eval] 76/76
+
+| policy | tests done | Top-1 | Top-3 | Top-10 | MRR | mean P(truth) | mean burden | test showed a hidden finding |
+|---|---|---|---|---|---|---|---|---|
+| workup | 0 | 0.250 | 0.382 | 0.553 | 0.346 | 0.073 | 0.0 | – |
+| workup | 1 | 0.303 | 0.421 | 0.553 | 0.391 | 0.096 | 1.3 | 76% |
+| workup | 2 | 0.303 | 0.434 | 0.553 | 0.389 | 0.100 | 2.9 | 67% |
+| workup | 3 | 0.303 | 0.434 | 0.553 | 0.389 | 0.102 | 4.6 | 53% |
+| workup-top3 | 0 | 0.250 | 0.382 | 0.553 | 0.346 | 0.073 | 0.0 | – |
+| workup-top3 | 1 | 0.303 | 0.434 | 0.553 | 0.391 | 0.090 | 1.3 | 79% |
+| workup-top3 | 2 | 0.289 | 0.434 | 0.553 | 0.381 | 0.093 | 2.6 | 61% |
+| workup-top3 | 3 | 0.316 | 0.434 | 0.553 | 0.395 | 0.102 | 4.5 | 59% |
+| feature-eig | 0 | 0.250 | 0.382 | 0.553 | 0.346 | 0.073 | 0.0 | – |
+| feature-eig | 1 | 0.276 | 0.408 | 0.553 | 0.363 | 0.087 | 1.8 | 59% |
+| feature-eig | 2 | 0.263 | 0.395 | 0.553 | 0.356 | 0.092 | 3.8 | 38% |
+| feature-eig | 3 | 0.276 | 0.434 | 0.526 | 0.370 | 0.095 | 5.6 | 38% |
+| most-frequent | 0 | 0.250 | 0.382 | 0.553 | 0.346 | 0.073 | 0.0 | – |
+| most-frequent | 1 | 0.263 | 0.421 | 0.592 | 0.359 | 0.094 | 1.9 | 71% |
+| most-frequent | 2 | 0.276 | 0.461 | 0.592 | 0.382 | 0.100 | 4.2 | 50% |
+| most-frequent | 3 | 0.289 | 0.461 | 0.553 | 0.387 | 0.102 | 6.4 | 32% |
+| random | 0 | 0.250 | 0.382 | 0.553 | 0.346 | 0.073 | 0.0 | – |
+| random | 1 | 0.263 | 0.368 | 0.553 | 0.353 | 0.073 | 2.7 | 12% |
+| random | 2 | 0.263 | 0.382 | 0.553 | 0.356 | 0.074 | 5.4 | 18% |
+| random | 3 | 0.263 | 0.382 | 0.539 | 0.354 | 0.073 | 7.9 | 20% |
+
+Per-disease workups: each of the 5 diseases worked up gets its own tests (burden budget 6); change in that disease's probability.
+True disease (38 cases where it is among the 5): it should rise. Other diseases: they should fall. 95% intervals resample cases.
+| world | tests chosen by | true disease: change | other diseases: change | mean burden |
+|---|---|---|---|---|
+| open | workup | +0.0720 [+0.0425, +0.1080] | +0.0030 [-0.0004, +0.0069] | 5.9 |
+| open | most-frequent | +0.0706 [+0.0404, +0.1059] | +0.0045 [+0.0008, +0.0080] | 5.9 |
+| open | random | +0.0438 [+0.0197, +0.0759] | -0.0006 [-0.0027, +0.0016] | 5.9 |
+| imputed | workup | +0.2262 [+0.1784, +0.2717] | +0.0126 [+0.0076, +0.0182] | 5.9 |
+| imputed | most-frequent | +0.2247 [+0.1708, +0.2782] | +0.0188 [+0.0120, +0.0263] | 5.9 |
+| imputed | random | +0.1366 [+0.0976, +0.1802] | +0.0097 [+0.0059, +0.0137] | 5.9 |
+
+Paired difference per case (true disease's rise minus the others' mean change), workup minus:
+   open: most-frequent +0.0057 [-0.0220, +0.0324] (38 cases)
+   open: random +0.0293 [+0.0110, +0.0504] (38 cases)
+   imputed: most-frequent +0.0079 [-0.0214, +0.0400] (38 cases)
+   imputed: random +0.0895 [+0.0464, +0.1355] (38 cases)
+
+Causal gene among the gene tests of the top-k diseases (76 cases with a gene, all findings known):
+| k | gene found | median genes tested |
+|---|---|---|
+| 1 | 0.408 | 1 |
+| 3 | 0.526 | 3 |
+| 5 | 0.579 | 5 |
+| 10 | 0.671 | 10 |
+| best registered GTR panel for the top 5 | 0.750 | 85 (a panel exists for 70 of 76 cases) |
+[compare] summary appended to /tmp/p2/cancer_workup/llm_compare.csv
+[run] log: /tmp/p2/cancer_workup/runs/20261208-054735_workup-eval.txt  (ok)
