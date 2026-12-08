@@ -9,7 +9,9 @@ from 2026-11-28, so pull main before re-running.
 - `followup_probes.json`: 22 written gene results and 16 other results with a proposed correct reading
   (have a genetic counsellor confirm the "expected" column).
 - `workup_eval/`: output of `python -m hoofbeats --common none workup-eval --sample 300 --out ...` (CPU, about 2 min;
-  GTR files were not in data/kb, so no registered gene tests).
+  with the GTR files in data/kb).
+- `next_tests_cancer/`: the same on the 674 cancer predisposition phenopackets (`scripts/cancer_baseline_sets.py`),
+  `--calibration-cases 0 --sample 1000` (76 evaluable cases).
 - `scorecard/scorecard.json` and the per-case CSVs behind it.
 
 ## Numbers
@@ -32,10 +34,17 @@ Next tests (300 held-out phenopackets, half the findings hidden):
 | most-frequent finding | 22.7 | 48.0 | 66.3% |
 | random | 22.3 | 45.0 | 11.7% |
 
-The paper says 82% vs 12%; this run gives 79.7% vs 11.7% (no GTR files in data/kb).
-Causal gene among the gene tests of the top 1 / 3 / 5 / 10 diseases: 34.2 / 44.3 / 49.7 / 57.4%.
-Catalog: 741 tests; 11 of 25 oncology tests on the list are present by name (see `next_tests_oncology_coverage.csv`);
-none of tumour MMR/MSI, SDHB/INI1/BRG1 IHC, calcitonin, metanephrines, chromogranin, PTH, germline panel or genetics referral.
+The paper says 82% vs 12%; this run gives 79.7% vs 11.7%.
+Causal gene among the gene tests of the top 1 / 3 / 5 / 10 diseases: 34.2 / 44.3 / 49.7 / 57.4%; best registered GTR
+panel for the top 5: 55.4%.
+Catalog: 741 tests; 13 of 25 oncology tests on the list are present by name (see `next_tests_oncology_coverage.csv`;
+calcitonin and PTH are there as LOINC groups named "circulating calcium-phosphate regulating hormone concentration"
+and "the parathyroid physiology"). Not there: tumour MMR/MSI, SDHB/INI1/BRG1 IHC, metanephrines, chromogranin,
+germline panel or genetics referral.
+
+Cancer phenopackets (76 cases): Top-1 25.0% before any test; after one test 30.3% (workup), 26.3% (most-frequent),
+26.3% (random); the test showed a hidden finding in 76% / 71% / 12%. Causal gene among the gene tests of the top
+1 / 5 / 10 diseases: 40.8 / 57.9 / 67.1%; best registered GTR panel: 75.0%.
 
 Follow-ups (`followup_probes.json`): gene results 17/22 read as expected; other results 7/16.
 Wrong now: "Pathogenic variant not detected" and "... was not identified" are added as causal; "Result: negative for

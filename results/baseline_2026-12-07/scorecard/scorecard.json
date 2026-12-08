@@ -478,7 +478,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 55,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27743463_S1",
@@ -491,7 +494,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 253,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_35052493_individual_S01",
@@ -504,7 +510,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 99,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_15499950_Patient_5",
@@ -517,7 +526,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 69,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_31239556_individual_21_twin_2",
@@ -530,7 +542,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_25539947_25539947_P1",
@@ -543,7 +558,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 212,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_24932600_Patient_1",
@@ -556,7 +574,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 349,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30359777_Clinical_report",
@@ -569,7 +590,10 @@
     "found@5": false,
     "panel@5": 6,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 472,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25835445_1_IV_2",
@@ -582,7 +606,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 5,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_22284829_Family_2_II_1",
@@ -595,7 +622,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 24,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29967133_Family_5_II_5",
@@ -608,7 +638,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 40,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_33708862_Family_2_proband",
@@ -621,7 +654,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 41,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_15781812_individual_148",
@@ -634,7 +670,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 11,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_21131976_EsM42160",
@@ -647,7 +686,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 8,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_22219643_II_5",
@@ -660,7 +702,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 278,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29283439_Patient_126_1",
@@ -673,7 +718,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_24220024_7_year_old_Japanese_boy",
@@ -686,7 +734,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 5,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_33248444_Case_Description",
@@ -699,7 +750,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 112,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_16965330_patient_10",
@@ -712,7 +766,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 54,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_28132691_Subject_3",
@@ -725,7 +782,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_20577567_Family_2_III_4",
@@ -736,9 +796,12 @@
     "found@3": true,
     "panel@3": 3,
     "found@5": true,
-    "panel@5": 4,
+    "panel@5": 5,
     "found@10": true,
-    "panel@10": 5
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 137,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25802881_P64",
@@ -751,7 +814,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 388,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38991538_Individual_30_GEL_recode1",
@@ -764,7 +830,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 61,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_32980981_Individual_III_3",
@@ -777,7 +846,10 @@
     "found@5": true,
     "panel@5": 22,
     "found@10": true,
-    "panel@10": 28
+    "panel@10": 28,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_31407851_Patient_1_BAB5065",
@@ -790,7 +862,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 38,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_40210679_I2",
@@ -803,7 +878,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_27148570_Patient_7",
@@ -816,7 +894,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 54,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27843126_B_III_4",
@@ -829,7 +910,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_25658047_Subject_4_II_3_family_3",
@@ -842,7 +926,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 253,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_41125872_Pathogenic_01",
@@ -855,7 +942,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_25835445_7_III_4",
@@ -868,7 +958,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 112,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36826837_Proband_7",
@@ -881,7 +974,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 177,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38436102_proband",
@@ -894,7 +990,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_19830075_Case_presentation",
@@ -907,7 +1006,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 64,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_39069253_individual_17_Kruszka_et_al",
@@ -920,7 +1022,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_18297069_Case_4",
@@ -933,7 +1038,10 @@
     "found@5": false,
     "panel@5": 6,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 84,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_31944623_Patient_A",
@@ -942,11 +1050,14 @@
     "found@1": false,
     "panel@1": 0,
     "found@3": true,
-    "panel@3": 1,
+    "panel@3": 2,
     "found@5": true,
-    "panel@5": 3,
+    "panel@5": 4,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 24,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_31569402_Family_9_Patient_I",
@@ -959,7 +1070,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 45,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_28698159_P2",
@@ -972,7 +1086,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 16,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29484404_proband",
@@ -985,7 +1102,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 34,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25406581_P1",
@@ -998,7 +1118,10 @@
     "found@5": true,
     "panel@5": 7,
     "found@10": true,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 64,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_31969900_S1",
@@ -1011,7 +1134,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 253,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_41716553_Patient_4",
@@ -1024,7 +1150,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 170,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_32083401_Patient_2",
@@ -1037,7 +1166,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 14
+    "panel@10": 14,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 165,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_26805781_Family_1_Subject_1_II_1",
@@ -1050,7 +1182,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 297,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_28074573_KK1",
@@ -1063,7 +1198,10 @@
     "found@5": true,
     "panel@5": 8,
     "found@10": true,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 241,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_21533187_family_B",
@@ -1074,9 +1212,12 @@
     "found@3": true,
     "panel@3": 3,
     "found@5": true,
-    "panel@5": 4,
+    "panel@5": 5,
     "found@10": true,
-    "panel@10": 5
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 137,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_35198730_proband_s_mother",
@@ -1089,7 +1230,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 26,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_9312167_B_I_4",
@@ -1102,7 +1246,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 338,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29283439_Patient_126_2",
@@ -1115,7 +1262,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_29196670_Patient_5",
@@ -1126,9 +1276,12 @@
     "found@3": true,
     "panel@3": 4,
     "found@5": true,
-    "panel@5": 5,
+    "panel@5": 7,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 173,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_34159722_patient",
@@ -1141,7 +1294,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 230,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37761890_48",
@@ -1154,7 +1310,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_26002053_proband",
@@ -1167,7 +1326,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 297,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_18669544_FO_03",
@@ -1180,7 +1342,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 27,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_35304602_Family_2_individual_2_2",
@@ -1193,7 +1358,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_20371544_patient",
@@ -1206,7 +1374,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 208,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_28629372_Patient_2",
@@ -1219,7 +1390,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 73,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_11410597_proband",
@@ -1232,7 +1406,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 76,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_24355708_IHG25190_individual_3",
@@ -1245,7 +1422,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 419,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27392076_1_III_7",
@@ -1258,7 +1438,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 339,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37964426_Individual_G2554R_3",
@@ -1271,7 +1454,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 16,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36751037_Family_H_individual_12",
@@ -1284,7 +1470,10 @@
     "found@5": false,
     "panel@5": 6,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 230,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_31332438_Individual_B_II_2",
@@ -1297,7 +1486,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 145,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30398675_Proband_III_1",
@@ -1310,7 +1502,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_29506490_Patient_45_daughter",
@@ -1323,7 +1518,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 31,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36331550_Family_2_Patient_3",
@@ -1336,7 +1534,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 22,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_17661815_Patient_A_III_3",
@@ -1349,7 +1550,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 99,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_41092193_Patient_16110",
@@ -1362,7 +1566,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_31569402_Family_11_Patient_I",
@@ -1375,7 +1582,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 5,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_28754666_75553_0112",
@@ -1388,7 +1598,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 15,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36307226_Proband_5",
@@ -1401,7 +1614,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 67,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_17056636_Patient_No_5",
@@ -1414,7 +1630,10 @@
     "found@5": true,
     "panel@5": 7,
     "found@10": true,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 241,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36322151_KDM2B_23",
@@ -1427,7 +1646,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_30016041_Case_report",
@@ -1440,7 +1662,10 @@
     "found@5": true,
     "panel@5": 7,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 472,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36751037_Family_L_Patient_16",
@@ -1451,9 +1676,12 @@
     "found@3": false,
     "panel@3": 3,
     "found@5": false,
-    "panel@5": 4,
+    "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 170,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36303223_Proband_14_from_PMID_11825068",
@@ -1466,7 +1694,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 249,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_28007986_B_IV2",
@@ -1479,7 +1710,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 297,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_10498624_Case_1_LC",
@@ -1492,7 +1726,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 44,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29122497_29122497_P3",
@@ -1505,7 +1742,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_24852293_Proband_2",
@@ -1518,7 +1758,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 53,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_26981933_Family_F_individual_F11",
@@ -1531,7 +1774,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 386,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36189931_14",
@@ -1544,7 +1790,10 @@
     "found@5": true,
     "panel@5": 7,
     "found@10": true,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 65,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_23972372_family_1_V_13",
@@ -1557,7 +1806,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 338,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_12203992_Patient_D26",
@@ -1570,7 +1822,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 7,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_18264100_Family_4_patient_II2",
@@ -1583,7 +1838,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 349,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38815585_Individual_22",
@@ -1596,7 +1854,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 61,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_16962354_second_mutation",
@@ -1609,7 +1870,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 7
+    "panel@10": 7,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 6,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29500247_Family_1_proband",
@@ -1622,7 +1886,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 165,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30612693_Individual_10",
@@ -1635,7 +1902,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 419,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38977784_PE30_II_4",
@@ -1648,7 +1918,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_25849362_P1",
@@ -1661,7 +1934,10 @@
     "found@5": true,
     "panel@5": 7,
     "found@10": true,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 18,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27153400_Family_B_IV_2",
@@ -1674,7 +1950,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 12,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_12203992_Patient_D2",
@@ -1687,7 +1966,10 @@
     "found@5": true,
     "panel@5": 3,
     "found@10": true,
-    "panel@10": 7
+    "panel@10": 7,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 29,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30356099_Patient_13",
@@ -1700,7 +1982,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 67,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_40420380_Participant_7",
@@ -1713,7 +1998,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_26467218_individual_7_Cirstea_et_al_14",
@@ -1726,7 +2014,10 @@
     "found@5": false,
     "panel@5": 8,
     "found@10": false,
-    "panel@10": 13
+    "panel@10": 13,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 81,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_32128574_Family_B_III_4",
@@ -1739,7 +2030,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 44,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_11917274_Individual_II_1",
@@ -1752,7 +2046,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 41,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36943452_Family_2_individual_III_3",
@@ -1765,7 +2062,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_28754666_75767_0001",
@@ -1778,7 +2078,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_30643655_F1_IV_3",
@@ -1791,7 +2094,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 145,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27247962_USB1_patient",
@@ -1804,7 +2110,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 40,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_33633439_13706_I_1",
@@ -1817,7 +2126,10 @@
     "found@5": false,
     "panel@5": 6,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 177,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25142838_P11",
@@ -1830,7 +2142,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 14
+    "panel@10": 14,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 165,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29506490_Patient_47",
@@ -1843,7 +2158,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 7,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38413582_Family_4_individual_II_3",
@@ -1856,7 +2174,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 268,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_35047859_Individual_BAB10168",
@@ -1869,7 +2190,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 177,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_19800048_III_9",
@@ -1882,7 +2206,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 293,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_22772368_4_II_3",
@@ -1895,7 +2222,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 7,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36576126_Family_1_Patient_1",
@@ -1908,7 +2238,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_37584719_P15",
@@ -1921,7 +2254,10 @@
     "found@5": false,
     "panel@5": 7,
     "found@10": false,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_39056049_Case_Presentation",
@@ -1934,7 +2270,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 230,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_24029078_Patient_1",
@@ -1947,7 +2286,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 297,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_31239556_individual_24",
@@ -1960,7 +2302,10 @@
     "found@5": false,
     "panel@5": 6,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 170,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37154409_A_III_6",
@@ -1973,7 +2318,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 419,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_40244696_Subject_A",
@@ -1986,7 +2334,10 @@
     "found@5": false,
     "panel@5": 6,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 99,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_12203992_Patient_D10",
@@ -1999,7 +2350,10 @@
     "found@5": true,
     "panel@5": 3,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 29,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25142838_P3",
@@ -2012,7 +2366,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 99,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37761890_8",
@@ -2025,7 +2382,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 177,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30681580_proband",
@@ -2038,7 +2398,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 349,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_31569402_Family_10_Patient_I",
@@ -2051,7 +2414,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 92,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_35618278_VI",
@@ -2064,7 +2430,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 9,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27250695_Family_2_patient_2",
@@ -2077,7 +2446,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 133,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25411445_Patient_3",
@@ -2090,7 +2462,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 297,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38411716_Case_1",
@@ -2103,7 +2478,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 241,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_31569402_Family_24_Patient_I",
@@ -2116,7 +2494,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 47,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27153400_Family_B_IV_4",
@@ -2129,7 +2510,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 24,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36189931_35",
@@ -2142,7 +2526,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 65,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_39183344_Patient_2",
@@ -2155,7 +2542,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_36586412_Individual_21",
@@ -2168,7 +2558,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_11555793_sister_BV",
@@ -2181,7 +2574,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 240,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_39872894_proband_in_Trio1",
@@ -2194,7 +2590,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_23273567_individual_DII_1",
@@ -2207,7 +2606,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 349,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36695497_Individual_2",
@@ -2220,7 +2622,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 55,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_17056636_Patient_No_4",
@@ -2233,7 +2638,10 @@
     "found@5": true,
     "panel@5": 7,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 23,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_35470444_P1",
@@ -2246,7 +2654,10 @@
     "found@5": false,
     "panel@5": 7,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 230,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_15781812_individual_137_4",
@@ -2259,7 +2670,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 11,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37962958_Individual_27",
@@ -2272,7 +2686,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 241,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38815585_Individual_21",
@@ -2285,7 +2702,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 99,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29469822_Family_4_II_2",
@@ -2298,7 +2718,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 87,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_24239060_son_III_1",
@@ -2311,7 +2734,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_7726174_propositus",
@@ -2324,7 +2750,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 165,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_40192014_sEOPD_3_II_3",
@@ -2337,7 +2766,10 @@
     "found@5": false,
     "panel@5": 3,
     "found@10": false,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_27573763_patient",
@@ -2350,7 +2782,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 230,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_33890291_Proband_2",
@@ -2363,7 +2798,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 128,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_20358596_Patient_B",
@@ -2376,7 +2814,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 28,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36322151_KDM2B_8",
@@ -2389,7 +2830,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 82,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25411445_Patient_1",
@@ -2402,7 +2846,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 67,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36331550_Family_4_Patient_6",
@@ -2415,7 +2862,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 62,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30398675_Proband_III_2",
@@ -2428,7 +2878,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 70,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_32404357_II_3",
@@ -2441,7 +2894,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 278,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30968594_individual_22",
@@ -2454,7 +2910,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 7
+    "panel@10": 7,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 388,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27081516_patient",
@@ -2467,7 +2926,10 @@
     "found@5": true,
     "panel@5": 7,
     "found@10": true,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 339,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_8282779_II_1",
@@ -2480,7 +2942,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 28,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_15911822_Patient_2",
@@ -2493,7 +2958,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 16,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_35583550_P1",
@@ -2506,7 +2974,10 @@
     "found@5": false,
     "panel@5": 3,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 230,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_23364397_Patient_3",
@@ -2519,7 +2990,10 @@
     "found@5": false,
     "panel@5": 7,
     "found@10": false,
-    "panel@10": 7
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 67,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38815585_Individual_15",
@@ -2532,7 +3006,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 241,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37418012_Family_1_IV_4",
@@ -2545,7 +3022,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 419,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_26008899_patient",
@@ -2558,7 +3038,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 117,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37962958_Individual_42",
@@ -2571,7 +3054,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_27081549_subject",
@@ -2584,7 +3070,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 85,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37075751_Individual_15",
@@ -2597,7 +3086,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_23378224_Patient_2_family_A",
@@ -2610,7 +3102,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 254,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_28652255_V_5",
@@ -2623,7 +3118,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 419,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37481223_SRF_F4",
@@ -2636,7 +3134,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 36,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_20685856_Family_1_index",
@@ -2649,7 +3150,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_28202457_F2_II_1",
@@ -2662,7 +3166,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 30,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_15214011_5_year_old_girl",
@@ -2675,7 +3182,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 61,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38630025_Patient_2",
@@ -2688,7 +3198,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 57,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25511235_B6_1",
@@ -2701,7 +3214,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 25,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36522252_Individual_1",
@@ -2714,7 +3230,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 297,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37833060_Family_F_II_3",
@@ -2727,7 +3246,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_34722527_individual_MOL1403_1",
@@ -2740,7 +3262,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 19,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_28686853_Individual_8",
@@ -2753,7 +3278,10 @@
     "found@5": false,
     "panel@5": 6,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 55,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30787422_E11_206",
@@ -2766,7 +3294,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_18551513_4",
@@ -2779,7 +3310,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 254,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37459438_Family_3_II_2",
@@ -2792,7 +3326,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_37584719_Patient_P2",
@@ -2805,7 +3342,10 @@
     "found@5": false,
     "panel@5": 7,
     "found@10": false,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 130,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_39636576_F4_Australia_P7",
@@ -2818,7 +3358,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 81,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27259050_III_8",
@@ -2831,7 +3374,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 235,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_34421895_P3",
@@ -2844,7 +3390,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 424,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30968594_individual_47",
@@ -2857,7 +3406,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 7
+    "panel@10": 7,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 388,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_19781681_Proband_P1_2",
@@ -2870,7 +3422,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 65,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27040691_Individual_9_1",
@@ -2883,7 +3438,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_28851325_Case_2",
@@ -2896,7 +3454,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 99,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_40420380_Participant_10",
@@ -2909,7 +3470,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 230,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_34355836_Patient_1",
@@ -2922,7 +3486,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 174,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37710961_Patient_1",
@@ -2935,7 +3502,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 73,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_22024611_Case_4",
@@ -2948,7 +3518,10 @@
     "found@5": true,
     "panel@5": 7,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 13,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 106,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_33704555_Patient_2",
@@ -2961,7 +3534,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_25411445_Abdel_Salam_et_al_II_4",
@@ -2974,7 +3550,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 67,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_26590883_Patient_NCI_82_1",
@@ -2987,7 +3566,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 15,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38614108_GER1_II_1",
@@ -3000,7 +3582,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 26,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38614108_FRA1_II_1",
@@ -3013,7 +3598,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 26,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29469822_Family_8_II_11",
@@ -3026,7 +3614,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 23,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29175559_Patient_1_FitzPatrick_1998",
@@ -3039,7 +3630,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 230,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_28074573_AS1",
@@ -3052,7 +3646,10 @@
     "found@5": false,
     "panel@5": 7,
     "found@10": true,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 170,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_26567009_male_child",
@@ -3065,7 +3662,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_34509675_Patient_2",
@@ -3078,7 +3678,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 99,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_32165108_proband",
@@ -3091,7 +3694,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_37467750_Individual_6",
@@ -3104,7 +3710,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_39636576_F4_Australia_P8",
@@ -3117,7 +3726,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 99,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_26453364_Patient_2",
@@ -3130,7 +3742,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 275,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25439728_IV_6",
@@ -3143,7 +3758,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_28074573_HC1",
@@ -3156,7 +3774,10 @@
     "found@5": true,
     "panel@5": 7,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 99,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_8188302_III_4",
@@ -3169,7 +3790,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 29,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_28202457_F1_II_2",
@@ -3182,7 +3806,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 419,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38177974_IV_3",
@@ -3195,7 +3822,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_25480986_individual_C_1",
@@ -3204,11 +3834,14 @@
     "found@1": true,
     "panel@1": 1,
     "found@3": true,
-    "panel@3": 2,
+    "panel@3": 3,
     "found@5": true,
-    "panel@5": 4,
+    "panel@5": 5,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 293,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36553465_P1",
@@ -3221,7 +3854,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 13
+    "panel@10": 13,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 18,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_20461149_index",
@@ -3234,7 +3870,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 16
+    "panel@10": 16,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 78,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_31024343_Proband_3",
@@ -3247,7 +3886,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 170,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_39270020_Patient_2",
@@ -3260,7 +3902,10 @@
     "found@5": true,
     "panel@5": 7,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 130,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_10939567_Patient_EMD3_IV_7",
@@ -3273,7 +3918,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 268,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_40442284_RNU5B_1_Individual_3",
@@ -3286,7 +3934,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 13
+    "panel@10": 13,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 230,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_18930476_individual_II3",
@@ -3299,7 +3950,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 128,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_16546111_A_IV_5",
@@ -3312,7 +3966,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 293,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30356099_Patient_9",
@@ -3325,7 +3982,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 67,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_28074573_GB3",
@@ -3338,7 +3998,10 @@
     "found@5": true,
     "panel@5": 8,
     "found@10": true,
-    "panel@10": 13
+    "panel@10": 13,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 170,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_40210679_M2",
@@ -3351,7 +4014,10 @@
     "found@5": false,
     "panel@5": 6,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_30083032_individual",
@@ -3364,7 +4030,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 165,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_11050011_II_1",
@@ -3377,7 +4046,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 319,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30057544_patient",
@@ -3390,7 +4062,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 10,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_22284829_Family_6_V_2",
@@ -3403,7 +4078,10 @@
     "found@5": false,
     "panel@5": 3,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 33,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37768732_Family_1_Patient_1",
@@ -3416,7 +4094,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_24637876_III_1",
@@ -3429,7 +4110,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 129,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_16429406_first_patient",
@@ -3442,7 +4126,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 19,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25439728_IV_2",
@@ -3455,7 +4142,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_39191170_Family_F3_patient_P7",
@@ -3468,7 +4158,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_22388936_II_8",
@@ -3481,7 +4174,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 26,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_24126608_BAB5311",
@@ -3494,7 +4190,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 145,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27374306_Case_2",
@@ -3507,7 +4206,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 68,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37156989_P1",
@@ -3520,7 +4222,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 424,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_34722527_individual_MOL0597_2",
@@ -3533,7 +4238,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 19,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27939640_individual_P2",
@@ -3546,7 +4254,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_29050398_P3",
@@ -3559,7 +4270,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_33912663_Sister",
@@ -3572,7 +4286,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 161,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_12203992_Patient_D63",
@@ -3585,7 +4302,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 29,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25808063_Patient_7",
@@ -3598,7 +4318,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 349,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_10939567_Patient_EMD6_II_3",
@@ -3611,7 +4334,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 42,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_32433956_patient",
@@ -3624,7 +4350,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 230,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_24736735_G121",
@@ -3637,7 +4366,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 180,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25876182_Patient_VI_5",
@@ -3650,7 +4382,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 33,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_31239556_individual_23",
@@ -3663,7 +4398,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 230,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29469822_Family_1_II_3",
@@ -3676,7 +4414,10 @@
     "found@5": false,
     "panel@5": 8,
     "found@10": false,
-    "panel@10": 13
+    "panel@10": 13,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 21,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_38858457_F3_individual_7",
@@ -3689,7 +4430,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 70,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37156989_P2",
@@ -3702,7 +4446,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 117,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_11412303_Patient",
@@ -3715,7 +4462,10 @@
     "found@5": true,
     "panel@5": 7,
     "found@10": true,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 64,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_39270020_Patient_3",
@@ -3728,7 +4478,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_32219868_F9_II_1",
@@ -3737,11 +4490,14 @@
     "found@1": false,
     "panel@1": 1,
     "found@3": false,
-    "panel@3": 2,
+    "panel@3": 3,
     "found@5": false,
-    "panel@5": 4,
+    "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 19,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_22428873_P1",
@@ -3754,7 +4510,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 61,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_26805781_Family_9_Subject_12_II_3",
@@ -3767,7 +4526,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 319,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_23086397_Patient_3",
@@ -3780,7 +4542,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 67,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_18256394_Patient_8",
@@ -3793,7 +4558,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 29,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37584719_Patient_P12",
@@ -3806,7 +4574,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 424,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_33708862_Family_3_proband",
@@ -3819,7 +4590,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 56,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_28619360_probadn",
@@ -3832,7 +4606,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 355,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_32022899_Patient_1",
@@ -3845,7 +4622,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 73,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29385733_Proband_32666",
@@ -3858,7 +4638,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 124,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_10939567_Patient_EMD2_III_7",
@@ -3871,7 +4654,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 268,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_33507216_Family_F5230_Patient_CIC09152",
@@ -3884,7 +4670,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_22258533_FSP546_Individual_9",
@@ -3897,7 +4686,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": false,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 106,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_37833060_Family_D_II_2",
@@ -3910,7 +4702,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_38054405_Family_1_individual_P1",
@@ -3923,7 +4718,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_28007986_A_VI10",
@@ -3936,7 +4734,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 13
+    "panel@10": 13,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_24997722_proband_A_III_19",
@@ -3949,7 +4750,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_31509304_F6_II_5",
@@ -3962,7 +4766,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_29058101_Patient_1",
@@ -3975,7 +4782,10 @@
     "found@5": false,
     "panel@5": 7,
     "found@10": false,
-    "panel@10": 12
+    "panel@10": 12,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 67,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_20685856_Family_2_index",
@@ -3988,7 +4798,10 @@
     "found@5": false,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_39069253_individual_9_Weiss_et_al",
@@ -4001,7 +4814,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 170,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_41492970_Individual_T_II_7",
@@ -4014,7 +4830,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_22158539_individual_1",
@@ -4027,7 +4846,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 99,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25480986_individual_A_1",
@@ -4040,7 +4862,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 293,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_25817016_Individual_BAB5264",
@@ -4053,7 +4878,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 4,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_33348459_F1_subject_1",
@@ -4066,7 +4894,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 235,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30787422_E11_207",
@@ -4079,7 +4910,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_29217778_P4_US2",
@@ -4092,7 +4926,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 116,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_23664117_family_F8_subject_P9",
@@ -4105,7 +4942,10 @@
     "found@5": true,
     "panel@5": 6,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 92,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_26247899_P3_1",
@@ -4118,7 +4958,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 6,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_22428873_P6",
@@ -4131,7 +4974,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 8
+    "panel@10": 8,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 61,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30099644_IV_7",
@@ -4144,7 +4990,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 293,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_26421390_a_male_patient",
@@ -4157,7 +5006,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 26,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_27807076_Patient_II_5",
@@ -4170,7 +5022,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_38708366_Patient_5",
@@ -4183,7 +5038,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 135,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36553465_P7",
@@ -4196,7 +5054,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 11,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_26805781_Family_8_Subject_9_II_2",
@@ -4209,7 +5070,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 319,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_10662742_Individual_II_5",
@@ -4222,7 +5086,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 54,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_33776626_fetus",
@@ -4235,7 +5102,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 177,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_36917008_P1",
@@ -4248,7 +5118,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_29967133_Family_2_III_1",
@@ -4261,7 +5134,10 @@
     "found@5": true,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 40,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_22541558_individual_T_1",
@@ -4274,7 +5150,10 @@
     "found@5": false,
     "panel@5": 6,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 178,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_18412284_Patient_II_6",
@@ -4287,7 +5166,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_21236492_Individual_P6",
@@ -4300,7 +5182,10 @@
     "found@5": true,
     "panel@5": 4,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": true,
+    "gtr_panel_genes": 57,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_30790272_Family_2_Patient_2",
@@ -4313,7 +5198,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 9
+    "panel@10": 9,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 297,
+    "gtr_panel_exists": true
    },
    {
     "case": "PMID_29388673_Fam_1_III_3",
@@ -4326,7 +5214,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": true,
-    "panel@10": 10
+    "panel@10": 10,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    },
    {
     "case": "PMID_36307226_Proband_11",
@@ -4339,7 +5230,10 @@
     "found@5": false,
     "panel@5": 5,
     "found@10": false,
-    "panel@10": 11
+    "panel@10": 11,
+    "gtr_panel_found": false,
+    "gtr_panel_genes": 0,
+    "gtr_panel_exists": false
    }
   ],
   "catalog": {
@@ -4353,7 +5247,7 @@
     "physiology": 23,
     "gene": 3
    },
-   "oncology_tests_covered": 11,
+   "oncology_tests_covered": 13,
    "oncology_tests_listed": 25,
    "note": "name matching; check matches by hand (e.g. 'panel' or 'genetics' can match unrelated tests)"
   }

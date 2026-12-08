@@ -4,10 +4,10 @@ microsatellite instability (MSI),False,
 MLH1 promoter methylation / BRAF V600E (tumour),False,
 SDHB immunohistochemistry,False,
 INI1 (SMARCB1) / BRG1 (SMARCA4) immunohistochemistry,False,
-serum calcitonin,False,
+serum calcitonin,True,circulating calcium-phosphate regulating hormone concentration (LOINC test)
 plasma or urine metanephrines,False,
 chromogranin A,False,
-parathyroid hormone,False,
+parathyroid hormone,True,the parathyroid physiology (LOINC test)
 prolactin / IGF-1 (pituitary),True,circulating insulin-like growth factor 1 concentration (LOINC test); prolactin level (LOINC test)
 alpha-fetoprotein,True,circulating alpha-fetoprotein concentration (LOINC test); Decreased circulating alpha-fetoprotein concentration (LOINC test)
 beta-hCG,False,
