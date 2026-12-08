@@ -130,10 +130,47 @@ def referral(r, c, order: list[str], exclude: frozenset[str] = frozenset(), fami
     scope = bool(tum) or share >= FLAG
     level = next((name for key, name in LEVELS if score >= REFERRAL[key]), "low") if scope else "low"
     rules = family_rules(r, c, family) if family else []
-    if (rules or markers) and level in ("low", "possible"):
+    alone = tumour_rules(r, c)
+    if (rules or markers or alone) and level in ("low", "possible"):
         level = "germline review suggested"
-    return {"score": score, "level": level, "refer": bool(rules or markers) or (scope and score >= REFERRAL["suggested"]),
-            "share": share, "in_scope": scope, "family_rules": rules, "markers": list(markers or [])}
+    return {"score": score, "level": level,
+            "refer": bool(rules or markers or alone) or (scope and score >= REFERRAL["suggested"]),
+            "share": share, "in_scope": scope, "family_rules": rules, "markers": list(markers or []), "tumour_rules": alone}
+
+
+def _germline_tumours() -> list[dict]:
+    from .data import resource
+    if not hasattr(_germline_tumours, "rows"):
+        _germline_tumours.rows = resource("germline_tumours.tsv")
+    return _germline_tumours.rows
+
+
+def tumour_rules(r, c) -> list[dict]:
+    # the patient's own tumours that guidelines say warrant germline testing on their own (resources/germline_tumours.tsv)
+    age, sex = _age(c), str((c.meta or {}).get("sex") or "").lower()
+    if age != age:                                   # phenopackets: age at the last encounter (later than diagnosis)
+        age = _num((c.meta or {}).get("age_years"))
+        age = math.nan if age is None else age
+    out, seen = [], set()
+    for t in tumour_findings(r, c):
+        anc = r.ont.ancestors(t)
+        for row in _germline_tumours():
+            h = r.ont.resolve(row["hpo_id"])
+            below = float(row["younger_than"]) if row["younger_than"].strip() else None
+            if not h or h not in anc or (row["sex"].strip() and row["sex"].strip() != sex):
+                continue
+            if below is not None and not (age == age and age < below):
+                continue
+            key = (row["tumour"], row["sex"], row["younger_than"])
+            if key in seen:
+                continue
+            seen.add(key)
+            when = (f"in a {row['sex'].strip()}" if row["sex"].strip() else
+                    f"before {below:g}" if below is not None else "at any age")
+            out.append({"rule": f"{row['tumour'].capitalize()} {when}", "tumour": r.ont.name(t), "hpo_id": t,
+                        "genes": row["genes"].split(";"), "syndromes": row["syndromes"], "source": row["source"],
+                        "reason": f"{r.ont.name(t)} {when} warrants germline testing on its own"})
+    return out
 
 
 def check(r, c, order: list[str], exclude: frozenset[str] = frozenset(), k: int = 10, family: list[dict] | None = None,

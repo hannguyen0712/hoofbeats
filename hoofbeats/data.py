@@ -444,6 +444,11 @@ class Extractor:
                         self.vocab.update(toks)
                     if not {(t.id, label.lower()), (t.id, "*"), ("*", label.lower())} & block:
                         self.index[toks[0]].append((toks, t.id, method, label))
+        for row in resource("tumour_synonyms.tsv"):     # tumour names HPO lacks, linked like EXACT synonyms
+            h, toks = ont.resolve(row["hpo_id"].strip()), tuple(tokens(row["phrase"]))
+            if h and toks:
+                self.vocab.update(toks)
+                self.index[toks[0]].append((toks, h, "synonym:exact", row["phrase"].strip()))
         for v in self.index.values():   # longest first; for the same words, exact labels and EXACT synonyms first
             v.sort(key=lambda x: (-len(x[0]), GROUNDING[x[2]] != "strong"))
         self.negated = defaultdict(list)    # "afebrile" -> Fever absent

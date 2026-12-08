@@ -324,9 +324,39 @@ def alias_truth(r) -> dict[str, list[str]]:
     return {label: sorted(d for d in r.diseases if re.search(kb, names[d], re.I)) for label, _, kb in ALIASES}
 
 
-def label(rec, truth) -> str | None:
-    hits = [lab for lab, txt, _ in ALIASES if re.search(txt, rec["title"], re.I) and truth.get(lab)]
+# labels that a gene name alone can give. In a tumour paper's title a gene name usually describes the tumour ("SMARCA4-
+# deficient thoracic tumour", "somatic DICER1 mutation"), so the title must also say the change is inherited.
+GENE_ONLY = {"DICER1": r"\bdicer1\b", "BAP1": r"bap1", "Rhabdoid predisposition": r"\bsmarcb1\b|\bsmarca4\b",
+             "HLRCC": r"fumarate hydratase", "Hereditary PGL/PCC": r"\bsdh[abcd]\b|\bsdhaf2\b",
+             "Familial melanoma": r"\bcdkn2a\b"}
+# gene words that can give a label without that check, but not when the title calls the change somatic or absent
+GENE_WORDS = {**GENE_ONLY, "HBOC": r"\bbrca ?[12]\b", "NF1": r"\bnf-?1\b", "NF2": r"\bnf-?2\b"}
+INHERITED = re.compile(r"germ-?line|syndrome|hereditary|heritable|familial|inherited|predispos|kindred|famil(y|ies)|"
+                       r"sibling|twins|carrier|constitutional", re.I)
+NOT_INHERITED = re.compile(r"somatic|wild-?type|sporadic|negative (for )?\S*\s?(mutation|variant)|"
+                           r"(without|no) \S*\s?(hotspot )?(mutation|variant)", re.I)
+NOT_THE_SYNDROME = re.compile(r"not associated with|without (a |an )?(known )?(hereditary|familial|genetic) syndrome", re.I)
+
+
+def title_label(title: str, truth) -> str | None:
+    # the one syndrome a case report's title names, or None (no syndrome, several, or the change is not inherited)
+    if NOT_THE_SYNDROME.search(title):
+        return None
+    hits = []
+    for lab, txt, _ in ALIASES:
+        if not (re.search(txt, title, re.I) and truth.get(lab)):
+            continue
+        gene = GENE_WORDS.get(lab)
+        by_gene = gene and not re.search(txt, re.sub(gene, " ", title, flags=re.I), re.I)
+        if by_gene and (NOT_INHERITED.search(title) and not re.search(r"germ-?line", title, re.I)
+                        or lab in GENE_ONLY and not INHERITED.search(title)):
+            continue
+        hits.append(lab)
     return hits[0] if len(set(hits)) == 1 else None
+
+
+def label(rec, truth) -> str | None:
+    return title_label(rec["title"], truth)
 
 
 def mentions_cps(rec) -> bool:
@@ -334,9 +364,21 @@ def mentions_cps(rec) -> bool:
     return bool(GENE_WORD.search(blob)) or any(re.search(txt, blob, re.I) for _, txt, _ in ALIASES)
 
 
+def other_tumour(rec) -> bool:
+    # a tumour note that names no syndrome or predisposition gene
+    return bool(on.NAME.search(rec["title"])) and not mentions_cps(rec)
+
+
+# what masking hides for labels whose title pattern also names a tumour: the syndrome words go, the tumour stays
+# (a clinician sees "pleuropulmonary blastoma" or "bilateral retinoblastoma" before any diagnosis is made)
+MASK = {"DICER1": r"\bdicer1\b(?:[- ](?:tumou?r predisposition )?syndrome)?|pleuropulmonary blastoma familial tumou?r "
+                  r"(?:and dysplasia )?syndrome|\bppb[- ]ftds\b",
+        "Heritable retinoblastoma": r"\b(hereditary|heritable|familial)\b(?= retinoblastoma)"}
+
+
 def mask(text: str) -> str:
-    for _, txt, _ in ALIASES:
-        text = re.sub(txt, "[masked]", text, flags=re.I)
+    for lab, txt, _ in ALIASES:
+        text = re.sub(MASK.get(lab, txt), "[masked]", text, flags=re.I)
     return GENE_WORD.sub("[masked]", text)
 
 
@@ -359,7 +401,7 @@ def select(records, r, per_label=60, negatives=600, seed=7, min_words=60):
         lab = label(rec, truth)
         if lab:
             pos[lab].append({**rec, "label": lab, "truth": truth[lab], "paper": key})
-        elif on.NAME.search(rec["title"]) and not mentions_cps(rec):
+        elif other_tumour(rec):
             n_neg += 1
             if len(neg) < negatives:
                 neg.append({**rec, "label": None, "truth": [], "paper": key})

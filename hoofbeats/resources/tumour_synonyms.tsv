@@ -1,0 +1,28 @@
+# Tumour names common in oncology and pathology notes that no HPO label or synonym covers (HPO 2026-09-01), each
+# linked to the HPO term with the same meaning. Matched like an exact synonym. Checked with the reader in tests.py.
+hpo_id	phrase	note
+HP:0003003	colorectal cancer	HPO "Colon cancer" covers colon and rectum in OMIM's Lynch entries
+HP:0003003	colorectal carcinoma
+HP:0003003	colorectal adenocarcinoma
+HP:0003003	colon carcinoma
+HP:0003003	colon adenocarcinoma
+HP:0003003	carcinoma of the colon
+HP:0100743	rectal cancer
+HP:0100743	rectal carcinoma
+HP:0100743	rectal adenocarcinoma
+HP:0100743	adenocarcinoma of the rectum
+HP:0012114	endometrial cancer
+HP:0012114	endometrial adenocarcinoma
+HP:0012114	endometrioid adenocarcinoma of the endometrium
+HP:0012114	uterine endometrial carcinoma
+HP:0002890	thyroid cancer
+HP:0030405	pancreatic neuroendocrine tumor
+HP:0030405	pancreatic neuroendocrine tumour
+HP:0030405	pancreatic neuroendocrine neoplasm
+HP:0005227	adenomatous polyposis
+HP:0005227	multiple adenomatous polyps
+HP:0005227	colonic adenomatous polyps
+HP:6001040	duodenal adenoma
+HP:0010603	odontogenic keratocyst
+HP:0034558	small cell carcinoma of the ovary, hypercalcemic type	SMARCA4-deficient; WHO calls it a rhabdoid tumour of the ovary
+HP:0034558	small cell carcinoma of the ovary hypercalcemic type

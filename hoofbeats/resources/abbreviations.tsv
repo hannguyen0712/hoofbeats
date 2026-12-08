@@ -274,3 +274,31 @@ C/S	cesarean section
 PTB	preterm birth
 NBS	newborn screen
 DOL	day of life
+# tumour abbreviations used in oncology and pathology notes (standard WHO / clinical usage); ambiguous ones need a
+# context word in the same sentence
+AT/RT	atypical teratoid/rhabdoid tumor
+ATRT	atypical teratoid/rhabdoid tumor
+MRT	malignant rhabdoid tumor	rhabdoid|tumo*|INI1|kidney*|renal|mass|liver|soft
+SCCOHT	malignant rhabdoid tumor of the ovary
+PPB	pleuropulmonary blastoma
+MPNST	malignant peripheral nerve sheath tumor
+GIST	gastrointestinal stromal tumor
+MTC	medullary thyroid carcinoma	thyroid*|calcitonin|neck|nodule*|carcinoma|tumo*|thyroidectomy|CEA
+PHEO	pheochromocytoma
+PCC	pheochromocytoma	adrenal*|metanephrin*|normetanephrin*|catecholamin*|adrenalectomy|tumo*|mass
+PGL	paraganglioma	tumo*|mass|carotid|jugul*|paragangli*|catecholamin*|metanephrin*|SDH*|glomus
+RCC	renal cell carcinoma	renal|kidney*|nephrectomy|tumo*|mass|carcinoma|metasta*
+HCC	hepatocellular carcinoma	liver|hepat*|cirrho*|tumo*|mass|AFP|lesion*|carcinoma
+CRC	colorectal cancer	colon*|rect*|bowel|colectomy|tumo*|polyp*|cancer|adenocarcinoma|carcinoma|metasta*
+ACC	adrenocortical carcinoma	adrenal*|cortisol|virilization|virilisation|androgen*|Cushing*|adrenalectomy
+CPC	choroid plexus carcinoma	choroid|plexus|ventric*|hydroceph*|tumo*|mass
+GBM	glioblastoma
+ERMS	embryonal rhabdomyosarcoma
+RMS	rhabdomyosarcoma	tumo*|mass|sarcoma|chemo*|biopsy|botryoid|embryonal|alveolar
+BCC	basal cell carcinoma	skin|lesion*|nose|face|derm*|excis*|carcinoma*|nodule*|tumo*
+SCC	squamous cell carcinoma	skin|lesion*|carcinoma*|tumo*|biopsy|excis*|mass|metasta*
+PTC	papillary thyroid carcinoma	thyroid*|neck|nodule*|carcinoma|thyroidectomy
+CHRPE	congenital hypertrophy of retinal pigment epithelium
+OKC	odontogenic keratocyst of the jaw	jaw|mandib*|maxill*|cyst*|dental|odontogenic|keratocyst*
+MNG	multinodular goiter
+SEGA	subependymal giant cell astrocytoma

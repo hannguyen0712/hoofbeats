@@ -161,6 +161,7 @@ python eval_cancer_sets.py family test GermlineDownload_r21.csv
 python eval_cancer_sets.py notes data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl --half dev
 python eval_cancer_sets.py notes data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl --half test
 python eval_cancer_sets.py pairs
+python eval_cancer_sets.py relabel      # saved note results under the current title labels (fetches PubMed titles once)
 ```
 
 - `tp53`: every confirmed or obligatory TP53 carrier with a tumour. Their tumours, mapped to HPO, are the findings;
@@ -258,7 +259,10 @@ python -m hoofbeats --common none workup-eval --sample 300 --out results/workup_
   case-report notes (`eval_cancer_sets.py flag`), their HPO tumour annotations and germline genes to consider
   (`hoofbeats/oncology.py`; `eval_oncology.py`, `demo_oncology.py`; results in PART5.md). The website's results page
   shows the same check as a card: the level, the leading syndromes with their rank in the full list and their tumour
-  types, the genes to consider and, after a gene result, the new leaders. It uses the rare-disease knowledge base and
+  types, the genes to consider and, after a gene result, the new leaders. Tumours that guidelines say warrant germline
+  testing on their own (medullary thyroid carcinoma, colorectal cancer before 50 and others, with sources in
+  `hoofbeats/resources/germline_tumours.tsv`) raise the level to at least germline review suggested and add their
+  genes (`python eval_tumour_rules.py`). It uses the rare-disease knowledge base and
   the combined ranking, with the published patients from `data/kb/patient_library.json.gz` (220 KB, committed, so the
   deployed site has them; rebuild with `python -m hoofbeats.similar data/phenopacket-store data/kb/patient_library.json.gz`
   after a new Phenopacket Store release). `LIBRARY` points elsewhere; `ONCOLOGY_CARD=0` turns the card off. It adds

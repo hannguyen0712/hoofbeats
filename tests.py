@@ -2453,7 +2453,9 @@ EXTRA_TERMS = "".join(f"[Term]\nid: {i}\nname: {n}\n{s}is_a: HP:0000118\n\n" for
     ("HP:0002666", "Pheochromocytoma", ""), ("HP:9000001", "Jumping", 'synonym: "Hopping" EXACT []\n'),
     ("HP:9000002", "Atypical sorting", 'synonym: "Ordering" EXACT []\n'),
     ("HP:0033106", "Elevated circulating D-dimer concentration", 'synonym: "Elevated D dimer" EXACT []\n'),
-    ("HP:0011705", "First degree atrioventricular block", "")))
+    ("HP:0011705", "First degree atrioventricular block", ""), ("HP:0003003", "Colon cancer", ""),
+    ("HP:0012114", "Endometrial carcinoma", ""), ("HP:0034401", "Atypical teratoid/rhabdoid tumor", ""),
+    ("HP:0100528", "Pleuropulmonary blastoma", ""), ("HP:0034558", "Rhabdoid tumor of the ovary", "")))
 
 
 class TestExtractorRules(unittest.TestCase):
@@ -2556,6 +2558,20 @@ class TestExtractorRules(unittest.TestCase):
         for t in ("Her stature was not tall.", "Normal hepatitis panel.", "A chest X-ray was ordered.", "Toys were collected."):
             self.assertEqual(got(t), set(), t)
         self.assertEqual(Extractor(self.ont, rewrites=False).mentions("She was hyperammonemic. Pain in the chest."), [])
+
+    def test_tumour_names_and_abbreviations(self):
+        # resources/tumour_synonyms.tsv and the tumour rows of abbreviations.tsv
+        P = Status.PRESENT
+        self.assertEqual(self.st("Colonoscopy showed colorectal cancer."), {("HP:0003003", P)})
+        self.assertEqual(self.st("Colonoscopy showed CRC."), {("HP:0003003", P)})
+        self.assertEqual(self.st("No endometrial cancer."), {("HP:0012114", Status.ABSENT)})
+        self.assertEqual(self.st("Her mother had endometrial adenocarcinoma."), {("HP:0012114", Status.FAMILY)})
+        self.assertEqual(self.st("Histology confirmed AT/RT."), {("HP:0034401", P)})
+        self.assertEqual(self.st("PPB type I."), {("HP:0100528", P)})
+        self.assertEqual(self.st("Small cell carcinoma of the ovary, hypercalcemic type."), {("HP:0034558", P)})
+        self.assertEqual(self.st("CT showed a PHEO."), {("HP:0002666", P)})
+        self.assertIn(("HP:0002666", P), self.st("A 3 cm adrenal mass, PCC."))
+        self.assertEqual(self.st("He received PCC for bleeding."), set())     # PCC needs an adrenal or tumour word
 
     def test_abbreviations_keep_original_offsets(self):
         text = "Denies CP, N/V. Echo: mild MR."
@@ -3842,6 +3858,30 @@ class TestCancerSets(unittest.TestCase):
         self.assertIsNone(cs.relative_meta(mum, cousin)["degree"])
         self.assertEqual(cs.relative_meta(pro, cousin)["degree"], 3)
 
+    def test_tumour_rules(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        from hoofbeats import oncology as on
+        par = {"HP:0006880": {"HP:0010797"}, "HP:0034402": {"HP:0034557"}}
+        r = SimpleNamespace(ont=SimpleNamespace(ancestors=lambda t: frozenset({t} | par.get(t, set())), resolve=lambda t: t,
+                                                name=lambda t: t))
+        P = lambda *ts, **m: Case("x", [Finding(t, Status.PRESENT) for t in ts], meta=m)
+        with mock.patch.object(on, "neoplasm_terms", lambda r: {"HP:0002865", "HP:0003003", "HP:0003002", "HP:0006880",
+                                                                 "HP:0034402", "HP:0034401", "HP:0002666"}):
+            rules = lambda c: [x["rule"] for x in on.tumour_rules(r, c)]
+            self.assertEqual(rules(P("HP:0002865")), ["Medullary thyroid carcinoma at any age"])
+            self.assertEqual(on.tumour_rules(r, P("HP:0002865"))[0]["genes"], ["RET"])
+            self.assertEqual(rules(P("HP:0003003", age=42)), ["Colorectal cancer before 50"])
+            self.assertEqual(rules(P("HP:0003003", age=50)), [])
+            self.assertEqual(rules(P("HP:0003003")), [])                  # an age limit needs a known age
+            self.assertEqual(rules(P("HP:0003002", sex="male", age=70)), ["Breast carcinoma in a male"])
+            self.assertEqual(rules(P("HP:0003002", sex="female", age=66)), [])
+            self.assertEqual(rules(P("HP:0003002", sex="female", age=40)), ["Breast carcinoma before 51"])
+            self.assertEqual(rules(P("HP:0006880")), ["Hemangioblastoma at any age"])     # a more specific term counts
+            self.assertEqual(rules(P("HP:0034402")), ["Rhabdoid tumor at any age"])
+            self.assertEqual(rules(P("HP:0034401")), ["Atypical teratoid/rhabdoid tumor at any age"])
+            self.assertEqual(rules(Case("x", [Finding("HP:0002666", Status.ABSENT), Finding("HP:0002666", Status.FAMILY)])), [])
+
     def test_notes_helpers(self):
         from hoofbeats import cancer_sets as cs
         path = Path(tempfile.mkdtemp()) / "x.json"
@@ -3858,6 +3898,28 @@ class TestCancerSets(unittest.TestCase):
                          "A germline [masked] variant in [masked] syndrome; [masked] and [masked].")
         self.assertEqual(cs.genes_mentioned("RET was normal. A pathogenic STK11 variant. BRCA1 testing was offered"),
                          ["STK11"])
+
+    def test_title_labels_need_an_inherited_change(self):
+        from hoofbeats import cancer_sets as cs
+        truth = {k: ["OMIM:1"] for k in ("DICER1", "Rhabdoid predisposition", "Hereditary PGL/PCC", "MEN1", "HBOC", "NF2", "VHL")}
+        L = lambda t: cs.title_label(t, truth)
+        self.assertIsNone(L("Thoracic SMARCA4-deficient undifferentiated tumor: a case report"))      # a tumour stain
+        self.assertEqual(L("Germline SMARCB1 variant in an infant"), "Rhabdoid predisposition")
+        self.assertEqual(L("A family with rhabdoid tumour predisposition"), "Rhabdoid predisposition")
+        self.assertIsNone(L("Somatic SDHA mutations in paragangliomas in siblings"))
+        self.assertIsNone(L("Follicular thyroid carcinoma with a somatic DICER1 gene mutation"))
+        self.assertIsNone(L("Sertoli-Leydig cell tumor without DICER1 hotspot mutation"))
+        self.assertEqual(L("DICER1 syndrome and embryonal rhabdomyosarcoma of the cervix"), "DICER1")
+        self.assertEqual(L("Pleuropulmonary blastoma in a child"), "DICER1")                      # the tumour names it
+        self.assertEqual(L("A sporadic case of multiple endocrine neoplasia type 1"), "MEN1")      # new in the family
+        self.assertIsNone(L("Olaparib in breast cancer with a somatic BRCA2 mutation"))
+        self.assertEqual(L("Breast cancer in a BRCA2-mutation carrier"), "HBOC")
+        self.assertIsNone(L("A pediatric NF2-wildtype schwannoma"))
+        self.assertIsNone(L("Sporadic hemangioblastoma not associated with von Hippel-Lindau syndrome"))
+        self.assertEqual(cs.mask("Pleuropulmonary blastoma and a germline DICER1 variant (DICER1 syndrome)."),
+                         "Pleuropulmonary blastoma and a germline [masked] variant ([masked]).")
+        self.assertEqual(cs.mask("Bilateral retinoblastoma; hereditary retinoblastoma."),
+                         "Bilateral retinoblastoma; [masked] retinoblastoma.")
 
 
 class TestFhir(unittest.TestCase):

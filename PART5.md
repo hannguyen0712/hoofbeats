@@ -281,6 +281,24 @@ Referral flag (CPS share ≥ 1.4%, set on dev for 90% sensitivity), held: sensit
 causal gene for 69.2% (42.8 to 92.0), median 4 genes. The cancer-clinic prior is not adopted. Six reviewed cases:
 `results/oncology/demo.json`.
 
+### Tumours that warrant germline testing on their own (`eval_tumour_rules.py`, Dec 8)
+
+Guidelines recommend germline testing for every patient with some tumours, whatever the family history: adrenocortical
+and choroid plexus carcinoma (TP53), pheochromocytoma and paraganglioma, medullary thyroid carcinoma (RET),
+hemangioblastoma, retinoblastoma, pleuropulmonary and pituitary blastoma (DICER1), rhabdoid tumours and AT/RT,
+sebaceous carcinoma, bilateral vestibular schwannoma, SEGA, ovarian and pancreatic cancer, male breast cancer, and
+breast (50 or younger), colorectal and endometrial cancer (before 50). The table with genes and sources is
+`hoofbeats/resources/germline_tumours.tsv`; more specific HPO terms count. A met rule raises the referral to at least
+germline review suggested and adds its genes to the panel, like the family-history rules. Age-limited rules need an
+age; the age on the record is taken as the age at diagnosis.
+
+On the oncology pool (`results/oncology/tumour_rules.md`): fires for 13 of 90 syndrome patients with a tumour, and the
+reported gene is among the rule's genes for 12 (the other: AKT1 Cowden with breast cancer, where the rule names PTEN);
+fires for none of 143 patients with tumours from other diseases and none of 86 syndrome patients without a tumour.
+Phenopackets give the age at the last encounter, so the age-limited rules are undercounted here. Ten of the 13 are
+rhabdoid tumour predisposition: the rule mostly adds the syndromes the ranking already finds; its value is the
+guideline reason on the card, not the ranking.
+
 ## TP53 database: germline carriers (`eval_cancer_sets.py tp53`)
 
 1,827 confirmed or obligatory TP53 carriers with a tumour, from 1,418 families (NCI TP53 Database r21). Findings:
@@ -326,6 +344,35 @@ syndrome's gene for 53.5% (44.4 to 61.6). Best Top-10 (15+ notes): Peutz-Jeghers
 81%, NF1 78%. Worst: rhabdoid predisposition 5%, DICER1 17%, ataxia-telangiectasia 25%, Lynch 27%, FAP 28%, where
 the note mostly describes the tumour. The tumour notes are labelled from their titles only, so some may be
 undiagnosed syndromes.
+
+### Labels, masking and tumour names (Dec 8)
+
+The two worst syndromes were mostly a labelling problem. A title that names SMARCB1 or SMARCA4 was labelled rhabdoid
+tumour predisposition, but almost all of those papers describe adult tumours that lost the protein ("SMARCA4-deficient
+thoracic tumour"): median age 46 (dev) and 54 (test) for an infant syndrome. DICER1 had papers about somatic or absent
+DICER1 changes, and masking removed "pleuropulmonary blastoma", DICER1's defining tumour.
+
+- Labels (`cancer_sets.title_label`): a label that rests on a gene name alone (DICER1, BAP1, SMARCB1/SMARCA4, FH,
+  SDHx, CDKN2A) also needs the title to say the change is inherited; gene-word labels are not given when the title
+  calls the change somatic, wild-type, sporadic or negative. Syndrome names keep their label.
+- Masking hides the syndrome words and gene symbols and keeps the tumour ("pleuropulmonary blastoma", "bilateral
+  retinoblastoma").
+- The reader now knows 26 tumour abbreviations (AT/RT, PPB, MTC, PHEO, PGL, CRC ...; ambiguous ones need a tumour or
+  organ word nearby) and 25 tumour names HPO has no label for (`resources/tumour_synonyms.tsv`: colorectal, rectal,
+  endometrial and thyroid cancer, pancreatic neuroendocrine tumour, adenomatous polyps, SCCOHT ...). "Colorectal
+  cancer" was read as "Neoplasm", so Lynch notes lost their main tumour. No finding changes in the 64 PMC dev texts.
+
+Saved ranks under the new labels (`eval_cancer_sets.py relabel`, `results/cancer_sets/relabel.md`; nothing ranked
+again; notes that no longer name a syndrome are left out):
+
+| Test half, % | syndrome notes | combined Top-10 | among syndromes, by family, Top-10 |
+|---|---|---|---|
+| as saved | 897 | 47.9 (38.1 to 56.8) | 69.0 (59.3 to 77.4) |
+| relabelled | 804 | 51.6 (42.2 to 60.1) | 74.0 (66.0 to 80.9) |
+
+Only 2 of 39 rhabdoid notes and 19 of 33 DICER1 notes on test describe an inherited change. The label rule was written
+after reading the titles of both halves, so these numbers describe a cleaner set, not a held-out test of the rule.
+The masking and reader changes need the note texts (`notes --half dev`) before their effect can be measured.
 
 ## Text reading against curated findings (`eval_cancer_sets.py pairs`)
 
