@@ -281,6 +281,24 @@ Referral flag (CPS share ≥ 1.4%, set on dev for 90% sensitivity), held: sensit
 causal gene for 69.2% (42.8 to 92.0), median 4 genes. The cancer-clinic prior is not adopted. Six reviewed cases:
 `results/oncology/demo.json`.
 
+### Tumours that warrant germline testing on their own (`eval_tumour_rules.py`, Dec 8)
+
+Guidelines recommend germline testing for every patient with some tumours, whatever the family history: adrenocortical
+and choroid plexus carcinoma (TP53), pheochromocytoma and paraganglioma, medullary thyroid carcinoma (RET),
+hemangioblastoma, retinoblastoma, pleuropulmonary and pituitary blastoma (DICER1), rhabdoid tumours and AT/RT,
+sebaceous carcinoma, bilateral vestibular schwannoma, SEGA, ovarian and pancreatic cancer, male breast cancer, and
+breast (50 or younger), colorectal and endometrial cancer (before 50). The table with genes and sources is
+`hoofbeats/resources/germline_tumours.tsv`; more specific HPO terms count. A met rule raises the referral to at least
+germline review suggested and adds its genes to the panel, like the family-history rules. Age-limited rules need an
+age; the age on the record is taken as the age at diagnosis.
+
+On the oncology pool (`results/oncology/tumour_rules.md`): fires for 13 of 90 syndrome patients with a tumour, and the
+reported gene is among the rule's genes for 12 (the other: AKT1 Cowden with breast cancer, where the rule names PTEN);
+fires for none of 143 patients with tumours from other diseases and none of 86 syndrome patients without a tumour.
+Phenopackets give the age at the last encounter, so the age-limited rules are undercounted here. Ten of the 13 are
+rhabdoid tumour predisposition: the rule mostly adds the syndromes the ranking already finds; its value is the
+guideline reason on the card, not the ranking.
+
 ## TP53 database: germline carriers (`eval_cancer_sets.py tp53`)
 
 1,827 confirmed or obligatory TP53 carriers with a tumour, from 1,418 families (NCI TP53 Database r21). Findings:
