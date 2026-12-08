@@ -1,0 +1,30 @@
+# Tumours that warrant germline testing on their own, whatever the family history (the patient's own tumour; more
+# specific HPO terms count too). younger_than: only before this age (the age on the record is taken as the age at
+# diagnosis); sex: only in this sex. genes: the germline genes the guideline names. Sources are the guideline or
+# consensus statement that recommends testing for every such patient.
+hpo_id	tumour	younger_than	sex	genes	syndromes	source
+HP:0006744	adrenocortical carcinoma			TP53	Li-Fraumeni	ACMG/NSGC referral indications (Hampel et al., Genet Med 2015); Chompret criteria
+HP:0030392	choroid plexus carcinoma			TP53	Li-Fraumeni	ACMG/NSGC referral indications (Hampel et al., Genet Med 2015); Chompret criteria
+HP:0002666	pheochromocytoma			RET;VHL;NF1;SDHA;SDHB;SDHC;SDHD;SDHAF2;TMEM127;MAX;FH	hereditary paraganglioma-pheochromocytoma, MEN2, VHL, NF1	Endocrine Society guideline (Lenders et al., JCEM 2014); NCCN Neuroendocrine Tumors
+HP:0002668	paraganglioma			SDHB;SDHD;SDHC;SDHA;SDHAF2;VHL;RET;NF1;TMEM127;MAX;FH	hereditary paraganglioma-pheochromocytoma	Endocrine Society guideline (Lenders et al., JCEM 2014); NCCN Neuroendocrine Tumors
+HP:0002865	medullary thyroid carcinoma			RET	MEN2	American Thyroid Association guideline (Wells et al., Thyroid 2015)
+HP:0010797	hemangioblastoma			VHL	von Hippel-Lindau	ACMG/NSGC referral indications (Hampel et al., Genet Med 2015)
+HP:0009711	retinal capillary hemangioma			VHL	von Hippel-Lindau	ACMG/NSGC referral indications (Hampel et al., Genet Med 2015)
+HP:0030393	endolymphatic sac tumor			VHL	von Hippel-Lindau	ACMG/NSGC referral indications (Hampel et al., Genet Med 2015)
+HP:0009919	retinoblastoma			RB1	heritable retinoblastoma	ACMG/NSGC referral indications (Hampel et al., Genet Med 2015)
+HP:0100528	pleuropulmonary blastoma			DICER1	DICER1	AACR pediatric predisposition workshop (Schultz et al., Clin Cancer Res 2018)
+HP:0034921	pituitary blastoma			DICER1	DICER1	AACR pediatric predisposition workshop (Schultz et al., Clin Cancer Res 2018)
+HP:0034836	cystic nephroma	18		DICER1	DICER1	AACR pediatric predisposition workshop (Schultz et al., Clin Cancer Res 2018)
+HP:0034557	rhabdoid tumor			SMARCB1;SMARCA4	rhabdoid tumor predisposition	AACR pediatric predisposition workshop (Foulkes et al., Clin Cancer Res 2017)
+HP:0034401	atypical teratoid/rhabdoid tumor			SMARCB1;SMARCA4	rhabdoid tumor predisposition	AACR pediatric predisposition workshop (Foulkes et al., Clin Cancer Res 2017)
+HP:0030410	sebaceous gland carcinoma			MLH1;MSH2;MSH6;PMS2;EPCAM	Lynch (Muir-Torre)	ACMG/NSGC referral indications (Hampel et al., Genet Med 2015)
+HP:0009589	bilateral vestibular schwannoma			NF2	NF2-related schwannomatosis	NF2 diagnostic criteria (Plotkin et al., Genet Med 2022)
+HP:0009718	subependymal giant-cell astrocytoma			TSC1;TSC2	tuberous sclerosis	TSC diagnostic criteria (Northrup et al., Pediatr Neurol 2021)
+HP:0025318	ovarian carcinoma			BRCA1;BRCA2;BRIP1;RAD51C;RAD51D;PALB2;MLH1;MSH2;MSH6;PMS2;EPCAM	hereditary breast and ovarian cancer, Lynch	NCCN Genetic/Familial High-Risk Assessment: Breast, Ovarian, Pancreatic
+HP:0006725	pancreatic adenocarcinoma			BRCA1;BRCA2;PALB2;ATM;CDKN2A;MLH1;MSH2;MSH6;PMS2;EPCAM;TP53;STK11	hereditary breast and ovarian cancer, Lynch, familial melanoma	NCCN Genetic/Familial High-Risk Assessment: Breast, Ovarian, Pancreatic
+HP:0003002	breast carcinoma		male	BRCA2;BRCA1;PALB2;CHEK2	hereditary breast and ovarian cancer	NCCN Genetic/Familial High-Risk Assessment: Breast, Ovarian, Pancreatic
+HP:0003002	breast carcinoma	51		BRCA1;BRCA2;PALB2;TP53;CHEK2;ATM;CDH1;PTEN	hereditary breast and ovarian cancer	NCCN Genetic/Familial High-Risk Assessment: Breast, Ovarian, Pancreatic (50 or younger)
+HP:0003003	colorectal cancer	50		MLH1;MSH2;MSH6;PMS2;EPCAM;APC;MUTYH	Lynch, adenomatous polyposis	NCCN Genetic/Familial High-Risk Assessment: Colorectal (before 50)
+HP:0100743	rectal cancer	50		MLH1;MSH2;MSH6;PMS2;EPCAM;APC;MUTYH	Lynch, adenomatous polyposis	NCCN Genetic/Familial High-Risk Assessment: Colorectal (before 50)
+HP:0006716	hereditary nonpolyposis colorectal carcinoma	50		MLH1;MSH2;MSH6;PMS2;EPCAM	Lynch	NCCN Genetic/Familial High-Risk Assessment: Colorectal (before 50)
+HP:0012114	endometrial carcinoma	50		MLH1;MSH2;MSH6;PMS2;EPCAM	Lynch	NCCN Genetic/Familial High-Risk Assessment: Colorectal (before 50)
