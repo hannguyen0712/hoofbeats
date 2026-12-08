@@ -3858,6 +3858,30 @@ class TestCancerSets(unittest.TestCase):
         self.assertIsNone(cs.relative_meta(mum, cousin)["degree"])
         self.assertEqual(cs.relative_meta(pro, cousin)["degree"], 3)
 
+    def test_tumour_rules(self):
+        from types import SimpleNamespace
+        from unittest import mock
+        from hoofbeats import oncology as on
+        par = {"HP:0006880": {"HP:0010797"}, "HP:0034402": {"HP:0034557"}}
+        r = SimpleNamespace(ont=SimpleNamespace(ancestors=lambda t: frozenset({t} | par.get(t, set())), resolve=lambda t: t,
+                                                name=lambda t: t))
+        P = lambda *ts, **m: Case("x", [Finding(t, Status.PRESENT) for t in ts], meta=m)
+        with mock.patch.object(on, "neoplasm_terms", lambda r: {"HP:0002865", "HP:0003003", "HP:0003002", "HP:0006880",
+                                                                 "HP:0034402", "HP:0034401", "HP:0002666"}):
+            rules = lambda c: [x["rule"] for x in on.tumour_rules(r, c)]
+            self.assertEqual(rules(P("HP:0002865")), ["Medullary thyroid carcinoma at any age"])
+            self.assertEqual(on.tumour_rules(r, P("HP:0002865"))[0]["genes"], ["RET"])
+            self.assertEqual(rules(P("HP:0003003", age=42)), ["Colorectal cancer before 50"])
+            self.assertEqual(rules(P("HP:0003003", age=50)), [])
+            self.assertEqual(rules(P("HP:0003003")), [])                  # an age limit needs a known age
+            self.assertEqual(rules(P("HP:0003002", sex="male", age=70)), ["Breast carcinoma in a male"])
+            self.assertEqual(rules(P("HP:0003002", sex="female", age=66)), [])
+            self.assertEqual(rules(P("HP:0003002", sex="female", age=40)), ["Breast carcinoma before 51"])
+            self.assertEqual(rules(P("HP:0006880")), ["Hemangioblastoma at any age"])     # a more specific term counts
+            self.assertEqual(rules(P("HP:0034402")), ["Rhabdoid tumor at any age"])
+            self.assertEqual(rules(P("HP:0034401")), ["Atypical teratoid/rhabdoid tumor at any age"])
+            self.assertEqual(rules(Case("x", [Finding("HP:0002666", Status.ABSENT), Finding("HP:0002666", Status.FAMILY)])), [])
+
     def test_notes_helpers(self):
         from hoofbeats import cancer_sets as cs
         path = Path(tempfile.mkdtemp()) / "x.json"
