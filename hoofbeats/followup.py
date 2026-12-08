@@ -48,6 +48,9 @@ VALUE_REF = re.compile(r"(?P<v>-?\d+(\.\d+)?)[^()\d]*\((ref(erence)?( range)?[:\
 CAUSAL = {"pathogenic", "likely pathogenic"}
 STRONG = 0.90
 MAX_IMPLIED = 5     # a result with no details marks at most this many findings; a vaguer one must say which
+# zygosity of a gene result, from its result, details or classification text
+BIALLELIC = re.compile(r"homozyg|compound[- ]heterozyg|bi-?allelic|two (?:\w+ ){0,2}variants|in trans\b", re.I)
+MONOALLELIC = re.compile(r"(?<!compound )(?<!compound-)heterozyg|mono-?allelic|single (?:\w+ ){0,2}variant", re.I)
 CLASS = re.compile(r"\b(likely pathogenic|pathogenic|uncertain significance|vus|likely benign|benign)\b", re.I)
 
 
@@ -59,6 +62,21 @@ def classification(t: dict) -> str:
         return cls
     m = CLASS.search(f"{t.get('result') or ''} {t.get('details') or ''}")
     return {"vus": "uncertain significance"}.get(m.group(1).lower(), m.group(1).lower()) if m else ""
+
+
+def zygosity(t: dict) -> str | None:
+    text = " ".join(str(t.get(k) or "") for k in ("result", "details", "classification", "zygosity"))
+    return "biallelic" if BIALLELIC.search(text) else "heterozygous" if MONOALLELIC.search(text) else None
+
+
+def fits_zygosity(wk, d: str, zyg: str | None) -> bool:
+    # does the disease's inheritance fit the variant's zygosity? Unknown either way: yes. Heterozygous fits a dominant
+    # or X-linked disease (a heterozygous variant alone does not cause a recessive one); biallelic fits a recessive one
+    from .model import DOMINANT, RECESSIVE, X_LINKED, X_RECESSIVE
+    modes = {m for m, _ in wk.r.db.inherit.get(d, [])} if wk and zyg else set()
+    if not modes or not modes & {DOMINANT, RECESSIVE, X_LINKED, X_RECESSIVE}:
+        return True
+    return bool(modes & {DOMINANT, X_LINKED, X_RECESSIVE}) if zyg == "heterozygous" else RECESSIVE in modes
 
 
 def vague(wk, tid: str | None, n_found: int) -> bool:
@@ -211,7 +229,8 @@ def interpret(wk, before: dict, c0, ex0, results: list[dict]) -> tuple[list[dict
                                                       else tid[5:].split(","))) if g.strip()]
         cls = classification(t)
         if gs or (tid or "").startswith("GENE:"):
-            row["genes"], row["classification"] = gs, cls or None
+            row["genes"], row["classification"], row["zygosity"] = gs, cls or None, zygosity(t)
+            row["matched"] = row["matched"] or ("GENE:" + ",".join(gs) if gs else None)   # a gene test by its genes
             if kind == "positive" and cls in CAUSAL:
                 genes += [g for g in gs if g not in genes]
                 row["effect"].append(f"genes added to the case: {', '.join(gs)}")
@@ -255,25 +274,40 @@ def statuses(wk, before: dict, after: dict, rows: list[dict], probs: dict) -> li
     # the status of every disease shown after the follow-up (see the top of the file)
     causal = {g for x in rows for g in (x.get("genes") or []) if x["kind"] == "positive"
               and (x.get("classification") or "") in CAUSAL}
+    zyg = {g: x.get("zygosity") for x in rows for g in (x.get("genes") or []) if g in causal}
+    # for each gene, the disease it confirms: the best-ranked one whose inheritance fits the zygosity (else the
+    # best-ranked one); the others of that gene "fit less"
+    pick = {}
+    for g in causal:
+        with_g = [x["id"] for x in after.get("top", []) if wk and g in set(wk.gene_list(x["id"])[0])]
+        fit = [d for d in with_g if fits_zygosity(wk, d, zyg.get(g))]
+        if fit or with_g:
+            pick[g] = (fit or with_g)[0]
     # a positive gene result supports a disease only when classified pathogenic / likely pathogenic
     is_gene = lambda x: "genes" in x or str(x.get("matched") or "").startswith("GENE:")
     pos = {x["matched"] for x in rows if x["kind"] == "positive" and x["matched"]
            and (not is_gene(x) or (x.get("classification") or "") in CAUSAL)}
     bt = ((before.get("tests") or {}).get("diseases") or {})
     at = ((after.get("tests") or {}).get("diseases") or {})
-    out, gene_done = [], set()
+    out = []
     for x in after.get("top", []):            # best first, so the best-fitting disease of a gene is met first
         d = x["id"]
         dgenes = set(wk.gene_list(d)[0]) if wk else set()
         confirm_tests = {t["id"] for t in (bt.get(d) or {}).get("tests") or [] if "confirm" in (t.get("role") or "")}
         p = probs.get(d, 0.0)
-        if causal & dgenes and not causal & dgenes <= gene_done:
-            level, why = "confirmed", (f"disease-causing variant in {', '.join(sorted(causal & dgenes))}; of the "
-                                       "diseases of this gene, the one the findings fit best")
-            gene_done |= causal & dgenes
+        mine = sorted(g for g in causal & dgenes if pick.get(g) == d)
+        if mine:
+            z = {zyg.get(g) for g in mine} - {None}
+            level, why = "confirmed", (f"disease-causing variant in {', '.join(mine)}" + (f" ({', '.join(sorted(z))})" if z
+                                       else "") + "; of the diseases of this gene, the best-ranked one whose inheritance "
+                                       "fits the result")
         elif causal & dgenes:
-            level, why = "same gene, fits less", (f"variant in {', '.join(sorted(causal & dgenes))}, which also causes "
-                                                  "a disease ranked higher (allelic disease): the findings fit that one better")
+            g = sorted(causal & dgenes)
+            bad = [x for x in g if not fits_zygosity(wk, d, zyg.get(x))]
+            level, why = "same gene, fits less", (
+                f"variant in {', '.join(g)} is {zyg[bad[0]]}, which does not fit this disease's inheritance" if bad else
+                f"variant in {', '.join(g)}, which also causes a disease ranked higher (allelic disease): the findings "
+                "fit that one better")
         elif p >= STRONG and pos & confirm_tests:
             level, why = "strongly supported", (f"probability {p:.0%} and a confirming test came back positive: "
                                                 + ", ".join(sorted(t["test"] for t in bt[d]["tests"] if t["id"] in pos)))

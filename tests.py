@@ -1659,6 +1659,24 @@ class TestFollowup(unittest.TestCase):
         rows[0]["classification"] = "pathogenic"        # a classified one does count as a confirming test
         self.assertEqual(statuses(None, before, after, rows, {"OMIM:1": 0.95})[0]["status"], "strongly supported")
 
+    def test_zygosity_picks_the_disease(self):
+        from types import SimpleNamespace as NS
+        from hoofbeats.followup import statuses, zygosity
+        self.assertEqual(zygosity({"result": "Heterozygous pathogenic variant in MSH2"}), "heterozygous")
+        self.assertEqual(zygosity({"result": "positive", "details": "compound heterozygous, in trans"}), "biallelic")
+        self.assertEqual(zygosity({"result": "Two pathogenic variants in MSH2"}), "biallelic")
+        self.assertIsNone(zygosity({"result": "Pathogenic variant in MSH2"}))
+        # a recessive disease ranked first and a dominant one second, both of MSH2
+        inherit = {"OMIM:R": [("HP:0000007", frozenset())], "OMIM:D": [("HP:0000006", frozenset())]}
+        wk = NS(r=NS(db=NS(inherit=inherit)), gene_list=lambda d: (["MSH2"] if d in inherit else [], ""))
+        after = {"top": [{"id": "OMIM:R", "name": "recessive"}, {"id": "OMIM:D", "name": "dominant"}], "tests": {}}
+        row = lambda z: [{"test": "MSH2", "kind": "positive", "matched": "GENE:MSH2", "genes": ["MSH2"],
+                          "classification": "pathogenic", "zygosity": z}]
+        got = lambda z: {x["id"]: x["status"] for x in statuses(wk, {}, after, row(z), {})}
+        self.assertEqual(got("heterozygous"), {"OMIM:R": "same gene, fits less", "OMIM:D": "confirmed"})
+        self.assertEqual(got("biallelic"), {"OMIM:R": "confirmed", "OMIM:D": "same gene, fits less"})
+        self.assertEqual(got(None), {"OMIM:R": "confirmed", "OMIM:D": "same gene, fits less"})   # unknown: best-ranked
+
 
 class TestImageContext(unittest.TestCase):
     @classmethod
