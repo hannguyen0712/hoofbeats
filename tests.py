@@ -2453,8 +2453,9 @@ EXTRA_TERMS = "".join(f"[Term]\nid: {i}\nname: {n}\n{s}is_a: HP:0000118\n\n" for
     ("HP:0002666", "Pheochromocytoma", ""), ("HP:9000001", "Jumping", 'synonym: "Hopping" EXACT []\n'),
     ("HP:9000002", "Atypical sorting", 'synonym: "Ordering" EXACT []\n'),
     ("HP:0033106", "Elevated circulating D-dimer concentration", 'synonym: "Elevated D dimer" EXACT []\n'),
-    ("HP:0011705", "First degree atrioventricular block", ""), ("HP:0034401", "Atypical teratoid/rhabdoid tumor", ""),
-    ("HP:0100528", "Pleuropulmonary blastoma", "")))
+    ("HP:0011705", "First degree atrioventricular block", ""), ("HP:0003003", "Colon cancer", ""),
+    ("HP:0012114", "Endometrial carcinoma", ""), ("HP:0034401", "Atypical teratoid/rhabdoid tumor", ""),
+    ("HP:0100528", "Pleuropulmonary blastoma", ""), ("HP:0034558", "Rhabdoid tumor of the ovary", "")))
 
 
 class TestExtractorRules(unittest.TestCase):
@@ -2559,10 +2560,15 @@ class TestExtractorRules(unittest.TestCase):
         self.assertEqual(Extractor(self.ont, rewrites=False).mentions("She was hyperammonemic. Pain in the chest."), [])
 
     def test_tumour_names_and_abbreviations(self):
-        # the tumour rows of abbreviations.tsv
+        # resources/tumour_synonyms.tsv and the tumour rows of abbreviations.tsv
         P = Status.PRESENT
+        self.assertEqual(self.st("Colonoscopy showed colorectal cancer."), {("HP:0003003", P)})
+        self.assertEqual(self.st("Colonoscopy showed CRC."), {("HP:0003003", P)})
+        self.assertEqual(self.st("No endometrial cancer."), {("HP:0012114", Status.ABSENT)})
+        self.assertEqual(self.st("Her mother had endometrial adenocarcinoma."), {("HP:0012114", Status.FAMILY)})
         self.assertEqual(self.st("Histology confirmed AT/RT."), {("HP:0034401", P)})
         self.assertEqual(self.st("PPB type I."), {("HP:0100528", P)})
+        self.assertEqual(self.st("Small cell carcinoma of the ovary, hypercalcemic type."), {("HP:0034558", P)})
         self.assertEqual(self.st("CT showed a PHEO."), {("HP:0002666", P)})
         self.assertIn(("HP:0002666", P), self.st("A 3 cm adrenal mass, PCC."))
         self.assertEqual(self.st("He received PCC for bleeding."), set())     # PCC needs an adrenal or tumour word
