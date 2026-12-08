@@ -1,0 +1,21 @@
+# Surveillance after a confirmed cancer predisposition syndrome (hoofbeats/followup.py): shown with a disease the
+# follow-up marks "confirmed" through a disease-causing variant in one of the genes. Hand-made from the sources named;
+# a summary for the doctor, not a care plan (guidelines differ in details and change).
+# genes: several separated by ;  sex: any or female  start: age in years the test starts (0 = from birth)
+genes	syndrome	test	start	interval	sex	source
+MLH1;MSH2;EPCAM	Lynch syndrome	colonoscopy (or 2-5 years before the earliest colorectal cancer in the family)	20	every 1-2 years	any	Lindor et al., JAMA 2006, PMID 17003399; GeneReviews Lynch syndrome, NBK1211
+MSH6;PMS2	Lynch syndrome	colonoscopy (or 2-5 years before the earliest colorectal cancer in the family)	30	every 1-2 years	any	NCCN as summarised in PMC10936860; Lindor et al. 2006 (MSH6 from age 30), PMID 17003399
+MLH1;MSH2;MSH6;PMS2;EPCAM	Lynch syndrome	transvaginal ultrasound and endometrial biopsy	30	every 1-2 years	female	CDC, Lynch syndrome medical options (cdc.gov/genomics); GeneReviews NBK1211
+MLH1;MSH2;MSH6;PMS2;EPCAM	Lynch syndrome	upper gastrointestinal endoscopy	30	every 3-5 years	any	CDC, Lynch syndrome medical options (cdc.gov/genomics); GeneReviews NBK1211
+APC	familial adenomatous polyposis	colonoscopy or sigmoidoscopy	10	every 1-2 years	any	GeneReviews APC-associated polyposis, NBK1345 (from age 10-12); ESMO, PMC5321096 (every 1-2 years)
+APC	familial adenomatous polyposis	upper gastrointestinal endoscopy	20	by age 20-30, then as findings require	any	GeneReviews APC-associated polyposis, NBK1345
+TP53	Li-Fraumeni syndrome	whole-body MRI and brain MRI	0	every year	any	Frebourg et al., Eur J Hum Genet 2020, PMC7609280; Kratz et al., Clin Cancer Res 2017, PMID 28572266
+TP53	Li-Fraumeni syndrome	clinical examination and abdominal ultrasound (children)	0	every 6 months	any	Frebourg et al. 2020, PMC7609280
+TP53	Li-Fraumeni syndrome	breast MRI	20	every year	female	Frebourg et al. 2020, PMC7609280; UK guidance, PMC7848057
+VHL	von Hippel-Lindau disease	dilated retinal examination	0	every 6-12 months	any	VHL Alliance surveillance guidelines 2020; PMC9254711
+VHL	von Hippel-Lindau disease	plasma free metanephrines	5	every year	any	VHL Alliance surveillance guidelines 2020; PMC9254711
+VHL	von Hippel-Lindau disease	MRI of the brain and spine	11	every 2 years	any	VHL Alliance surveillance guidelines 2020
+VHL	von Hippel-Lindau disease	audiometry	11	every 2 years	any	PMC9254711; VHL Alliance surveillance guidelines 2020
+VHL	von Hippel-Lindau disease	MRI of the abdomen	15	every 2 years	any	VHL Alliance surveillance guidelines 2020
+BRCA1;BRCA2	hereditary breast and ovarian cancer	breast MRI	25	every year	female	NCCN as summarised by CDC (cdc.gov, Bring Your Brave); J Breast Imaging 2024;6(1):4
+BRCA1;BRCA2	hereditary breast and ovarian cancer	mammography (with the yearly breast MRI)	30	every year	female	NCCN as summarised by CDC (cdc.gov, Bring Your Brave); J Breast Imaging 2024;6(1):4

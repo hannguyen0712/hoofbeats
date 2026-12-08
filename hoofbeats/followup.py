@@ -79,6 +79,21 @@ def fits_zygosity(wk, d: str, zyg: str | None) -> bool:
     return bool(modes & {DOMINANT, X_LINKED, X_RECESSIVE}) if zyg == "heterozygous" else RECESSIVE in modes
 
 
+def surveillance(genes, sex: str | None = None, age=None) -> list[dict]:
+    # resources/surveillance.tsv rows for these genes; female-only rows left out for a male; "now": the start age is
+    # reached (unknown age: not said)
+    from .data import resource
+    out = []
+    for row in resource("surveillance.tsv"):
+        if not set(row["genes"].split(";")) & set(genes) or (row["sex"] == "female" and sex == "male"):
+            continue
+        start = int(row["start"])
+        out.append({"syndrome": row["syndrome"], "test": row["test"], "start_age": start, "interval": row["interval"],
+                    "sex": row["sex"], "source": row["source"],
+                    "now": None if not isinstance(age, (int, float)) else age >= start})
+    return out
+
+
 def vague(wk, tid: str | None, n_found: int) -> bool:
     # a general exam or specialist evaluation, or a test that looks for many findings here
     from .workup import is_generic
@@ -317,7 +332,8 @@ def statuses(wk, before: dict, after: dict, rows: list[dict], probs: dict) -> li
         from .workup import is_generic
         nxt = [t["test"] for t in ((at.get(d) or {}).get("tests") or [])
                if not is_generic(t["test"], len(t.get("shows") or []))][:3] if level == "not yet confirmed" else []
-        out.append({"id": d, "name": x["name"], "status": level, "why": why, "next_tests": nxt})
+        out.append({"id": d, "name": x["name"], "status": level, "why": why, "next_tests": nxt,
+                    **({"genes": mine} if level == "confirmed" else {})})
     return out
 
 
@@ -368,6 +384,10 @@ def cmd_followup(a, hb):
     new_findings = [f for f in after["findings"] if (f["hpo_id"], f["status"]) not in old]
     probs = {x["id"]: x["p_after"] for x in changes}
     status = statuses(wk, before, after, rows, probs)
+    for x in status:
+        if x["status"] == "confirmed":
+            from .numbers import age_years
+            x["surveillance"] = surveillance(x["genes"], c1.meta.get("sex"), age_years(c1.meta.get("age")))
     result = {"case_id": case_id, "followup": str(new_path), "before": str(out / "before" / f"{case_id}.json"),
               "after": str(out / "after" / f"{case_id}.json"), "merged_case": str(merged_path),
               "test_results": rows, "new_findings": new_findings, "changes": changes, "status": status,
@@ -393,6 +413,12 @@ def cmd_followup(a, hb):
     if best:
         print(f"\n{best['name']}: {best['status']} ({best['why']})"
               + (f"; next tests: {', '.join(best['next_tests'])}" if best["next_tests"] else ""))
+    for x in status:
+        if x.get("surveillance"):
+            print(f"\nSurveillance for {x['name']} (a summary of published guidance; the care team decides):")
+            for v in x["surveillance"]:
+                print(f"   {v['test']}: {v['interval']} from age {v['start_age']}" + (" (female)" if v["sex"] == "female" else "")
+                      + (" - due now" if v["now"] else "") + f"  [{v['source']}]")
     hb.wrote(out / "followup.json")
 
 

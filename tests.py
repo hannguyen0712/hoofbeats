@@ -1659,6 +1659,22 @@ class TestFollowup(unittest.TestCase):
         rows[0]["classification"] = "pathogenic"        # a classified one does count as a confirming test
         self.assertEqual(statuses(None, before, after, rows, {"OMIM:1": 0.95})[0]["status"], "strongly supported")
 
+    def test_surveillance(self):
+        from hoofbeats.data import resource
+        from hoofbeats.followup import surveillance
+        rows = resource("surveillance.tsv")
+        self.assertTrue(all(r["source"] and r["interval"] and r["sex"] in ("any", "female") and r["start"].isdigit()
+                            for r in rows))
+        boy = surveillance(["TP53"], "male", 9)
+        self.assertEqual({x["test"] for x in boy}, {"whole-body MRI and brain MRI",
+                                                     "clinical examination and abdominal ultrasound (children)"})
+        self.assertTrue(all(x["now"] for x in boy))
+        woman = {x["test"]: x["now"] for x in surveillance(["MSH6"], "female", 25)}
+        self.assertFalse(woman["colonoscopy (or 2-5 years before the earliest colorectal cancer in the family)"])
+        self.assertIn("transvaginal ultrasound and endometrial biopsy", woman)
+        self.assertEqual(surveillance(["FBN1"]), [])                     # not a cancer predisposition gene
+        self.assertIsNone(surveillance(["VHL"])[0]["now"])               # age unknown
+
     def test_zygosity_picks_the_disease(self):
         from types import SimpleNamespace as NS
         from hoofbeats.followup import statuses, zygosity
