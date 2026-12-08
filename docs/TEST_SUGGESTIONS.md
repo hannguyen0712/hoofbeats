@@ -161,6 +161,14 @@ disease's OMIM number):
 
 GTR has no sensitivity per test, so the gene test's probabilities still use `--gene-sensitivity`.
 
+**Ranked gene list for exome or genome analysis** (`"virtual_panel"` in the JSON). When exome or genome sequencing is
+done, the lab looks at some genes first (a virtual panel). The workup lists them in order: each gene's score is the
+summed calibrated probability of the ranker's top 600 diseases that have it (`Workupper.ranked_genes`); genes the
+case already has, or tested negative for, are left out. The first 100 are shown, with the share of the 397
+calibration phenopackets (with a gene) whose causal gene was among the first 25, 50 and 100: 61.7%, 69.8% and 77.3%
+(section 4.3 has the evaluation cases). Unlike a registered panel, it is not something to order by itself: it tells
+the lab where to look first in an exome or genome.
+
 ### 3.5 Exome or genome
 
 With developmental delay or intellectual disability (HP:0012758, HP:0001249) and age under 18 (or unknown), the
@@ -305,12 +313,18 @@ Is the case's causal gene among the gene tests of the top-k diseases? (298 cases
 | 5 | 0.497 | 5 |
 | 10 | 0.574 | 10 |
 | best registered GTR panel for the top 5 | 0.554 | 99 (a panel exists for 237 of the 298 cases) |
+| ranked gene list (section 3.4), first 25 genes | 0.631 | 25 |
+| ranked gene list, first 50 genes | 0.725 | 50 |
+| ranked gene list, first 100 genes | 0.789 | 100 |
 
 - The top-k gene tests mostly follow the ranker's Top-k, plus allelic diseases that share a gene.
 - The registered panels are much larger (median 99 genes), so they also find genes when the ranker missed the
   disease. When the true disease is among the top 5 (140 cases), the top-5 gene tests find its gene in 96% and the
   best registered panel in 85% (126 cases with a panel): a panel chosen to cover two or more leading diseases does
   not always include the top one's gene.
+- On the 237 cases with a registered panel, the ranked gene list cut to the same number of genes as the best panel
+  holds the causal gene in 81.4% against the panel's 69.6%: +11.8 points [+5.9, +18.1] (paired, 95% bootstrap over
+  cases). The list's sizes (25, 50, 100) were set on the calibration cases, not on these.
 
 ### 4.4 Cancer predisposition cases
 
