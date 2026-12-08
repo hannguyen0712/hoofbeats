@@ -1,0 +1,1521 @@
+case,policy,step,rank,p_truth,burden,hidden_left,test,revealed
+PMID_28074573_HC1,workup,0,2,0.06280404812589767,0,24,clinical assessment,6.0
+PMID_28074573_HC1,workup,1,1,0.10699751194660037,1,18,dysmorphology assessment,4.0
+PMID_28074573_HC1,workup,2,3,0.0718303385151524,2,14,dermatology specialist evaluation,2.0
+PMID_28074573_HC1,workup,3,3,0.07215536014368946,4,12,,
+PMID_28074573_HC1,workup-top3,0,2,0.06280404812589767,0,24,clinical assessment,6.0
+PMID_28074573_HC1,workup-top3,1,1,0.10699751194660037,1,18,dysmorphology assessment,4.0
+PMID_28074573_HC1,workup-top3,2,3,0.0718303385151524,2,14,dermatology specialist evaluation,2.0
+PMID_28074573_HC1,workup-top3,3,3,0.07215536014368946,4,12,,
+PMID_28074573_HC1,feature-eig,0,2,0.06280404812589767,0,24,dysmorphology assessment,5.0
+PMID_28074573_HC1,feature-eig,1,3,0.05420512909618665,1,19,clinical assessment,5.0
+PMID_28074573_HC1,feature-eig,2,3,0.0718303385151524,2,14,dermatology specialist evaluation,2.0
+PMID_28074573_HC1,feature-eig,3,3,0.07215536014368946,4,12,,
+PMID_28074573_HC1,most-frequent,0,2,0.06280404812589767,0,24,dysmorphology assessment,5.0
+PMID_28074573_HC1,most-frequent,1,3,0.05420512909618665,1,19,otolaryngologist evaluation,1.0
+PMID_28074573_HC1,most-frequent,2,3,0.054389477120171545,3,18,neurodevelopmental assessment,1.0
+PMID_28074573_HC1,most-frequent,3,3,0.05703793819979297,4,17,,
+PMID_28074573_HC1,random,0,2,0.06280404812589767,0,24,renal ultrasonography,0.0
+PMID_28074573_HC1,random,1,2,0.06280404812589767,3,24,medical oncologist evaluation,1.0
+PMID_28074573_HC1,random,2,2,0.06280404812589767,5,23,abdominal CT,0.0
+PMID_28074573_HC1,random,3,2,0.06280404812589767,9,23,,
+PMID_29469822_Family_3_II_4,workup,0,7,0.03337346374508056,0,29,dysmorphology assessment,8.0
+PMID_29469822_Family_3_II_4,workup,1,59,0.0010447326255266266,1,21,clinical assessment,8.0
+PMID_29469822_Family_3_II_4,workup,2,40,0.001729695175644237,2,13,chest examination,0.0
+PMID_29469822_Family_3_II_4,workup,3,40,0.001729695175644237,3,13,,
+PMID_29469822_Family_3_II_4,workup-top3,0,7,0.03337346374508056,0,29,dysmorphology assessment,8.0
+PMID_29469822_Family_3_II_4,workup-top3,1,59,0.0010447326255266266,1,21,clinical assessment,8.0
+PMID_29469822_Family_3_II_4,workup-top3,2,40,0.001729695175644237,2,13,otolaryngologist evaluation,2.0
+PMID_29469822_Family_3_II_4,workup-top3,3,40,0.0017349920338574948,4,11,,
+PMID_29469822_Family_3_II_4,feature-eig,0,7,0.03337346374508056,0,29,clinical assessment,9.0
+PMID_29469822_Family_3_II_4,feature-eig,1,9,0.030479794532043553,1,20,neurologist evaluation,0.0
+PMID_29469822_Family_3_II_4,feature-eig,2,9,0.030479794532043553,3,20,dysmorphology assessment,7.0
+PMID_29469822_Family_3_II_4,feature-eig,3,40,0.001729695175644237,4,13,,
+PMID_29469822_Family_3_II_4,most-frequent,0,7,0.03337346374508056,0,29,neurologist evaluation,0.0
+PMID_29469822_Family_3_II_4,most-frequent,1,7,0.03337346374508056,2,29,orthopedic surgeon evaluation,2.0
+PMID_29469822_Family_3_II_4,most-frequent,2,7,0.033651611340518896,4,27,dysmorphology assessment,6.0
+PMID_29469822_Family_3_II_4,most-frequent,3,59,0.0010447326255266266,5,21,,
+PMID_29469822_Family_3_II_4,random,0,7,0.03337346374508056,0,29,cerebrospinal fluid analysis,0.0
+PMID_29469822_Family_3_II_4,random,1,7,0.03337346374508056,5,29,spine radiography,1.0
+PMID_29469822_Family_3_II_4,random,2,7,0.03363286191173752,8,28,dysmorphology assessment,7.0
+PMID_29469822_Family_3_II_4,random,3,59,0.0010447326255266266,9,21,,
+PMID_40244696_Subject_D,workup,0,1296,7.252726884695095e-05,0,44,clinical assessment,8.0
+PMID_40244696_Subject_D,workup,1,1287,7.277154640077722e-05,1,36,dysmorphology assessment,3.0
+PMID_40244696_Subject_D,workup,2,1873,5.901351117931818e-05,2,33,ophthalmologist evaluation,1.0
+PMID_40244696_Subject_D,workup,3,1873,5.905329112866087e-05,4,32,,
+PMID_40244696_Subject_D,workup-top3,0,1296,7.252726884695095e-05,0,44,clinical assessment,8.0
+PMID_40244696_Subject_D,workup-top3,1,1287,7.277154640077722e-05,1,36,dysmorphology assessment,3.0
+PMID_40244696_Subject_D,workup-top3,2,1873,5.901351117931818e-05,2,33,otolaryngologist evaluation,2.0
+PMID_40244696_Subject_D,workup-top3,3,1873,5.904664542148725e-05,4,31,,
+PMID_40244696_Subject_D,feature-eig,0,1296,7.252726884695095e-05,0,44,dysmorphology assessment,5.0
+PMID_40244696_Subject_D,feature-eig,1,1882,5.877539632664805e-05,1,39,lower limb radiographic procedure,0.0
+PMID_40244696_Subject_D,feature-eig,2,1882,5.877539632664805e-05,4,39,radiograph imaging procedure,0.0
+PMID_40244696_Subject_D,feature-eig,3,1882,5.877539632664805e-05,7,39,,
+PMID_40244696_Subject_D,most-frequent,0,1296,7.252726884695095e-05,0,44,chromosomal breakage analysis,0.0
+PMID_40244696_Subject_D,most-frequent,1,1296,7.252726884695095e-05,4,44,cytogenetic analysis,0.0
+PMID_40244696_Subject_D,most-frequent,2,1296,7.252726884695095e-05,8,44,cell function assay,0.0
+PMID_40244696_Subject_D,most-frequent,3,1296,7.252726884695095e-05,10,44,,
+PMID_40244696_Subject_D,random,0,1296,7.252726884695095e-05,0,44,gastroscopy,0.0
+PMID_40244696_Subject_D,random,1,1296,7.252726884695095e-05,4,44,biopsy of stomach,0.0
+PMID_40244696_Subject_D,random,2,1296,7.252726884695095e-05,9,44,spine radiography,2.0
+PMID_40244696_Subject_D,random,3,1294,7.255765571207892e-05,12,42,,
+PMID_26178382_UAB_R4346,workup,0,4,0.04389665306590144,0,13,dysmorphology assessment,3.0
+PMID_26178382_UAB_R4346,workup,1,6,0.029814089738423914,1,10,clinical assessment,0.0
+PMID_26178382_UAB_R4346,workup,2,6,0.029814089738423914,2,10,otolaryngologist evaluation,0.0
+PMID_26178382_UAB_R4346,workup,3,6,0.029814089738423914,4,10,,
+PMID_26178382_UAB_R4346,workup-top3,0,4,0.04389665306590144,0,13,dysmorphology assessment,3.0
+PMID_26178382_UAB_R4346,workup-top3,1,6,0.029814089738423914,1,10,neurologist evaluation,0.0
+PMID_26178382_UAB_R4346,workup-top3,2,6,0.029814089738423914,3,10,clinical assessment,0.0
+PMID_26178382_UAB_R4346,workup-top3,3,6,0.029814089738423914,4,10,,
+PMID_26178382_UAB_R4346,feature-eig,0,4,0.04389665306590144,0,13,medical oncologist evaluation,4.0
+PMID_26178382_UAB_R4346,feature-eig,1,3,0.04429748072558604,2,9,dysmorphology assessment,3.0
+PMID_26178382_UAB_R4346,feature-eig,2,6,0.030119009050603853,3,6,otolaryngologist evaluation,0.0
+PMID_26178382_UAB_R4346,feature-eig,3,6,0.030119009050603853,5,6,,
+PMID_26178382_UAB_R4346,most-frequent,0,4,0.04389665306590144,0,13,dysmorphology assessment,3.0
+PMID_26178382_UAB_R4346,most-frequent,1,6,0.029814089738423914,1,10,otolaryngologist evaluation,0.0
+PMID_26178382_UAB_R4346,most-frequent,2,6,0.029814089738423914,3,10,clinical assessment,0.0
+PMID_26178382_UAB_R4346,most-frequent,3,6,0.029814089738423914,4,10,,
+PMID_26178382_UAB_R4346,random,0,4,0.04389665306590144,0,13,skull CT,0.0
+PMID_26178382_UAB_R4346,random,1,4,0.04389665306590144,4,13,chest radiograph procedure,1.0
+PMID_26178382_UAB_R4346,random,2,4,0.04389665306590144,7,12,orthopedic surgeon evaluation,2.0
+PMID_26178382_UAB_R4346,random,3,6,0.029684165442302023,9,10,,
+PMID_26590883_Patient_NCI_309_1,workup,0,66,0.001747281451263038,0,21,clinical assessment,2.0
+PMID_26590883_Patient_NCI_309_1,workup,1,85,0.0012093862001759904,1,19,dermatology specialist evaluation,1.0
+PMID_26590883_Patient_NCI_309_1,workup,2,171,0.0005436854873465838,3,18,total neutrophil count (LOINC test),1.0
+PMID_26590883_Patient_NCI_309_1,workup,3,154,0.0006193957925421296,5,17,,
+PMID_26590883_Patient_NCI_309_1,workup-top3,0,66,0.001747281451263038,0,21,clinical assessment,2.0
+PMID_26590883_Patient_NCI_309_1,workup-top3,1,85,0.0012093862001759904,1,19,dysmorphology assessment,0.0
+PMID_26590883_Patient_NCI_309_1,workup-top3,2,85,0.0012093862001759904,2,19,neurologist evaluation,0.0
+PMID_26590883_Patient_NCI_309_1,workup-top3,3,85,0.0012093862001759904,4,19,,
+PMID_26590883_Patient_NCI_309_1,feature-eig,0,66,0.001747281451263038,0,21,total neutrophil count (LOINC test),1.0
+PMID_26590883_Patient_NCI_309_1,feature-eig,1,61,0.002004318373326917,2,20,pulmonologist evaluation,0.0
+PMID_26590883_Patient_NCI_309_1,feature-eig,2,61,0.002004318373326917,4,20,neurologist evaluation,0.0
+PMID_26590883_Patient_NCI_309_1,feature-eig,3,61,0.002004318373326917,6,20,,
+PMID_26590883_Patient_NCI_309_1,most-frequent,0,66,0.001747281451263038,0,21,total neutrophil count (LOINC test),1.0
+PMID_26590883_Patient_NCI_309_1,most-frequent,1,61,0.002004318373326917,2,20,platelet count (LOINC test),1.0
+PMID_26590883_Patient_NCI_309_1,most-frequent,2,61,0.002011689288851085,4,19,platelet morphology (LOINC test),0.0
+PMID_26590883_Patient_NCI_309_1,most-frequent,3,61,0.002011689288851085,6,19,,
+PMID_26590883_Patient_NCI_309_1,random,0,66,0.001747281451263038,0,21,hormone measurement,0.0
+PMID_26590883_Patient_NCI_309_1,random,1,66,0.001747281451263038,2,21,otolaryngologist evaluation,1.0
+PMID_26590883_Patient_NCI_309_1,random,2,52,0.0025523884486678924,4,20,Arrhythmia (LOINC test),0.0
+PMID_26590883_Patient_NCI_309_1,random,3,52,0.0025523884486678924,6,20,,
+PMID_26178382_UAB_R3175,workup,0,4,0.04389665306590144,0,13,dysmorphology assessment,3.0
+PMID_26178382_UAB_R3175,workup,1,1,0.07388287720438658,1,10,medical oncologist evaluation,4.0
+PMID_26178382_UAB_R3175,workup,2,1,0.07515495664710246,3,6,neurodevelopmental assessment,0.0
+PMID_26178382_UAB_R3175,workup,3,1,0.07515495664710246,4,6,,
+PMID_26178382_UAB_R3175,workup-top3,0,4,0.04389665306590144,0,13,dysmorphology assessment,3.0
+PMID_26178382_UAB_R3175,workup-top3,1,1,0.07388287720438658,1,10,clinical assessment,0.0
+PMID_26178382_UAB_R3175,workup-top3,2,1,0.07388287720438658,2,10,medical oncologist evaluation,4.0
+PMID_26178382_UAB_R3175,workup-top3,3,1,0.07515495664710246,4,6,,
+PMID_26178382_UAB_R3175,feature-eig,0,4,0.04389665306590144,0,13,medical oncologist evaluation,4.0
+PMID_26178382_UAB_R3175,feature-eig,1,3,0.04429748072558604,2,9,dysmorphology assessment,3.0
+PMID_26178382_UAB_R3175,feature-eig,2,1,0.07515495664710246,3,6,otolaryngologist evaluation,0.0
+PMID_26178382_UAB_R3175,feature-eig,3,1,0.07515495664710246,5,6,,
+PMID_26178382_UAB_R3175,most-frequent,0,4,0.04389665306590144,0,13,dysmorphology assessment,3.0
+PMID_26178382_UAB_R3175,most-frequent,1,1,0.07388287720438658,1,10,dermatology specialist evaluation,1.0
+PMID_26178382_UAB_R3175,most-frequent,2,1,0.07432588587564525,3,9,medical oncologist evaluation,3.0
+PMID_26178382_UAB_R3175,most-frequent,3,1,0.07515495664710246,5,6,,
+PMID_26178382_UAB_R3175,random,0,4,0.04389665306590144,0,13,electroencephalography,0.0
+PMID_26178382_UAB_R3175,random,1,4,0.04389665306590144,3,13,spine radiography,2.0
+PMID_26178382_UAB_R3175,random,2,4,0.04389665306590144,6,11,radiograph imaging procedure,0.0
+PMID_26178382_UAB_R3175,random,3,4,0.04389665306590144,9,11,,
+PMID_30859559_Patient_284672,workup,0,17,0.008733925900371683,0,53,dysmorphology assessment,17.0
+PMID_30859559_Patient_284672,workup,1,4,0.03947170485933212,1,36,clinical assessment,9.0
+PMID_30859559_Patient_284672,workup,2,5,0.03479783244383863,2,27,psychiatrist evaluation,2.0
+PMID_30859559_Patient_284672,workup,3,6,0.02674801353750243,4,25,,
+PMID_30859559_Patient_284672,workup-top3,0,17,0.008733925900371683,0,53,clinical assessment,11.0
+PMID_30859559_Patient_284672,workup-top3,1,7,0.019318445954565968,1,42,dysmorphology assessment,15.0
+PMID_30859559_Patient_284672,workup-top3,2,5,0.03479783244383863,2,27,neurologist evaluation,3.0
+PMID_30859559_Patient_284672,workup-top3,3,7,0.019833786714488558,4,24,,
+PMID_30859559_Patient_284672,feature-eig,0,17,0.008733925900371683,0,53,dentist evaluation,0.0
+PMID_30859559_Patient_284672,feature-eig,1,17,0.008733925900371683,2,53,clinical assessment,11.0
+PMID_30859559_Patient_284672,feature-eig,2,7,0.019318445954565968,3,42,psychiatrist evaluation,2.0
+PMID_30859559_Patient_284672,feature-eig,3,11,0.013746889900180748,5,40,,
+PMID_30859559_Patient_284672,most-frequent,0,17,0.008733925900371683,0,53,clinical assessment,11.0
+PMID_30859559_Patient_284672,most-frequent,1,7,0.019318445954565968,1,42,urologist evaluation,0.0
+PMID_30859559_Patient_284672,most-frequent,2,7,0.019318445954565968,3,42,psychiatrist evaluation,2.0
+PMID_30859559_Patient_284672,most-frequent,3,11,0.013746889900180748,5,40,,
+PMID_30859559_Patient_284672,random,0,17,0.008733925900371683,0,53,circulating immunoglobulin concentration (LOINC test),0.0
+PMID_30859559_Patient_284672,random,1,17,0.008733925900371683,2,53,biopsy of lung,0.0
+PMID_30859559_Patient_284672,random,2,17,0.008733925900371683,7,53,lymphocyte morphology measurement,0.0
+PMID_30859559_Patient_284672,random,3,17,0.008733925900371683,9,53,,
+PMID_28202457_F1_II_2,workup,0,90,0.00019482845163530942,0,6,neurologist evaluation,0.0
+PMID_28202457_F1_II_2,workup,1,90,0.00019482845163530942,2,6,clinical assessment,0.0
+PMID_28202457_F1_II_2,workup,2,90,0.00019482845163530942,3,6,,
+PMID_28202457_F1_II_2,workup,3,90,0.00019482845163530942,3,6,,
+PMID_28202457_F1_II_2,workup-top3,0,90,0.00019482845163530942,0,6,neurologist evaluation,0.0
+PMID_28202457_F1_II_2,workup-top3,1,90,0.00019482845163530942,2,6,clinical assessment,0.0
+PMID_28202457_F1_II_2,workup-top3,2,90,0.00019482845163530942,3,6,ophthalmologist evaluation,1.0
+PMID_28202457_F1_II_2,workup-top3,3,34,0.0003419777313575175,5,5,,
+PMID_28202457_F1_II_2,feature-eig,0,90,0.00019482845163530942,0,6,neurologist evaluation,0.0
+PMID_28202457_F1_II_2,feature-eig,1,90,0.00019482845163530942,2,6,clinical assessment,0.0
+PMID_28202457_F1_II_2,feature-eig,2,90,0.00019482845163530942,3,6,neurodevelopmental assessment,0.0
+PMID_28202457_F1_II_2,feature-eig,3,90,0.00019482845163530942,4,6,,
+PMID_28202457_F1_II_2,most-frequent,0,90,0.00019482845163530942,0,6,clinical assessment,0.0
+PMID_28202457_F1_II_2,most-frequent,1,90,0.00019482845163530942,1,6,neurologist evaluation,0.0
+PMID_28202457_F1_II_2,most-frequent,2,90,0.00019482845163530942,3,6,orthopedic surgeon evaluation,0.0
+PMID_28202457_F1_II_2,most-frequent,3,90,0.00019482845163530942,5,6,,
+PMID_28202457_F1_II_2,random,0,90,0.00019482845163530942,0,6,nerve conduction study,0.0
+PMID_28202457_F1_II_2,random,1,90,0.00019482845163530942,3,6,orthopedic surgeon evaluation,0.0
+PMID_28202457_F1_II_2,random,2,90,0.00019482845163530942,5,6,neurodevelopmental assessment,0.0
+PMID_28202457_F1_II_2,random,3,90,0.00019482845163530942,6,6,,
+PMID_15200509_Case_report,workup,0,1,0.34589758523636677,0,1,clinical assessment,0.0
+PMID_15200509_Case_report,workup,1,1,0.34589758523636677,1,1,gastroenterologist evaluation,0.0
+PMID_15200509_Case_report,workup,2,1,0.34589758523636677,3,1,medical oncologist evaluation,0.0
+PMID_15200509_Case_report,workup,3,1,0.34589758523636677,5,1,,
+PMID_15200509_Case_report,workup-top3,0,1,0.34589758523636677,0,1,clinical assessment,0.0
+PMID_15200509_Case_report,workup-top3,1,1,0.34589758523636677,1,1,gastroenterologist evaluation,0.0
+PMID_15200509_Case_report,workup-top3,2,1,0.34589758523636677,3,1,medical oncologist evaluation,0.0
+PMID_15200509_Case_report,workup-top3,3,1,0.34589758523636677,5,1,,
+PMID_15200509_Case_report,feature-eig,0,1,0.34589758523636677,0,1,dermatology specialist evaluation,1.0
+PMID_15200509_Case_report,feature-eig,1,1,0.5667320606473819,2,0,,
+PMID_15200509_Case_report,feature-eig,2,1,0.5667320606473819,2,0,,
+PMID_15200509_Case_report,feature-eig,3,1,0.5667320606473819,2,0,,
+PMID_15200509_Case_report,most-frequent,0,1,0.34589758523636677,0,1,dermatology specialist evaluation,1.0
+PMID_15200509_Case_report,most-frequent,1,1,0.5667320606473819,2,0,gastroenterologist evaluation,0.0
+PMID_15200509_Case_report,most-frequent,2,1,0.5667320606473819,4,0,abdominal ultrasonography,0.0
+PMID_15200509_Case_report,most-frequent,3,1,0.5667320606473819,7,0,,
+PMID_15200509_Case_report,random,0,1,0.34589758523636677,0,1,neurodevelopmental assessment,0.0
+PMID_15200509_Case_report,random,1,1,0.34589758523636677,1,1,MRI of the spinal cord,0.0
+PMID_15200509_Case_report,random,2,1,0.34589758523636677,5,1,pattern of respiration (LOINC test),0.0
+PMID_15200509_Case_report,random,3,1,0.34589758523636677,7,1,,
+PMID_28074573_HC2,workup,0,4,0.04214266306786059,0,20,clinical assessment,5.0
+PMID_28074573_HC2,workup,1,11,0.010543758693881286,1,15,dysmorphology assessment,4.0
+PMID_28074573_HC2,workup,2,13,0.007336058724480406,2,11,dermatology specialist evaluation,2.0
+PMID_28074573_HC2,workup,3,12,0.007357435769725268,4,9,,
+PMID_28074573_HC2,workup-top3,0,4,0.04214266306786059,0,20,clinical assessment,5.0
+PMID_28074573_HC2,workup-top3,1,11,0.010543758693881286,1,15,dysmorphology assessment,4.0
+PMID_28074573_HC2,workup-top3,2,13,0.007336058724480406,2,11,dermatology specialist evaluation,2.0
+PMID_28074573_HC2,workup-top3,3,12,0.007357435769725268,4,9,,
+PMID_28074573_HC2,feature-eig,0,4,0.04214266306786059,0,20,dysmorphology assessment,5.0
+PMID_28074573_HC2,feature-eig,1,4,0.03127880127082225,1,15,clinical assessment,4.0
+PMID_28074573_HC2,feature-eig,2,13,0.007336058724480406,2,11,neurologist evaluation,0.0
+PMID_28074573_HC2,feature-eig,3,13,0.007336058724480406,4,11,,
+PMID_28074573_HC2,most-frequent,0,4,0.04214266306786059,0,20,dysmorphology assessment,5.0
+PMID_28074573_HC2,most-frequent,1,4,0.03127880127082225,1,15,otolaryngologist evaluation,1.0
+PMID_28074573_HC2,most-frequent,2,4,0.031356067544314005,3,14,clinical assessment,4.0
+PMID_28074573_HC2,most-frequent,3,13,0.007353773042552297,4,10,,
+PMID_28074573_HC2,random,0,4,0.04214266306786059,0,20,circulating calcium concentration (LOINC test),0.0
+PMID_28074573_HC2,random,1,4,0.04214266306786059,2,20,pelvic radiograph procedure,0.0
+PMID_28074573_HC2,random,2,4,0.04214266306786059,5,20,MRI of the chest,0.0
+PMID_28074573_HC2,random,3,4,0.04214266306786059,9,20,,
+PMID_31089937_index_patient_II_1,workup,0,531,4.4252442744454084e-05,0,16,clinical assessment,4.0
+PMID_31089937_index_patient_II_1,workup,1,531,4.4417026486545553e-05,1,12,infectious disease internist evaluation,0.0
+PMID_31089937_index_patient_II_1,workup,2,531,4.4417026486545553e-05,3,12,blood cell count,2.0
+PMID_31089937_index_patient_II_1,workup,3,307,5.4877390199047115e-05,5,10,,
+PMID_31089937_index_patient_II_1,workup-top3,0,531,4.4252442744454084e-05,0,16,clinical assessment,4.0
+PMID_31089937_index_patient_II_1,workup-top3,1,531,4.4417026486545553e-05,1,12,dermatology specialist evaluation,0.0
+PMID_31089937_index_patient_II_1,workup-top3,2,531,4.4417026486545553e-05,3,12,infectious disease internist evaluation,0.0
+PMID_31089937_index_patient_II_1,workup-top3,3,531,4.4417026486545553e-05,5,12,,
+PMID_31089937_index_patient_II_1,feature-eig,0,531,4.4252442744454084e-05,0,16,dermatology specialist evaluation,0.0
+PMID_31089937_index_patient_II_1,feature-eig,1,531,4.4252442744454084e-05,2,16,urine homeostasis (LOINC test),0.0
+PMID_31089937_index_patient_II_1,feature-eig,2,531,4.4252442744454084e-05,4,16,urologist evaluation,0.0
+PMID_31089937_index_patient_II_1,feature-eig,3,531,4.4252442744454084e-05,6,16,,
+PMID_31089937_index_patient_II_1,most-frequent,0,531,4.4252442744454084e-05,0,16,total B cell count (LOINC test),1.0
+PMID_31089937_index_patient_II_1,most-frequent,1,313,7.37208428329869e-05,2,15,abdominal ultrasonography,0.0
+PMID_31089937_index_patient_II_1,most-frequent,2,313,7.37208428329869e-05,5,15,abdominal CT,0.0
+PMID_31089937_index_patient_II_1,most-frequent,3,313,7.37208428329869e-05,9,15,,
+PMID_31089937_index_patient_II_1,random,0,531,4.4252442744454084e-05,0,16,Macrocytic anemia (LOINC test),0.0
+PMID_31089937_index_patient_II_1,random,1,531,4.4252442744454084e-05,2,16,erythrocyte morphology (LOINC test),0.0
+PMID_31089937_index_patient_II_1,random,2,531,4.4252442744454084e-05,4,16,medical oncologist evaluation,2.0
+PMID_31089937_index_patient_II_1,random,3,531,4.4252442744454084e-05,6,14,,
+PMID_27259050_III_6,workup,0,2,0.048647389448799684,0,6,clinical assessment,0.0
+PMID_27259050_III_6,workup,1,2,0.048647389448799684,1,6,neurologist evaluation,3.0
+PMID_27259050_III_6,workup,2,2,0.080608021258809,3,3,dysmorphology assessment,0.0
+PMID_27259050_III_6,workup,3,2,0.080608021258809,4,3,,
+PMID_27259050_III_6,workup-top3,0,2,0.048647389448799684,0,6,clinical assessment,0.0
+PMID_27259050_III_6,workup-top3,1,2,0.048647389448799684,1,6,neurologist evaluation,3.0
+PMID_27259050_III_6,workup-top3,2,2,0.080608021258809,3,3,dysmorphology assessment,0.0
+PMID_27259050_III_6,workup-top3,3,2,0.080608021258809,4,3,,
+PMID_27259050_III_6,feature-eig,0,2,0.048647389448799684,0,6,neurologist evaluation,3.0
+PMID_27259050_III_6,feature-eig,1,2,0.080608021258809,2,3,clinical assessment,0.0
+PMID_27259050_III_6,feature-eig,2,2,0.080608021258809,3,3,pulmonologist evaluation,0.0
+PMID_27259050_III_6,feature-eig,3,2,0.080608021258809,5,3,,
+PMID_27259050_III_6,most-frequent,0,2,0.048647389448799684,0,6,neurologist evaluation,3.0
+PMID_27259050_III_6,most-frequent,1,2,0.080608021258809,2,3,orthopedic surgeon evaluation,0.0
+PMID_27259050_III_6,most-frequent,2,2,0.080608021258809,4,3,clinical assessment,0.0
+PMID_27259050_III_6,most-frequent,3,2,0.080608021258809,5,3,,
+PMID_27259050_III_6,random,0,2,0.048647389448799684,0,6,total eosinophil count (LOINC test),0.0
+PMID_27259050_III_6,random,1,2,0.048647389448799684,2,6,renal ultrasonography,0.0
+PMID_27259050_III_6,random,2,2,0.048647389448799684,5,6,nerve conduction study,0.0
+PMID_27259050_III_6,random,3,2,0.048647389448799684,8,6,,
+PMID_31057532_Family_A_individual_A_II_3,workup,0,129,0.0007638383898663408,0,15,clinical assessment,2.0
+PMID_31057532_Family_A_individual_A_II_3,workup,1,144,0.0006402868016558423,1,13,dermatology specialist evaluation,0.0
+PMID_31057532_Family_A_individual_A_II_3,workup,2,144,0.0006402868016558423,3,13,lymphocyte morphology measurement,2.0
+PMID_31057532_Family_A_individual_A_II_3,workup,3,131,0.0005868686410186368,5,11,,
+PMID_31057532_Family_A_individual_A_II_3,workup-top3,0,129,0.0007638383898663408,0,15,clinical assessment,2.0
+PMID_31057532_Family_A_individual_A_II_3,workup-top3,1,144,0.0006402868016558423,1,13,dermatology specialist evaluation,0.0
+PMID_31057532_Family_A_individual_A_II_3,workup-top3,2,144,0.0006402868016558423,3,13,allergologist evaluation,0.0
+PMID_31057532_Family_A_individual_A_II_3,workup-top3,3,144,0.0006402868016558423,5,13,,
+PMID_31057532_Family_A_individual_A_II_3,feature-eig,0,129,0.0007638383898663408,0,15,endocrinologist evaluation,1.0
+PMID_31057532_Family_A_individual_A_II_3,feature-eig,1,129,0.0007638383898663408,2,14,hormone measurement,0.0
+PMID_31057532_Family_A_individual_A_II_3,feature-eig,2,129,0.0007638383898663408,4,14,circulating IgG concentration (LOINC test),1.0
+PMID_31057532_Family_A_individual_A_II_3,feature-eig,3,128,0.0007829305561030895,6,13,,
+PMID_31057532_Family_A_individual_A_II_3,most-frequent,0,129,0.0007638383898663408,0,15,clinical assessment,2.0
+PMID_31057532_Family_A_individual_A_II_3,most-frequent,1,144,0.0006402868016558423,1,13,infectious disease internist evaluation,0.0
+PMID_31057532_Family_A_individual_A_II_3,most-frequent,2,144,0.0006402868016558423,3,13,pulmonologist evaluation,0.0
+PMID_31057532_Family_A_individual_A_II_3,most-frequent,3,144,0.0006402868016558423,5,13,,
+PMID_31057532_Family_A_individual_A_II_3,random,0,129,0.0007638383898663408,0,15,CD4+ T cell subset proportion (LOINC test),0.0
+PMID_31057532_Family_A_individual_A_II_3,random,1,129,0.0007638383898663408,2,15,neonatologist evaluation,0.0
+PMID_31057532_Family_A_individual_A_II_3,random,2,129,0.0007638383898663408,4,15,cell function assay,0.0
+PMID_31057532_Family_A_individual_A_II_3,random,3,129,0.0007638383898663408,6,15,,
+PMID_29469822_Family_12_V_1,workup,0,99,0.0010017531323241204,0,33,dysmorphology assessment,9.0
+PMID_29469822_Family_12_V_1,workup,1,66,0.0015301914855427447,1,24,dermatology specialist evaluation,4.0
+PMID_29469822_Family_12_V_1,workup,2,20,0.012072738561898255,3,20,clinical assessment,6.0
+PMID_29469822_Family_12_V_1,workup,3,20,0.012098602302429116,4,14,,
+PMID_29469822_Family_12_V_1,workup-top3,0,99,0.0010017531323241204,0,33,clinical assessment,10.0
+PMID_29469822_Family_12_V_1,workup-top3,1,89,0.0012273062582658927,1,23,dysmorphology assessment,8.0
+PMID_29469822_Family_12_V_1,workup-top3,2,69,0.0017792066179936079,2,15,neurologist evaluation,0.0
+PMID_29469822_Family_12_V_1,workup-top3,3,69,0.0017792066179936079,4,15,,
+PMID_29469822_Family_12_V_1,feature-eig,0,99,0.0010017531323241204,0,33,skull radiograph procedure,0.0
+PMID_29469822_Family_12_V_1,feature-eig,1,99,0.0010017531323241204,3,33,neonatologist evaluation,0.0
+PMID_29469822_Family_12_V_1,feature-eig,2,99,0.0010017531323241204,5,33,dermatology specialist evaluation,4.0
+PMID_29469822_Family_12_V_1,feature-eig,3,25,0.004347473359203246,7,29,,
+PMID_29469822_Family_12_V_1,most-frequent,0,99,0.0010017531323241204,0,33,dermatology specialist evaluation,4.0
+PMID_29469822_Family_12_V_1,most-frequent,1,25,0.004347473359203246,2,29,neurologist evaluation,0.0
+PMID_29469822_Family_12_V_1,most-frequent,2,25,0.004347473359203246,4,29,orthopedic surgeon evaluation,2.0
+PMID_29469822_Family_12_V_1,most-frequent,3,21,0.005958416908226471,6,27,,
+PMID_29469822_Family_12_V_1,random,0,99,0.0010017531323241204,0,33,angiography,0.0
+PMID_29469822_Family_12_V_1,random,1,99,0.0010017531323241204,4,33,abdominal ultrasonography,0.0
+PMID_29469822_Family_12_V_1,random,2,99,0.0010017531323241204,7,33,renal ultrasonography,0.0
+PMID_29469822_Family_12_V_1,random,3,99,0.0010017531323241204,10,33,,
+PMID_37771582_Case_description,workup,0,118,0.0007053376845871631,0,6,clinical assessment,0.0
+PMID_37771582_Case_description,workup,1,118,0.0007053376845871631,1,6,dermatology specialist evaluation,0.0
+PMID_37771582_Case_description,workup,2,118,0.0007053376845871631,3,6,allergologist evaluation,0.0
+PMID_37771582_Case_description,workup,3,118,0.0007053376845871631,5,6,,
+PMID_37771582_Case_description,workup-top3,0,118,0.0007053376845871631,0,6,clinical assessment,0.0
+PMID_37771582_Case_description,workup-top3,1,118,0.0007053376845871631,1,6,dermatology specialist evaluation,0.0
+PMID_37771582_Case_description,workup-top3,2,118,0.0007053376845871631,3,6,allergologist evaluation,0.0
+PMID_37771582_Case_description,workup-top3,3,118,0.0007053376845871631,5,6,,
+PMID_37771582_Case_description,feature-eig,0,118,0.0007053376845871631,0,6,CD4+ T cell subset proportion (LOINC test),0.0
+PMID_37771582_Case_description,feature-eig,1,118,0.0007053376845871631,2,6,T cell subset number (LOINC test),0.0
+PMID_37771582_Case_description,feature-eig,2,118,0.0007053376845871631,4,6,naive T cell proportion (LOINC test),0.0
+PMID_37771582_Case_description,feature-eig,3,118,0.0007053376845871631,6,6,,
+PMID_37771582_Case_description,most-frequent,0,118,0.0007053376845871631,0,6,circulating IgG concentration (LOINC test),0.0
+PMID_37771582_Case_description,most-frequent,1,118,0.0007053376845871631,2,6,circulating IgM concentration (LOINC test),1.0
+PMID_37771582_Case_description,most-frequent,2,133,0.0008459437347202092,4,5,circulating IgA concentration (LOINC test),1.0
+PMID_37771582_Case_description,most-frequent,3,155,0.0008085172380072959,6,4,,
+PMID_37771582_Case_description,random,0,118,0.0007053376845871631,0,6,functional T cell assessment,0.0
+PMID_37771582_Case_description,random,1,118,0.0007053376845871631,2,6,circulating IgG concentration (LOINC test),0.0
+PMID_37771582_Case_description,random,2,118,0.0007053376845871631,4,6,gastroenterologist evaluation,0.0
+PMID_37771582_Case_description,random,3,118,0.0007053376845871631,6,6,,
+PMID_26981933_Family_C_individual_C2,workup,0,1854,3.602612474378853e-05,0,17,clinical assessment,3.0
+PMID_26981933_Family_C_individual_C2,workup,1,1854,3.61159825327432e-05,1,14,gastroenterologist evaluation,1.0
+PMID_26981933_Family_C_individual_C2,workup,2,1854,3.614488526438638e-05,3,13,neurologist evaluation,0.0
+PMID_26981933_Family_C_individual_C2,workup,3,1854,3.614488526438638e-05,5,13,,
+PMID_26981933_Family_C_individual_C2,workup-top3,0,1854,3.602612474378853e-05,0,17,clinical assessment,3.0
+PMID_26981933_Family_C_individual_C2,workup-top3,1,1854,3.61159825327432e-05,1,14,dysmorphology assessment,0.0
+PMID_26981933_Family_C_individual_C2,workup-top3,2,1854,3.61159825327432e-05,2,14,dermatology specialist evaluation,1.0
+PMID_26981933_Family_C_individual_C2,workup-top3,3,1854,3.6127763144890626e-05,4,13,,
+PMID_26981933_Family_C_individual_C2,feature-eig,0,1854,3.602612474378853e-05,0,17,circulating IgM concentration (LOINC test),1.0
+PMID_26981933_Family_C_individual_C2,feature-eig,1,1816,2.0683473512905245e-05,2,16,lymphocyte count (LOINC test),0.0
+PMID_26981933_Family_C_individual_C2,feature-eig,2,1816,2.0683473512905245e-05,4,16,Decreased total T cell count (LOINC test),0.0
+PMID_26981933_Family_C_individual_C2,feature-eig,3,1816,2.0683473512905245e-05,6,16,,
+PMID_26981933_Family_C_individual_C2,most-frequent,0,1854,3.602612474378853e-05,0,17,T cell subset number (LOINC test),0.0
+PMID_26981933_Family_C_individual_C2,most-frequent,1,1854,3.602612474378853e-05,2,17,infectious disease internist evaluation,6.0
+PMID_26981933_Family_C_individual_C2,most-frequent,2,1966,1.5960798595822866e-05,4,11,blood cell count,0.0
+PMID_26981933_Family_C_individual_C2,most-frequent,3,1966,1.5960798595822866e-05,6,11,,
+PMID_26981933_Family_C_individual_C2,random,0,1854,3.602612474378853e-05,0,17,dysmorphology assessment,0.0
+PMID_26981933_Family_C_individual_C2,random,1,1854,3.602612474378853e-05,1,17,neurologist evaluation,0.0
+PMID_26981933_Family_C_individual_C2,random,2,1854,3.602612474378853e-05,3,17,CD4+ T cell subset proportion (LOINC test),1.0
+PMID_26981933_Family_C_individual_C2,random,3,1854,3.602612474378853e-05,5,16,,
+PMID_40244696_Subject_C,workup,0,2039,3.9951580228087844e-05,0,9,clinical assessment,1.0
+PMID_40244696_Subject_C,workup,1,2047,2.9535958981908577e-05,1,8,dysmorphology assessment,1.0
+PMID_40244696_Subject_C,workup,2,2046,2.9705217766114424e-05,2,7,neurodevelopmental assessment,0.0
+PMID_40244696_Subject_C,workup,3,2046,2.9705217766114424e-05,3,7,,
+PMID_40244696_Subject_C,workup-top3,0,2039,3.9951580228087844e-05,0,9,clinical assessment,1.0
+PMID_40244696_Subject_C,workup-top3,1,2047,2.9535958981908577e-05,1,8,dysmorphology assessment,1.0
+PMID_40244696_Subject_C,workup-top3,2,2046,2.9705217766114424e-05,2,7,otolaryngologist evaluation,0.0
+PMID_40244696_Subject_C,workup-top3,3,2046,2.9705217766114424e-05,4,7,,
+PMID_40244696_Subject_C,feature-eig,0,2039,3.9951580228087844e-05,0,9,clinical assessment,1.0
+PMID_40244696_Subject_C,feature-eig,1,2047,2.9535958981908577e-05,1,8,hand radiography,0.0
+PMID_40244696_Subject_C,feature-eig,2,2047,2.9535958981908577e-05,4,8,neurodevelopmental assessment,0.0
+PMID_40244696_Subject_C,feature-eig,3,2047,2.9535958981908577e-05,5,8,,
+PMID_40244696_Subject_C,most-frequent,0,2039,3.9951580228087844e-05,0,9,neurodevelopmental assessment,0.0
+PMID_40244696_Subject_C,most-frequent,1,2039,3.9951580228087844e-05,1,9,neurologist evaluation,0.0
+PMID_40244696_Subject_C,most-frequent,2,2039,3.9951580228087844e-05,3,9,clinical assessment,1.0
+PMID_40244696_Subject_C,most-frequent,3,2047,2.9535958981908577e-05,4,8,,
+PMID_40244696_Subject_C,random,0,2039,3.9951580228087844e-05,0,9,rectoscopy,0.0
+PMID_40244696_Subject_C,random,1,2039,3.9951580228087844e-05,4,9,hip radiography,0.0
+PMID_40244696_Subject_C,random,2,2039,3.9951580228087844e-05,7,9,barium swallow radiograph procedure,0.0
+PMID_40244696_Subject_C,random,3,2039,3.9951580228087844e-05,11,9,,
+PMID_21533187_family_O,workup,0,1,0.05718107145291662,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_O,workup,1,1,0.09257995391391415,2,6,radiograph imaging procedure,0.0
+PMID_21533187_family_O,workup,2,1,0.09257995391391415,5,6,clinical assessment,2.0
+PMID_21533187_family_O,workup,3,1,0.09257995391391415,6,4,,
+PMID_21533187_family_O,workup-top3,0,1,0.05718107145291662,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_O,workup-top3,1,1,0.09257995391391415,2,6,dysmorphology assessment,3.0
+PMID_21533187_family_O,workup-top3,2,1,0.09257995391391415,3,3,clinical assessment,1.0
+PMID_21533187_family_O,workup-top3,3,1,0.09257995391391415,4,2,,
+PMID_21533187_family_O,feature-eig,0,1,0.05718107145291662,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_O,feature-eig,1,1,0.09257995391391415,2,6,radiograph imaging procedure,0.0
+PMID_21533187_family_O,feature-eig,2,1,0.09257995391391415,5,6,dermatology specialist evaluation,0.0
+PMID_21533187_family_O,feature-eig,3,1,0.09257995391391415,7,6,,
+PMID_21533187_family_O,most-frequent,0,1,0.05718107145291662,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_O,most-frequent,1,1,0.09257995391391415,2,6,radiograph imaging procedure,0.0
+PMID_21533187_family_O,most-frequent,2,1,0.09257995391391415,5,6,lower limb radiographic procedure,0.0
+PMID_21533187_family_O,most-frequent,3,1,0.09257995391391415,8,6,,
+PMID_21533187_family_O,random,0,1,0.05718107145291662,0,7,otolaryngologist evaluation,1.0
+PMID_21533187_family_O,random,1,1,0.05718107145291662,2,6,MRI of the brain,0.0
+PMID_21533187_family_O,random,2,1,0.05718107145291662,6,6,biopsy of skin,0.0
+PMID_21533187_family_O,random,3,1,0.05718107145291662,11,6,,
+PMID_29461212_case,workup,0,138,0.000781285724948755,0,19,infectious disease internist evaluation,5.0
+PMID_29461212_case,workup,1,151,0.0007442750934296369,2,14,circulating immunoglobulin concentration (LOINC test),1.0
+PMID_29461212_case,workup,2,164,0.0006462469204269183,4,13,urologist evaluation,0.0
+PMID_29461212_case,workup,3,164,0.0006462469204269183,6,13,,
+PMID_29461212_case,workup-top3,0,138,0.000781285724948755,0,19,clinical assessment,3.0
+PMID_29461212_case,workup-top3,1,184,0.0005542835354969376,1,16,dermatology specialist evaluation,2.0
+PMID_29461212_case,workup-top3,2,152,0.0007395279921336899,3,14,infectious disease internist evaluation,3.0
+PMID_29461212_case,workup-top3,3,151,0.0007450850610058787,5,11,,
+PMID_29461212_case,feature-eig,0,138,0.000781285724948755,0,19,leukocyte count (LOINC test),0.0
+PMID_29461212_case,feature-eig,1,138,0.000781285724948755,2,19,circulating immunoglobulin concentration (LOINC test),1.0
+PMID_29461212_case,feature-eig,2,153,0.0007737521796710411,4,18,lymphocyte morphology (LOINC test),0.0
+PMID_29461212_case,feature-eig,3,153,0.0007737521796710411,6,18,,
+PMID_29461212_case,most-frequent,0,138,0.000781285724948755,0,19,circulating immunoglobulin concentration (LOINC test),1.0
+PMID_29461212_case,most-frequent,1,153,0.0007737521796710411,2,18,infectious disease internist evaluation,5.0
+PMID_29461212_case,most-frequent,2,164,0.0006462469204269183,4,13,chest radiograph procedure,0.0
+PMID_29461212_case,most-frequent,3,164,0.0006462469204269183,7,13,,
+PMID_29461212_case,random,0,138,0.000781285724948755,0,19,circulating protein concentration (LOINC test),0.0
+PMID_29461212_case,random,1,138,0.000781285724948755,2,19,T cell subset number (LOINC test),0.0
+PMID_29461212_case,random,2,138,0.000781285724948755,4,19,natural killer cell function test,0.0
+PMID_29461212_case,random,3,138,0.000781285724948755,6,19,,
+PMID_31629014_Patient_P2,workup,0,1,0.043297050908854724,0,7,clinical assessment,1.0
+PMID_31629014_Patient_P2,workup,1,1,0.1039732869614686,1,6,dysmorphology assessment,0.0
+PMID_31629014_Patient_P2,workup,2,1,0.1039732869614686,2,6,body height (LOINC test),0.0
+PMID_31629014_Patient_P2,workup,3,1,0.1039732869614686,3,6,,
+PMID_31629014_Patient_P2,workup-top3,0,1,0.043297050908854724,0,7,clinical assessment,1.0
+PMID_31629014_Patient_P2,workup-top3,1,1,0.1039732869614686,1,6,dermatology specialist evaluation,0.0
+PMID_31629014_Patient_P2,workup-top3,2,1,0.1039732869614686,3,6,allergologist evaluation,0.0
+PMID_31629014_Patient_P2,workup-top3,3,1,0.1039732869614686,5,6,,
+PMID_31629014_Patient_P2,feature-eig,0,1,0.043297050908854724,0,7,leukocyte count (LOINC test),0.0
+PMID_31629014_Patient_P2,feature-eig,1,1,0.043297050908854724,2,7,lymphocyte count (LOINC test),1.0
+PMID_31629014_Patient_P2,feature-eig,2,3,0.03790296901067802,4,6,Decreased total T cell count (LOINC test),0.0
+PMID_31629014_Patient_P2,feature-eig,3,3,0.03790296901067802,6,6,,
+PMID_31629014_Patient_P2,most-frequent,0,1,0.043297050908854724,0,7,hearing examination,1.0
+PMID_31629014_Patient_P2,most-frequent,1,1,0.043448468802931794,2,6,otolaryngologist evaluation,0.0
+PMID_31629014_Patient_P2,most-frequent,2,1,0.043448468802931794,4,6,clinical assessment,1.0
+PMID_31629014_Patient_P2,most-frequent,3,1,0.1039732869614686,5,5,,
+PMID_31629014_Patient_P2,random,0,1,0.043297050908854724,0,7,endocrinologist evaluation,0.0
+PMID_31629014_Patient_P2,random,1,1,0.043297050908854724,2,7,skull size (LOINC test),0.0
+PMID_31629014_Patient_P2,random,2,1,0.043297050908854724,4,7,pulmonologist evaluation,1.0
+PMID_31629014_Patient_P2,random,3,1,0.04430145850039849,6,6,,
+PMID_30568144_Case_Report,workup,0,1,0.5747811651577804,0,11,dermatology specialist evaluation,0.0
+PMID_30568144_Case_Report,workup,1,1,0.5747811651577804,2,11,clinical assessment,2.0
+PMID_30568144_Case_Report,workup,2,1,0.5836118490886927,3,9,medical oncologist evaluation,3.0
+PMID_30568144_Case_Report,workup,3,1,0.5836118490886927,5,6,,
+PMID_30568144_Case_Report,workup-top3,0,1,0.5747811651577804,0,11,dermatology specialist evaluation,0.0
+PMID_30568144_Case_Report,workup-top3,1,1,0.5747811651577804,2,11,clinical assessment,2.0
+PMID_30568144_Case_Report,workup-top3,2,1,0.5836118490886927,3,9,medical oncologist evaluation,3.0
+PMID_30568144_Case_Report,workup-top3,3,1,0.5836118490886927,5,6,,
+PMID_30568144_Case_Report,feature-eig,0,1,0.5747811651577804,0,11,,
+PMID_30568144_Case_Report,feature-eig,1,1,0.5747811651577804,0,11,,
+PMID_30568144_Case_Report,feature-eig,2,1,0.5747811651577804,0,11,,
+PMID_30568144_Case_Report,feature-eig,3,1,0.5747811651577804,0,11,,
+PMID_30568144_Case_Report,most-frequent,0,1,0.5747811651577804,0,11,radiograph imaging procedure,1.0
+PMID_30568144_Case_Report,most-frequent,1,1,0.5829877960448051,3,10,cardiologist evaluation,0.0
+PMID_30568144_Case_Report,most-frequent,2,1,0.5829877960448051,5,10,body height (LOINC test),0.0
+PMID_30568144_Case_Report,most-frequent,3,1,0.5829877960448051,6,10,,
+PMID_30568144_Case_Report,random,0,1,0.5747811651577804,0,11,intraoral radiography,0.0
+PMID_30568144_Case_Report,random,1,1,0.5747811651577804,3,11,ophthalmologist evaluation,1.0
+PMID_30568144_Case_Report,random,2,1,0.5747811651577804,5,10,biopsy of kidney,0.0
+PMID_30568144_Case_Report,random,3,1,0.5747811651577804,10,10,,
+PMID_28074573_CR1,workup,0,144,0.0003908839090401903,0,25,clinical assessment,6.0
+PMID_28074573_CR1,workup,1,29,0.001255113950188663,1,19,dysmorphology assessment,5.0
+PMID_28074573_CR1,workup,2,45,0.0016973250657607622,2,14,dermatology specialist evaluation,1.0
+PMID_28074573_CR1,workup,3,45,0.0016974447754591264,4,13,,
+PMID_28074573_CR1,workup-top3,0,144,0.0003908839090401903,0,25,dysmorphology assessment,6.0
+PMID_28074573_CR1,workup-top3,1,141,0.000622555960090599,1,19,clinical assessment,5.0
+PMID_28074573_CR1,workup-top3,2,45,0.0016973250657607622,2,14,dermatology specialist evaluation,1.0
+PMID_28074573_CR1,workup-top3,3,45,0.0016974447754591264,4,13,,
+PMID_28074573_CR1,feature-eig,0,144,0.0003908839090401903,0,25,dysmorphology assessment,6.0
+PMID_28074573_CR1,feature-eig,1,141,0.000622555960090599,1,19,clinical assessment,5.0
+PMID_28074573_CR1,feature-eig,2,45,0.0016973250657607622,2,14,dermatology specialist evaluation,1.0
+PMID_28074573_CR1,feature-eig,3,45,0.0016974447754591264,4,13,,
+PMID_28074573_CR1,most-frequent,0,144,0.0003908839090401903,0,25,dysmorphology assessment,6.0
+PMID_28074573_CR1,most-frequent,1,141,0.000622555960090599,1,19,neurodevelopmental assessment,2.0
+PMID_28074573_CR1,most-frequent,2,132,0.0006479957770492589,2,17,neurologist evaluation,1.0
+PMID_28074573_CR1,most-frequent,3,128,0.0006551581991713855,4,16,,
+PMID_28074573_CR1,random,0,144,0.0003908839090401903,0,25,intraoral radiography,0.0
+PMID_28074573_CR1,random,1,144,0.0003908839090401903,3,25,lower limb radiographic procedure,0.0
+PMID_28074573_CR1,random,2,144,0.0003908839090401903,6,25,obstetrics and gynecology specialist evaluation,0.0
+PMID_28074573_CR1,random,3,144,0.0003908839090401903,8,25,,
+PMID_29217778_P7_SC054,workup,0,41,0.0008090052469114381,0,3,neurodevelopmental assessment,0.0
+PMID_29217778_P7_SC054,workup,1,41,0.0008090052469114381,1,3,clinical assessment,0.0
+PMID_29217778_P7_SC054,workup,2,41,0.0008090052469114381,2,3,body height (LOINC test),0.0
+PMID_29217778_P7_SC054,workup,3,41,0.0008090052469114381,3,3,,
+PMID_29217778_P7_SC054,workup-top3,0,41,0.0008090052469114381,0,3,clinical assessment,0.0
+PMID_29217778_P7_SC054,workup-top3,1,41,0.0008090052469114381,1,3,circulating immunoglobulin concentration (LOINC test),0.0
+PMID_29217778_P7_SC054,workup-top3,2,41,0.0008090052469114381,3,3,pulmonologist evaluation,0.0
+PMID_29217778_P7_SC054,workup-top3,3,41,0.0008090052469114381,5,3,,
+PMID_29217778_P7_SC054,feature-eig,0,41,0.0008090052469114381,0,3,hematologist evaluation,0.0
+PMID_29217778_P7_SC054,feature-eig,1,41,0.0008090052469114381,2,3,leukocyte count (LOINC test),0.0
+PMID_29217778_P7_SC054,feature-eig,2,41,0.0008090052469114381,4,3,allergologist evaluation,0.0
+PMID_29217778_P7_SC054,feature-eig,3,41,0.0008090052469114381,6,3,,
+PMID_29217778_P7_SC054,most-frequent,0,41,0.0008090052469114381,0,3,body height (LOINC test),0.0
+PMID_29217778_P7_SC054,most-frequent,1,41,0.0008090052469114381,1,3,clinical assessment,0.0
+PMID_29217778_P7_SC054,most-frequent,2,41,0.0008090052469114381,2,3,neurodevelopmental assessment,0.0
+PMID_29217778_P7_SC054,most-frequent,3,41,0.0008090052469114381,3,3,,
+PMID_29217778_P7_SC054,random,0,41,0.0008090052469114381,0,3,blood chemistry measurement,0.0
+PMID_29217778_P7_SC054,random,1,41,0.0008090052469114381,2,3,abdominal CT,0.0
+PMID_29217778_P7_SC054,random,2,41,0.0008090052469114381,6,3,bone marrow examination,2.0
+PMID_29217778_P7_SC054,random,3,26,0.0020714927427821495,11,1,,
+PMID_28074573_GB1,workup,0,39,0.0008941700812480285,0,29,clinical assessment,7.0
+PMID_28074573_GB1,workup,1,16,0.020406555163765574,1,22,dysmorphology assessment,3.0
+PMID_28074573_GB1,workup,2,32,0.0025449966726209037,2,19,dermatology specialist evaluation,3.0
+PMID_28074573_GB1,workup,3,32,0.0025553138140028777,4,16,,
+PMID_28074573_GB1,workup-top3,0,39,0.0008941700812480285,0,29,clinical assessment,7.0
+PMID_28074573_GB1,workup-top3,1,16,0.020406555163765574,1,22,dysmorphology assessment,3.0
+PMID_28074573_GB1,workup-top3,2,32,0.0025449966726209037,2,19,dermatology specialist evaluation,3.0
+PMID_28074573_GB1,workup-top3,3,32,0.0025553138140028777,4,16,,
+PMID_28074573_GB1,feature-eig,0,39,0.0008941700812480285,0,29,clinical assessment,7.0
+PMID_28074573_GB1,feature-eig,1,16,0.020406555163765574,1,22,neurologist evaluation,2.0
+PMID_28074573_GB1,feature-eig,2,15,0.021694719067496863,3,20,dysmorphology assessment,3.0
+PMID_28074573_GB1,feature-eig,3,31,0.0026291972855118336,4,17,,
+PMID_28074573_GB1,most-frequent,0,39,0.0008941700812480285,0,29,neurodevelopmental assessment,2.0
+PMID_28074573_GB1,most-frequent,1,36,0.0009264878107641732,1,27,neurologist evaluation,1.0
+PMID_28074573_GB1,most-frequent,2,35,0.0009353366415315176,3,26,dysmorphology assessment,4.0
+PMID_28074573_GB1,most-frequent,3,30,0.0022045303650887155,4,22,,
+PMID_28074573_GB1,random,0,39,0.0008941700812480285,0,29,Microcytic anemia (LOINC test),0.0
+PMID_28074573_GB1,random,1,39,0.0008941700812480285,2,29,foot radiography,0.0
+PMID_28074573_GB1,random,2,39,0.0008941700812480285,5,29,cardiologist evaluation,0.0
+PMID_28074573_GB1,random,3,39,0.0008941700812480285,7,29,,
+PMID_17056636_Patient_No_6,workup,0,30,0.0017521781739453814,0,30,dysmorphology assessment,9.0
+PMID_17056636_Patient_No_6,workup,1,36,0.002395773305668598,1,21,clinical assessment,6.0
+PMID_17056636_Patient_No_6,workup,2,28,0.0036280789846572375,2,15,dermatology specialist evaluation,3.0
+PMID_17056636_Patient_No_6,workup,3,28,0.0036421427122286182,4,12,,
+PMID_17056636_Patient_No_6,workup-top3,0,30,0.0017521781739453814,0,30,dysmorphology assessment,9.0
+PMID_17056636_Patient_No_6,workup-top3,1,36,0.002395773305668598,1,21,clinical assessment,6.0
+PMID_17056636_Patient_No_6,workup-top3,2,28,0.0036280789846572375,2,15,dermatology specialist evaluation,3.0
+PMID_17056636_Patient_No_6,workup-top3,3,28,0.0036421427122286182,4,12,,
+PMID_17056636_Patient_No_6,feature-eig,0,30,0.0017521781739453814,0,30,dermatology specialist evaluation,4.0
+PMID_17056636_Patient_No_6,feature-eig,1,30,0.0017571872874224538,2,26,dysmorphology assessment,9.0
+PMID_17056636_Patient_No_6,feature-eig,2,35,0.0024058970003202115,3,17,clinical assessment,5.0
+PMID_17056636_Patient_No_6,feature-eig,3,28,0.0036421427122286182,4,12,,
+PMID_17056636_Patient_No_6,most-frequent,0,30,0.0017521781739453814,0,30,dermatology specialist evaluation,4.0
+PMID_17056636_Patient_No_6,most-frequent,1,30,0.0017571872874224538,2,26,otolaryngologist evaluation,1.0
+PMID_17056636_Patient_No_6,most-frequent,2,31,0.002327473221761452,4,25,dysmorphology assessment,8.0
+PMID_17056636_Patient_No_6,most-frequent,3,35,0.0024058970003202115,5,17,,
+PMID_17056636_Patient_No_6,random,0,30,0.0017521781739453814,0,30,abdominal CT,0.0
+PMID_17056636_Patient_No_6,random,1,30,0.0017521781739453814,4,30,upper limb radiography,1.0
+PMID_17056636_Patient_No_6,random,2,30,0.0017521781739453814,7,29,ophthalmologist evaluation,4.0
+PMID_17056636_Patient_No_6,random,3,24,0.003083625629262592,9,25,,
+PMID_29469822_Family_4_II_1,workup,0,153,0.0005220493011910913,0,32,clinical assessment,9.0
+PMID_29469822_Family_4_II_1,workup,1,103,0.0010059344385825336,1,23,dysmorphology assessment,9.0
+PMID_29469822_Family_4_II_1,workup,2,82,0.0015195045626302105,2,14,neurologist evaluation,0.0
+PMID_29469822_Family_4_II_1,workup,3,82,0.0015195045626302105,4,14,,
+PMID_29469822_Family_4_II_1,workup-top3,0,153,0.0005220493011910913,0,32,clinical assessment,9.0
+PMID_29469822_Family_4_II_1,workup-top3,1,103,0.0010059344385825336,1,23,dysmorphology assessment,9.0
+PMID_29469822_Family_4_II_1,workup-top3,2,82,0.0015195045626302105,2,14,dermatology specialist evaluation,1.0
+PMID_29469822_Family_4_II_1,workup-top3,3,82,0.0015195395614323497,4,13,,
+PMID_29469822_Family_4_II_1,feature-eig,0,153,0.0005220493011910913,0,32,dysmorphology assessment,10.0
+PMID_29469822_Family_4_II_1,feature-eig,1,84,0.0013988517252152262,1,22,neurologist evaluation,0.0
+PMID_29469822_Family_4_II_1,feature-eig,2,84,0.0013988517252152262,3,22,clinical assessment,8.0
+PMID_29469822_Family_4_II_1,feature-eig,3,82,0.0015195045626302105,4,14,,
+PMID_29469822_Family_4_II_1,most-frequent,0,153,0.0005220493011910913,0,32,clinical assessment,9.0
+PMID_29469822_Family_4_II_1,most-frequent,1,103,0.0010059344385825336,1,23,neurodevelopmental assessment,1.0
+PMID_29469822_Family_4_II_1,most-frequent,2,102,0.001063427349377657,2,22,neurologist evaluation,0.0
+PMID_29469822_Family_4_II_1,most-frequent,3,102,0.001063427349377657,4,22,,
+PMID_29469822_Family_4_II_1,random,0,153,0.0005220493011910913,0,32,brain CT,0.0
+PMID_29469822_Family_4_II_1,random,1,153,0.0005220493011910913,4,32,pulmonologist evaluation,0.0
+PMID_29469822_Family_4_II_1,random,2,153,0.0005220493011910913,6,32,kidney CT,0.0
+PMID_29469822_Family_4_II_1,random,3,153,0.0005220493011910913,10,32,,
+PMID_26467218_individual_6_Cirstea_et_al_14,workup,0,2424,1.2457844395790835e-05,0,19,dysmorphology assessment,4.0
+PMID_26467218_individual_6_Cirstea_et_al_14,workup,1,959,1.9560436064276145e-05,1,15,clinical assessment,2.0
+PMID_26467218_individual_6_Cirstea_et_al_14,workup,2,1156,8.013536478638671e-06,2,13,dermatology specialist evaluation,2.0
+PMID_26467218_individual_6_Cirstea_et_al_14,workup,3,1111,6.530101502659201e-06,4,11,,
+PMID_26467218_individual_6_Cirstea_et_al_14,workup-top3,0,2424,1.2457844395790835e-05,0,19,dysmorphology assessment,4.0
+PMID_26467218_individual_6_Cirstea_et_al_14,workup-top3,1,959,1.9560436064276145e-05,1,15,clinical assessment,2.0
+PMID_26467218_individual_6_Cirstea_et_al_14,workup-top3,2,1156,8.013536478638671e-06,2,13,dermatology specialist evaluation,2.0
+PMID_26467218_individual_6_Cirstea_et_al_14,workup-top3,3,1111,6.530101502659201e-06,4,11,,
+PMID_26467218_individual_6_Cirstea_et_al_14,feature-eig,0,2424,1.2457844395790835e-05,0,19,dermatology specialist evaluation,2.0
+PMID_26467218_individual_6_Cirstea_et_al_14,feature-eig,1,2178,1.0706132891985955e-05,2,17,dysmorphology assessment,4.0
+PMID_26467218_individual_6_Cirstea_et_al_14,feature-eig,2,931,1.5921705047342915e-05,3,13,otolaryngologist evaluation,0.0
+PMID_26467218_individual_6_Cirstea_et_al_14,feature-eig,3,931,1.5921705047342915e-05,5,13,,
+PMID_26467218_individual_6_Cirstea_et_al_14,most-frequent,0,2424,1.2457844395790835e-05,0,19,dermatology specialist evaluation,2.0
+PMID_26467218_individual_6_Cirstea_et_al_14,most-frequent,1,2178,1.0706132891985955e-05,2,17,dysmorphology assessment,4.0
+PMID_26467218_individual_6_Cirstea_et_al_14,most-frequent,2,931,1.5921705047342915e-05,3,13,body weight (LOINC test),0.0
+PMID_26467218_individual_6_Cirstea_et_al_14,most-frequent,3,931,1.5921705047342915e-05,4,13,,
+PMID_26467218_individual_6_Cirstea_et_al_14,random,0,2424,1.2457844395790835e-05,0,19,clinical assessment,2.0
+PMID_26467218_individual_6_Cirstea_et_al_14,random,1,2769,5.627125705284265e-06,1,17,bleeding (LOINC test),0.0
+PMID_26467218_individual_6_Cirstea_et_al_14,random,2,2769,5.627125705284265e-06,3,17,abdominal examination,0.0
+PMID_26467218_individual_6_Cirstea_et_al_14,random,3,2769,5.627125705284265e-06,4,17,,
+PMID_26467218_individual_2_Runtuwene_et_al_21,workup,0,609,0.0001761205061888874,0,20,clinical assessment,2.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,workup,1,1028,5.3401938051406055e-05,1,18,dysmorphology assessment,3.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,workup,2,1122,2.542185657094113e-05,2,15,neurodevelopmental assessment,0.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,workup,3,1122,2.542185657094113e-05,3,15,,
+PMID_26467218_individual_2_Runtuwene_et_al_21,workup-top3,0,609,0.0001761205061888874,0,20,clinical assessment,2.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,workup-top3,1,1028,5.3401938051406055e-05,1,18,dysmorphology assessment,3.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,workup-top3,2,1122,2.542185657094113e-05,2,15,dermatology specialist evaluation,3.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,workup-top3,3,1120,2.5445744419262494e-05,4,12,,
+PMID_26467218_individual_2_Runtuwene_et_al_21,feature-eig,0,609,0.0001761205061888874,0,20,clinical assessment,2.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,feature-eig,1,1028,5.3401938051406055e-05,1,18,dermatology specialist evaluation,3.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,feature-eig,2,1028,5.341938543342472e-05,3,15,dysmorphology assessment,3.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,feature-eig,3,1120,2.5445744419262494e-05,4,12,,
+PMID_26467218_individual_2_Runtuwene_et_al_21,most-frequent,0,609,0.0001761205061888874,0,20,MRI of the brain,0.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,most-frequent,1,609,0.0001761205061888874,4,20,brain CT,0.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,most-frequent,2,609,0.0001761205061888874,8,20,neurologist evaluation,0.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,most-frequent,3,609,0.0001761205061888874,10,20,,
+PMID_26467218_individual_2_Runtuwene_et_al_21,random,0,609,0.0001761205061888874,0,20,clinical assessment,2.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,random,1,1028,5.3401938051406055e-05,1,18,pelvis ultrasonography,0.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,random,2,1028,5.3401938051406055e-05,4,18,refraction test,2.0
+PMID_26467218_individual_2_Runtuwene_et_al_21,random,3,1028,5.350483203878435e-05,6,16,,
+PMID_29469822_Family_4_II_2,workup,0,28,0.0008168720548336779,0,27,clinical assessment,7.0
+PMID_29469822_Family_4_II_2,workup,1,19,0.02044730425360479,1,20,neurologist evaluation,0.0
+PMID_29469822_Family_4_II_2,workup,2,19,0.02044730425360479,3,20,dysmorphology assessment,7.0
+PMID_29469822_Family_4_II_2,workup,3,18,0.020947430534723387,4,13,,
+PMID_29469822_Family_4_II_2,workup-top3,0,28,0.0008168720548336779,0,27,clinical assessment,7.0
+PMID_29469822_Family_4_II_2,workup-top3,1,19,0.02044730425360479,1,20,dysmorphology assessment,7.0
+PMID_29469822_Family_4_II_2,workup-top3,2,18,0.020947430534723387,2,13,neurologist evaluation,0.0
+PMID_29469822_Family_4_II_2,workup-top3,3,18,0.020947430534723387,4,13,,
+PMID_29469822_Family_4_II_2,feature-eig,0,28,0.0008168720548336779,0,27,clinical assessment,7.0
+PMID_29469822_Family_4_II_2,feature-eig,1,19,0.02044730425360479,1,20,dysmorphology assessment,7.0
+PMID_29469822_Family_4_II_2,feature-eig,2,18,0.020947430534723387,2,13,otolaryngologist evaluation,2.0
+PMID_29469822_Family_4_II_2,feature-eig,3,17,0.020996320154804335,4,11,,
+PMID_29469822_Family_4_II_2,most-frequent,0,28,0.0008168720548336779,0,27,neurodevelopmental assessment,0.0
+PMID_29469822_Family_4_II_2,most-frequent,1,28,0.0008168720548336779,1,27,neurologist evaluation,0.0
+PMID_29469822_Family_4_II_2,most-frequent,2,28,0.0008168720548336779,3,27,electroencephalography,0.0
+PMID_29469822_Family_4_II_2,most-frequent,3,28,0.0008168720548336779,6,27,,
+PMID_29469822_Family_4_II_2,random,0,28,0.0008168720548336779,0,27,esophography with contrast,0.0
+PMID_29469822_Family_4_II_2,random,1,28,0.0008168720548336779,4,27,spine radiography,1.0
+PMID_29469822_Family_4_II_2,random,2,19,0.020128198537440294,7,26,clinical assessment,6.0
+PMID_29469822_Family_4_II_2,random,3,19,0.02044730425360479,8,20,,
+PMID_17056636_Patient_No_2,workup,0,65,0.0007445936473992446,0,29,clinical assessment,9.0
+PMID_17056636_Patient_No_2,workup,1,34,0.0016977239919806501,1,20,dysmorphology assessment,8.0
+PMID_17056636_Patient_No_2,workup,2,60,0.0016911620317323162,2,12,dermatology specialist evaluation,2.0
+PMID_17056636_Patient_No_2,workup,3,60,0.0016917126199436808,4,10,,
+PMID_17056636_Patient_No_2,workup-top3,0,65,0.0007445936473992446,0,29,clinical assessment,9.0
+PMID_17056636_Patient_No_2,workup-top3,1,34,0.0016977239919806501,1,20,dysmorphology assessment,8.0
+PMID_17056636_Patient_No_2,workup-top3,2,60,0.0016911620317323162,2,12,dermatology specialist evaluation,2.0
+PMID_17056636_Patient_No_2,workup-top3,3,60,0.0016917126199436808,4,10,,
+PMID_17056636_Patient_No_2,feature-eig,0,65,0.0007445936473992446,0,29,dysmorphology assessment,9.0
+PMID_17056636_Patient_No_2,feature-eig,1,101,0.0008652794668057008,1,20,dermatology specialist evaluation,3.0
+PMID_17056636_Patient_No_2,feature-eig,2,101,0.0008661948915957034,3,17,otolaryngologist evaluation,0.0
+PMID_17056636_Patient_No_2,feature-eig,3,101,0.0008661948915957034,5,17,,
+PMID_17056636_Patient_No_2,most-frequent,0,65,0.0007445936473992446,0,29,dysmorphology assessment,9.0
+PMID_17056636_Patient_No_2,most-frequent,1,101,0.0008652794668057008,1,20,otolaryngologist evaluation,0.0
+PMID_17056636_Patient_No_2,most-frequent,2,101,0.0008652794668057008,3,20,clinical assessment,8.0
+PMID_17056636_Patient_No_2,most-frequent,3,60,0.0016911620317323162,4,12,,
+PMID_17056636_Patient_No_2,random,0,65,0.0007445936473992446,0,29,Elevated circulating aspartate aminotransferase concentration (LOINC test),0.0
+PMID_17056636_Patient_No_2,random,1,65,0.0007445936473992446,2,29,colonoscopy,0.0
+PMID_17056636_Patient_No_2,random,2,65,0.0007445936473992446,6,29,cerebrospinal fluid morphology (LOINC test),0.0
+PMID_17056636_Patient_No_2,random,3,65,0.0007445936473992446,11,29,,
+PMID_16429406_first_patient,workup,0,5,0.03999174049445287,0,2,dysmorphology assessment,0.0
+PMID_16429406_first_patient,workup,1,5,0.03999174049445287,1,2,clinical assessment,1.0
+PMID_16429406_first_patient,workup,2,3,0.04174579765116186,2,1,ophthalmologist evaluation,0.0
+PMID_16429406_first_patient,workup,3,3,0.04174579765116186,4,1,,
+PMID_16429406_first_patient,workup-top3,0,5,0.03999174049445287,0,2,clinical assessment,1.0
+PMID_16429406_first_patient,workup-top3,1,3,0.04174579765116186,1,1,dysmorphology assessment,0.0
+PMID_16429406_first_patient,workup-top3,2,3,0.04174579765116186,2,1,ophthalmologist evaluation,0.0
+PMID_16429406_first_patient,workup-top3,3,3,0.04174579765116186,4,1,,
+PMID_16429406_first_patient,feature-eig,0,5,0.03999174049445287,0,2,dermatology specialist evaluation,0.0
+PMID_16429406_first_patient,feature-eig,1,5,0.03999174049445287,2,2,bone marrow examination,0.0
+PMID_16429406_first_patient,feature-eig,2,5,0.03999174049445287,7,2,body height (LOINC test),1.0
+PMID_16429406_first_patient,feature-eig,3,3,0.04174579765116186,8,1,,
+PMID_16429406_first_patient,most-frequent,0,5,0.03999174049445287,0,2,body height (LOINC test),1.0
+PMID_16429406_first_patient,most-frequent,1,3,0.04174579765116186,1,1,bone marrow examination,0.0
+PMID_16429406_first_patient,most-frequent,2,3,0.04174579765116186,6,1,biopsy of bone marrow,0.0
+PMID_16429406_first_patient,most-frequent,3,3,0.04174579765116186,11,1,,
+PMID_16429406_first_patient,random,0,5,0.03999174049445287,0,2,cardiologist evaluation,0.0
+PMID_16429406_first_patient,random,1,5,0.03999174049445287,2,2,hematologist evaluation,1.0
+PMID_16429406_first_patient,random,2,5,0.03999174049445287,4,1,uterine ultrasonography,0.0
+PMID_16429406_first_patient,random,3,5,0.03999174049445287,7,1,,
+PMID_21533187_family_I,workup,0,3,0.0391911307143824,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_I,workup,1,1,0.09257995391391415,2,6,radiograph imaging procedure,0.0
+PMID_21533187_family_I,workup,2,1,0.09257995391391415,5,6,clinical assessment,2.0
+PMID_21533187_family_I,workup,3,1,0.09257995391391415,6,4,,
+PMID_21533187_family_I,workup-top3,0,3,0.0391911307143824,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_I,workup-top3,1,1,0.09257995391391415,2,6,dysmorphology assessment,3.0
+PMID_21533187_family_I,workup-top3,2,1,0.09257995391391415,3,3,clinical assessment,1.0
+PMID_21533187_family_I,workup-top3,3,1,0.09257995391391415,4,2,,
+PMID_21533187_family_I,feature-eig,0,3,0.0391911307143824,0,7,radiograph imaging procedure,1.0
+PMID_21533187_family_I,feature-eig,1,1,0.09257995391391415,3,6,dermatology specialist evaluation,0.0
+PMID_21533187_family_I,feature-eig,2,1,0.09257995391391415,5,6,otolaryngologist evaluation,1.0
+PMID_21533187_family_I,feature-eig,3,1,0.09257995391391415,7,5,,
+PMID_21533187_family_I,most-frequent,0,3,0.0391911307143824,0,7,neurologist evaluation,1.0
+PMID_21533187_family_I,most-frequent,1,3,0.03934939432305402,2,6,radiograph imaging procedure,1.0
+PMID_21533187_family_I,most-frequent,2,1,0.09284408109956199,5,5,medical oncologist evaluation,0.0
+PMID_21533187_family_I,most-frequent,3,1,0.09284408109956199,7,5,,
+PMID_21533187_family_I,random,0,3,0.0391911307143824,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_I,random,1,1,0.09257995391391415,2,6,echocardiography,1.0
+PMID_21533187_family_I,random,2,1,0.09257995391391415,5,5,MRI of the brain,0.0
+PMID_21533187_family_I,random,3,1,0.09257995391391415,9,5,,
+PMID_17056636_Patient_No_4,workup,0,4,0.043882251559070606,0,28,clinical assessment,6.0
+PMID_17056636_Patient_No_4,workup,1,4,0.04478611145691771,1,22,dysmorphology assessment,9.0
+PMID_17056636_Patient_No_4,workup,2,9,0.01775093254641956,2,13,dermatology specialist evaluation,3.0
+PMID_17056636_Patient_No_4,workup,3,9,0.01783285132237229,4,10,,
+PMID_17056636_Patient_No_4,workup-top3,0,4,0.043882251559070606,0,28,clinical assessment,6.0
+PMID_17056636_Patient_No_4,workup-top3,1,4,0.04478611145691771,1,22,dysmorphology assessment,9.0
+PMID_17056636_Patient_No_4,workup-top3,2,9,0.01775093254641956,2,13,dermatology specialist evaluation,3.0
+PMID_17056636_Patient_No_4,workup-top3,3,9,0.01783285132237229,4,10,,
+PMID_17056636_Patient_No_4,feature-eig,0,4,0.043882251559070606,0,28,clinical assessment,6.0
+PMID_17056636_Patient_No_4,feature-eig,1,4,0.04478611145691771,1,22,dermatology specialist evaluation,3.0
+PMID_17056636_Patient_No_4,feature-eig,2,4,0.04492092907435806,3,19,dysmorphology assessment,9.0
+PMID_17056636_Patient_No_4,feature-eig,3,9,0.01783285132237229,4,10,,
+PMID_17056636_Patient_No_4,most-frequent,0,4,0.043882251559070606,0,28,dysmorphology assessment,9.0
+PMID_17056636_Patient_No_4,most-frequent,1,9,0.01741824807974939,1,19,neurodevelopmental assessment,1.0
+PMID_17056636_Patient_No_4,most-frequent,2,8,0.016333184823517217,2,18,otolaryngologist evaluation,0.0
+PMID_17056636_Patient_No_4,most-frequent,3,8,0.016333184823517217,4,18,,
+PMID_17056636_Patient_No_4,random,0,4,0.043882251559070606,0,28,reproductive endocrinologist assessment,0.0
+PMID_17056636_Patient_No_4,random,1,4,0.043882251559070606,2,28,neurodevelopmental assessment,1.0
+PMID_17056636_Patient_No_4,random,2,3,0.042330086649093705,3,27,hematologist evaluation,0.0
+PMID_17056636_Patient_No_4,random,3,3,0.042330086649093705,5,27,,
+PMID_30891318_case,workup,0,1,0.4660476625760858,0,12,clinical assessment,2.0
+PMID_30891318_case,workup,1,1,0.5635812343251809,1,10,dermatology specialist evaluation,4.0
+PMID_30891318_case,workup,2,1,0.5893028089373122,3,6,medical oncologist evaluation,3.0
+PMID_30891318_case,workup,3,1,0.5898586855001727,5,3,,
+PMID_30891318_case,workup-top3,0,1,0.4660476625760858,0,12,clinical assessment,2.0
+PMID_30891318_case,workup-top3,1,1,0.5635812343251809,1,10,dermatology specialist evaluation,4.0
+PMID_30891318_case,workup-top3,2,1,0.5893028089373122,3,6,medical oncologist evaluation,3.0
+PMID_30891318_case,workup-top3,3,1,0.5898586855001727,5,3,,
+PMID_30891318_case,feature-eig,0,1,0.4660476625760858,0,12,endocrinologist evaluation,0.0
+PMID_30891318_case,feature-eig,1,1,0.4660476625760858,2,12,glucose homeostasis (LOINC test),0.0
+PMID_30891318_case,feature-eig,2,1,0.4660476625760858,4,12,neurologist evaluation,0.0
+PMID_30891318_case,feature-eig,3,1,0.4660476625760858,6,12,,
+PMID_30891318_case,most-frequent,0,1,0.4660476625760858,0,12,radiograph imaging procedure,0.0
+PMID_30891318_case,most-frequent,1,1,0.4660476625760858,3,12,cardiologist evaluation,1.0
+PMID_30891318_case,most-frequent,2,1,0.45651438482412265,5,11,body height (LOINC test),1.0
+PMID_30891318_case,most-frequent,3,1,0.44682862589837335,6,10,,
+PMID_30891318_case,random,0,1,0.4660476625760858,0,12,vascular surgeon evaluation,0.0
+PMID_30891318_case,random,1,1,0.4660476625760858,2,12,intraoral radiography,0.0
+PMID_30891318_case,random,2,1,0.4660476625760858,5,12,obstetrics and gynecology specialist evaluation,0.0
+PMID_30891318_case,random,3,1,0.4660476625760858,7,12,,
+PMID_28074573_AS1,workup,0,23,0.0030692087879640472,0,26,dysmorphology assessment,6.0
+PMID_28074573_AS1,workup,1,9,0.006862729088546698,1,20,clinical assessment,2.0
+PMID_28074573_AS1,workup,2,6,0.008393701945974621,2,18,dermatology specialist evaluation,3.0
+PMID_28074573_AS1,workup,3,6,0.008397593189075753,4,15,,
+PMID_28074573_AS1,workup-top3,0,23,0.0030692087879640472,0,26,clinical assessment,3.0
+PMID_28074573_AS1,workup-top3,1,8,0.01136723583355295,1,23,dysmorphology assessment,5.0
+PMID_28074573_AS1,workup-top3,2,6,0.008393701945974621,2,18,dermatology specialist evaluation,3.0
+PMID_28074573_AS1,workup-top3,3,6,0.008397593189075753,4,15,,
+PMID_28074573_AS1,feature-eig,0,23,0.0030692087879640472,0,26,neurologist evaluation,1.0
+PMID_28074573_AS1,feature-eig,1,23,0.003138021894684577,2,25,psychiatrist evaluation,0.0
+PMID_28074573_AS1,feature-eig,2,23,0.003138021894684577,4,25,neurodevelopmental assessment,1.0
+PMID_28074573_AS1,feature-eig,3,23,0.0032138445224544126,5,24,,
+PMID_28074573_AS1,most-frequent,0,23,0.0030692087879640472,0,26,dysmorphology assessment,6.0
+PMID_28074573_AS1,most-frequent,1,9,0.006862729088546698,1,20,neurodevelopmental assessment,2.0
+PMID_28074573_AS1,most-frequent,2,9,0.007491075326167474,2,18,neurologist evaluation,0.0
+PMID_28074573_AS1,most-frequent,3,9,0.007491075326167474,4,18,,
+PMID_28074573_AS1,random,0,23,0.0030692087879640472,0,26,hip radiography,0.0
+PMID_28074573_AS1,random,1,23,0.0030692087879640472,3,26,kidney CT,0.0
+PMID_28074573_AS1,random,2,23,0.0030692087879640472,7,26,dermatology specialist evaluation,4.0
+PMID_28074573_AS1,random,3,17,0.009286370868906694,9,22,,
+PMID_17056636_Patient_No_5,workup,0,214,0.00028623315015518364,0,31,clinical assessment,10.0
+PMID_17056636_Patient_No_5,workup,1,60,0.0010406271895703183,1,21,dermatology specialist evaluation,3.0
+PMID_17056636_Patient_No_5,workup,2,60,0.0010436772046286318,3,18,dysmorphology assessment,7.0
+PMID_17056636_Patient_No_5,workup,3,28,0.0023153460660143947,4,11,,
+PMID_17056636_Patient_No_5,workup-top3,0,214,0.00028623315015518364,0,31,clinical assessment,10.0
+PMID_17056636_Patient_No_5,workup-top3,1,60,0.0010406271895703183,1,21,dysmorphology assessment,7.0
+PMID_17056636_Patient_No_5,workup-top3,2,28,0.002307057428748799,2,14,dermatology specialist evaluation,3.0
+PMID_17056636_Patient_No_5,workup-top3,3,28,0.0023153460660143947,4,11,,
+PMID_17056636_Patient_No_5,feature-eig,0,214,0.00028623315015518364,0,31,clinical assessment,10.0
+PMID_17056636_Patient_No_5,feature-eig,1,60,0.0010406271895703183,1,21,dermatology specialist evaluation,3.0
+PMID_17056636_Patient_No_5,feature-eig,2,60,0.0010436772046286318,3,18,dysmorphology assessment,7.0
+PMID_17056636_Patient_No_5,feature-eig,3,28,0.0023153460660143947,4,11,,
+PMID_17056636_Patient_No_5,most-frequent,0,214,0.00028623315015518364,0,31,clinical assessment,10.0
+PMID_17056636_Patient_No_5,most-frequent,1,60,0.0010406271895703183,1,21,dermatology specialist evaluation,3.0
+PMID_17056636_Patient_No_5,most-frequent,2,60,0.0010436772046286318,3,18,urologist evaluation,0.0
+PMID_17056636_Patient_No_5,most-frequent,3,60,0.0010436772046286318,5,18,,
+PMID_17056636_Patient_No_5,random,0,214,0.00028623315015518364,0,31,renal ultrasonography,0.0
+PMID_17056636_Patient_No_5,random,1,214,0.00028623315015518364,3,31,hearing examination,0.0
+PMID_17056636_Patient_No_5,random,2,214,0.00028623315015518364,5,31,body weight (LOINC test),1.0
+PMID_17056636_Patient_No_5,random,3,213,0.00028695180203656837,6,30,,
+PMID_39117932_individual_3,workup,0,139,0.0003699548268469138,0,1,medical oncologist evaluation,1.0
+PMID_39117932_individual_3,workup,1,213,0.00046847839077957627,2,0,,
+PMID_39117932_individual_3,workup,2,213,0.00046847839077957627,2,0,,
+PMID_39117932_individual_3,workup,3,213,0.00046847839077957627,2,0,,
+PMID_39117932_individual_3,workup-top3,0,139,0.0003699548268469138,0,1,medical oncologist evaluation,1.0
+PMID_39117932_individual_3,workup-top3,1,213,0.00046847839077957627,2,0,clinical assessment,0.0
+PMID_39117932_individual_3,workup-top3,2,213,0.00046847839077957627,3,0,dysmorphology assessment,0.0
+PMID_39117932_individual_3,workup-top3,3,213,0.00046847839077957627,4,0,,
+PMID_39117932_individual_3,feature-eig,0,139,0.0003699548268469138,0,1,dermatology specialist evaluation,0.0
+PMID_39117932_individual_3,feature-eig,1,139,0.0003699548268469138,2,1,medical oncologist evaluation,1.0
+PMID_39117932_individual_3,feature-eig,2,213,0.00046847839077957627,4,0,orthopedic surgeon evaluation,0.0
+PMID_39117932_individual_3,feature-eig,3,213,0.00046847839077957627,6,0,,
+PMID_39117932_individual_3,most-frequent,0,139,0.0003699548268469138,0,1,medical oncologist evaluation,1.0
+PMID_39117932_individual_3,most-frequent,1,213,0.00046847839077957627,2,0,nephrologist evaluation,0.0
+PMID_39117932_individual_3,most-frequent,2,213,0.00046847839077957627,4,0,urologist evaluation,0.0
+PMID_39117932_individual_3,most-frequent,3,213,0.00046847839077957627,6,0,,
+PMID_39117932_individual_3,random,0,139,0.0003699548268469138,0,1,echocardiography,0.0
+PMID_39117932_individual_3,random,1,139,0.0003699548268469138,3,1,bronchoscopy,0.0
+PMID_39117932_individual_3,random,2,139,0.0003699548268469138,7,1,gastroenterologist evaluation,0.0
+PMID_39117932_individual_3,random,3,139,0.0003699548268469138,9,1,,
+PMID_24331334_DM_patient,workup,0,10,0.02728952241251309,0,3,clinical assessment,0.0
+PMID_24331334_DM_patient,workup,1,10,0.02728952241251309,1,3,dermatology specialist evaluation,0.0
+PMID_24331334_DM_patient,workup,2,10,0.02728952241251309,3,3,medical oncologist evaluation,0.0
+PMID_24331334_DM_patient,workup,3,10,0.02728952241251309,5,3,,
+PMID_24331334_DM_patient,workup-top3,0,10,0.02728952241251309,0,3,clinical assessment,0.0
+PMID_24331334_DM_patient,workup-top3,1,10,0.02728952241251309,1,3,dermatology specialist evaluation,0.0
+PMID_24331334_DM_patient,workup-top3,2,10,0.02728952241251309,3,3,medical oncologist evaluation,0.0
+PMID_24331334_DM_patient,workup-top3,3,10,0.02728952241251309,5,3,,
+PMID_24331334_DM_patient,feature-eig,0,10,0.02728952241251309,0,3,medical oncologist evaluation,0.0
+PMID_24331334_DM_patient,feature-eig,1,10,0.02728952241251309,2,3,circulating hormone concentration (LOINC test),0.0
+PMID_24331334_DM_patient,feature-eig,2,10,0.02728952241251309,4,3,endocrinologist evaluation,2.0
+PMID_24331334_DM_patient,feature-eig,3,2,0.05762333952546441,6,1,,
+PMID_24331334_DM_patient,most-frequent,0,10,0.02728952241251309,0,3,biopsy of adrenal cortex,0.0
+PMID_24331334_DM_patient,most-frequent,1,10,0.02728952241251309,5,3,endocrinologist evaluation,2.0
+PMID_24331334_DM_patient,most-frequent,2,2,0.05762333952546441,7,1,circulating cortisol level (LOINC test),0.0
+PMID_24331334_DM_patient,most-frequent,3,2,0.05762333952546441,9,1,,
+PMID_24331334_DM_patient,random,0,10,0.02728952241251309,0,3,slit-lamp examination,0.0
+PMID_24331334_DM_patient,random,1,10,0.02728952241251309,2,3,circulating cortisol level (LOINC test),0.0
+PMID_24331334_DM_patient,random,2,10,0.02728952241251309,4,3,otolaryngologist evaluation,0.0
+PMID_24331334_DM_patient,random,3,10,0.02728952241251309,6,3,,
+PMID_31629014_Patient_P3,workup,0,5,0.038566630471180224,0,6,clinical assessment,0.0
+PMID_31629014_Patient_P3,workup,1,5,0.038566630471180224,1,6,dermatology specialist evaluation,0.0
+PMID_31629014_Patient_P3,workup,2,5,0.038566630471180224,3,6,allergologist evaluation,0.0
+PMID_31629014_Patient_P3,workup,3,5,0.038566630471180224,5,6,,
+PMID_31629014_Patient_P3,workup-top3,0,5,0.038566630471180224,0,6,clinical assessment,0.0
+PMID_31629014_Patient_P3,workup-top3,1,5,0.038566630471180224,1,6,dermatology specialist evaluation,0.0
+PMID_31629014_Patient_P3,workup-top3,2,5,0.038566630471180224,3,6,allergologist evaluation,0.0
+PMID_31629014_Patient_P3,workup-top3,3,5,0.038566630471180224,5,6,,
+PMID_31629014_Patient_P3,feature-eig,0,5,0.038566630471180224,0,6,Decreased total T cell count (LOINC test),0.0
+PMID_31629014_Patient_P3,feature-eig,1,5,0.038566630471180224,2,6,blood cell count,0.0
+PMID_31629014_Patient_P3,feature-eig,2,5,0.038566630471180224,4,6,lymphocyte morphology measurement,0.0
+PMID_31629014_Patient_P3,feature-eig,3,5,0.038566630471180224,6,6,,
+PMID_31629014_Patient_P3,most-frequent,0,5,0.038566630471180224,0,6,blood cell count,0.0
+PMID_31629014_Patient_P3,most-frequent,1,5,0.038566630471180224,2,6,lymphocyte morphology measurement,0.0
+PMID_31629014_Patient_P3,most-frequent,2,5,0.038566630471180224,4,6,Decreased total T cell count (LOINC test),0.0
+PMID_31629014_Patient_P3,most-frequent,3,5,0.038566630471180224,6,6,,
+PMID_31629014_Patient_P3,random,0,5,0.038566630471180224,0,6,psychiatrist evaluation,0.0
+PMID_31629014_Patient_P3,random,1,5,0.038566630471180224,2,6,lower limb radiographic procedure,0.0
+PMID_31629014_Patient_P3,random,2,5,0.038566630471180224,5,6,neurologist evaluation,0.0
+PMID_31629014_Patient_P3,random,3,5,0.038566630471180224,7,6,,
+PMID_20577567_Family_2_III_4,workup,0,3,0.0391911307143824,0,7,medical oncologist evaluation,1.0
+PMID_20577567_Family_2_III_4,workup,1,1,0.09257995391391415,2,6,radiograph imaging procedure,0.0
+PMID_20577567_Family_2_III_4,workup,2,1,0.09257995391391415,5,6,clinical assessment,2.0
+PMID_20577567_Family_2_III_4,workup,3,1,0.09257995391391415,6,4,,
+PMID_20577567_Family_2_III_4,workup-top3,0,3,0.0391911307143824,0,7,medical oncologist evaluation,1.0
+PMID_20577567_Family_2_III_4,workup-top3,1,1,0.09257995391391415,2,6,dysmorphology assessment,3.0
+PMID_20577567_Family_2_III_4,workup-top3,2,1,0.09257995391391415,3,3,clinical assessment,1.0
+PMID_20577567_Family_2_III_4,workup-top3,3,1,0.09257995391391415,4,2,,
+PMID_20577567_Family_2_III_4,feature-eig,0,3,0.0391911307143824,0,7,radiograph imaging procedure,1.0
+PMID_20577567_Family_2_III_4,feature-eig,1,1,0.09257995391391415,3,6,dermatology specialist evaluation,0.0
+PMID_20577567_Family_2_III_4,feature-eig,2,1,0.09257995391391415,5,6,otolaryngologist evaluation,1.0
+PMID_20577567_Family_2_III_4,feature-eig,3,1,0.09257995391391415,7,5,,
+PMID_20577567_Family_2_III_4,most-frequent,0,3,0.0391911307143824,0,7,neurologist evaluation,1.0
+PMID_20577567_Family_2_III_4,most-frequent,1,3,0.03934939432305402,2,6,radiograph imaging procedure,1.0
+PMID_20577567_Family_2_III_4,most-frequent,2,1,0.09284408109956199,5,5,medical oncologist evaluation,0.0
+PMID_20577567_Family_2_III_4,most-frequent,3,1,0.09284408109956199,7,5,,
+PMID_20577567_Family_2_III_4,random,0,3,0.0391911307143824,0,7,urologist evaluation,0.0
+PMID_20577567_Family_2_III_4,random,1,3,0.0391911307143824,2,7,foot radiography,0.0
+PMID_20577567_Family_2_III_4,random,2,3,0.0391911307143824,5,7,orthopedic surgeon evaluation,0.0
+PMID_20577567_Family_2_III_4,random,3,3,0.0391911307143824,7,7,,
+PMID_27259050_III_3,workup,0,10,0.02613038898084392,0,6,neurologist evaluation,4.0
+PMID_27259050_III_3,workup,1,2,0.11539839402834813,2,2,clinical assessment,0.0
+PMID_27259050_III_3,workup,2,2,0.11539839402834813,3,2,psychiatrist evaluation,0.0
+PMID_27259050_III_3,workup,3,2,0.11539839402834813,5,2,,
+PMID_27259050_III_3,workup-top3,0,10,0.02613038898084392,0,6,neurologist evaluation,4.0
+PMID_27259050_III_3,workup-top3,1,2,0.11539839402834813,2,2,clinical assessment,0.0
+PMID_27259050_III_3,workup-top3,2,2,0.11539839402834813,3,2,psychiatrist evaluation,0.0
+PMID_27259050_III_3,workup-top3,3,2,0.11539839402834813,5,2,,
+PMID_27259050_III_3,feature-eig,0,10,0.02613038898084392,0,6,neurodevelopmental assessment,0.0
+PMID_27259050_III_3,feature-eig,1,10,0.02613038898084392,1,6,hematologist evaluation,0.0
+PMID_27259050_III_3,feature-eig,2,10,0.02613038898084392,3,6,neurologist evaluation,4.0
+PMID_27259050_III_3,feature-eig,3,2,0.11539839402834813,5,2,,
+PMID_27259050_III_3,most-frequent,0,10,0.02613038898084392,0,6,neurologist evaluation,4.0
+PMID_27259050_III_3,most-frequent,1,2,0.11539839402834813,2,2,neurodevelopmental assessment,0.0
+PMID_27259050_III_3,most-frequent,2,2,0.11539839402834813,3,2,blood chemistry measurement,0.0
+PMID_27259050_III_3,most-frequent,3,2,0.11539839402834813,5,2,,
+PMID_27259050_III_3,random,0,10,0.02613038898084392,0,6,blood chemistry measurement,0.0
+PMID_27259050_III_3,random,1,10,0.02613038898084392,2,6,abdominal CT,0.0
+PMID_27259050_III_3,random,2,10,0.02613038898084392,6,6,Microcytic anemia (LOINC test),0.0
+PMID_27259050_III_3,random,3,10,0.02613038898084392,8,6,,
+PMID_29196670_Patient_14,workup,0,3,0.04058661631356609,0,9,medical oncologist evaluation,4.0
+PMID_29196670_Patient_14,workup,1,2,0.0846984250804559,2,5,dermatology specialist evaluation,2.0
+PMID_29196670_Patient_14,workup,2,2,0.08825604345542457,4,3,neurologist evaluation,2.0
+PMID_29196670_Patient_14,workup,3,2,0.09231378305571028,6,1,,
+PMID_29196670_Patient_14,workup-top3,0,3,0.04058661631356609,0,9,medical oncologist evaluation,4.0
+PMID_29196670_Patient_14,workup-top3,1,2,0.0846984250804559,2,5,dermatology specialist evaluation,2.0
+PMID_29196670_Patient_14,workup-top3,2,2,0.08825604345542457,4,3,neurologist evaluation,2.0
+PMID_29196670_Patient_14,workup-top3,3,2,0.09231378305571028,6,1,,
+PMID_29196670_Patient_14,feature-eig,0,3,0.04058661631356609,0,9,dermatology specialist evaluation,2.0
+PMID_29196670_Patient_14,feature-eig,1,3,0.041314834194299974,2,7,medical oncologist evaluation,4.0
+PMID_29196670_Patient_14,feature-eig,2,2,0.08825604345542457,4,3,MRI of the brain,0.0
+PMID_29196670_Patient_14,feature-eig,3,2,0.08825604345542457,8,3,,
+PMID_29196670_Patient_14,most-frequent,0,3,0.04058661631356609,0,9,neurologist evaluation,2.0
+PMID_29196670_Patient_14,most-frequent,1,3,0.041832211041336574,2,7,dermatology specialist evaluation,2.0
+PMID_29196670_Patient_14,most-frequent,2,3,0.04252453001762231,4,5,medical oncologist evaluation,4.0
+PMID_29196670_Patient_14,most-frequent,3,2,0.09231378305571028,6,1,,
+PMID_29196670_Patient_14,random,0,3,0.04058661631356609,0,9,hip radiography,0.0
+PMID_29196670_Patient_14,random,1,3,0.04058661631356609,3,9,neurodevelopmental assessment,1.0
+PMID_29196670_Patient_14,random,2,3,0.040938750961270046,4,8,chest CT,0.0
+PMID_29196670_Patient_14,random,3,3,0.040938750961270046,8,8,,
+PMID_26467218_individual_12_Present_study,workup,0,3891,7.3868161917468045e-06,0,20,clinical assessment,4.0
+PMID_26467218_individual_12_Present_study,workup,1,4025,2.4401706020564224e-06,1,16,dysmorphology assessment,4.0
+PMID_26467218_individual_12_Present_study,workup,2,1786,3.1724555890936067e-06,2,12,dermatology specialist evaluation,2.0
+PMID_26467218_individual_12_Present_study,workup,3,1786,3.1727558408826272e-06,4,10,,
+PMID_26467218_individual_12_Present_study,workup-top3,0,3891,7.3868161917468045e-06,0,20,clinical assessment,4.0
+PMID_26467218_individual_12_Present_study,workup-top3,1,4025,2.4401706020564224e-06,1,16,dysmorphology assessment,4.0
+PMID_26467218_individual_12_Present_study,workup-top3,2,1786,3.1724555890936067e-06,2,12,neurologist evaluation,0.0
+PMID_26467218_individual_12_Present_study,workup-top3,3,1786,3.1724555890936067e-06,4,12,,
+PMID_26467218_individual_12_Present_study,feature-eig,0,3891,7.3868161917468045e-06,0,20,psychiatrist evaluation,0.0
+PMID_26467218_individual_12_Present_study,feature-eig,1,3891,7.3868161917468045e-06,2,20,neurologist evaluation,0.0
+PMID_26467218_individual_12_Present_study,feature-eig,2,3891,7.3868161917468045e-06,4,20,neurodevelopmental assessment,1.0
+PMID_26467218_individual_12_Present_study,feature-eig,3,3884,7.469313489405327e-06,5,19,,
+PMID_26467218_individual_12_Present_study,most-frequent,0,3891,7.3868161917468045e-06,0,20,clinical assessment,4.0
+PMID_26467218_individual_12_Present_study,most-frequent,1,4025,2.4401706020564224e-06,1,16,urologist evaluation,0.0
+PMID_26467218_individual_12_Present_study,most-frequent,2,4025,2.4401706020564224e-06,3,16,psychiatrist evaluation,0.0
+PMID_26467218_individual_12_Present_study,most-frequent,3,4025,2.4401706020564224e-06,5,16,,
+PMID_26467218_individual_12_Present_study,random,0,3891,7.3868161917468045e-06,0,20,tracheobronchoscopy,0.0
+PMID_26467218_individual_12_Present_study,random,1,3891,7.3868161917468045e-06,4,20,lower limb radiographic procedure,0.0
+PMID_26467218_individual_12_Present_study,random,2,3891,7.3868161917468045e-06,7,20,radiograph imaging procedure,0.0
+PMID_26467218_individual_12_Present_study,random,3,3891,7.3868161917468045e-06,10,20,,
+PMID_21533187_family_D,workup,0,1,0.05718107145291662,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_D,workup,1,1,0.09257995391391415,2,6,radiograph imaging procedure,0.0
+PMID_21533187_family_D,workup,2,1,0.09257995391391415,5,6,clinical assessment,2.0
+PMID_21533187_family_D,workup,3,1,0.09257995391391415,6,4,,
+PMID_21533187_family_D,workup-top3,0,1,0.05718107145291662,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_D,workup-top3,1,1,0.09257995391391415,2,6,dysmorphology assessment,3.0
+PMID_21533187_family_D,workup-top3,2,1,0.09257995391391415,3,3,clinical assessment,1.0
+PMID_21533187_family_D,workup-top3,3,1,0.09257995391391415,4,2,,
+PMID_21533187_family_D,feature-eig,0,1,0.05718107145291662,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_D,feature-eig,1,1,0.09257995391391415,2,6,radiograph imaging procedure,0.0
+PMID_21533187_family_D,feature-eig,2,1,0.09257995391391415,5,6,dermatology specialist evaluation,0.0
+PMID_21533187_family_D,feature-eig,3,1,0.09257995391391415,7,6,,
+PMID_21533187_family_D,most-frequent,0,1,0.05718107145291662,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_D,most-frequent,1,1,0.09257995391391415,2,6,radiograph imaging procedure,0.0
+PMID_21533187_family_D,most-frequent,2,1,0.09257995391391415,5,6,lower limb radiographic procedure,0.0
+PMID_21533187_family_D,most-frequent,3,1,0.09257995391391415,8,6,,
+PMID_21533187_family_D,random,0,1,0.05718107145291662,0,7,neurodevelopmental assessment,1.0
+PMID_21533187_family_D,random,1,1,0.05718107145291662,1,6,pap smear examination,0.0
+PMID_21533187_family_D,random,2,1,0.05718107145291662,3,6,otolaryngologist evaluation,1.0
+PMID_21533187_family_D,random,3,1,0.05718107145291662,5,5,,
+PMID_29196670_Patient_2,workup,0,1,0.5422636408947878,0,6,medical oncologist evaluation,4.0
+PMID_29196670_Patient_2,workup,1,1,0.5862447947306224,2,2,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_2,workup,2,1,0.5893869440611407,4,1,neurologist evaluation,1.0
+PMID_29196670_Patient_2,workup,3,1,0.5897405852944567,6,0,,
+PMID_29196670_Patient_2,workup-top3,0,1,0.5422636408947878,0,6,medical oncologist evaluation,4.0
+PMID_29196670_Patient_2,workup-top3,1,1,0.5862447947306224,2,2,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_2,workup-top3,2,1,0.5893869440611407,4,1,neurologist evaluation,1.0
+PMID_29196670_Patient_2,workup-top3,3,1,0.5897405852944567,6,0,,
+PMID_29196670_Patient_2,feature-eig,0,1,0.5422636408947878,0,6,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_2,feature-eig,1,1,0.5827559880797448,2,5,,
+PMID_29196670_Patient_2,feature-eig,2,1,0.5827559880797448,2,5,,
+PMID_29196670_Patient_2,feature-eig,3,1,0.5827559880797448,2,5,,
+PMID_29196670_Patient_2,most-frequent,0,1,0.5422636408947878,0,6,neurologist evaluation,1.0
+PMID_29196670_Patient_2,most-frequent,1,1,0.5705259809436013,2,5,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_2,most-frequent,2,1,0.5871595668545374,4,4,medical oncologist evaluation,4.0
+PMID_29196670_Patient_2,most-frequent,3,1,0.5897405852944567,6,0,,
+PMID_29196670_Patient_2,random,0,1,0.5422636408947878,0,6,intraoral radiography,0.0
+PMID_29196670_Patient_2,random,1,1,0.5422636408947878,3,6,electroencephalography,0.0
+PMID_29196670_Patient_2,random,2,1,0.5422636408947878,6,6,histological examination,0.0
+PMID_29196670_Patient_2,random,3,1,0.5422636408947878,11,6,,
+PMID_29217778_P1_D084,workup,0,23,0.01784593459968811,0,4,clinical assessment,0.0
+PMID_29217778_P1_D084,workup,1,23,0.01784593459968811,1,4,hematologist evaluation,0.0
+PMID_29217778_P1_D084,workup,2,23,0.01784593459968811,3,4,circulating immunoglobulin concentration (LOINC test),0.0
+PMID_29217778_P1_D084,workup,3,23,0.01784593459968811,5,4,,
+PMID_29217778_P1_D084,workup-top3,0,23,0.01784593459968811,0,4,clinical assessment,0.0
+PMID_29217778_P1_D084,workup-top3,1,23,0.01784593459968811,1,4,circulating immunoglobulin concentration (LOINC test),0.0
+PMID_29217778_P1_D084,workup-top3,2,23,0.01784593459968811,3,4,hematologist evaluation,0.0
+PMID_29217778_P1_D084,workup-top3,3,23,0.01784593459968811,5,4,,
+PMID_29217778_P1_D084,feature-eig,0,23,0.01784593459968811,0,4,hematologist evaluation,0.0
+PMID_29217778_P1_D084,feature-eig,1,23,0.01784593459968811,2,4,platelet morphology (LOINC test),0.0
+PMID_29217778_P1_D084,feature-eig,2,23,0.01784593459968811,4,4,platelet transmission electron microscopy,0.0
+PMID_29217778_P1_D084,feature-eig,3,23,0.01784593459968811,9,4,,
+PMID_29217778_P1_D084,most-frequent,0,23,0.01784593459968811,0,4,platelet volume (LOINC test),0.0
+PMID_29217778_P1_D084,most-frequent,1,23,0.01784593459968811,2,4,platelet morphology (LOINC test),0.0
+PMID_29217778_P1_D084,most-frequent,2,23,0.01784593459968811,4,4,platelet transmission electron microscopy,0.0
+PMID_29217778_P1_D084,most-frequent,3,23,0.01784593459968811,9,4,,
+PMID_29217778_P1_D084,random,0,23,0.01784593459968811,0,4,biopsy of liver,0.0
+PMID_29217778_P1_D084,random,1,23,0.01784593459968811,5,4,total CD8+ T cell number (LOINC test),0.0
+PMID_29217778_P1_D084,random,2,23,0.01784593459968811,7,4,lymphocyte count (LOINC test),0.0
+PMID_29217778_P1_D084,random,3,23,0.01784593459968811,9,4,,
+PMID_26467218_individual_11_Kraoua_et_al_23,workup,0,1100,7.021590890955297e-05,0,19,dysmorphology assessment,4.0
+PMID_26467218_individual_11_Kraoua_et_al_23,workup,1,947,4.941473255571292e-05,1,15,clinical assessment,1.0
+PMID_26467218_individual_11_Kraoua_et_al_23,workup,2,945,4.9871346595564075e-05,2,14,dermatology specialist evaluation,3.0
+PMID_26467218_individual_11_Kraoua_et_al_23,workup,3,865,3.234222847425954e-05,4,11,,
+PMID_26467218_individual_11_Kraoua_et_al_23,workup-top3,0,1100,7.021590890955297e-05,0,19,dysmorphology assessment,4.0
+PMID_26467218_individual_11_Kraoua_et_al_23,workup-top3,1,947,4.941473255571292e-05,1,15,clinical assessment,1.0
+PMID_26467218_individual_11_Kraoua_et_al_23,workup-top3,2,945,4.9871346595564075e-05,2,14,dermatology specialist evaluation,3.0
+PMID_26467218_individual_11_Kraoua_et_al_23,workup-top3,3,865,3.234222847425954e-05,4,11,,
+PMID_26467218_individual_11_Kraoua_et_al_23,feature-eig,0,1100,7.021590890955297e-05,0,19,dermatology specialist evaluation,3.0
+PMID_26467218_individual_11_Kraoua_et_al_23,feature-eig,1,1011,5.316289296561799e-05,2,16,dysmorphology assessment,4.0
+PMID_26467218_individual_11_Kraoua_et_al_23,feature-eig,2,866,3.190607998278946e-05,3,12,clinical assessment,1.0
+PMID_26467218_individual_11_Kraoua_et_al_23,feature-eig,3,865,3.234222847425954e-05,4,11,,
+PMID_26467218_individual_11_Kraoua_et_al_23,most-frequent,0,1100,7.021590890955297e-05,0,19,dermatology specialist evaluation,3.0
+PMID_26467218_individual_11_Kraoua_et_al_23,most-frequent,1,1011,5.316289296561799e-05,2,16,neurodevelopmental assessment,0.0
+PMID_26467218_individual_11_Kraoua_et_al_23,most-frequent,2,1011,5.316289296561799e-05,3,16,neurologist evaluation,0.0
+PMID_26467218_individual_11_Kraoua_et_al_23,most-frequent,3,1011,5.316289296561799e-05,5,16,,
+PMID_26467218_individual_11_Kraoua_et_al_23,random,0,1100,7.021590890955297e-05,0,19,otolaryngologist evaluation,0.0
+PMID_26467218_individual_11_Kraoua_et_al_23,random,1,1100,7.021590890955297e-05,2,19,body weight (LOINC test),0.0
+PMID_26467218_individual_11_Kraoua_et_al_23,random,2,1100,7.021590890955297e-05,3,19,assessment for sleep disturbance,0.0
+PMID_26467218_individual_11_Kraoua_et_al_23,random,3,1100,7.021590890955297e-05,6,19,,
+PMID_26467218_individual_12_F_Present_study,workup,0,1487,6.062710948841882e-05,0,22,clinical assessment,3.0
+PMID_26467218_individual_12_F_Present_study,workup,1,1474,6.163445596686085e-05,1,19,dysmorphology assessment,4.0
+PMID_26467218_individual_12_F_Present_study,workup,2,991,7.675385488854349e-05,2,15,chest examination,0.0
+PMID_26467218_individual_12_F_Present_study,workup,3,991,7.675385488854349e-05,3,15,,
+PMID_26467218_individual_12_F_Present_study,workup-top3,0,1487,6.062710948841882e-05,0,22,clinical assessment,3.0
+PMID_26467218_individual_12_F_Present_study,workup-top3,1,1474,6.163445596686085e-05,1,19,dysmorphology assessment,4.0
+PMID_26467218_individual_12_F_Present_study,workup-top3,2,991,7.675385488854349e-05,2,15,dermatology specialist evaluation,3.0
+PMID_26467218_individual_12_F_Present_study,workup-top3,3,913,5.566440617249702e-05,4,12,,
+PMID_26467218_individual_12_F_Present_study,feature-eig,0,1487,6.062710948841882e-05,0,22,dysmorphology assessment,4.0
+PMID_26467218_individual_12_F_Present_study,feature-eig,1,1007,7.50812710634778e-05,1,18,chest examination,0.0
+PMID_26467218_individual_12_F_Present_study,feature-eig,2,1007,7.50812710634778e-05,2,18,skull size (LOINC test),0.0
+PMID_26467218_individual_12_F_Present_study,feature-eig,3,1007,7.50812710634778e-05,4,18,,
+PMID_26467218_individual_12_F_Present_study,most-frequent,0,1487,6.062710948841882e-05,0,22,neurologist evaluation,0.0
+PMID_26467218_individual_12_F_Present_study,most-frequent,1,1487,6.062710948841882e-05,2,22,orthopedic surgeon evaluation,1.0
+PMID_26467218_individual_12_F_Present_study,most-frequent,2,1487,6.064803084286058e-05,4,21,dysmorphology assessment,3.0
+PMID_26467218_individual_12_F_Present_study,most-frequent,3,1007,7.50812710634778e-05,5,18,,
+PMID_26467218_individual_12_F_Present_study,random,0,1487,6.062710948841882e-05,0,22,MRI of the spinal cord,0.0
+PMID_26467218_individual_12_F_Present_study,random,1,1487,6.062710948841882e-05,4,22,dermatology specialist evaluation,3.0
+PMID_26467218_individual_12_F_Present_study,random,2,1289,5.229310099216756e-05,6,19,abdominal CT,0.0
+PMID_26467218_individual_12_F_Present_study,random,3,1289,5.229310099216756e-05,10,19,,
+PMID_24331334_father,workup,0,3,0.035026694249427004,0,4,clinical assessment,0.0
+PMID_24331334_father,workup,1,3,0.035026694249427004,1,4,gastroenterologist evaluation,0.0
+PMID_24331334_father,workup,2,3,0.035026694249427004,3,4,neurologist evaluation,0.0
+PMID_24331334_father,workup,3,3,0.035026694249427004,5,4,,
+PMID_24331334_father,workup-top3,0,3,0.035026694249427004,0,4,clinical assessment,0.0
+PMID_24331334_father,workup-top3,1,3,0.035026694249427004,1,4,dysmorphology assessment,0.0
+PMID_24331334_father,workup-top3,2,3,0.035026694249427004,2,4,gastroenterologist evaluation,0.0
+PMID_24331334_father,workup-top3,3,3,0.035026694249427004,4,4,,
+PMID_24331334_father,feature-eig,0,3,0.035026694249427004,0,4,clinical assessment,0.0
+PMID_24331334_father,feature-eig,1,3,0.035026694249427004,1,4,dysmorphology assessment,0.0
+PMID_24331334_father,feature-eig,2,3,0.035026694249427004,2,4,orthopedic surgeon evaluation,0.0
+PMID_24331334_father,feature-eig,3,3,0.035026694249427004,4,4,,
+PMID_24331334_father,most-frequent,0,3,0.035026694249427004,0,4,urine chemistry measurement,0.0
+PMID_24331334_father,most-frequent,1,3,0.035026694249427004,2,4,medical oncologist evaluation,1.0
+PMID_24331334_father,most-frequent,2,3,0.035026694249427004,4,3,neck ultrasonography,0.0
+PMID_24331334_father,most-frequent,3,3,0.035026694249427004,7,3,,
+PMID_24331334_father,random,0,3,0.035026694249427004,0,4,Elevated urinary carboxylic acid (LOINC test),0.0
+PMID_24331334_father,random,1,3,0.035026694249427004,2,4,circulating protein concentration (LOINC test),0.0
+PMID_24331334_father,random,2,3,0.035026694249427004,4,4,hip radiography,0.0
+PMID_24331334_father,random,3,3,0.035026694249427004,7,4,,
+PMID_17056636_Patient_No_7,workup,0,32,0.002342254797188598,0,28,clinical assessment,7.0
+PMID_17056636_Patient_No_7,workup,1,21,0.006442966302191173,1,21,dermatology specialist evaluation,3.0
+PMID_17056636_Patient_No_7,workup,2,49,0.0026727864646573065,3,18,dysmorphology assessment,6.0
+PMID_17056636_Patient_No_7,workup,3,45,0.003330133802326257,4,12,,
+PMID_17056636_Patient_No_7,workup-top3,0,32,0.002342254797188598,0,28,clinical assessment,7.0
+PMID_17056636_Patient_No_7,workup-top3,1,21,0.006442966302191173,1,21,dysmorphology assessment,6.0
+PMID_17056636_Patient_No_7,workup-top3,2,18,0.014614127851325527,2,15,dermatology specialist evaluation,3.0
+PMID_17056636_Patient_No_7,workup-top3,3,45,0.003330133802326257,4,12,,
+PMID_17056636_Patient_No_7,feature-eig,0,32,0.002342254797188598,0,28,dermatology specialist evaluation,4.0
+PMID_17056636_Patient_No_7,feature-eig,1,114,0.0010292522650538374,2,24,dysmorphology assessment,7.0
+PMID_17056636_Patient_No_7,feature-eig,2,46,0.003261350473453551,3,17,body weight (LOINC test),1.0
+PMID_17056636_Patient_No_7,feature-eig,3,46,0.0032765054312795085,4,16,,
+PMID_17056636_Patient_No_7,most-frequent,0,32,0.002342254797188598,0,28,dermatology specialist evaluation,4.0
+PMID_17056636_Patient_No_7,most-frequent,1,114,0.0010292522650538374,2,24,body weight (LOINC test),1.0
+PMID_17056636_Patient_No_7,most-frequent,2,114,0.001035015835154334,3,23,clinical assessment,5.0
+PMID_17056636_Patient_No_7,most-frequent,3,49,0.0026727864646573065,4,18,,
+PMID_17056636_Patient_No_7,random,0,32,0.002342254797188598,0,28,CSF lymphocytic pleiocytosis (LOINC test),0.0
+PMID_17056636_Patient_No_7,random,1,32,0.002342254797188598,5,28,esophagogastroduodenoscopy,0.0
+PMID_17056636_Patient_No_7,random,2,32,0.002342254797188598,9,28,clinical assessment,7.0
+PMID_17056636_Patient_No_7,random,3,21,0.006442966302191173,10,21,,
+PMID_21533187_family_C,workup,0,1,0.05718107145291662,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_C,workup,1,1,0.09257995391391415,2,6,radiograph imaging procedure,0.0
+PMID_21533187_family_C,workup,2,1,0.09257995391391415,5,6,clinical assessment,2.0
+PMID_21533187_family_C,workup,3,1,0.09257995391391415,6,4,,
+PMID_21533187_family_C,workup-top3,0,1,0.05718107145291662,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_C,workup-top3,1,1,0.09257995391391415,2,6,dysmorphology assessment,3.0
+PMID_21533187_family_C,workup-top3,2,1,0.09257995391391415,3,3,clinical assessment,1.0
+PMID_21533187_family_C,workup-top3,3,1,0.09257995391391415,4,2,,
+PMID_21533187_family_C,feature-eig,0,1,0.05718107145291662,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_C,feature-eig,1,1,0.09257995391391415,2,6,radiograph imaging procedure,0.0
+PMID_21533187_family_C,feature-eig,2,1,0.09257995391391415,5,6,dermatology specialist evaluation,0.0
+PMID_21533187_family_C,feature-eig,3,1,0.09257995391391415,7,6,,
+PMID_21533187_family_C,most-frequent,0,1,0.05718107145291662,0,7,medical oncologist evaluation,1.0
+PMID_21533187_family_C,most-frequent,1,1,0.09257995391391415,2,6,radiograph imaging procedure,0.0
+PMID_21533187_family_C,most-frequent,2,1,0.09257995391391415,5,6,lower limb radiographic procedure,0.0
+PMID_21533187_family_C,most-frequent,3,1,0.09257995391391415,8,6,,
+PMID_21533187_family_C,random,0,1,0.05718107145291662,0,7,thyroid ultrasonography,0.0
+PMID_21533187_family_C,random,1,1,0.05718107145291662,3,7,skull radiograph procedure,0.0
+PMID_21533187_family_C,random,2,1,0.05718107145291662,6,7,pap smear examination,0.0
+PMID_21533187_family_C,random,3,1,0.05718107145291662,8,7,,
+PMID_22701786_proband,workup,0,90,0.0005244435177669667,0,7,dysmorphology assessment,0.0
+PMID_22701786_proband,workup,1,90,0.0005244435177669667,1,7,clinical assessment,1.0
+PMID_22701786_proband,workup,2,90,0.0005245687627203381,2,6,ophthalmologist evaluation,0.0
+PMID_22701786_proband,workup,3,90,0.0005245687627203381,4,6,,
+PMID_22701786_proband,workup-top3,0,90,0.0005244435177669667,0,7,clinical assessment,1.0
+PMID_22701786_proband,workup-top3,1,90,0.0005245687627203381,1,6,dysmorphology assessment,0.0
+PMID_22701786_proband,workup-top3,2,90,0.0005245687627203381,2,6,neurologist evaluation,0.0
+PMID_22701786_proband,workup-top3,3,90,0.0005245687627203381,4,6,,
+PMID_22701786_proband,feature-eig,0,90,0.0005244435177669667,0,7,ophthalmologist evaluation,0.0
+PMID_22701786_proband,feature-eig,1,90,0.0005244435177669667,2,7,refraction test,0.0
+PMID_22701786_proband,feature-eig,2,90,0.0005244435177669667,4,7,dysmorphology assessment,0.0
+PMID_22701786_proband,feature-eig,3,90,0.0005244435177669667,5,7,,
+PMID_22701786_proband,most-frequent,0,90,0.0005244435177669667,0,7,chromosomal breakage analysis,1.0
+PMID_22701786_proband,most-frequent,1,9,0.02615324903590281,4,6,bone marrow examination,1.0
+PMID_22701786_proband,most-frequent,2,3,0.03672065638131177,9,5,MRI of the brain,0.0
+PMID_22701786_proband,most-frequent,3,3,0.03672065638131177,13,5,,
+PMID_22701786_proband,random,0,90,0.0005244435177669667,0,7,slit-lamp examination,0.0
+PMID_22701786_proband,random,1,90,0.0005244435177669667,2,7,hearing examination,0.0
+PMID_22701786_proband,random,2,90,0.0005244435177669667,4,7,intraoral radiography,0.0
+PMID_22701786_proband,random,3,90,0.0005244435177669667,7,7,,
+PMID_29196670_Patient_1,workup,0,1,0.4316750020920403,0,7,medical oncologist evaluation,5.0
+PMID_29196670_Patient_1,workup,1,1,0.5688353293586326,2,2,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_1,workup,2,1,0.5688353293586326,4,1,dentist evaluation,0.0
+PMID_29196670_Patient_1,workup,3,1,0.5688353293586326,6,1,,
+PMID_29196670_Patient_1,workup-top3,0,1,0.4316750020920403,0,7,medical oncologist evaluation,5.0
+PMID_29196670_Patient_1,workup-top3,1,1,0.5688353293586326,2,2,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_1,workup-top3,2,1,0.5688353293586326,4,1,clinical assessment,0.0
+PMID_29196670_Patient_1,workup-top3,3,1,0.5688353293586326,5,1,,
+PMID_29196670_Patient_1,feature-eig,0,1,0.4316750020920403,0,7,medical oncologist evaluation,5.0
+PMID_29196670_Patient_1,feature-eig,1,1,0.5688353293586326,2,2,,
+PMID_29196670_Patient_1,feature-eig,2,1,0.5688353293586326,2,2,,
+PMID_29196670_Patient_1,feature-eig,3,1,0.5688353293586326,2,2,,
+PMID_29196670_Patient_1,most-frequent,0,1,0.4316750020920403,0,7,medical oncologist evaluation,5.0
+PMID_29196670_Patient_1,most-frequent,1,1,0.5688353293586326,2,2,MRI of the brain,0.0
+PMID_29196670_Patient_1,most-frequent,2,1,0.5688353293586326,6,2,brain CT,0.0
+PMID_29196670_Patient_1,most-frequent,3,1,0.5688353293586326,10,2,,
+PMID_29196670_Patient_1,random,0,1,0.4316750020920403,0,7,body height (LOINC test),0.0
+PMID_29196670_Patient_1,random,1,1,0.4316750020920403,1,7,spine radiography,0.0
+PMID_29196670_Patient_1,random,2,1,0.4316750020920403,4,7,nephrologist evaluation,0.0
+PMID_29196670_Patient_1,random,3,1,0.4316750020920403,6,7,,
+PMID_40244696_Subject_A,workup,0,1124,5.63298302298412e-07,0,35,clinical assessment,4.0
+PMID_40244696_Subject_A,workup,1,1230,1.9932763393273928e-07,1,31,dysmorphology assessment,3.0
+PMID_40244696_Subject_A,workup,2,1387,7.67341841385605e-08,2,28,otolaryngologist evaluation,1.0
+PMID_40244696_Subject_A,workup,3,1508,2.93803099760865e-08,4,27,,
+PMID_40244696_Subject_A,workup-top3,0,1124,5.63298302298412e-07,0,35,clinical assessment,4.0
+PMID_40244696_Subject_A,workup-top3,1,1230,1.9932763393273928e-07,1,31,dysmorphology assessment,3.0
+PMID_40244696_Subject_A,workup-top3,2,1387,7.67341841385605e-08,2,28,otolaryngologist evaluation,1.0
+PMID_40244696_Subject_A,workup-top3,3,1508,2.93803099760865e-08,4,27,,
+PMID_40244696_Subject_A,feature-eig,0,1124,5.63298302298412e-07,0,35,neurodevelopmental assessment,0.0
+PMID_40244696_Subject_A,feature-eig,1,1124,5.63298302298412e-07,1,35,neurologist evaluation,1.0
+PMID_40244696_Subject_A,feature-eig,2,1185,4.0960641082739303e-07,3,34,radiograph imaging procedure,2.0
+PMID_40244696_Subject_A,feature-eig,3,1279,2.1312156822903397e-07,6,32,,
+PMID_40244696_Subject_A,most-frequent,0,1124,5.63298302298412e-07,0,35,chromosomal breakage analysis,0.0
+PMID_40244696_Subject_A,most-frequent,1,1124,5.63298302298412e-07,4,35,cytogenetic analysis,0.0
+PMID_40244696_Subject_A,most-frequent,2,1124,5.63298302298412e-07,8,35,cell function assay,0.0
+PMID_40244696_Subject_A,most-frequent,3,1124,5.63298302298412e-07,10,35,,
+PMID_40244696_Subject_A,random,0,1124,5.63298302298412e-07,0,35,radiograph imaging procedure,2.0
+PMID_40244696_Subject_A,random,1,1201,3.0025574263043283e-07,3,33,neck ultrasonography,0.0
+PMID_40244696_Subject_A,random,2,1201,3.0025574263043283e-07,6,33,obstetrics and gynecology specialist evaluation,0.0
+PMID_40244696_Subject_A,random,3,1201,3.0025574263043283e-07,8,33,,
+PMID_31449058_Patient_2,workup,0,4,0.03808502996578099,0,12,clinical assessment,2.0
+PMID_31449058_Patient_2,workup,1,6,0.022104810738559594,1,10,dermatology specialist evaluation,0.0
+PMID_31449058_Patient_2,workup,2,6,0.022104810738559594,3,10,allergologist evaluation,1.0
+PMID_31449058_Patient_2,workup,3,6,0.022104810738559594,5,9,,
+PMID_31449058_Patient_2,workup-top3,0,4,0.03808502996578099,0,12,clinical assessment,2.0
+PMID_31449058_Patient_2,workup-top3,1,6,0.022104810738559594,1,10,dermatology specialist evaluation,0.0
+PMID_31449058_Patient_2,workup-top3,2,6,0.022104810738559594,3,10,allergologist evaluation,1.0
+PMID_31449058_Patient_2,workup-top3,3,6,0.022104810738559594,5,9,,
+PMID_31449058_Patient_2,feature-eig,0,4,0.03808502996578099,0,12,Decreased total T cell count (LOINC test),0.0
+PMID_31449058_Patient_2,feature-eig,1,4,0.03808502996578099,2,12,lymphocyte count (LOINC test),0.0
+PMID_31449058_Patient_2,feature-eig,2,4,0.03808502996578099,4,12,blood cell count,1.0
+PMID_31449058_Patient_2,feature-eig,3,7,0.025115608854937695,6,11,,
+PMID_31449058_Patient_2,most-frequent,0,4,0.03808502996578099,0,12,blood cell count,1.0
+PMID_31449058_Patient_2,most-frequent,1,7,0.025115608854937695,2,11,lymphocyte morphology measurement,0.0
+PMID_31449058_Patient_2,most-frequent,2,7,0.025115608854937695,4,11,Decreased total T cell count (LOINC test),0.0
+PMID_31449058_Patient_2,most-frequent,3,7,0.025115608854937695,6,11,,
+PMID_31449058_Patient_2,random,0,4,0.03808502996578099,0,12,bone marrow examination,0.0
+PMID_31449058_Patient_2,random,1,4,0.03808502996578099,5,12,obstetrics and gynecology specialist evaluation,0.0
+PMID_31449058_Patient_2,random,2,4,0.03808502996578099,7,12,Elevated sweat chloride (LOINC test),0.0
+PMID_31449058_Patient_2,random,3,4,0.03808502996578099,9,12,,
+PMID_29196670_Patient_10,workup,0,2,0.049993302114098706,0,8,medical oncologist evaluation,5.0
+PMID_29196670_Patient_10,workup,1,4,0.03899870340823324,2,3,dermatology specialist evaluation,2.0
+PMID_29196670_Patient_10,workup,2,4,0.04042970767611872,4,1,dentist evaluation,0.0
+PMID_29196670_Patient_10,workup,3,4,0.04042970767611872,6,1,,
+PMID_29196670_Patient_10,workup-top3,0,2,0.049993302114098706,0,8,medical oncologist evaluation,5.0
+PMID_29196670_Patient_10,workup-top3,1,4,0.03899870340823324,2,3,neurologist evaluation,0.0
+PMID_29196670_Patient_10,workup-top3,2,4,0.03899870340823324,4,3,clinical assessment,0.0
+PMID_29196670_Patient_10,workup-top3,3,4,0.03899870340823324,5,3,,
+PMID_29196670_Patient_10,feature-eig,0,2,0.049993302114098706,0,8,dermatology specialist evaluation,2.0
+PMID_29196670_Patient_10,feature-eig,1,2,0.05090424005387163,2,6,medical oncologist evaluation,5.0
+PMID_29196670_Patient_10,feature-eig,2,4,0.04042970767611872,4,1,MRI of the brain,0.0
+PMID_29196670_Patient_10,feature-eig,3,4,0.04042970767611872,8,1,,
+PMID_29196670_Patient_10,most-frequent,0,2,0.049993302114098706,0,8,dermatology specialist evaluation,2.0
+PMID_29196670_Patient_10,most-frequent,1,2,0.05090424005387163,2,6,medical oncologist evaluation,5.0
+PMID_29196670_Patient_10,most-frequent,2,4,0.04042970767611872,4,1,MRI of the brain,0.0
+PMID_29196670_Patient_10,most-frequent,3,4,0.04042970767611872,8,1,,
+PMID_29196670_Patient_10,random,0,2,0.049993302114098706,0,8,ophthalmologist evaluation,1.0
+PMID_29196670_Patient_10,random,1,2,0.049993302114098706,2,7,esophagoscopy,0.0
+PMID_29196670_Patient_10,random,2,2,0.049993302114098706,6,7,dentist evaluation,0.0
+PMID_29196670_Patient_10,random,3,2,0.049993302114098706,8,7,,
+PMID_16429406_second_patient,workup,0,1,0.09481015190468402,0,5,clinical assessment,0.0
+PMID_16429406_second_patient,workup,1,1,0.09481015190468402,1,5,total neutrophil count (LOINC test),1.0
+PMID_16429406_second_patient,workup,2,1,0.14028219969709382,3,4,dysmorphology assessment,0.0
+PMID_16429406_second_patient,workup,3,1,0.14028219969709382,4,4,,
+PMID_16429406_second_patient,workup-top3,0,1,0.09481015190468402,0,5,clinical assessment,0.0
+PMID_16429406_second_patient,workup-top3,1,1,0.09481015190468402,1,5,dysmorphology assessment,0.0
+PMID_16429406_second_patient,workup-top3,2,1,0.09481015190468402,2,5,ophthalmologist evaluation,0.0
+PMID_16429406_second_patient,workup-top3,3,1,0.09481015190468402,4,5,,
+PMID_16429406_second_patient,feature-eig,0,1,0.09481015190468402,0,5,bone marrow examination,1.0
+PMID_16429406_second_patient,feature-eig,1,1,0.1238809399197569,5,4,MRI of the brain,0.0
+PMID_16429406_second_patient,feature-eig,2,1,0.1238809399197569,9,4,neurodevelopmental assessment,0.0
+PMID_16429406_second_patient,feature-eig,3,1,0.1238809399197569,10,4,,
+PMID_16429406_second_patient,most-frequent,0,1,0.09481015190468402,0,5,total neutrophil count (LOINC test),1.0
+PMID_16429406_second_patient,most-frequent,1,1,0.14028219969709382,2,4,chromosomal breakage analysis,1.0
+PMID_16429406_second_patient,most-frequent,2,1,0.1760766637780108,6,3,bone marrow examination,1.0
+PMID_16429406_second_patient,most-frequent,3,1,0.2052378960913668,11,2,,
+PMID_16429406_second_patient,random,0,1,0.09481015190468402,0,5,reproductive endocrinologist assessment,0.0
+PMID_16429406_second_patient,random,1,1,0.09481015190468402,2,5,obstetrics and gynecology specialist evaluation,0.0
+PMID_16429406_second_patient,random,2,1,0.09481015190468402,4,5,psychiatrist evaluation,0.0
+PMID_16429406_second_patient,random,3,1,0.09481015190468402,6,5,,
+PMID_31044565_proband,workup,0,1,0.06596036074831184,0,8,clinical assessment,2.0
+PMID_31044565_proband,workup,1,1,0.06669818547501472,1,6,dysmorphology assessment,0.0
+PMID_31044565_proband,workup,2,1,0.06669818547501472,2,6,total neutrophil count (LOINC test),0.0
+PMID_31044565_proband,workup,3,1,0.06669818547501472,4,6,,
+PMID_31044565_proband,workup-top3,0,1,0.06596036074831184,0,8,clinical assessment,2.0
+PMID_31044565_proband,workup-top3,1,1,0.06669818547501472,1,6,dysmorphology assessment,0.0
+PMID_31044565_proband,workup-top3,2,1,0.06669818547501472,2,6,ophthalmologist evaluation,0.0
+PMID_31044565_proband,workup-top3,3,1,0.06669818547501472,4,6,,
+PMID_31044565_proband,feature-eig,0,1,0.06596036074831184,0,8,dermatology specialist evaluation,2.0
+PMID_31044565_proband,feature-eig,1,1,0.11797232859838312,2,6,MRI of the brain,0.0
+PMID_31044565_proband,feature-eig,2,1,0.11797232859838312,6,6,endocrinologist evaluation,0.0
+PMID_31044565_proband,feature-eig,3,1,0.11797232859838312,8,6,,
+PMID_31044565_proband,most-frequent,0,1,0.06596036074831184,0,8,total neutrophil count (LOINC test),0.0
+PMID_31044565_proband,most-frequent,1,1,0.06596036074831184,2,8,granulocyte count (LOINC test),0.0
+PMID_31044565_proband,most-frequent,2,1,0.06596036074831184,4,8,neutrophil morphology (LOINC test),0.0
+PMID_31044565_proband,most-frequent,3,1,0.06596036074831184,6,8,,
+PMID_31044565_proband,random,0,1,0.06596036074831184,0,8,reproductive endocrinologist assessment,0.0
+PMID_31044565_proband,random,1,1,0.06596036074831184,2,8,cardiologist evaluation,0.0
+PMID_31044565_proband,random,2,1,0.06596036074831184,4,8,ophthalmologist evaluation,0.0
+PMID_31044565_proband,random,3,1,0.06596036074831184,6,8,,
+PMID_29196670_Patient_6,workup,0,4,0.014518556059233419,0,8,medical oncologist evaluation,5.0
+PMID_29196670_Patient_6,workup,1,2,0.017016219134879152,2,3,neurologist evaluation,2.0
+PMID_29196670_Patient_6,workup,2,2,0.014263724927804193,4,1,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_6,workup,3,2,0.014263724927804193,6,0,,
+PMID_29196670_Patient_6,workup-top3,0,4,0.014518556059233419,0,8,medical oncologist evaluation,5.0
+PMID_29196670_Patient_6,workup-top3,1,2,0.017016219134879152,2,3,neurologist evaluation,2.0
+PMID_29196670_Patient_6,workup-top3,2,2,0.014263724927804193,4,1,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_6,workup-top3,3,2,0.014263724927804193,6,0,,
+PMID_29196670_Patient_6,feature-eig,0,4,0.014518556059233419,0,8,neurologist evaluation,2.0
+PMID_29196670_Patient_6,feature-eig,1,4,0.012804010149095352,2,6,medical oncologist evaluation,5.0
+PMID_29196670_Patient_6,feature-eig,2,2,0.014263724927804193,4,1,MRI of the brain,0.0
+PMID_29196670_Patient_6,feature-eig,3,2,0.014263724927804193,8,1,,
+PMID_29196670_Patient_6,most-frequent,0,4,0.014518556059233419,0,8,neurologist evaluation,2.0
+PMID_29196670_Patient_6,most-frequent,1,4,0.012804010149095352,2,6,medical oncologist evaluation,5.0
+PMID_29196670_Patient_6,most-frequent,2,2,0.014263724927804193,4,1,MRI of the brain,0.0
+PMID_29196670_Patient_6,most-frequent,3,2,0.014263724927804193,8,1,,
+PMID_29196670_Patient_6,random,0,4,0.014518556059233419,0,8,biopsy of kidney,0.0
+PMID_29196670_Patient_6,random,1,4,0.014518556059233419,5,8,skull radiograph procedure,0.0
+PMID_29196670_Patient_6,random,2,4,0.014518556059233419,8,8,psychiatrist evaluation,0.0
+PMID_29196670_Patient_6,random,3,4,0.014518556059233419,10,8,,
+PMID_29196670_Patient_4,workup,0,6,0.0021002672371597804,0,7,medical oncologist evaluation,4.0
+PMID_29196670_Patient_4,workup,1,2,0.002905714461371363,2,3,neurologist evaluation,2.0
+PMID_29196670_Patient_4,workup,2,2,0.0022834657746337323,4,1,dermatology specialist evaluation,0.0
+PMID_29196670_Patient_4,workup,3,2,0.0022834657746337323,6,1,,
+PMID_29196670_Patient_4,workup-top3,0,6,0.0021002672371597804,0,7,medical oncologist evaluation,4.0
+PMID_29196670_Patient_4,workup-top3,1,2,0.002905714461371363,2,3,neurologist evaluation,2.0
+PMID_29196670_Patient_4,workup-top3,2,2,0.0022834657746337323,4,1,dermatology specialist evaluation,0.0
+PMID_29196670_Patient_4,workup-top3,3,2,0.0022834657746337323,6,1,,
+PMID_29196670_Patient_4,feature-eig,0,6,0.0021002672371597804,0,7,,
+PMID_29196670_Patient_4,feature-eig,1,6,0.0021002672371597804,0,7,,
+PMID_29196670_Patient_4,feature-eig,2,6,0.0021002672371597804,0,7,,
+PMID_29196670_Patient_4,feature-eig,3,6,0.0021002672371597804,0,7,,
+PMID_29196670_Patient_4,most-frequent,0,6,0.0021002672371597804,0,7,neurologist evaluation,2.0
+PMID_29196670_Patient_4,most-frequent,1,5,0.0016665536254123743,2,5,medical oncologist evaluation,4.0
+PMID_29196670_Patient_4,most-frequent,2,2,0.0022834657746337323,4,1,MRI of the brain,0.0
+PMID_29196670_Patient_4,most-frequent,3,2,0.0022834657746337323,8,1,,
+PMID_29196670_Patient_4,random,0,6,0.0021002672371597804,0,7,blood pressure measurement,0.0
+PMID_29196670_Patient_4,random,1,6,0.0021002672371597804,1,7,biopsy of brain,0.0
+PMID_29196670_Patient_4,random,2,6,0.0021002672371597804,6,7,orthopedic surgeon evaluation,0.0
+PMID_29196670_Patient_4,random,3,6,0.0021002672371597804,8,7,,
+PMID_29196670_Patient_9,workup,0,1,0.456563836781644,0,8,medical oncologist evaluation,5.0
+PMID_29196670_Patient_9,workup,1,1,0.44594766461539354,2,3,neurologist evaluation,2.0
+PMID_29196670_Patient_9,workup,2,1,0.5168150962817054,4,1,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_9,workup,3,1,0.5095653091430081,6,0,,
+PMID_29196670_Patient_9,workup-top3,0,1,0.456563836781644,0,8,medical oncologist evaluation,5.0
+PMID_29196670_Patient_9,workup-top3,1,1,0.44594766461539354,2,3,neurologist evaluation,2.0
+PMID_29196670_Patient_9,workup-top3,2,1,0.5168150962817054,4,1,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_9,workup-top3,3,1,0.5095653091430081,6,0,,
+PMID_29196670_Patient_9,feature-eig,0,1,0.456563836781644,0,8,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_9,feature-eig,1,1,0.44501982399102885,2,7,neurologist evaluation,2.0
+PMID_29196670_Patient_9,feature-eig,2,1,0.5162682432302458,4,5,medical oncologist evaluation,5.0
+PMID_29196670_Patient_9,feature-eig,3,1,0.5095653091430081,6,0,,
+PMID_29196670_Patient_9,most-frequent,0,1,0.456563836781644,0,8,neurologist evaluation,2.0
+PMID_29196670_Patient_9,most-frequent,1,1,0.522993322268625,2,6,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_9,most-frequent,2,1,0.5162682432302458,4,5,medical oncologist evaluation,5.0
+PMID_29196670_Patient_9,most-frequent,3,1,0.5095653091430081,6,0,,
+PMID_29196670_Patient_9,random,0,1,0.456563836781644,0,8,biopsy of brain,0.0
+PMID_29196670_Patient_9,random,1,1,0.456563836781644,5,8,urologist evaluation,0.0
+PMID_29196670_Patient_9,random,2,1,0.456563836781644,7,8,otolaryngologist evaluation,0.0
+PMID_29196670_Patient_9,random,3,1,0.456563836781644,9,8,,
+PMID_29196670_Patient_19,workup,0,1,0.09844269232540215,0,9,medical oncologist evaluation,6.0
+PMID_29196670_Patient_19,workup,1,1,0.3224680778396095,2,3,neurologist evaluation,2.0
+PMID_29196670_Patient_19,workup,2,1,0.3234768790404842,4,1,dentist evaluation,0.0
+PMID_29196670_Patient_19,workup,3,1,0.3234768790404842,6,1,,
+PMID_29196670_Patient_19,workup-top3,0,1,0.09844269232540215,0,9,medical oncologist evaluation,6.0
+PMID_29196670_Patient_19,workup-top3,1,1,0.3224680778396095,2,3,neurologist evaluation,2.0
+PMID_29196670_Patient_19,workup-top3,2,1,0.3234768790404842,4,1,dermatology specialist evaluation,1.0
+PMID_29196670_Patient_19,workup-top3,3,1,0.3234768790404842,6,0,,
+PMID_29196670_Patient_19,feature-eig,0,1,0.09844269232540215,0,9,medical oncologist evaluation,6.0
+PMID_29196670_Patient_19,feature-eig,1,1,0.3224680778396095,2,3,MRI of the brain,0.0
+PMID_29196670_Patient_19,feature-eig,2,1,0.3224680778396095,6,3,brain CT,0.0
+PMID_29196670_Patient_19,feature-eig,3,1,0.3224680778396095,10,3,,
+PMID_29196670_Patient_19,most-frequent,0,1,0.09844269232540215,0,9,medical oncologist evaluation,6.0
+PMID_29196670_Patient_19,most-frequent,1,1,0.3224680778396095,2,3,MRI of the brain,0.0
+PMID_29196670_Patient_19,most-frequent,2,1,0.3224680778396095,6,3,brain CT,0.0
+PMID_29196670_Patient_19,most-frequent,3,1,0.3224680778396095,10,3,,
+PMID_29196670_Patient_19,random,0,1,0.09844269232540215,0,9,neurodevelopmental assessment,1.0
+PMID_29196670_Patient_19,random,1,1,0.09943977656313174,1,8,blood chemistry measurement,0.0
+PMID_29196670_Patient_19,random,2,1,0.09943977656313174,3,8,otolaryngologist evaluation,0.0
+PMID_29196670_Patient_19,random,3,1,0.09943977656313174,5,8,,
+PMID_29196670_Patient_7,workup,0,15,0.021018774535186552,0,9,medical oncologist evaluation,5.0
+PMID_29196670_Patient_7,workup,1,15,0.02145291203610512,2,4,dermatology specialist evaluation,2.0
+PMID_29196670_Patient_7,workup,2,15,0.02173658486715075,4,2,neurologist evaluation,1.0
+PMID_29196670_Patient_7,workup,3,15,0.02208617075558778,6,1,,
+PMID_29196670_Patient_7,workup-top3,0,15,0.021018774535186552,0,9,neurologist evaluation,1.0
+PMID_29196670_Patient_7,workup-top3,1,15,0.021356572695024476,2,8,clinical assessment,0.0
+PMID_29196670_Patient_7,workup-top3,2,15,0.021356572695024476,3,8,medical oncologist evaluation,5.0
+PMID_29196670_Patient_7,workup-top3,3,15,0.021793361481609697,5,3,,
+PMID_29196670_Patient_7,feature-eig,0,15,0.021018774535186552,0,9,medical oncologist evaluation,5.0
+PMID_29196670_Patient_7,feature-eig,1,15,0.02145291203610512,2,4,MRI of the brain,0.0
+PMID_29196670_Patient_7,feature-eig,2,15,0.02145291203610512,6,4,brain CT,0.0
+PMID_29196670_Patient_7,feature-eig,3,15,0.02145291203610512,10,4,,
+PMID_29196670_Patient_7,most-frequent,0,15,0.021018774535186552,0,9,dermatology specialist evaluation,2.0
+PMID_29196670_Patient_7,most-frequent,1,15,0.02132184161887672,2,7,medical oncologist evaluation,5.0
+PMID_29196670_Patient_7,most-frequent,2,15,0.02173658486715075,4,2,MRI of the brain,0.0
+PMID_29196670_Patient_7,most-frequent,3,15,0.02173658486715075,8,2,,
+PMID_29196670_Patient_7,random,0,15,0.021018774535186552,0,9,cardiologist evaluation,0.0
+PMID_29196670_Patient_7,random,1,15,0.021018774535186552,2,9,diffusion weighted cerebral MRI,0.0
+PMID_29196670_Patient_7,random,2,15,0.021018774535186552,6,9,orthopedic surgeon evaluation,0.0
+PMID_29196670_Patient_7,random,3,15,0.021018774535186552,8,9,,
+PMID_31629014_Patient_P1,workup,0,1,0.15114047485321658,0,7,clinical assessment,0.0
+PMID_31629014_Patient_P1,workup,1,1,0.15114047485321658,1,7,dysmorphology assessment,0.0
+PMID_31629014_Patient_P1,workup,2,1,0.15114047485321658,2,7,neurodevelopmental assessment,2.0
+PMID_31629014_Patient_P1,workup,3,1,0.16080574605308476,3,5,,
+PMID_31629014_Patient_P1,workup-top3,0,1,0.15114047485321658,0,7,clinical assessment,0.0
+PMID_31629014_Patient_P1,workup-top3,1,1,0.15114047485321658,1,7,dermatology specialist evaluation,0.0
+PMID_31629014_Patient_P1,workup-top3,2,1,0.15114047485321658,3,7,neurodevelopmental assessment,2.0
+PMID_31629014_Patient_P1,workup-top3,3,1,0.16080574605308476,4,5,,
+PMID_31629014_Patient_P1,feature-eig,0,1,0.15114047485321658,0,7,allergologist evaluation,0.0
+PMID_31629014_Patient_P1,feature-eig,1,1,0.15114047485321658,2,7,clinical assessment,0.0
+PMID_31629014_Patient_P1,feature-eig,2,1,0.15114047485321658,3,7,gastroenterologist evaluation,0.0
+PMID_31629014_Patient_P1,feature-eig,3,1,0.15114047485321658,5,7,,
+PMID_31629014_Patient_P1,most-frequent,0,1,0.15114047485321658,0,7,naive T cell proportion (LOINC test),0.0
+PMID_31629014_Patient_P1,most-frequent,1,1,0.15114047485321658,2,7,CD4+ T cell subset proportion (LOINC test),0.0
+PMID_31629014_Patient_P1,most-frequent,2,1,0.15114047485321658,4,7,T cell subset number (LOINC test),0.0
+PMID_31629014_Patient_P1,most-frequent,3,1,0.15114047485321658,6,7,,
+PMID_31629014_Patient_P1,random,0,1,0.15114047485321658,0,7,radiograph imaging procedure,0.0
+PMID_31629014_Patient_P1,random,1,1,0.15114047485321658,3,7,circulating immunoglobulin measurement,0.0
+PMID_31629014_Patient_P1,random,2,1,0.15114047485321658,5,7,orthopedic surgeon evaluation,0.0
+PMID_31629014_Patient_P1,random,3,1,0.15114047485321658,7,7,,
+PMID_40244696_Subject_B,workup,0,1276,1.782190915585945e-06,0,34,clinical assessment,7.0
+PMID_40244696_Subject_B,workup,1,1320,2.5461634278292786e-07,1,27,dysmorphology assessment,2.0
+PMID_40244696_Subject_B,workup,2,1588,4.7390404932053435e-08,2,25,hand radiography,1.0
+PMID_40244696_Subject_B,workup,3,1602,2.55433487261834e-08,5,24,,
+PMID_40244696_Subject_B,workup-top3,0,1276,1.782190915585945e-06,0,34,clinical assessment,7.0
+PMID_40244696_Subject_B,workup-top3,1,1320,2.5461634278292786e-07,1,27,dysmorphology assessment,2.0
+PMID_40244696_Subject_B,workup-top3,2,1588,4.7390404932053435e-08,2,25,hand radiography,1.0
+PMID_40244696_Subject_B,workup-top3,3,1602,2.55433487261834e-08,5,24,,
+PMID_40244696_Subject_B,feature-eig,0,1276,1.782190915585945e-06,0,34,skull CT,0.0
+PMID_40244696_Subject_B,feature-eig,1,1276,1.782190915585945e-06,4,34,dysmorphology assessment,4.0
+PMID_40244696_Subject_B,feature-eig,2,1750,1.8657594051281287e-07,5,30,neurologist evaluation,1.0
+PMID_40244696_Subject_B,feature-eig,3,1864,1.3590726043249295e-07,7,29,,
+PMID_40244696_Subject_B,most-frequent,0,1276,1.782190915585945e-06,0,34,skull CT,0.0
+PMID_40244696_Subject_B,most-frequent,1,1276,1.782190915585945e-06,4,34,dysmorphology assessment,4.0
+PMID_40244696_Subject_B,most-frequent,2,1750,1.8657594051281287e-07,5,30,neurodevelopmental assessment,0.0
+PMID_40244696_Subject_B,most-frequent,3,1750,1.8657594051281287e-07,6,30,,
+PMID_40244696_Subject_B,random,0,1276,1.782190915585945e-06,0,34,CT urogram,0.0
+PMID_40244696_Subject_B,random,1,1276,1.782190915585945e-06,4,34,eosinophil morphology (LOINC test),0.0
+PMID_40244696_Subject_B,random,2,1276,1.782190915585945e-06,6,34,body weight (LOINC test),0.0
+PMID_40244696_Subject_B,random,3,1276,1.782190915585945e-06,7,34,,
+PMID_26590883_Patient_NCI_253_1,workup,0,117,0.0009284123681196588,0,18,clinical assessment,1.0
+PMID_26590883_Patient_NCI_253_1,workup,1,113,0.0009470723743960066,1,17,dysmorphology assessment,2.0
+PMID_26590883_Patient_NCI_253_1,workup,2,219,0.0004146988850872765,2,15,psychiatrist evaluation,0.0
+PMID_26590883_Patient_NCI_253_1,workup,3,219,0.0004146988850872765,4,15,,
+PMID_26590883_Patient_NCI_253_1,workup-top3,0,117,0.0009284123681196588,0,18,clinical assessment,1.0
+PMID_26590883_Patient_NCI_253_1,workup-top3,1,113,0.0009470723743960066,1,17,dysmorphology assessment,2.0
+PMID_26590883_Patient_NCI_253_1,workup-top3,2,219,0.0004146988850872765,2,15,neurologist evaluation,0.0
+PMID_26590883_Patient_NCI_253_1,workup-top3,3,219,0.0004146988850872765,4,15,,
+PMID_26590883_Patient_NCI_253_1,feature-eig,0,117,0.0009284123681196588,0,18,psychiatrist evaluation,0.0
+PMID_26590883_Patient_NCI_253_1,feature-eig,1,117,0.0009284123681196588,2,18,neurologist evaluation,0.0
+PMID_26590883_Patient_NCI_253_1,feature-eig,2,117,0.0009284123681196588,4,18,ophthalmologist evaluation,3.0
+PMID_26590883_Patient_NCI_253_1,feature-eig,3,245,0.0003767070964552385,6,15,,
+PMID_26590883_Patient_NCI_253_1,most-frequent,0,117,0.0009284123681196588,0,18,clinical assessment,1.0
+PMID_26590883_Patient_NCI_253_1,most-frequent,1,113,0.0009470723743960066,1,17,urologist evaluation,1.0
+PMID_26590883_Patient_NCI_253_1,most-frequent,2,113,0.0009470817350199699,3,16,psychiatrist evaluation,0.0
+PMID_26590883_Patient_NCI_253_1,most-frequent,3,113,0.0009470817350199699,5,16,,
+PMID_26590883_Patient_NCI_253_1,random,0,117,0.0009284123681196588,0,18,iron homeostasis (LOINC test),0.0
+PMID_26590883_Patient_NCI_253_1,random,1,117,0.0009284123681196588,2,18,chromosomal breakage analysis,1.0
+PMID_26590883_Patient_NCI_253_1,random,2,14,0.010795585103046653,6,17,spine radiography,0.0
+PMID_26590883_Patient_NCI_253_1,random,3,14,0.010795585103046653,9,17,,
+PMID_8825048_index_case,workup,0,2,0.08414659479644392,0,1,medical oncologist evaluation,0.0
+PMID_8825048_index_case,workup,1,2,0.08414659479644392,2,1,dermatology specialist evaluation,1.0
+PMID_8825048_index_case,workup,2,1,0.248549646274845,4,0,neurologist evaluation,0.0
+PMID_8825048_index_case,workup,3,1,0.248549646274845,6,0,,
+PMID_8825048_index_case,workup-top3,0,2,0.08414659479644392,0,1,medical oncologist evaluation,0.0
+PMID_8825048_index_case,workup-top3,1,2,0.08414659479644392,2,1,clinical assessment,0.0
+PMID_8825048_index_case,workup-top3,2,2,0.08414659479644392,3,1,dermatology specialist evaluation,1.0
+PMID_8825048_index_case,workup-top3,3,1,0.248549646274845,5,0,,
+PMID_8825048_index_case,feature-eig,0,2,0.08414659479644392,0,1,medical oncologist evaluation,0.0
+PMID_8825048_index_case,feature-eig,1,2,0.08414659479644392,2,1,neurologist evaluation,0.0
+PMID_8825048_index_case,feature-eig,2,2,0.08414659479644392,4,1,MRI of the brain,0.0
+PMID_8825048_index_case,feature-eig,3,2,0.08414659479644392,8,1,,
+PMID_8825048_index_case,most-frequent,0,2,0.08414659479644392,0,1,medical oncologist evaluation,0.0
+PMID_8825048_index_case,most-frequent,1,2,0.08414659479644392,2,1,nephrologist evaluation,0.0
+PMID_8825048_index_case,most-frequent,2,2,0.08414659479644392,4,1,urologist evaluation,0.0
+PMID_8825048_index_case,most-frequent,3,2,0.08414659479644392,6,1,,
+PMID_8825048_index_case,random,0,2,0.08414659479644392,0,1,cardiologist evaluation,0.0
+PMID_8825048_index_case,random,1,2,0.08414659479644392,2,1,biopsy of kidney,0.0
+PMID_8825048_index_case,random,2,2,0.08414659479644392,7,1,CSF lymphocytic pleiocytosis (LOINC test),0.0
+PMID_8825048_index_case,random,3,2,0.08414659479644392,12,1,,
+PMID_26590883_Patient_NCI_82_1,workup,0,191,0.00048816006870247683,0,20,clinical assessment,2.0
+PMID_26590883_Patient_NCI_82_1,workup,1,158,0.0006386089071410375,1,18,dermatology specialist evaluation,1.0
+PMID_26590883_Patient_NCI_82_1,workup,2,281,0.00028474729152228517,3,17,hematologist evaluation,0.0
+PMID_26590883_Patient_NCI_82_1,workup,3,281,0.00028474729152228517,5,17,,
+PMID_26590883_Patient_NCI_82_1,workup-top3,0,191,0.00048816006870247683,0,20,clinical assessment,2.0
+PMID_26590883_Patient_NCI_82_1,workup-top3,1,158,0.0006386089071410375,1,18,dermatology specialist evaluation,1.0
+PMID_26590883_Patient_NCI_82_1,workup-top3,2,281,0.00028474729152228517,3,17,hematologist evaluation,0.0
+PMID_26590883_Patient_NCI_82_1,workup-top3,3,281,0.00028474729152228517,5,17,,
+PMID_26590883_Patient_NCI_82_1,feature-eig,0,191,0.00048816006870247683,0,20,clinical assessment,2.0
+PMID_26590883_Patient_NCI_82_1,feature-eig,1,158,0.0006386089071410375,1,18,MRI of the brain,3.0
+PMID_26590883_Patient_NCI_82_1,feature-eig,2,37,0.004381461352514101,5,15,neurodevelopmental assessment,0.0
+PMID_26590883_Patient_NCI_82_1,feature-eig,3,37,0.004381461352514101,6,15,,
+PMID_26590883_Patient_NCI_82_1,most-frequent,0,191,0.00048816006870247683,0,20,platelet count (LOINC test),1.0
+PMID_26590883_Patient_NCI_82_1,most-frequent,1,146,0.0007081889592935981,2,19,dermatology specialist evaluation,1.0
+PMID_26590883_Patient_NCI_82_1,most-frequent,2,259,0.00031865999352458834,4,18,bone marrow examination,1.0
+PMID_26590883_Patient_NCI_82_1,most-frequent,3,84,0.0014621024982152163,9,17,,
+PMID_26590883_Patient_NCI_82_1,random,0,191,0.00048816006870247683,0,20,reproductive endocrinologist assessment,0.0
+PMID_26590883_Patient_NCI_82_1,random,1,191,0.00048816006870247683,2,20,fundoscopy,0.0
+PMID_26590883_Patient_NCI_82_1,random,2,191,0.00048816006870247683,4,20,platelet count (LOINC test),1.0
+PMID_26590883_Patient_NCI_82_1,random,3,146,0.0007081889592935981,6,19,,
+PMID_24800029_boy,workup,0,1,0.1109256110860934,0,9,clinical assessment,2.0
+PMID_24800029_boy,workup,1,1,0.1925959462887958,1,7,dysmorphology assessment,2.0
+PMID_24800029_boy,workup,2,1,0.15231281096420798,2,5,dermatology specialist evaluation,1.0
+PMID_24800029_boy,workup,3,1,0.22570079573321689,4,4,,
+PMID_24800029_boy,workup-top3,0,1,0.1109256110860934,0,9,clinical assessment,2.0
+PMID_24800029_boy,workup-top3,1,1,0.1925959462887958,1,7,dysmorphology assessment,2.0
+PMID_24800029_boy,workup-top3,2,1,0.15231281096420798,2,5,neurologist evaluation,0.0
+PMID_24800029_boy,workup-top3,3,1,0.15231281096420798,4,5,,
+PMID_24800029_boy,feature-eig,0,1,0.1109256110860934,0,9,dysmorphology assessment,2.0
+PMID_24800029_boy,feature-eig,1,1,0.07950658310085974,1,7,neurodevelopmental assessment,1.0
+PMID_24800029_boy,feature-eig,2,2,0.06741841383024601,2,6,dermatology specialist evaluation,1.0
+PMID_24800029_boy,feature-eig,3,1,0.11278174973757585,4,5,,
+PMID_24800029_boy,most-frequent,0,1,0.1109256110860934,0,9,dysmorphology assessment,2.0
+PMID_24800029_boy,most-frequent,1,1,0.07950658310085974,1,7,neurodevelopmental assessment,1.0
+PMID_24800029_boy,most-frequent,2,2,0.06741841383024601,2,6,dermatology specialist evaluation,1.0
+PMID_24800029_boy,most-frequent,3,1,0.11278174973757585,4,5,,
+PMID_24800029_boy,random,0,1,0.1109256110860934,0,9,chest CT,0.0
+PMID_24800029_boy,random,1,1,0.1109256110860934,4,9,lung CT,0.0
+PMID_24800029_boy,random,2,1,0.1109256110860934,8,9,platelet count (LOINC test),0.0
+PMID_24800029_boy,random,3,1,0.1109256110860934,10,9,,
+PMID_40232843_III_2_ID_no_1176,workup,0,3,0.04340887131633644,0,3,dysmorphology assessment,0.0
+PMID_40232843_III_2_ID_no_1176,workup,1,3,0.04340887131633644,1,3,MRI of the brain,1.0
+PMID_40232843_III_2_ID_no_1176,workup,2,2,0.0704404088600451,5,2,megakaryocyte morphology measurement,0.0
+PMID_40232843_III_2_ID_no_1176,workup,3,2,0.0704404088600451,7,2,,
+PMID_40232843_III_2_ID_no_1176,workup-top3,0,3,0.04340887131633644,0,3,clinical assessment,0.0
+PMID_40232843_III_2_ID_no_1176,workup-top3,1,3,0.04340887131633644,1,3,dysmorphology assessment,0.0
+PMID_40232843_III_2_ID_no_1176,workup-top3,2,3,0.04340887131633644,2,3,MRI of the brain,1.0
+PMID_40232843_III_2_ID_no_1176,workup-top3,3,2,0.0704404088600451,6,2,,
+PMID_40232843_III_2_ID_no_1176,feature-eig,0,3,0.04340887131633644,0,3,abdominal CT,0.0
+PMID_40232843_III_2_ID_no_1176,feature-eig,1,3,0.04340887131633644,4,3,megakaryocyte morphology measurement,0.0
+PMID_40232843_III_2_ID_no_1176,feature-eig,2,3,0.04340887131633644,6,3,biopsy of bone marrow,0.0
+PMID_40232843_III_2_ID_no_1176,feature-eig,3,3,0.04340887131633644,11,3,,
+PMID_40232843_III_2_ID_no_1176,most-frequent,0,3,0.04340887131633644,0,3,megakaryocyte morphology measurement,0.0
+PMID_40232843_III_2_ID_no_1176,most-frequent,1,3,0.04340887131633644,2,3,biopsy of bone marrow,0.0
+PMID_40232843_III_2_ID_no_1176,most-frequent,2,3,0.04340887131633644,7,3,abdominal CT,0.0
+PMID_40232843_III_2_ID_no_1176,most-frequent,3,3,0.04340887131633644,11,3,,
+PMID_40232843_III_2_ID_no_1176,random,0,3,0.04340887131633644,0,3,echocardiography,1.0
+PMID_40232843_III_2_ID_no_1176,random,1,4,0.04097964635148431,3,2,circulating calcium concentration (LOINC test),0.0
+PMID_40232843_III_2_ID_no_1176,random,2,4,0.04097964635148431,5,2,megakaryocyte morphology measurement,0.0
+PMID_40232843_III_2_ID_no_1176,random,3,4,0.04097964635148431,7,2,,
+PMID_18456719_Patient_7,workup,0,1,0.22205537476896436,0,31,clinical assessment,9.0
+PMID_18456719_Patient_7,workup,1,1,0.2875870359913481,1,22,dysmorphology assessment,4.0
+PMID_18456719_Patient_7,workup,2,1,0.36200601515985714,2,18,dermatology specialist evaluation,4.0
+PMID_18456719_Patient_7,workup,3,1,0.36200601515985714,4,14,,
+PMID_18456719_Patient_7,workup-top3,0,1,0.22205537476896436,0,31,clinical assessment,9.0
+PMID_18456719_Patient_7,workup-top3,1,1,0.2875870359913481,1,22,dysmorphology assessment,4.0
+PMID_18456719_Patient_7,workup-top3,2,1,0.36200601515985714,2,18,dermatology specialist evaluation,4.0
+PMID_18456719_Patient_7,workup-top3,3,1,0.36200601515985714,4,14,,
+PMID_18456719_Patient_7,feature-eig,0,1,0.22205537476896436,0,31,chest radiograph procedure,2.0
+PMID_18456719_Patient_7,feature-eig,1,1,0.3717101494242848,3,29,dermatology specialist evaluation,5.0
+PMID_18456719_Patient_7,feature-eig,2,1,0.41996992278390854,5,24,body weight (LOINC test),0.0
+PMID_18456719_Patient_7,feature-eig,3,1,0.41996992278390854,6,24,,
+PMID_18456719_Patient_7,most-frequent,0,1,0.22205537476896436,0,31,dysmorphology assessment,6.0
+PMID_18456719_Patient_7,most-frequent,1,1,0.31821686525243476,1,25,chest radiograph procedure,2.0
+PMID_18456719_Patient_7,most-frequent,2,1,0.45915673638857407,4,23,body weight (LOINC test),0.0
+PMID_18456719_Patient_7,most-frequent,3,1,0.45915673638857407,5,23,,
+PMID_18456719_Patient_7,random,0,1,0.22205537476896436,0,31,hip radiography,0.0
+PMID_18456719_Patient_7,random,1,1,0.22205537476896436,3,31,abdominal ultrasonography,0.0
+PMID_18456719_Patient_7,random,2,1,0.22205537476896436,6,31,ureteroscopy,0.0
+PMID_18456719_Patient_7,random,3,1,0.22205537476896436,10,31,,
+PMID_18456719_Patient_2,workup,0,1,0.20687954889081672,0,20,dysmorphology assessment,5.0
+PMID_18456719_Patient_2,workup,1,1,0.4532490003238316,1,15,clinical assessment,2.0
+PMID_18456719_Patient_2,workup,2,1,0.4078610912288651,2,13,dermatology specialist evaluation,5.0
+PMID_18456719_Patient_2,workup,3,1,0.4958224426342906,4,8,,
+PMID_18456719_Patient_2,workup-top3,0,1,0.20687954889081672,0,20,clinical assessment,3.0
+PMID_18456719_Patient_2,workup-top3,1,1,0.23497974819077166,1,17,dysmorphology assessment,4.0
+PMID_18456719_Patient_2,workup-top3,2,1,0.4078610912288651,2,13,dermatology specialist evaluation,5.0
+PMID_18456719_Patient_2,workup-top3,3,1,0.4958224426342906,4,8,,
+PMID_18456719_Patient_2,feature-eig,0,1,0.20687954889081672,0,20,clinical assessment,3.0
+PMID_18456719_Patient_2,feature-eig,1,1,0.23497974819077166,1,17,urologist evaluation,0.0
+PMID_18456719_Patient_2,feature-eig,2,1,0.23497974819077166,3,17,psychiatrist evaluation,0.0
+PMID_18456719_Patient_2,feature-eig,3,1,0.23497974819077166,5,17,,
+PMID_18456719_Patient_2,most-frequent,0,1,0.20687954889081672,0,20,dysmorphology assessment,5.0
+PMID_18456719_Patient_2,most-frequent,1,1,0.4532490003238316,1,15,chest radiograph procedure,0.0
+PMID_18456719_Patient_2,most-frequent,2,1,0.4532490003238316,4,15,body weight (LOINC test),0.0
+PMID_18456719_Patient_2,most-frequent,3,1,0.4532490003238316,5,15,,
+PMID_18456719_Patient_2,random,0,1,0.20687954889081672,0,20,esophagogastroduodenoscopy,0.0
+PMID_18456719_Patient_2,random,1,1,0.20687954889081672,4,20,Ketosis (LOINC test),0.0
+PMID_18456719_Patient_2,random,2,1,0.20687954889081672,6,20,circulating iron concentration (LOINC test),0.0
+PMID_18456719_Patient_2,random,3,1,0.20687954889081672,8,20,,
+PMID_39050568_Case_report,workup,0,1,0.22832406331660854,0,7,dermatology specialist evaluation,2.0
+PMID_39050568_Case_report,workup,1,1,0.4896633762116423,2,5,clinical assessment,3.0
+PMID_39050568_Case_report,workup,2,1,0.4804126089399092,3,2,medical oncologist evaluation,0.0
+PMID_39050568_Case_report,workup,3,1,0.4804126089399092,5,2,,
+PMID_39050568_Case_report,workup-top3,0,1,0.22832406331660854,0,7,dermatology specialist evaluation,2.0
+PMID_39050568_Case_report,workup-top3,1,1,0.4896633762116423,2,5,clinical assessment,3.0
+PMID_39050568_Case_report,workup-top3,2,1,0.4804126089399092,3,2,medical oncologist evaluation,0.0
+PMID_39050568_Case_report,workup-top3,3,1,0.4804126089399092,5,2,,
+PMID_39050568_Case_report,feature-eig,0,1,0.22832406331660854,0,7,endocrinologist evaluation,0.0
+PMID_39050568_Case_report,feature-eig,1,1,0.22832406331660854,2,7,biopsy of adrenal cortex,1.0
+PMID_39050568_Case_report,feature-eig,2,1,0.41893935365730095,7,6,dermatology specialist evaluation,2.0
+PMID_39050568_Case_report,feature-eig,3,1,0.561241868304807,9,4,,
+PMID_39050568_Case_report,most-frequent,0,1,0.22832406331660854,0,7,biopsy of adrenal cortex,1.0
+PMID_39050568_Case_report,most-frequent,1,1,0.41893935365730095,5,6,dermatology specialist evaluation,2.0
+PMID_39050568_Case_report,most-frequent,2,1,0.561241868304807,7,4,medical oncologist evaluation,0.0
+PMID_39050568_Case_report,most-frequent,3,1,0.561241868304807,9,4,,
+PMID_39050568_Case_report,random,0,1,0.22832406331660854,0,7,sleep medicine specialist evaluation,0.0
+PMID_39050568_Case_report,random,1,1,0.22832406331660854,2,7,psychiatrist evaluation,0.0
+PMID_39050568_Case_report,random,2,1,0.22832406331660854,4,7,magnetic resonance angiography procedure,0.0
+PMID_39050568_Case_report,random,3,1,0.22832406331660854,8,7,,
+PMID_26239674_proband_III_3,workup,0,1,0.25838964274534026,0,9,medical oncologist evaluation,3.0
+PMID_26239674_proband_III_3,workup,1,1,0.4118807632205299,2,6,dermatology specialist evaluation,0.0
+PMID_26239674_proband_III_3,workup,2,1,0.4118807632205299,4,6,endocrinologist evaluation,1.0
+PMID_26239674_proband_III_3,workup,3,1,0.43244728922334075,6,5,,
+PMID_26239674_proband_III_3,workup-top3,0,1,0.25838964274534026,0,9,clinical assessment,1.0
+PMID_26239674_proband_III_3,workup-top3,1,1,0.18225790380693654,1,8,dysmorphology assessment,0.0
+PMID_26239674_proband_III_3,workup-top3,2,1,0.18225790380693654,2,8,otolaryngologist evaluation,0.0
+PMID_26239674_proband_III_3,workup-top3,3,1,0.18225790380693654,4,8,,
+PMID_26239674_proband_III_3,feature-eig,0,1,0.25838964274534026,0,9,neurodevelopmental assessment,0.0
+PMID_26239674_proband_III_3,feature-eig,1,1,0.25838964274534026,1,9,neurologist evaluation,0.0
+PMID_26239674_proband_III_3,feature-eig,2,1,0.25838964274534026,3,9,orthopedic surgeon evaluation,0.0
+PMID_26239674_proband_III_3,feature-eig,3,1,0.25838964274534026,5,9,,
+PMID_26239674_proband_III_3,most-frequent,0,1,0.25838964274534026,0,9,medical oncologist evaluation,3.0
+PMID_26239674_proband_III_3,most-frequent,1,1,0.4118807632205299,2,6,dermatology specialist evaluation,0.0
+PMID_26239674_proband_III_3,most-frequent,2,1,0.4118807632205299,4,6,endocrinologist evaluation,1.0
+PMID_26239674_proband_III_3,most-frequent,3,1,0.43244728922334075,6,5,,
+PMID_26239674_proband_III_3,random,0,1,0.25838964274534026,0,9,upper limb radiography,0.0
+PMID_26239674_proband_III_3,random,1,1,0.25838964274534026,3,9,hematologist evaluation,0.0
+PMID_26239674_proband_III_3,random,2,1,0.25838964274534026,5,9,glucose homeostasis (LOINC test),0.0
+PMID_26239674_proband_III_3,random,3,1,0.25838964274534026,7,9,,
+PMID_36213268_Case_presentation,workup,0,2,0.11486335851830963,0,6,circulating adrenocorticotropin concentration (LOINC test),0.0
+PMID_36213268_Case_presentation,workup,1,2,0.11486335851830963,2,6,circulating hormone concentration (LOINC test),0.0
+PMID_36213268_Case_presentation,workup,2,2,0.11486335851830963,4,6,Increased urinary cortisol level (LOINC test),0.0
+PMID_36213268_Case_presentation,workup,3,2,0.11486335851830963,6,6,,
+PMID_36213268_Case_presentation,workup-top3,0,2,0.11486335851830963,0,6,clinical assessment,0.0
+PMID_36213268_Case_presentation,workup-top3,1,2,0.11486335851830963,1,6,dysmorphology assessment,0.0
+PMID_36213268_Case_presentation,workup-top3,2,2,0.11486335851830963,2,6,dermatology specialist evaluation,3.0
+PMID_36213268_Case_presentation,workup-top3,3,1,0.5410621354954017,4,3,,
+PMID_36213268_Case_presentation,feature-eig,0,2,0.11486335851830963,0,6,circulating adrenocorticotropin concentration (LOINC test),0.0
+PMID_36213268_Case_presentation,feature-eig,1,2,0.11486335851830963,2,6,circulating hormone concentration (LOINC test),0.0
+PMID_36213268_Case_presentation,feature-eig,2,2,0.11486335851830963,4,6,urine steroid level (LOINC test),0.0
+PMID_36213268_Case_presentation,feature-eig,3,2,0.11486335851830963,6,6,,
+PMID_36213268_Case_presentation,most-frequent,0,2,0.11486335851830963,0,6,circulating adrenocorticotropin concentration (LOINC test),0.0
+PMID_36213268_Case_presentation,most-frequent,1,2,0.11486335851830963,2,6,circulating hormone concentration (LOINC test),0.0
+PMID_36213268_Case_presentation,most-frequent,2,2,0.11486335851830963,4,6,endocrinologist evaluation,1.0
+PMID_36213268_Case_presentation,most-frequent,3,2,0.14050163610706326,6,5,,
+PMID_36213268_Case_presentation,random,0,2,0.11486335851830963,0,6,circulating hormone concentration (LOINC test),0.0
+PMID_36213268_Case_presentation,random,1,2,0.11486335851830963,2,6,esophagoscopy,0.0
+PMID_36213268_Case_presentation,random,2,2,0.11486335851830963,6,6,skull size (LOINC test),0.0
+PMID_36213268_Case_presentation,random,3,2,0.11486335851830963,8,6,,
+PMID_17460694_F010191,workup,0,5,0.03480496488485702,0,3,dysmorphology assessment,0.0
+PMID_17460694_F010191,workup,1,5,0.03480496488485702,1,3,upper limb radiography,1.0
+PMID_17460694_F010191,workup,2,8,0.03015618770680025,4,2,clinical assessment,0.0
+PMID_17460694_F010191,workup,3,8,0.03015618770680025,5,2,,
+PMID_17460694_F010191,workup-top3,0,5,0.03480496488485702,0,3,clinical assessment,0.0
+PMID_17460694_F010191,workup-top3,1,5,0.03480496488485702,1,3,dysmorphology assessment,0.0
+PMID_17460694_F010191,workup-top3,2,5,0.03480496488485702,2,3,upper limb radiography,1.0
+PMID_17460694_F010191,workup-top3,3,8,0.03015618770680025,5,2,,
+PMID_17460694_F010191,feature-eig,0,5,0.03480496488485702,0,3,cell function assay,0.0
+PMID_17460694_F010191,feature-eig,1,5,0.03480496488485702,2,3,cytogenetic analysis,0.0
+PMID_17460694_F010191,feature-eig,2,5,0.03480496488485702,6,3,hematologist evaluation,0.0
+PMID_17460694_F010191,feature-eig,3,5,0.03480496488485702,8,3,,
+PMID_17460694_F010191,most-frequent,0,5,0.03480496488485702,0,3,upper limb radiography,1.0
+PMID_17460694_F010191,most-frequent,1,8,0.03015618770680025,3,2,number of granulocyte precursors (LOINC test),0.0
+PMID_17460694_F010191,most-frequent,2,8,0.03015618770680025,5,2,leukocyte morphology measurement,0.0
+PMID_17460694_F010191,most-frequent,3,8,0.03015618770680025,7,2,,
+PMID_17460694_F010191,random,0,5,0.03480496488485702,0,3,total neutrophil count (LOINC test),0.0
+PMID_17460694_F010191,random,1,5,0.03480496488485702,2,3,nephrologist evaluation,0.0
+PMID_17460694_F010191,random,2,5,0.03480496488485702,4,3,obstetrics and gynecology specialist evaluation,0.0
+PMID_17460694_F010191,random,3,5,0.03480496488485702,6,3,,

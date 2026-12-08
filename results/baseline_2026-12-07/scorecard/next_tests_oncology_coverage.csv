@@ -1,0 +1,26 @@
+oncology_test,in_catalog,matches
+mismatch repair IHC (MLH1/MSH2/MSH6/PMS2),False,
+microsatellite instability (MSI),False,
+MLH1 promoter methylation / BRAF V600E (tumour),False,
+SDHB immunohistochemistry,False,
+INI1 (SMARCB1) / BRG1 (SMARCA4) immunohistochemistry,False,
+serum calcitonin,True,circulating calcium-phosphate regulating hormone concentration (LOINC test)
+plasma or urine metanephrines,False,
+chromogranin A,False,
+parathyroid hormone,True,the parathyroid physiology (LOINC test)
+prolactin / IGF-1 (pituitary),True,circulating insulin-like growth factor 1 concentration (LOINC test); prolactin level (LOINC test)
+alpha-fetoprotein,True,circulating alpha-fetoprotein concentration (LOINC test); Decreased circulating alpha-fetoprotein concentration (LOINC test)
+beta-hCG,False,
+colonoscopy,True,colonoscopy
+upper GI endoscopy,True,esophagogastroduodenoscopy; gastroscopy
+capsule endoscopy / small-bowel imaging,False,
+mammography,True,mammography procedure
+breast MRI,True,MRI of the breast
+whole-body MRI,False,
+brain MRI,True,MRI of the head; MRI of the brain
+abdominal / renal ultrasound,True,renal ultrasonography; abdominal ultrasonography
+thyroid ultrasound,True,thyroid ultrasonography
+full skin examination (dermatology),True,dermatology specialist evaluation
+dilated eye / retinal examination,True,ophthalmologist evaluation
+germline multi-gene cancer panel,False,
+genetic counselling / genetics referral,False,
