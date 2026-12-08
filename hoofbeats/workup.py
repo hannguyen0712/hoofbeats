@@ -114,6 +114,7 @@ def _DONE():
 
 class TestCatalog:
     # tests that can show each HPO term: MAxO is_observable_through (exams, imaging, specialists) + LOINC2HPO (labs)
+    # + resources/oncology_tests.tsv (tumour-predisposition labs neither has)
     def __init__(self, ont: Ontology, kb):
         self.ont = ont
         self.tests: dict[str, Test] = {}
@@ -168,6 +169,20 @@ class TestCatalog:
             for u in g["terms"]:
                 self.direct[u].add(tid)
         self.version["loinc2hpo"] = "c1068d6"
+        # tumour-predisposition tests (resources/oncology_tests.tsv): new ones, or a clearer name and more terms for
+        # a LOINC2HPO group that already exists ("the parathyroid physiology" -> "serum parathyroid hormone")
+        for row in resource("oncology_tests.tsv"):
+            terms = [u for u in (ont.resolve(x.strip()) for x in row["shows"].split(";")) if u]
+            old = self.tests.get(row["id"])
+            if old:
+                self.tests[row["id"]] = Test(old.id, row["name"], old.kind, old.burden, old.source, old.codes)
+            elif row["id"].startswith("ONC:") and terms:
+                self.tests[row["id"]] = Test(row["id"], row["name"], row["kind"], int(row["burden"]), "oncology_tests.tsv")
+            else:
+                continue
+            for u in terms:
+                self.direct[u].add(row["id"])
+        self.version["oncology_tests"] = len(resource("oncology_tests.tsv"))
 
     @lru_cache(maxsize=None)
     def observing(self, u: str) -> tuple[str, ...]:
@@ -189,7 +204,7 @@ class TestCatalog:
                         nxt.append(p)
             level = nxt
         if any(t.startswith("LOINC:") for t in found):
-            found = {t for t in found if t.startswith("LOINC:") or self.tests[t].kind != "lab"}
+            found = {t for t in found if t.startswith(("LOINC:", "ONC:")) or self.tests[t].kind != "lab"}
         return tuple(sorted(found))
 
     def done_from_text(self, texts: list[str]) -> set[str]:

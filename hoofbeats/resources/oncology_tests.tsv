@@ -1,0 +1,9 @@
+# Tests for tumour-predisposition work-ups (hoofbeats/workup.py). Hand-made from the guidelines named in source.
+# A new id (ONC:<name>) adds a test that MAxO and LOINC2HPO do not have. An existing id (a LOINC2HPO group) renames
+# that test and adds the terms in shows to what it can show. shows: HPO terms, several separated by ;.
+# kind and burden as in test_burden.tsv (ignored for an existing id).
+id	name	kind	burden	shows	source
+ONC:plasma_metanephrines	plasma free metanephrines	lab	2	HP:0002666;HP:0002668;HP:0002864;HP:0003334;HP:6001470	Lenders et al., Endocrine Society guideline on pheochromocytoma and paraganglioma, J Clin Endocrinol Metab 2014, PMID 24893135 (initial testing: plasma free or urinary fractionated metanephrines)
+ONC:urine_metanephrines	24-hour urine fractionated metanephrines	lab	2	HP:0002666;HP:0002668;HP:0002864;HP:0011976	Lenders et al. 2014, PMID 24893135
+LOINC:HP:0100530	serum calcitonin (LOINC test)	lab	2	HP:0002865	LOINC 1992-7 (calcitonin); Wells et al., revised American Thyroid Association guidelines on medullary thyroid carcinoma, Thyroid 2015, PMID 25810047
+LOINC:HP:0011767	serum parathyroid hormone (LOINC test)	lab	2	HP:0003165;HP:0000843;HP:0008200	LOINC 2731-8 (parathyroid hormone, intact); Thakker et al., clinical practice guidelines for MEN1, J Clin Endocrinol Metab 2012, PMID 22723327
