@@ -94,6 +94,18 @@ def surveillance(genes, sex: str | None = None, age=None) -> list[dict]:
     return out
 
 
+SYNDROME = re.compile(r"syndrome|disease|neoplasia|polyposis|complex", re.I)
+
+
+def family_of(wk, d: str) -> str:
+    from .oncology import CPS_GENES, family
+    db = wk.r.db if wk else None
+    if db is None or d not in getattr(db, "names", {}):
+        return d
+    gs = getattr(db, "disease_genes", {}).get(d, set())
+    return family(db.names[d], (gs & CPS_GENES) or gs)
+
+
 def vague(wk, tid: str | None, n_found: int) -> bool:
     # a general exam or specialist evaluation, or a test that looks for many findings here
     from .workup import is_generic
@@ -291,13 +303,17 @@ def statuses(wk, before: dict, after: dict, rows: list[dict], probs: dict) -> li
               and (x.get("classification") or "") in CAUSAL}
     zyg = {g: x.get("zygosity") for x in rows for g in (x.get("genes") or []) if g in causal}
     # for each gene, the disease it confirms: the best-ranked one whose inheritance fits the zygosity (else the
-    # best-ranked one); the others of that gene "fit less"
+    # best-ranked one), named by its syndrome rather than one of its tumours; the others of that gene "fit less"
     pick = {}
     for g in causal:
         with_g = [x["id"] for x in after.get("top", []) if wk and g in set(wk.gene_list(x["id"])[0])]
-        fit = [d for d in with_g if fits_zygosity(wk, d, zyg.get(g))]
-        if fit or with_g:
-            pick[g] = (fit or with_g)[0]
+        fit = [d for d in with_g if fits_zygosity(wk, d, zyg.get(g))] or with_g
+        if fit:
+            # OMIM files some syndromes' tumours as entries of their own (TP53: "Adrenocortical carcinoma, pediatric"
+            # beside "Li-Fraumeni syndrome"): within the best one's syndrome family, name the syndrome itself
+            fam = family_of(wk, fit[0])
+            same = [d for d in fit if family_of(wk, d) == fam]
+            pick[g] = next((d for d in same if SYNDROME.search(getattr(wk.r.db, "names", {}).get(d, ""))), fit[0])
     # a positive gene result supports a disease only when classified pathogenic / likely pathogenic
     is_gene = lambda x: "genes" in x or str(x.get("matched") or "").startswith("GENE:")
     pos = {x["matched"] for x in rows if x["kind"] == "positive" and x["matched"]
@@ -314,13 +330,15 @@ def statuses(wk, before: dict, after: dict, rows: list[dict], probs: dict) -> li
         if mine:
             z = {zyg.get(g) for g in mine} - {None}
             level, why = "confirmed", (f"disease-causing variant in {', '.join(mine)}" + (f" ({', '.join(sorted(z))})" if z
-                                       else "") + "; of the diseases of this gene, the best-ranked one whose inheritance "
+                                       else "") + "; of the diseases of this gene, the one whose inheritance "
                                        "fits the result")
         elif causal & dgenes:
             g = sorted(causal & dgenes)
             bad = [x for x in g if not fits_zygosity(wk, d, zyg.get(x))]
+            kin = [pick[x] for x in g if pick.get(x) and family_of(wk, pick[x]) == family_of(wk, d)]
             level, why = "same gene, fits less", (
                 f"variant in {', '.join(g)} is {zyg[bad[0]]}, which does not fit this disease's inheritance" if bad else
+                f"part of {getattr(wk.r.db, 'names', {}).get(kin[0], kin[0])} (OMIM lists this tumour as an entry of its own)" if kin else
                 f"variant in {', '.join(g)}, which also causes a disease ranked higher (allelic disease): the findings "
                 "fit that one better")
         elif p >= STRONG and pos & confirm_tests:

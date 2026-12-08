@@ -1692,6 +1692,17 @@ class TestFollowup(unittest.TestCase):
         self.assertEqual(got("heterozygous"), {"OMIM:R": "same gene, fits less", "OMIM:D": "confirmed"})
         self.assertEqual(got("biallelic"), {"OMIM:R": "confirmed", "OMIM:D": "same gene, fits less"})
         self.assertEqual(got(None), {"OMIM:R": "confirmed", "OMIM:D": "same gene, fits less"})   # unknown: best-ranked
+        # TP53: a tumour OMIM files as its own entry is ranked first; the syndrome is the one confirmed
+        names = {"OMIM:A": "Adrenocortical carcinoma, pediatric", "OMIM:L": "Li-Fraumeni syndrome"}
+        dom = [("HP:0000006", frozenset())]
+        wk = NS(r=NS(db=NS(inherit={d: dom for d in names}, names=names, disease_genes={d: {"TP53"} for d in names})),
+                gene_list=lambda d: (["TP53"] if d in names else [], ""))
+        after = {"top": [{"id": d, "name": n} for d, n in names.items()], "tests": {}}
+        rows = [{"test": "TP53", "kind": "positive", "matched": "GENE:TP53", "genes": ["TP53"],
+                 "classification": "pathogenic", "zygosity": "heterozygous"}]
+        st = {x["id"]: x for x in statuses(wk, {}, after, rows, {})}
+        self.assertEqual((st["OMIM:L"]["status"], st["OMIM:A"]["status"]), ("confirmed", "same gene, fits less"))
+        self.assertIn("Li-Fraumeni syndrome", st["OMIM:A"]["why"])
 
 
 class TestImageContext(unittest.TestCase):
