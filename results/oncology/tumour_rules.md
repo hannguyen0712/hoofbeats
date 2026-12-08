@@ -1,7 +1,7 @@
-# Tumour-alone germline rules on the oncology pool
+# Tumour testing rules on the oncology pool
 
-Rules: hoofbeats/resources/germline_tumours.tsv. Pool: eval_oncology.pool (up to 10 cases per disease).
-`gene_in_rules`: the patient's reported gene is among the genes the fired rules name.
+Rules: hoofbeats/resources/germline_tumours.tsv and oncology.bethesda. Pool: eval_oncology.pool (up to 10 cases per disease).
+`gene_in_rules`: a gene of the true syndrome is among the genes the fired rules name.
 
 | group | cases | fires | gene_in_rules | fire rate |
 |---|---|---|---|---|

@@ -3835,9 +3835,13 @@ class TestCancerSets(unittest.TestCase):
         rel = lambda d, t, a: {"degree": d, "terms": [t], "age": a}
         rules = lambda fam, *ts: [x["rule"] for x in on.family_rules(r, c, fam, tumours=[{"hpo": t, "age": a} for t, a in ts])]
         lynch = [rel(1, "HP:0003003", 45), rel(2, "HP:0012114", 60)]
-        self.assertEqual(rules(lynch, ("HP:0003003", 55)), ["Amsterdam II-style (Lynch)"])
-        self.assertEqual(rules(lynch[:1], ("HP:0003003", 55)), [])
-        self.assertEqual(rules([rel(2, "HP:0003003", 45), rel(2, "HP:0012114", 60)], ("HP:0003003", 55)), [])
+        self.assertEqual(rules(lynch, ("HP:0003003", 55)), ["Amsterdam II-style (Lynch)", "Revised Bethesda (Lynch)"])
+        self.assertEqual(rules(lynch[:1], ("HP:0003003", 55)), ["Revised Bethesda (Lynch)"])     # Bethesda 4
+        self.assertEqual(rules([rel(1, "HP:0003003", 65)], ("HP:0003003", 55)), [])            # nobody before 50
+        self.assertEqual(rules([rel(2, "HP:0003003", 45), rel(2, "HP:0012114", 60)], ("HP:0003003", 55)),
+                         ["Revised Bethesda (Lynch)"])                                          # Bethesda 5
+        self.assertEqual(rules([rel(2, "HP:0003003", 45)], ("HP:0003003", 55)), [])
+        self.assertEqual(rules(lynch, ("HP:0012114", 55)), ["Amsterdam II-style (Lynch)"])  # Bethesda needs the patient's colorectal cancer
         self.assertEqual(rules([rel(3, "HP:0025318", 70)]), ["NCCN-style (hereditary breast and ovarian cancer)"])
         self.assertEqual(rules([rel(2, "HP:0003002", 45)]), [])
         self.assertEqual(rules([rel(1, "HP:0003002", 45)]), ["NCCN-style (hereditary breast and ovarian cancer)"])
@@ -3867,7 +3871,8 @@ class TestCancerSets(unittest.TestCase):
                                                 name=lambda t: t))
         P = lambda *ts, **m: Case("x", [Finding(t, Status.PRESENT) for t in ts], meta=m)
         with mock.patch.object(on, "neoplasm_terms", lambda r: {"HP:0002865", "HP:0003003", "HP:0003002", "HP:0006880",
-                                                                 "HP:0034402", "HP:0034401", "HP:0002666"}):
+                                                                 "HP:0034402", "HP:0034401", "HP:0002666", "HP:0012114",
+                                                                 "HP:0025318", "HP:0031497"}):
             rules = lambda c: [x["rule"] for x in on.tumour_rules(r, c)]
             self.assertEqual(rules(P("HP:0002865")), ["Medullary thyroid carcinoma at any age"])
             self.assertEqual(on.tumour_rules(r, P("HP:0002865"))[0]["genes"], ["RET"])
@@ -3881,6 +3886,11 @@ class TestCancerSets(unittest.TestCase):
             self.assertEqual(rules(P("HP:0034402")), ["Rhabdoid tumor at any age"])
             self.assertEqual(rules(P("HP:0034401")), ["Atypical teratoid/rhabdoid tumor at any age"])
             self.assertEqual(rules(Case("x", [Finding("HP:0002666", Status.ABSENT), Finding("HP:0002666", Status.FAMILY)])), [])
+            self.assertEqual(rules(P("HP:0003003", "HP:0012114", age=67)), ["Revised Bethesda: colorectal and another Lynch cancer"])
+            self.assertEqual(rules(P("HP:0031497", age=55)), ["Revised Bethesda: MSI-type histology before 60"])
+            self.assertEqual(rules(P("HP:0031497", age=62)), [])
+            self.assertEqual(rules(P("HP:0012114", "HP:0025318", age=60)), ["Ovarian carcinoma at any age"])  # no Bethesda without colorectal
+            self.assertEqual(on.tumour_rules(r, P("HP:0003003", "HP:0012114", age=67))[0]["genes"], on.MMR)
 
     def test_notes_helpers(self):
         from hoofbeats import cancer_sets as cs

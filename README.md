@@ -262,7 +262,8 @@ python -m hoofbeats --common none workup-eval --sample 300 --out results/workup_
   types, the genes to consider and, after a gene result, the new leaders. Tumours that guidelines say warrant germline
   testing on their own (medullary thyroid carcinoma, colorectal cancer before 50 and others, with sources in
   `hoofbeats/resources/germline_tumours.tsv`) raise the level to at least germline review suggested and add their
-  genes (`python eval_tumour_rules.py`). It uses the rare-disease knowledge base and
+  genes (`python eval_tumour_rules.py`). The Revised Bethesda criteria for Lynch are checked too (tumour MSI or
+  mismatch-repair testing first). It uses the rare-disease knowledge base and
   the combined ranking, with the published patients from `data/kb/patient_library.json.gz` (220 KB, committed, so the
   deployed site has them; rebuild with `python -m hoofbeats.similar data/phenopacket-store data/kb/patient_library.json.gz`
   after a new Phenopacket Store release). `LIBRARY` points elsewhere; `ONCOLOGY_CARD=0` turns the card off. It adds

@@ -152,10 +152,13 @@ def cmd_notes(a):
     e = Engine()
     ext, rows = Extractor(e.r.ont), []
     papers = {}
-    recs = []
+    recs, truth, relabelled = [], cs.alias_truth(e.r), 0
     for x in read_jsonl(a.files):
         k = x.get("paper") or x["id"]
         if k in papers and papers[k] != x["source"]:
+            continue
+        if x["label"] and x.get("title") and cs.label(x, truth) != x["label"]:
+            relabelled += 1                     # the current title rule no longer gives this label: left out
             continue
         papers[k] = x["source"]
         recs.append(x)
@@ -199,7 +202,9 @@ def cmd_notes(a):
              "for that tumour type in hoofbeats/tumour_markers.tsv (cited; not tuned here), and ignored for tumour types "
              "without a row. Other tumour notes were selected for naming no predisposition gene, "
              "so notes reporting e.g. 'loss of MLH1' are under-represented and marker specificity is optimistic. "
-             "Intervals: bootstrap over syndromes for syndrome notes."]
+             "Intervals: bootstrap over syndromes for syndrome notes."
+             + (f" {relabelled} syndrome notes whose title no longer names the syndrome under cancer_sets.title_label "
+                "are left out." if relabelled else "")]
     for src in ["all", *sorted(df.source.unique())]:
         s = pos if src == "all" else pos[pos.source == src]
         n = neg if src == "all" else neg[neg.source == src]

@@ -694,14 +694,15 @@ def oncology_card(onc):
             st.caption("Add the family history on the findings page to check the Chompret criteria for TP53 testing.")
         alone = onc.get("tumour_rules") or []
         if alone:
-            st.markdown("<div class='sub'>Tumours that warrant germline testing on their own</div><ul style='margin:0;padding-left:20px'>"
-                        + "".join(f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['tumour'])} "
+            st.markdown("<div class='sub'>The patient's tumours meet a testing guideline</div><ul style='margin:0;padding-left:20px'>"
+                        + "".join(f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['reason'])} "
                                   f"<span class='muted'>({html.escape(', '.join(x['genes']))})</span><br>"
                                   f"<span class='muted' style='font-size:0.85rem'><i>{html.escape(x['source'])}</i></span></li>"
                                   for x in alone)
                         + "</ul><div class='muted' style='font-size:0.85rem'>Guidelines recommend germline testing for "
                           "every patient with these tumours, whatever the family history. Age limits use the age on the "
-                          "record as the age at diagnosis. Meeting one raises the level to at least germline review "
+                          "record as the age at diagnosis. The Revised Bethesda criteria call for tumour MSI or "
+                          "mismatch-repair testing first. Meeting one raises the level to at least germline review "
                           "suggested.</div>", unsafe_allow_html=True)
         rules = onc.get("family_rules") or []
         if rules:
