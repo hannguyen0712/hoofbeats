@@ -503,6 +503,71 @@ def cmd_flag(a):
     print("\n\n".join(parts))
 
 
+def titles(pmids, path=OUT / "titles.csv") -> dict[str, str]:
+    # PubMed titles of the notes' papers, cached in results/cancer_sets/titles.csv (public metadata)
+    import urllib.request
+    have = dict(pd.read_csv(path, dtype=str).fillna("").values) if path.exists() else {}
+    want = {str(p) for p in pmids}
+    need = sorted(want - set(have))
+    for _ in range(5):                                   # a batch can come back short; ask again for the rest
+        for i in range(0, len(need), 100):
+            url = ("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id="
+                   + ",".join(need[i:i + 100]))
+            res = json.load(urllib.request.urlopen(url, timeout=60)).get("result", {})
+            have.update({k: v["title"] for k, v in res.items() if k != "uids" and v.get("title")})
+            time.sleep(0.4)
+        need = sorted(want - set(have))
+        if not need:
+            break
+    pd.DataFrame(sorted(have.items()), columns=["pmid", "title"]).to_csv(path, index=False)
+    if need:
+        raise SystemExit(f"no PubMed title for {len(need)} papers, e.g. {need[:5]}; run again")
+    return have
+
+
+def cmd_relabel(a):
+    # the saved note results under cancer_sets.title_label: notes whose title no longer names a syndrome are left out.
+    # Nothing is ranked again; masking and reading are unchanged (they need the note text).
+    r = er.kb("2,0.5")
+    truth = cs.alias_truth(r)
+    parts = [f"# Case-report notes relabelled from their titles ({time.strftime('%Y-%m-%d')})",
+             "A gene name in a tumour paper's title usually describes the tumour, so syndrome labels that rest on a gene "
+             "name alone (DICER1, BAP1, SMARCB1/SMARCA4, fumarate hydratase, SDHx, CDKN2A) now also need the title to say "
+             "the change is inherited (germline, syndrome, hereditary, familial, predisposition, family, carrier ...), and "
+             "a title that calls the change somatic, wild-type, sporadic or negative names no syndrome. Rule: "
+             "`hoofbeats/cancer_sets.py`, `title_label`. Titles from PubMed (`titles.csv`). The ranks are the saved ones; "
+             "notes the rule no longer labels are left out. Top-10 is the share of notes with the named syndrome in the "
+             "top ten (combined ranking; 'among syndromes, by family' as in notes.md)."]
+    for half in ("dev", "test"):
+        df = pd.read_csv(OUT / f"notes_{half}_cases.csv")
+        t = titles(df.paper.astype(int))
+        df["new"] = [cs.title_label(t.get(str(int(p)), ""), truth) if g == "syndrome" else None
+                     for p, g in zip(df.paper, df.group)]
+        syn = df[df.group == "syndrome"]
+        kept, moved = syn[syn.new == syn.label], syn[syn.new.notna() & (syn.new != syn.label)]
+        rows = []
+        for lab, s in syn.groupby("label"):
+            k = s[s.new == lab]
+            top = lambda x, col: f"{100 * (x[col] <= 10).mean():.0f}" if len(x) else "–"
+            rows.append([lab, len(s), len(k), top(s, "combined"), top(k, "combined"),
+                         top(s, "among syndromes, by family"), top(k, "among syndromes, by family")])
+        rows.sort(key=lambda x: x[1] - x[2], reverse=True)
+        g_all, g_k = list(syn.label), list(kept.label)
+        parts.append(f"## {half}: {len(syn)} syndrome notes, {len(kept)} keep their label, "
+                     f"{len(syn) - len(kept) - len(moved)} name no syndrome, {len(moved)} name another\n\n"
+                     + table(["notes", "combined Top-10", "among syndromes by family Top-10", "flagged"],
+                             [["as saved", pct(ci(hit(syn.combined, 10), g_all)),
+                               pct(ci(hit(syn["among syndromes, by family"], 10), g_all)), pct(ci(syn.flag.astype(float), g_all))],
+                              ["relabelled", pct(ci(hit(kept.combined, 10), g_k)),
+                               pct(ci(hit(kept["among syndromes, by family"], 10), g_k)), pct(ci(kept.flag.astype(float), g_k))]])
+                     + "\n\n" + table(["syndrome", "notes", "kept", "combined Top-10", "kept: combined Top-10",
+                                        "among, by family", "kept: among, by family"], rows))
+        dropped = syn[syn.new != syn.label][["label", "paper"]].assign(title=lambda x: [t.get(str(int(p)), "") for p in x.paper])
+        dropped.assign(half=half).to_csv(OUT / f"relabel_{half}_dropped.csv", index=False)
+    (OUT / "relabel.md").write_text("\n\n".join(parts) + "\n")
+    print("\n\n".join(parts))
+
+
 def main():
     p = argparse.ArgumentParser(description="TP53 database, PMC-Patients and MultiCaRe evaluations")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -526,8 +591,10 @@ def main():
     s = sub.add_parser("family")
     s.add_argument("step", choices=["tune", "test"])
     s.add_argument("csv")
+    sub.add_parser("relabel")
     a = p.parse_args()
-    {"tp53": cmd_tp53, "filter": cmd_filter, "notes": cmd_notes, "pairs": cmd_pairs, "flag": cmd_flag, "family": cmd_family}[a.cmd](a)
+    {"tp53": cmd_tp53, "filter": cmd_filter, "notes": cmd_notes, "pairs": cmd_pairs, "flag": cmd_flag, "family": cmd_family,
+     "relabel": cmd_relabel}[a.cmd](a)
 
 
 if __name__ == "__main__":
