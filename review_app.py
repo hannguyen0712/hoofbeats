@@ -330,14 +330,15 @@ def stepper(active):
 
 
 def run(case, drop=(), with_results=True):
-    # run the pipeline (saved model replies only; a new question falls back to the template explanation)
+    # run the pipeline (saved model replies only, unless LLM_OFFLINE=0 and a model is running at LLM_ENDPOINT;
+    # a new question without a model falls back to the template explanation)
     cmd = [sys.executable, "demo_part4.py", str(case), "--out", str(RESULT)] + (["--drop", *drop] if drop else [])
     ss.last_case = str(case)
     if with_results and load_json(RESULTS, {}).get(str(case)):
         RESULTS_NOW.write_text(json.dumps(load_json(RESULTS, {})[str(case)]))
         cmd += ["--results", str(RESULTS_NOW)]
     with st.spinner("Reading the findings and ranking the diseases..."):
-        res = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, "LLM_OFFLINE": "1", "VISION_OFFLINE": "0"})
+        res = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, "LLM_OFFLINE": os.environ.get("LLM_OFFLINE", "1"), "VISION_OFFLINE": "0"})
     ss.stale = bool(res.returncode)
     for line in res.stderr.splitlines():                # image and model problems: server log, even when ranking worked
         if line.startswith(("[vision]", "[llm]")):
@@ -906,7 +907,8 @@ def page_results():
     if fu:
         lines = [f"{shown[d]['name'] if d in shown else d}: "
                  f"{pct(fu['before'][d]) if fu['before'].get(d) is not None else 'new'} to {pct(p)}"
-                 for d, p in fu["after"].items()]
+                 for d, p in fu["after"].items()
+                 if fu["before"].get(d) is None or pct(fu["before"][d]) != pct(p)]
         conf = [shown[d]["name"] for d in confirmed_ids if d in shown]
         st.success(("**Molecular evidence reported for " + ", ".join(conf) + ".** It needs clinical review (the "
                     "report and the findings) before the diagnosis is confirmed.  \n" if conf else
