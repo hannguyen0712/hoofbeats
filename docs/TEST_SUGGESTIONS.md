@@ -57,6 +57,7 @@ cannot reach NCBI, download them by hand (section 2) into `data/kb`.
 | LOINC2HPO (Zhang et al., *npj Digit Med* 2019) | LOINC lab test → HPO term per result (low, normal, high, positive, ...) | 3,118 LOINC codes in 429 analytes (commit `c1068d6`) | LOINC licence; academic use, cite |
 | `genes_to_disease.txt` (HPO) | disease → genes (Mendelian; otherwise association type unknown) | as in `data/kb` | HPO |
 | NCBI Genetic Testing Registry, GTR (Rubinstein et al., *Nucleic Acids Res* 2013) | registered clinical tests: lab, country, methods, genes, conditions (OMIM) | [`test_version.gz`](https://ftp.ncbi.nlm.nih.gov/pub/GTR/data/test_version.gz) + [`test_condition_gene.txt`](https://ftp.ncbi.nlm.nih.gov/pub/GTR/data/test_condition_gene.txt), about 60 MB, weekly; the version is the latest change in the file (2026-10-28 here): 32,852 current clinical tests for 6,605 OMIM conditions, covering 6,257 of the 8,478 OMIM diseases in the knowledge base | public domain; cite GTR |
+| `resources/oncology_tests.tsv` (hand-made, sources per row) | tumour-predisposition labs neither source has: plasma free metanephrines, 24-hour urine fractionated metanephrines (Lenders et al., *J Clin Endocrinol Metab* 2014). Clearer names, and more terms, for two LOINC groups: serum calcitonin (LOINC 1992-7; Wells et al., *Thyroid* 2015) and serum parathyroid hormone (LOINC 2731-8; Thakker et al., *J Clin Endocrinol Metab* 2012) | 2 new tests, 2 renamed | this repo |
 | `resources/test_burden.tsv` (hand-made) | burden tier 1-5 and kind for every test | 1 bedside, 2 blood/urine test or specialist visit, 3 X-ray/ultrasound/EEG, 4 CT/MRI/endoscopy/gene test, 5 invasive | this repo |
 
 - LOINC codes are grouped per analyte by their "normal" HPO term. "Abnormal blood potassium concentration" becomes
@@ -186,6 +187,28 @@ Every suggested test is re-derived before it is printed, as for the explanation 
 
 The run prints "n/m suggested tests verified".
 
+### 3.8 Tests on the tumour
+
+Some tests are done on a tumour the patient already has, not to find a new finding: mismatch repair
+immunohistochemistry or microsatellite instability, SDHB, INI1 (SMARCB1) and BRG1 (SMARCA4) immunohistochemistry, and
+DICER1 sequencing of the tumour. When the note names one of the patient's own tumours of their kind and does not
+mention the test (`markers.tissue_tests`), the workup lists it under "Tests on the tumour" (`"tissue_tests"` in the
+JSON), with the share of abnormal results that have an inherited cause, from `tumour_markers.tsv`:
+
+| tumour named | test | inherited cause if abnormal |
+|---|---|---|
+| colorectal, endometrial, sebaceous | MMR immunohistochemistry or MSI; MLH1 promoter methylation (or BRAF V600E) if MLH1 is lost | ~20%, ~12%, ~30% |
+| paraganglioma or phaeochromocytoma, GIST | SDHB immunohistochemistry | ~80%, ~55% |
+| rhabdoid tumour | INI1 (SMARCB1) immunohistochemistry | ~30% |
+| small cell carcinoma of the ovary, hypercalcaemic type | BRG1 (SMARCA4) immunohistochemistry | ~43% |
+| Sertoli-Leydig cell tumour, pleuropulmonary blastoma | DICER1 sequencing of the tumour | ~60% |
+
+A relative's tumour ("her mother had endometrial cancer"), a negated or uncertain one ("no history of colon cancer",
+"rule out", "suspicious for", checked clause by clause) and a mass not yet called cancer ("a cecal mass") get none. A
+test already named in the note ("MMR proteins intact") is not suggested again; its result is read as a tumour marker.
+On the 671 MedPix case histories, it suggests a test for 7 (4 MMR, after colorectal cancer; 3 SDHB, after
+paraganglioma or phaeochromocytoma), and all 7 name such a tumour of the patient.
+
 ## 4. Evaluation
 
 Sources:
@@ -223,20 +246,22 @@ Three tests in a row. Each policy picks the next test:
 
 | policy | Top-1 after 3 tests | Top-10 | mean P(truth) | mean burden |
 |---|---|---|---|---|
-| start (no test) | 0.207 | 0.437 | 0.054 | 0 |
-| workup | 0.243 | 0.443 | 0.072 | 4.6 |
-| workup-top3 | 0.247 | 0.427 | 0.070 | 4.4 |
-| feature-eig | 0.247 | 0.430 | 0.070 | 5.9 |
-| most-frequent | 0.240 | 0.447 | 0.070 | 6.2 |
-| random | 0.227 | 0.430 | 0.057 | 7.6 |
+| start (no test) | 0.217 | 0.453 | 0.064 | 0 |
+| workup | 0.260 | 0.513 | 0.094 | 4.7 |
+| workup-top3 | 0.260 | 0.500 | 0.093 | 4.5 |
+| feature-eig | 0.247 | 0.497 | 0.086 | 5.9 |
+| most-frequent | 0.250 | 0.500 | 0.090 | 6.2 |
+| random | 0.240 | 0.447 | 0.068 | 7.7 |
+
+The first test the workup picks shows a hidden finding in 80% of cases (most-frequent 66%, random 12%).
 
 Paired differences, workup minus each other policy, with 95% bootstrap intervals over cases:
 
 | compared with | Top-1 | P(truth) | burden |
 |---|---|---|---|
-| feature-eig | −0.003 [−0.027, +0.020] | +0.002 [−0.002, +0.007] | −1.32 [−1.55, −1.09] |
-| most-frequent | +0.003 [−0.027, +0.033] | +0.001 [−0.003, +0.006] | −1.55 [−1.76, −1.35] |
-| random | +0.017 [−0.027, +0.057] | +0.015 [+0.008, +0.022] | −2.98 [−3.22, −2.75] |
+| feature-eig | +0.013 [−0.013, +0.040] | +0.007 [+0.002, +0.014] | −1.25 [−1.46, −1.03] |
+| most-frequent | +0.010 [−0.013, +0.033] | +0.004 [−0.001, +0.009] | −1.49 [−1.69, −1.30] |
+| random | +0.020 [−0.017, +0.053] | +0.026 [+0.018, +0.034] | −3.02 [−3.27, −2.79] |
 
 The workup reaches the same accuracy as the existing next checks and the most-frequent heuristic at about a quarter
 less burden. It is clearly better than random tests.
@@ -245,28 +270,29 @@ less burden. It is clearly better than random tests.
 
 Each of the 5 diseases worked up gets its own tests, up to a burden budget of 6. Then the disease's probability is
 re-measured:
-- If the disease is the diagnosis (108 cases), its probability should rise.
+- If the disease is the diagnosis (115 cases), its probability should rise.
 - If it is not, it should fall.
 
 | world | tests chosen by | true disease: change | other diseases: change |
 |---|---|---|---|
-| open | workup | +0.047 [+0.032, +0.063] | −0.007 [−0.009, −0.005] |
-| open | most-frequent | +0.057 [+0.042, +0.072] | −0.007 [−0.008, −0.004] |
-| open | random | +0.016 [+0.006, +0.027] | −0.003 [−0.004, −0.002] |
-| imputed | workup | +0.236 [+0.206, +0.265] | −0.039 [−0.041, −0.037] |
-| imputed | most-frequent | +0.224 [+0.194, +0.254] | −0.038 [−0.040, −0.036] |
-| imputed | random | +0.126 [+0.097, +0.155] | −0.031 [−0.033, −0.029] |
+| open | workup | +0.051 [+0.036, +0.069] | +0.001 [−0.001, +0.002] |
+| open | most-frequent | +0.080 [+0.063, +0.100] | +0.001 [−0.002, +0.003] |
+| open | random | +0.029 [+0.018, +0.042] | −0.001 [−0.002, +0.001] |
+| imputed | workup | +0.300 [+0.266, +0.335] | +0.014 [+0.010, +0.018] |
+| imputed | most-frequent | +0.317 [+0.282, +0.351] | +0.023 [+0.017, +0.029] |
+| imputed | random | +0.194 [+0.162, +0.227] | +0.010 [+0.008, +0.013] |
 
 Paired, per case (true disease's rise minus the others' mean change), workup minus:
 
 | world | most-frequent | random |
 |---|---|---|
-| open | −0.009 [−0.018, −0.002] | +0.036 [+0.021, +0.051] |
-| imputed | +0.014 [+0.001, +0.026] | +0.119 [+0.091, +0.149] |
+| open | −0.028 [−0.042, −0.015] | +0.022 [+0.005, +0.040] |
+| imputed | −0.011 [−0.028, +0.004] | +0.102 [+0.073, +0.131] |
 
 - The workup's tests clearly beat random tests in both worlds.
-- Against "the most frequent findings first" it is slightly better when every looked-for finding gets a result.
-  It is slightly worse when only recorded findings can be found, which is the bias of the open world.
+- "The most frequent findings first" raises the true disease more when only recorded findings can be found (the
+  bias of the open world: authors record frequent findings). When every looked-for finding gets a result, the two
+  are within each other's intervals.
 
 ### 4.3 Gene yield
 
@@ -274,19 +300,43 @@ Is the case's causal gene among the gene tests of the top-k diseases? (298 cases
 
 | k | gene found | median genes |
 |---|---|---|
-| 1 | 0.272 | 1 |
-| 3 | 0.396 | 3 |
-| 5 | 0.426 | 5 |
-| 10 | 0.487 | 10 |
-| best registered GTR panel for the top 5 | 0.493 | 116 (a panel exists for 251 of the 298 cases) |
+| 1 | 0.342 | 1 |
+| 3 | 0.443 | 3 |
+| 5 | 0.497 | 5 |
+| 10 | 0.574 | 10 |
+| best registered GTR panel for the top 5 | 0.554 | 99 (a panel exists for 237 of the 298 cases) |
 
 - The top-k gene tests mostly follow the ranker's Top-k, plus allelic diseases that share a gene.
-- The registered panels are much larger (median 116 genes), so they also find genes when the ranker missed the
-  disease. When the true disease is among the top 5 (117 cases), the top-5 gene tests find its gene in 98% and the
-  best registered panel in 75%: a panel chosen to cover two or more leading diseases does not always include the top
-  one's gene.
+- The registered panels are much larger (median 99 genes), so they also find genes when the ranker missed the
+  disease. When the true disease is among the top 5 (140 cases), the top-5 gene tests find its gene in 96% and the
+  best registered panel in 85% (126 cases with a panel): a panel chosen to cover two or more leading diseases does
+  not always include the top one's gene.
 
-### 4.4 Not done yet
+### 4.4 Cancer predisposition cases
+
+The same simulation on the Phenopacket Store cases whose diagnosis is a cancer predisposition syndrome
+(`oncology.predisposition_diseases`; `scripts/cancer_baseline_sets.py` copies them to `data/cancer_baseline/`):
+674 cases of 24 syndromes, 76 evaluable after the cap of 5 per disease (21 syndromes; none is Lynch, Li-Fraumeni
+or BRCA-related, which Phenopacket Store does not have). The stored calibration is used, so no case
+is spent on fitting it:
+
+```bash
+python -m hoofbeats --common none workup-eval --phenopackets data/cancer_baseline/phenopackets --calibration-cases 0 --sample 1000
+```
+
+| policy | Top-1 after 1 test | mean burden | the test showed a hidden finding |
+|---|---|---|---|
+| start (no test) | 0.250 | 0 | – |
+| workup | 0.303 | 1.3 | 76% |
+| most-frequent | 0.263 | 1.9 | 71% |
+| random | 0.263 | 2.7 | 12% |
+
+Causal gene among the gene tests of the top 1 / 5 / 10 diseases: 0.408 / 0.579 / 0.671; best registered GTR panel
+for the top 5: 0.750 (a panel exists for 70 of the 76). On a MEN2A case (PMID 24331334), the first test for MEN2A is
+24-hour urine fractionated metanephrines (LR+ 9.4, LR− 0.06). `scripts/sol_cancer_baseline.sbatch` reruns this with
+the image and follow-up checks.
+
+### 4.5 Not done yet
 
 - LOINC-level comparison with the labs actually ordered (CliBench-style), on credentialed MIMIC-IV, locally.
 - A clinician review of workups for a sample of cases, with a rubric (as SDBench's judge), and a comparison with
@@ -306,3 +356,48 @@ Is the case's causal gene among the gene tests of the top-k diseases? (298 cases
 - **Both simulation worlds are biased** (section 4), and phenopackets are not consecutive patients.
 - **Probabilities are calibrated on leakage-controlled phenopackets.** For a new kind of input (MIMIC notes, MedPix),
   refit.
+
+## 6. After the tests: reading the results (`followup`)
+
+`python -m hoofbeats followup <case> <follow-up>` reads the results the patient comes back with
+(`hoofbeats/followup.py`; file format at the top of that file) and runs the case again.
+
+**Reading a written result.** In this order: "not done", "pending", "suspicious for", "inconclusive" count as
+neither result. A value with a reference range is positive outside it ("Calcitonin 450 pg/mL (ref <10)"). A negation
+anywhere wins ("Pathogenic variant not detected", "No pathogenic variant detected", "negative for", "no polyps",
+"MMR proficient", "intact", "retained", "microsatellite stable"). Otherwise words of a finding make it positive
+("Heterozygous pathogenic variant in MLH1", "elevated", "loss of", "MSI-high", "120 adenomatous polyps").
+
+**Gene results.** A positive result classified pathogenic or likely pathogenic adds the gene; a negative one makes
+the gene's diseases 10x less likely; a variant of uncertain significance or a benign one changes nothing and is
+flagged. A gene result with its genes given counts as a gene test whatever its name.
+
+**Which disease a gene result confirms.**
+- The zygosity is read from the text. "Heterozygous" confirms a dominant or X-linked disease of the gene;
+  "homozygous", "compound heterozygous", "biallelic" or "two variants" confirm a recessive one (HPO inheritance). A
+  heterozygous MSH2 variant confirms Lynch syndrome, not the recessive constitutional mismatch repair deficiency.
+- OMIM files some syndromes' tumours as entries of their own (TP53: "Adrenocortical carcinoma, pediatric" beside
+  "Li-Fraumeni syndrome"); the syndrome is the one confirmed, the tumour entry is shown as part of it.
+- Unknown zygosity or inheritance: the best-ranked disease of the gene, as before.
+
+**Surveillance.** With a confirmed cancer predisposition syndrome, the follow-up lists the surveillance in
+`resources/surveillance.tsv`, with its start age, interval and source, leaving out female-only rows for a male and
+marking what is due at the patient's age. It covers Lynch syndrome (MLH1, MSH2, EPCAM, MSH6, PMS2), familial
+adenomatous polyposis (APC), Li-Fraumeni syndrome (TP53), von Hippel-Lindau disease (VHL) and BRCA1/2. It is a summary
+of published guidance for the care team, not a care plan.
+
+**Checks.** `results/baseline_2026-12-07/followup_probes.json` holds 22 written gene results and 16 other results
+with a proposed reading (to be confirmed by a genetic counsellor):
+
+| | before (2026-12-07) | now |
+|---|---|---|
+| gene results read as proposed | 17 / 22 | 22 / 22 |
+| other results read as proposed | 7 / 16 | 16 / 16 |
+
+End to end, the Marfan example (`examples/followup/marfan_followup.json`) gives the same result as before; a colorectal
+case with "MLH1: pathogenic variant not detected" and "heterozygous pathogenic variant in MSH2" now lowers the MLH1
+diseases and confirms Lynch syndrome (before: it confirmed an MLH1 disease from the "not detected" result).
+
+**Gaps.** The ranker itself does not use zygosity: a recessive disease of the gene can still rank above the dominant
+one that is confirmed. A result is matched to a suggested test by name; a test the suggestions did not show is read
+from the note only.
