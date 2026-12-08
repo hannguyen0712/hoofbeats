@@ -54,6 +54,9 @@ MONOALLELIC = re.compile(r"(?<!compound )(?<!compound-)heterozyg|mono-?allelic|s
 CLASS = re.compile(r"\b(likely pathogenic|pathogenic|uncertain significance|vus|likely benign|benign)\b", re.I)
 
 
+from .markers import mmr_next, tissue_p, tissue_test_for
+
+
 def classification(t: dict) -> str:
     # the variant classification: the field, else the words in the result or details ("pathogenic variant ...").
     # "likely pathogenic" is tested before "pathogenic", so it is never read as the stronger class
@@ -136,7 +139,12 @@ def result_kind(result) -> str:
 
 
 def result_line(t: dict) -> str:
-    # one test result as a sentence for the note
+    # one test result as a sentence for the note. A negative result's details name what was looked for and not found:
+    # they are written after "no", or Stage 1 would read "Slit lamp: negative (ectopia lentis)" as ectopia lentis present
+    details = str(t.get("details") or "").strip()
+    if (details and not t.get("genes") and result_kind(t.get("result")) == "negative"
+            and not re.match(r"(?i)\s*(no|not|none|without|absent|normal|negative)\b", details)):
+        return f"{t.get('test') or t.get('id') or 'Test'}: {t.get('result', '')}; no {details}."
     genes = ", ".join(t.get("genes") or [])
     extra = "; ".join(str(x) for x in (t.get("classification") and f"{t['classification']} variant"
                                         + (f" in {genes}" if genes else ""), t.get("details")) if x)
@@ -190,6 +198,66 @@ def merge(orig: dict, new: dict, orig_dir: Path, new_dir: Path) -> dict:
     return m
 
 
+# how people write test names -> the catalog's words, applied to both sides before matching (find_test). Order
+# matters: phrases before the single words they contain
+_SPECIALTY = {"cardiolog": "cardiologist", "neurolog": "neurologist", "ophthalmolog": "ophthalmologist",
+              "haematolog": "hematologist", "hematolog": "hematologist", "nephrolog": "nephrologist",
+              "endocrinolog": "endocrinologist", "gastroenterolog": "gastroenterologist", "pulmonolog": "pulmonologist",
+              "rheumatolog": "rheumatologist", "immunolog": "immunologist", "urolog": "urologist", "psychiatr": "psychiatrist",
+              "dermatolog": "dermatology specialist", "eye": "ophthalmologist"}
+TEST_WORDS = [
+    (r"\b(tte|transthoracic echo(cardiogram)?|echo ?cardiogram|(cardiac|heart) echo|echo( heart)?)\b", "echocardiography"),
+    (r"\b(12 lead )?(ecg|ekg|electrocardiogram)\b", "electrocardiography"),
+    (r"\b(video )?(eeg|electroencephalogram)\b", "electroencephalography"),
+    (r"\b(emg|electromyogram)\b", "electromyography"),
+    (r"\b(ncs|nerve conduction stud(y|ies))\b", "nerve conduction"),
+    (r"\bcxr\b", "chest radiography"),
+    (r"\b(dxa|dexa|bone density scan)\b", "dual energy x ray absorptiometry"),
+    (r"\b(x ?rays?|radiographs?|plain films?)\b", "radiography"),
+    (r"\b(us|ultrasound|sonography|sonogram|ultrasonogram|ultrasonograpy)\b", "ultrasonography"),
+    (r"\b(mr( imaging)?|magnetic resonance imaging)\b", "mri"),
+    (r"\b(ct scan|computed tomography)\b", "ct"),
+    (r"\b(ck|cpk)\b", "creatine kinase"),
+    (r"\b(cbc|fbc|(complete|full) blood count|blood count)\b", "blood cell count"),
+    (r"\b(free t4|ft4)\b", "t4"),
+    (r"\b(tsh|thyroid function( tests?)?)\b", "thyroid stimulating hormone"),
+    (r"\blactic acid\b", "lactate"),
+    (r"\b(fundus|funduscopic|fundoscopic) (exam|examination)\b", "fundoscopy"),
+    (r"\b((audiolog\w*|hearing) (assessment|evaluation|test|testing|exam|examination)|audiogram|audiometry)\b",
+     "hearing examination"),
+    (r"\b(" + "|".join(_SPECIALTY) + r")\w* (exam|examination|review|consult|consultation|evaluation|assessment|"
+     r"referral|opinion|visit)\b", lambda m: _SPECIALTY[next(k for k in _SPECIALTY if m.group(1).startswith(k))]
+     + " evaluation"),
+    (r"\b(exam|examination|review|consult|consultation|assessment)\b", "evaluation"),
+    (r"\brenal\b", "kidney"), (r"\bpelvic\b", "pelvis"), (r"\bhepatic\b", "liver"),
+    (r"\bradiograph\b", "radiography"),
+]
+TEST_STOP = {"of", "the", "a", "an", "scan", "study", "test", "tests", "testing", "level", "levels", "serum", "plasma",
+             "circulating", "concentration", "activity", "measurement", "procedure", "analysis", "increased",
+             "elevated", "decreased", "high", "low", "loinc", "recording", "monitor"}
+
+
+def test_words(name: str) -> frozenset:
+    s = " ".join(re.sub(r"[^a-z0-9]+", " ", re.sub(r"\(loinc test\)", "", str(name).lower())).split())
+    for pat, rep in TEST_WORDS:
+        s = re.sub(pat, rep, s)
+    return frozenset(w for w in s.split() if w not in TEST_STOP)
+
+
+def match_test_name(wk, q: str, prefer=()) -> str | None:
+    # a written test name -> a catalog test: every word of the name in one test's name (the shortest such name), else
+    # one test whose words are all in the name (the longest); a test suggested before wins a tie. None: no such test
+    qw = test_words(q)
+    if not qw or not wk:
+        return None
+    cands = [(tid, test_words(t.name)) for tid, t in wk.cat.tests.items()]
+    sub = [(len(w), tid not in prefer, wk.cat.tests[tid].name, tid) for tid, w in cands if w and qw <= w]
+    if sub:
+        return min(sub)[3]
+    sup = [(-len(w), tid not in prefer, wk.cat.tests[tid].name, tid) for tid, w in cands if w and w <= qw]
+    return min(sup)[3] if sup else None
+
+
 def find_test(wk, before: dict, t: dict) -> str | None:
     # the test id a result is for: its id, its exact name, or the one test suggested before whose name contains it
     # (or is contained in it). None: the result is still read from the note, but marks no findings by itself.
@@ -214,7 +282,9 @@ def find_test(wk, before: dict, t: dict) -> str | None:
     for x in (before.get("tests") or {}).get("separate") or []:
         shown[norm(x["test"])] = x["id"]
     hits = {tid for n, tid in shown.items() if len(norm(q)) >= 4 and (norm(q) in n or n in norm(q))}
-    return hits.pop() if len(hits) == 1 else None
+    if len(hits) == 1:
+        return hits.pop()
+    return match_test_name(wk, q, set(shown.values()))     # how people write it: "Echocardiogram", "brain MRI", "CK"
 
 
 def suggested_for(before: dict, tid: str, diseases: list[str] | None = None) -> set[str]:
@@ -255,7 +325,23 @@ def interpret(wk, before: dict, c0, ex0, results: list[dict]) -> tuple[list[dict
         gs = [g.strip() for g in (t.get("genes") or ([] if not tid or not tid.startswith("GENE:")
                                                       else tid[5:].split(","))) if g.strip()]
         cls = classification(t)
-        if gs or (tid or "").startswith("GENE:"):
+        tissue = None if gs else tissue_test_for(str(t.get("test") or t.get("id") or ""))
+        if tissue:
+            # a test on the tumour (workup "Tests on the tumour"): it changes no finding; it says whether to test the
+            # germline, and for which genes
+            seen = next((x for x in (before.get("tests") or {}).get("tissue_tests") or [] if x.get("marker") == tissue["key"]), {})
+            p, fams, src = tissue_p(tissue["key"], [x.strip() for x in str(seen.get("tumour") or "").split(",") if x.strip()])
+            row["matched"], row["tissue"] = "TISSUE:" + tissue["key"], tissue["key"]
+            if kind == "positive":
+                text = f"{t.get('result') or ''} {t.get('details') or ''}"
+                row["next"] = (mmr_next(text) if tissue["key"] == "mmr" else None) or tissue["next"]
+                row["effect"].append(f"abnormal tumour result: an inherited cause ({', '.join(fams)}) in about "
+                                     f"{p:.0%} of such tumours ({src}); next: {row['next']}" if p else
+                                     f"abnormal tumour result; next: {row['next']}")
+            elif kind == "negative":
+                row["effect"].append(f"normal tumour result: {', '.join(fams) or 'an inherited cause'} less likely, "
+                                     "not ruled out")
+        elif gs or (tid or "").startswith("GENE:"):
             row["genes"], row["classification"], row["zygosity"] = gs, cls or None, zygosity(t)
             row["matched"] = row["matched"] or ("GENE:" + ",".join(gs) if gs else None)   # a gene test by its genes
             if kind == "positive" and cls in CAUSAL:

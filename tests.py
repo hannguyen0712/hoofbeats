@@ -1659,6 +1659,24 @@ class TestFollowup(unittest.TestCase):
         rows[0]["classification"] = "pathogenic"        # a classified one does count as a confirming test
         self.assertEqual(statuses(None, before, after, rows, {"OMIM:1": 0.95})[0]["status"], "strongly supported")
 
+    def test_tumour_test_results(self):
+        from hoofbeats.followup import interpret
+        from hoofbeats.markers import tissue_test_for
+        self.assertEqual(tissue_test_for("MMR immunohistochemistry of the tumour")["key"], "mmr")
+        self.assertEqual(tissue_test_for("SDHB staining")["key"], "sdhb")
+        self.assertIsNone(tissue_test_for("MLH1 gene testing"))                 # germline, not the tumour
+        self.assertIsNone(tissue_test_for("colonoscopy"))
+        read = lambda res, test="MMR immunohistochemistry of the tumour", before=None: interpret(
+            None, before or {}, None, None, [{"test": test, "result": res}])[3][0]
+        r = read("Loss of MSH2 and MSH6 expression")
+        self.assertEqual((r["kind"], r["matched"], r["warning"]), ("positive", "TISSUE:mmr", ""))
+        self.assertTrue(r["next"].startswith("germline testing of MSH2 and EPCAM"))
+        self.assertTrue(read("Loss of MLH1 and PMS2 expression")["next"].startswith("MLH1 promoter methylation"))
+        self.assertIn("about 20%", read("MSI-high")["effect"][0])                # no tumour type known: colorectal
+        endo = {"tests": {"tissue_tests": [{"marker": "mmr", "tumour": "endometrial"}]}}
+        self.assertIn("about 12%", read("MSI-high", before=endo)["effect"][0])
+        self.assertIn("less likely", read("SDHB staining retained", "SDHB immunohistochemistry")["effect"][0])
+
     def test_surveillance(self):
         from hoofbeats.data import resource
         from hoofbeats.followup import surveillance
@@ -1687,6 +1705,32 @@ class TestFollowup(unittest.TestCase):
         self.assertEqual(wk.ranked_genes(p), ["B", "A", "C"])            # B: 0.5 + 0.3
         self.assertEqual(wk.ranked_genes(p, known={"B"}), ["A", "C"])     # a known gene is not listed again
         self.assertEqual(wk.ranked_genes(p, top=1), ["A", "B"])           # only the top disease: ties by name
+
+    def test_negative_result_details_read_as_absent(self):
+        from hoofbeats.followup import result_line
+        line = result_line({"test": "Slit lamp examination", "result": "negative", "details": "ectopia lentis, cataract"})
+        self.assertEqual(line, "Slit lamp examination: negative; no ectopia lentis, cataract.")
+        self.assertEqual(result_line({"test": "Echo", "result": "normal", "details": "no aortic root dilatation"}),
+                         "Echo: normal (no aortic root dilatation).")              # already negated: as written
+        self.assertEqual(result_line({"test": "Slit lamp examination", "result": "positive", "details": "ectopia lentis"}),
+                         "Slit lamp examination: positive (ectopia lentis).")
+        self.assertEqual(result_line({"test": "MLH1 gene testing", "result": "negative", "genes": ["MLH1"]}),
+                         "MLH1 gene testing: negative.")
+
+    def test_test_names_as_people_write_them(self):
+        from types import SimpleNamespace as NS
+        from hoofbeats.followup import match_test_name, test_words
+        names = {"E": "echocardiography", "M": "MRI of the brain", "H": "MRI of the head", "R": "renal ultrasonography",
+                 "K": "circulating creatine kinase activity (LOINC test)", "C": "cardiologist evaluation",
+                 "N": "nerve conduction study", "G": "electromyography procedure", "B": "blood cell count",
+                 "S": "slit-lamp examination", "A": "abdominal ultrasonography"}
+        wk = NS(cat=NS(tests={k: NS(name=v) for k, v in names.items()}))
+        for q, want in (("Echocardiogram", "E"), ("TTE", "E"), ("brain MRI", "M"), ("MR brain", "M"), ("MRI head", "H"),
+                        ("kidney ultrasound", "R"), ("Renal US", "R"), ("CK", "K"), ("serum CK level", "K"),
+                        ("cardiology review", "C"), ("NCS/EMG", "N"), ("CBC", "B"), ("slit lamp exam", "S"),
+                        ("abdominal sonography", "A"), ("Holter monitor", None), ("serum ammonia", None)):
+            self.assertEqual(match_test_name(wk, q), want, q)
+        self.assertEqual(test_words("slit-lamp examination"), test_words("Slit lamp exam"))
 
     def test_zygosity_picks_the_disease(self):
         from types import SimpleNamespace as NS
