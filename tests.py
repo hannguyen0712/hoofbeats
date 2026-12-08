@@ -3718,6 +3718,10 @@ class TestCancerSets(unittest.TestCase):
         self.assertEqual(got("Her mother had endometrial carcinoma at 45."), [])        # a relative's tumour
         self.assertEqual(got("Colon cancer; MMR proteins intact."), [])                  # already tested
         self.assertEqual(got("Breast cancer at 35."), [])
+        self.assertEqual(got("A 2 cm cecal mass on screening colonoscopy."), [])          # no cancer yet
+        for t in ("No history of colon cancer.", "Colonoscopy to rule out colorectal cancer.", "Suspicious for colon carcinoma."):
+            self.assertEqual(got(t), [], t)
+        self.assertEqual(got("Denies other cancers; carotid body paraganglioma resected."), [("sdhb", "paraganglioma")])
         self.assertTrue(all(x["source"] for x in tissue_tests("Rhabdoid tumour of the kidney. Sertoli-Leydig cell tumour.")))
 
     def test_tumour_markers_case_report_sentences(self):

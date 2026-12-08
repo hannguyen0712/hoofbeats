@@ -132,6 +132,8 @@ TISSUE_TESTS = [
 
 RELATIVE = re.compile(r"\b(mother|father|sister|brother|sibling|aunt|uncle|grand\w*|cousin|niece|nephew|son|daughter|"
                       r"relative|famil\w*|parent|maternal|paternal)\b", re.I)
+NOT_HAD = re.compile(r"\b(no (?:\w+ ){0,2}history of|denies|rule out|r/o|ruled out|negative for|without|to exclude|"
+                     r"(?:suspicious|suggestive|concerning|concern) (?:for|of))\b", re.I)
 SITE_OF = {"colorectal": r"(?:carcinoma|cancer|adenocarcinoma|tumou?r|mass) of the (?:ascending |descending |transverse |"
                          r"sigmoid |right |left )?(?:colon|rectum|caecum|cecum|rectosigmoid)",
            "endometrial": r"(?:carcinoma|cancer|adenocarcinoma|tumou?r) of the (?:endometrium|uterus|uterine corpus)"}
@@ -143,7 +145,13 @@ def own_contexts(text: str) -> set[str]:
     for s in re.split(r"(?<=[.;])\s+|\n+", text or ""):
         if RELATIVE.search(s):
             continue
-        have |= contexts(s) | {k for k, rx in SITE_OF.items() if re.search(rx, s, re.I)}
+        found = set()
+        for part in re.split(r",|\bbut\b", s):           # "paraganglioma, with MR suggestive of recurrence": the
+            if not NOT_HAD.search(part):                   # negation counts only in its own clause
+                found |= contexts(part) | {k for k, rx in SITE_OF.items() if re.search(rx, part, re.I)}
+        if not re.search(r"carcinoma|cancer|malignan", s, re.I):
+            found -= {"colorectal", "endometrial"}      # "a cecal mass" is not yet a cancer to test
+        have |= found
     return have
 
 
