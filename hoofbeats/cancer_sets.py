@@ -369,9 +369,16 @@ def other_tumour(rec) -> bool:
     return bool(on.NAME.search(rec["title"])) and not mentions_cps(rec)
 
 
+# what masking hides for labels whose title pattern also names a tumour: the syndrome words go, the tumour stays
+# (a clinician sees "pleuropulmonary blastoma" or "bilateral retinoblastoma" before any diagnosis is made)
+MASK = {"DICER1": r"\bdicer1\b(?:[- ](?:tumou?r predisposition )?syndrome)?|pleuropulmonary blastoma familial tumou?r "
+                  r"(?:and dysplasia )?syndrome|\bppb[- ]ftds\b",
+        "Heritable retinoblastoma": r"\b(hereditary|heritable|familial)\b(?= retinoblastoma)"}
+
+
 def mask(text: str) -> str:
-    for _, txt, _ in ALIASES:
-        text = re.sub(txt, "[masked]", text, flags=re.I)
+    for lab, txt, _ in ALIASES:
+        text = re.sub(MASK.get(lab, txt), "[masked]", text, flags=re.I)
     return GENE_WORD.sub("[masked]", text)
 
 

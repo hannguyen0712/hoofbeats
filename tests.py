@@ -3876,6 +3876,10 @@ class TestCancerSets(unittest.TestCase):
         self.assertEqual(L("Breast cancer in a BRCA2-mutation carrier"), "HBOC")
         self.assertIsNone(L("A pediatric NF2-wildtype schwannoma"))
         self.assertIsNone(L("Sporadic hemangioblastoma not associated with von Hippel-Lindau syndrome"))
+        self.assertEqual(cs.mask("Pleuropulmonary blastoma and a germline DICER1 variant (DICER1 syndrome)."),
+                         "Pleuropulmonary blastoma and a germline [masked] variant ([masked]).")
+        self.assertEqual(cs.mask("Bilateral retinoblastoma; hereditary retinoblastoma."),
+                         "Bilateral retinoblastoma; [masked] retinoblastoma.")
 
 
 class TestFhir(unittest.TestCase):
