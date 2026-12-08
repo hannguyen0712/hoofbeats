@@ -20,10 +20,10 @@ RELATIVES = ["mother", "father", "sister", "brother", "daughter", "son", "matern
              "paternal grandmother", "paternal grandfather", "maternal aunt", "maternal uncle", "paternal aunt",
              "paternal uncle", "half-sister", "half-brother", "niece", "nephew", "cousin"]
 ONCOLOGY_EXAMPLES = {"examples/published/carney_complex.json": "Cardiac myxoma, Cushing syndrome, lip pigmentation",
+                     "examples/published/pkan.json": "Dystonia in a child, brain MRI (2 images)",
                      "examples/published/men2a.json": "Thyroid nodule, high calcitonin, pheochromocytoma",
                      "examples/published/men1.json": "Pituitary macroadenoma, gastrinoma, thymoma",
-                     "examples/published/peutz_jeghers.json": "Lip and mouth freckles, hamartomatous polyps",
-                     "examples/published/pkan.json": "Dystonia in a child, brain MRI (2 images)"}
+                     "examples/published/peutz_jeghers.json": "Lip and mouth freckles, hamartomatous polyps"}
 EXAMPLES = {"": "(start empty)", **ONCOLOGY_EXAMPLES}
 GENE_DEMO = {"examples/published/men2a.json": ("RET", "RET gene testing (sequencing and deletion/duplication analysis)")}
 # where a piece of evidence comes from, shown on every checked sentence and in the evidence popovers
