@@ -1659,6 +1659,24 @@ class TestFollowup(unittest.TestCase):
         rows[0]["classification"] = "pathogenic"        # a classified one does count as a confirming test
         self.assertEqual(statuses(None, before, after, rows, {"OMIM:1": 0.95})[0]["status"], "strongly supported")
 
+    def test_tumour_test_results(self):
+        from hoofbeats.followup import interpret
+        from hoofbeats.markers import tissue_test_for
+        self.assertEqual(tissue_test_for("MMR immunohistochemistry of the tumour")["key"], "mmr")
+        self.assertEqual(tissue_test_for("SDHB staining")["key"], "sdhb")
+        self.assertIsNone(tissue_test_for("MLH1 gene testing"))                 # germline, not the tumour
+        self.assertIsNone(tissue_test_for("colonoscopy"))
+        read = lambda res, test="MMR immunohistochemistry of the tumour", before=None: interpret(
+            None, before or {}, None, None, [{"test": test, "result": res}])[3][0]
+        r = read("Loss of MSH2 and MSH6 expression")
+        self.assertEqual((r["kind"], r["matched"], r["warning"]), ("positive", "TISSUE:mmr", ""))
+        self.assertTrue(r["next"].startswith("germline testing of MSH2 and EPCAM"))
+        self.assertTrue(read("Loss of MLH1 and PMS2 expression")["next"].startswith("MLH1 promoter methylation"))
+        self.assertIn("about 20%", read("MSI-high")["effect"][0])                # no tumour type known: colorectal
+        endo = {"tests": {"tissue_tests": [{"marker": "mmr", "tumour": "endometrial"}]}}
+        self.assertIn("about 12%", read("MSI-high", before=endo)["effect"][0])
+        self.assertIn("less likely", read("SDHB staining retained", "SDHB immunohistochemistry")["effect"][0])
+
     def test_surveillance(self):
         from hoofbeats.data import resource
         from hoofbeats.followup import surveillance

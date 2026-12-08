@@ -54,6 +54,9 @@ MONOALLELIC = re.compile(r"(?<!compound )(?<!compound-)heterozyg|mono-?allelic|s
 CLASS = re.compile(r"\b(likely pathogenic|pathogenic|uncertain significance|vus|likely benign|benign)\b", re.I)
 
 
+from .markers import mmr_next, tissue_p, tissue_test_for
+
+
 def classification(t: dict) -> str:
     # the variant classification: the field, else the words in the result or details ("pathogenic variant ...").
     # "likely pathogenic" is tested before "pathogenic", so it is never read as the stronger class
@@ -255,7 +258,23 @@ def interpret(wk, before: dict, c0, ex0, results: list[dict]) -> tuple[list[dict
         gs = [g.strip() for g in (t.get("genes") or ([] if not tid or not tid.startswith("GENE:")
                                                       else tid[5:].split(","))) if g.strip()]
         cls = classification(t)
-        if gs or (tid or "").startswith("GENE:"):
+        tissue = None if gs else tissue_test_for(str(t.get("test") or t.get("id") or ""))
+        if tissue:
+            # a test on the tumour (workup "Tests on the tumour"): it changes no finding; it says whether to test the
+            # germline, and for which genes
+            seen = next((x for x in (before.get("tests") or {}).get("tissue_tests") or [] if x.get("marker") == tissue["key"]), {})
+            p, fams, src = tissue_p(tissue["key"], [x.strip() for x in str(seen.get("tumour") or "").split(",") if x.strip()])
+            row["matched"], row["tissue"] = "TISSUE:" + tissue["key"], tissue["key"]
+            if kind == "positive":
+                text = f"{t.get('result') or ''} {t.get('details') or ''}"
+                row["next"] = (mmr_next(text) if tissue["key"] == "mmr" else None) or tissue["next"]
+                row["effect"].append(f"abnormal tumour result: an inherited cause ({', '.join(fams)}) in about "
+                                     f"{p:.0%} of such tumours ({src}); next: {row['next']}" if p else
+                                     f"abnormal tumour result; next: {row['next']}")
+            elif kind == "negative":
+                row["effect"].append(f"normal tumour result: {', '.join(fams) or 'an inherited cause'} less likely, "
+                                     "not ruled out")
+        elif gs or (tid or "").startswith("GENE:"):
             row["genes"], row["classification"], row["zygosity"] = gs, cls or None, zygosity(t)
             row["matched"] = row["matched"] or ("GENE:" + ",".join(gs) if gs else None)   # a gene test by its genes
             if kind == "positive" and cls in CAUSAL:

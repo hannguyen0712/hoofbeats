@@ -118,15 +118,20 @@ TISSUE_TESTS = [
     {"key": "mmr", "contexts": ("colorectal", "endometrial", "sebaceous"),
      "test": "mismatch repair immunohistochemistry (MLH1, MSH2, MSH6, PMS2) or microsatellite instability testing of the "
              "tumour; if MLH1 is lost, MLH1 promoter methylation (or BRAF V600E in colorectal cancer)",
-     "named": r"MLH1|MSH2|MSH6|PMS2|mismatch repair|\bd?MMR\b|microsatellite|\bMSI(?:-H)?\b|\bMSS\b"},
+     "named": r"MLH1|MSH2|MSH6|PMS2|mismatch repair|\bd?MMR\b|microsatellite|\bMSI(?:-H)?\b|\bMSS\b",
+     "germline": ["MLH1", "MSH2", "MSH6", "PMS2", "EPCAM"],
+     "next": "if MLH1 (with PMS2) is lost: MLH1 promoter methylation (or BRAF V600E in colorectal cancer) first, as "
+             "methylation explains most of these; otherwise germline testing of MLH1, MSH2, MSH6, PMS2 and EPCAM"},
     {"key": "sdhb", "contexts": ("paraganglioma", "gist"), "test": "SDHB immunohistochemistry of the tumour",
-     "named": r"\bSDH[ABCD]?\b|succinate dehydrogenase"},
+     "named": r"\bSDH[ABCD]?\b|succinate dehydrogenase", "germline": ["SDHA", "SDHB", "SDHC", "SDHD", "SDHAF2"],
+     "next": "germline testing of SDHA, SDHB, SDHC, SDHD and SDHAF2"},
     {"key": "smarcb1", "contexts": ("rhabdoid",), "test": "INI1 (SMARCB1) immunohistochemistry of the tumour",
-     "named": r"\bINI-?1\b|SMARCB1|BAF47"},
+     "named": r"\bINI-?1\b|SMARCB1|BAF47", "germline": ["SMARCB1"], "next": "germline testing of SMARCB1"},
     {"key": "smarca4", "contexts": ("sccoht",), "test": "BRG1 (SMARCA4) immunohistochemistry of the tumour",
-     "named": r"\bBRG-?1\b|SMARCA4"},
+     "named": r"\bBRG-?1\b|SMARCA4", "germline": ["SMARCA4"], "next": "germline testing of SMARCA4"},
     {"key": "dicer1", "contexts": ("slct", "ppb"), "test": "DICER1 sequencing of the tumour (RNase IIIb hotspots)",
-     "named": r"DICER1"},
+     "named": r"DICER1", "germline": ["DICER1"],
+     "next": "germline testing of DICER1 (a hotspot variant alone is usually somatic)"},
 ]
 
 
@@ -153,6 +158,44 @@ def own_contexts(text: str) -> set[str]:
             found -= {"colorectal", "endometrial"}      # "a cecal mass" is not yet a cancer to test
         have |= found
     return have
+
+
+TISSUE_WORDS = r"immunohisto|\bIHC\b|stain|express|tumou?r|tissue|microsatellite|\bMSI|\bMSS\b|methylat|BRAF|hotspot|somatic"
+
+
+def tissue_test_for(name: str) -> dict | None:
+    # the tumour test a written test name is about ("MMR immunohistochemistry of the tumour", "SDHB staining"); a germline
+    # gene test ("MLH1 gene testing") is not one
+    if not re.search(TISSUE_WORDS, name or "", re.I) or re.search(r"germ ?line|blood|saliva|gene testing", name or "", re.I):
+        return None
+    return next((t for t in TISSUE_TESTS if re.search(t["named"], name, re.I)), None)
+
+
+def mmr_next(text: str) -> str | None:
+    # the next step from which mismatch repair proteins a tumour lost (the usual pairs: MLH1 with PMS2, MSH2 with MSH6)
+    lost = set(re.findall(r"MLH1|MSH2|MSH6|PMS2", text or "", re.I))
+    lost = {x.upper() for x in lost}
+    if not lost:
+        return None
+    if "MLH1" in lost:
+        return ("MLH1 promoter methylation (or BRAF V600E in colorectal cancer) first, as methylation explains most "
+                "MLH1 loss; if unmethylated, germline testing of MLH1 and PMS2")
+    if "MSH2" in lost:
+        return "germline testing of MSH2 and EPCAM (and MSH6 if both are normal)"
+    return f"germline testing of {' and '.join(sorted(lost))}"
+
+
+def tissue_p(key: str, tumours=()) -> tuple[float | None, list[str], str]:
+    # share of abnormal results with an inherited cause, its syndrome families and source: for the tumour types given
+    # (the highest), else the marker's "any tumour" row, else its first tumour type. Rows for a special finding
+    # (loss in normal cells, a sporadic explanation) and rows without a source are not used here
+    test = next(t for t in TISSUE_TESTS if t["key"] == key)
+    rows = [x for x in table().get(key, []) if x["p"] > 0 and x["context"] in set(test["contexts"]) | {"any"}
+            and (x["source"] or "none") != "none"]           # an assumption without a source is not quoted
+    mine = [x for x in rows if x["context"] in set(tumours)]
+    best = (max(mine, key=lambda x: x["p"]) if mine else next((x for x in rows if x["context"] == "any"), None)
+            or next((x for c in test["contexts"] for x in rows if x["context"] == c), None))
+    return (best["p"], best["families"], best["source"]) if best else (None, [], "")
 
 
 def tissue_tests(text: str) -> list[dict]:
