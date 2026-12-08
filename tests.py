@@ -2453,7 +2453,8 @@ EXTRA_TERMS = "".join(f"[Term]\nid: {i}\nname: {n}\n{s}is_a: HP:0000118\n\n" for
     ("HP:0002666", "Pheochromocytoma", ""), ("HP:9000001", "Jumping", 'synonym: "Hopping" EXACT []\n'),
     ("HP:9000002", "Atypical sorting", 'synonym: "Ordering" EXACT []\n'),
     ("HP:0033106", "Elevated circulating D-dimer concentration", 'synonym: "Elevated D dimer" EXACT []\n'),
-    ("HP:0011705", "First degree atrioventricular block", "")))
+    ("HP:0011705", "First degree atrioventricular block", ""), ("HP:0034401", "Atypical teratoid/rhabdoid tumor", ""),
+    ("HP:0100528", "Pleuropulmonary blastoma", "")))
 
 
 class TestExtractorRules(unittest.TestCase):
@@ -2556,6 +2557,15 @@ class TestExtractorRules(unittest.TestCase):
         for t in ("Her stature was not tall.", "Normal hepatitis panel.", "A chest X-ray was ordered.", "Toys were collected."):
             self.assertEqual(got(t), set(), t)
         self.assertEqual(Extractor(self.ont, rewrites=False).mentions("She was hyperammonemic. Pain in the chest."), [])
+
+    def test_tumour_names_and_abbreviations(self):
+        # the tumour rows of abbreviations.tsv
+        P = Status.PRESENT
+        self.assertEqual(self.st("Histology confirmed AT/RT."), {("HP:0034401", P)})
+        self.assertEqual(self.st("PPB type I."), {("HP:0100528", P)})
+        self.assertEqual(self.st("CT showed a PHEO."), {("HP:0002666", P)})
+        self.assertIn(("HP:0002666", P), self.st("A 3 cm adrenal mass, PCC."))
+        self.assertEqual(self.st("He received PCC for bleeding."), set())     # PCC needs an adrenal or tumour word
 
     def test_abbreviations_keep_original_offsets(self):
         text = "Denies CP, N/V. Echo: mild MR."
