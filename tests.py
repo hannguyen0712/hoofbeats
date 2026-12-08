@@ -3859,6 +3859,24 @@ class TestCancerSets(unittest.TestCase):
         self.assertEqual(cs.genes_mentioned("RET was normal. A pathogenic STK11 variant. BRCA1 testing was offered"),
                          ["STK11"])
 
+    def test_title_labels_need_an_inherited_change(self):
+        from hoofbeats import cancer_sets as cs
+        truth = {k: ["OMIM:1"] for k in ("DICER1", "Rhabdoid predisposition", "Hereditary PGL/PCC", "MEN1", "HBOC", "NF2", "VHL")}
+        L = lambda t: cs.title_label(t, truth)
+        self.assertIsNone(L("Thoracic SMARCA4-deficient undifferentiated tumor: a case report"))      # a tumour stain
+        self.assertEqual(L("Germline SMARCB1 variant in an infant"), "Rhabdoid predisposition")
+        self.assertEqual(L("A family with rhabdoid tumour predisposition"), "Rhabdoid predisposition")
+        self.assertIsNone(L("Somatic SDHA mutations in paragangliomas in siblings"))
+        self.assertIsNone(L("Follicular thyroid carcinoma with a somatic DICER1 gene mutation"))
+        self.assertIsNone(L("Sertoli-Leydig cell tumor without DICER1 hotspot mutation"))
+        self.assertEqual(L("DICER1 syndrome and embryonal rhabdomyosarcoma of the cervix"), "DICER1")
+        self.assertEqual(L("Pleuropulmonary blastoma in a child"), "DICER1")                      # the tumour names it
+        self.assertEqual(L("A sporadic case of multiple endocrine neoplasia type 1"), "MEN1")      # new in the family
+        self.assertIsNone(L("Olaparib in breast cancer with a somatic BRCA2 mutation"))
+        self.assertEqual(L("Breast cancer in a BRCA2-mutation carrier"), "HBOC")
+        self.assertIsNone(L("A pediatric NF2-wildtype schwannoma"))
+        self.assertIsNone(L("Sporadic hemangioblastoma not associated with von Hippel-Lindau syndrome"))
+
 
 class TestFhir(unittest.TestCase):
     ISS = "https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4"
