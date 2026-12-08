@@ -161,6 +161,7 @@ python eval_cancer_sets.py family test GermlineDownload_r21.csv
 python eval_cancer_sets.py notes data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl --half dev
 python eval_cancer_sets.py notes data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl --half test
 python eval_cancer_sets.py pairs
+python eval_cancer_sets.py relabel      # saved note results under the current title labels (fetches PubMed titles once)
 ```
 
 - `tp53`: every confirmed or obligatory TP53 carrier with a tumour. Their tumours, mapped to HPO, are the findings;

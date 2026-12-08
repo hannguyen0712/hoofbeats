@@ -327,6 +327,35 @@ syndrome's gene for 53.5% (44.4 to 61.6). Best Top-10 (15+ notes): Peutz-Jeghers
 the note mostly describes the tumour. The tumour notes are labelled from their titles only, so some may be
 undiagnosed syndromes.
 
+### Labels, masking and tumour names (Dec 8)
+
+The two worst syndromes were mostly a labelling problem. A title that names SMARCB1 or SMARCA4 was labelled rhabdoid
+tumour predisposition, but almost all of those papers describe adult tumours that lost the protein ("SMARCA4-deficient
+thoracic tumour"): median age 46 (dev) and 54 (test) for an infant syndrome. DICER1 had papers about somatic or absent
+DICER1 changes, and masking removed "pleuropulmonary blastoma", DICER1's defining tumour.
+
+- Labels (`cancer_sets.title_label`): a label that rests on a gene name alone (DICER1, BAP1, SMARCB1/SMARCA4, FH,
+  SDHx, CDKN2A) also needs the title to say the change is inherited; gene-word labels are not given when the title
+  calls the change somatic, wild-type, sporadic or negative. Syndrome names keep their label.
+- Masking hides the syndrome words and gene symbols and keeps the tumour ("pleuropulmonary blastoma", "bilateral
+  retinoblastoma").
+- The reader now knows 26 tumour abbreviations (AT/RT, PPB, MTC, PHEO, PGL, CRC ...; ambiguous ones need a tumour or
+  organ word nearby) and 25 tumour names HPO has no label for (`resources/tumour_synonyms.tsv`: colorectal, rectal,
+  endometrial and thyroid cancer, pancreatic neuroendocrine tumour, adenomatous polyps, SCCOHT ...). "Colorectal
+  cancer" was read as "Neoplasm", so Lynch notes lost their main tumour. No finding changes in the 64 PMC dev texts.
+
+Saved ranks under the new labels (`eval_cancer_sets.py relabel`, `results/cancer_sets/relabel.md`; nothing ranked
+again; notes that no longer name a syndrome are left out):
+
+| Test half, % | syndrome notes | combined Top-10 | among syndromes, by family, Top-10 |
+|---|---|---|---|
+| as saved | 897 | 47.9 (38.1 to 56.8) | 69.0 (59.3 to 77.4) |
+| relabelled | 804 | 51.6 (42.2 to 60.1) | 74.0 (66.0 to 80.9) |
+
+Only 2 of 39 rhabdoid notes and 19 of 33 DICER1 notes on test describe an inherited change. The label rule was written
+after reading the titles of both halves, so these numbers describe a cleaner set, not a held-out test of the rule.
+The masking and reader changes need the note texts (`notes --half dev`) before their effect can be measured.
+
 ## Text reading against curated findings (`eval_cancer_sets.py pairs`)
 
 67 PMC-Patients notes from papers with exactly one note and one Phenopacket Store patient (54 diseases); gold is the
