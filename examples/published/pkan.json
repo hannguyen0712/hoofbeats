@@ -1,0 +1,27 @@
+{
+ "case_id": "MPX2399",
+ "truth": [
+  "OMIM:234200"
+ ],
+ "policy": "open",
+ "source": {
+  "dataset": "MedPix 2.0 (U.S. National Library of Medicine teaching collection)",
+  "case": "MPX2399",
+  "note": "De-identified teaching case. History and exam from the case, unchanged except that 'etc.' after the negated history is dropped; the diagnosis is not in the text. Images: the case's first two MRI images."
+ },
+ "age": 5,
+ "sex": "female",
+ "note_text": "5 y.o. girl with a history of gait problems presents with progressive dystonia and dysarthria, mild rigidity, and choreoathetosis. No Hx of seizures or infection.\nNeurologic exam shows spasticity, very brisk reflexes, and up-going toes. An MRI examination of the brain was ordered, to include a T2* image sequence.",
+ "images": [
+  {
+   "path": "figures/pkan/MPX2399_synpic55890.png",
+   "id": "MR T2* gradient",
+   "modality": "MRI"
+  },
+  {
+   "path": "figures/pkan/MPX2399_synpic55891.png",
+   "id": "MR T2 weighted",
+   "modality": "MRI"
+  }
+ ]
+}

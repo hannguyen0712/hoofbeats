@@ -1749,6 +1749,11 @@ class TestFollowup(unittest.TestCase):
         self.assertEqual(got("heterozygous"), {"OMIM:R": "same gene, fits less", "OMIM:D": "confirmed"})
         self.assertEqual(got("biallelic"), {"OMIM:R": "confirmed", "OMIM:D": "same gene, fits less"})
         self.assertEqual(got(None), {"OMIM:R": "confirmed", "OMIM:D": "same gene, fits less"})   # unknown: best-ranked
+        # PKHD1-like: the gene's only disease is recessive and one heterozygous variant is reported: nothing confirmed
+        wk1 = NS(r=NS(db=NS(inherit={"OMIM:R": inherit["OMIM:R"]})), gene_list=lambda d: (["MSH2"] if d == "OMIM:R" else [], ""))
+        one = statuses(wk1, {}, {"top": [{"id": "OMIM:R", "name": "recessive"}], "tests": {}}, row("heterozygous"), {})
+        self.assertEqual(one[0]["status"], "same gene, fits less")
+        self.assertIn("second variant", one[0]["why"])
         # TP53: a tumour OMIM files as its own entry is ranked first; the syndrome is the one confirmed
         names = {"OMIM:A": "Adrenocortical carcinoma, pediatric", "OMIM:L": "Li-Fraumeni syndrome"}
         dom = [("HP:0000006", frozenset())]

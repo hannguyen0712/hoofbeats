@@ -388,12 +388,13 @@ def statuses(wk, before: dict, after: dict, rows: list[dict], probs: dict) -> li
     causal = {g for x in rows for g in (x.get("genes") or []) if x["kind"] == "positive"
               and (x.get("classification") or "") in CAUSAL}
     zyg = {g: x.get("zygosity") for x in rows for g in (x.get("genes") or []) if g in causal}
-    # for each gene, the disease it confirms: the best-ranked one whose inheritance fits the zygosity (else the
-    # best-ranked one), named by its syndrome rather than one of its tumours; the others of that gene "fit less"
+    # for each gene, the disease it confirms: the best-ranked one whose inheritance fits the zygosity, named by its
+    # syndrome rather than one of its tumours; the others of that gene "fit less". None fits (one heterozygous variant,
+    # every disease of the gene recessive): none is confirmed
     pick = {}
     for g in causal:
         with_g = [x["id"] for x in after.get("top", []) if wk and g in set(wk.gene_list(x["id"])[0])]
-        fit = [d for d in with_g if fits_zygosity(wk, d, zyg.get(g))] or with_g
+        fit = [d for d in with_g if fits_zygosity(wk, d, zyg.get(g))]
         if fit:
             # OMIM files some syndromes' tumours as entries of their own (TP53: "Adrenocortical carcinoma, pediatric"
             # beside "Li-Fraumeni syndrome"): within the best one's syndrome family, name the syndrome itself
@@ -423,7 +424,9 @@ def statuses(wk, before: dict, after: dict, rows: list[dict], probs: dict) -> li
             bad = [x for x in g if not fits_zygosity(wk, d, zyg.get(x))]
             kin = [pick[x] for x in g if pick.get(x) and family_of(wk, pick[x]) == family_of(wk, d)]
             level, why = "same gene, fits less", (
-                f"variant in {', '.join(g)} is {zyg[bad[0]]}, which does not fit this disease's inheritance" if bad else
+                f"variant in {', '.join(g)} is {zyg[bad[0]]}, which does not fit this disease's inheritance"
+                + ("; a recessive disease needs both copies changed: check the report for a second variant or a deletion"
+                   if zyg[bad[0]] == "heterozygous" else "") if bad else
                 f"part of {getattr(wk.r.db, 'names', {}).get(kin[0], kin[0])} (OMIM lists this tumour as an entry of its own)" if kin else
                 f"variant in {', '.join(g)}, which also causes a disease ranked higher (allelic disease): the findings "
                 "fit that one better")

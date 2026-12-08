@@ -23,11 +23,9 @@ ONCOLOGY_EXAMPLES = {"examples/published/carney_complex.json": "Cardiac myxoma, 
                      "examples/published/men2a.json": "Thyroid nodule, high calcitonin, pheochromocytoma",
                      "examples/published/men1.json": "Pituitary macroadenoma, gastrinoma, thymoma",
                      "examples/published/peutz_jeghers.json": "Lip and mouth freckles, hamartomatous polyps",
-                     "examples/published/rhabdoid_predisposition.json": "Atypical teratoid/rhabdoid tumour, schwannoma"}
+                     "examples/published/pkan.json": "Dystonia in a child, brain MRI (2 images)"}
 EXAMPLES = {"": "(start empty)", **ONCOLOGY_EXAMPLES}
-GENE_DEMO = {"examples/published/men2a.json": ("RET", "RET gene testing (sequencing and deletion/duplication analysis)"),
-             "examples/published/rhabdoid_predisposition.json":
-                 ("SMARCB1", "SMARCB1 gene testing (sequencing and deletion/duplication analysis)")}
+GENE_DEMO = {"examples/published/men2a.json": ("RET", "RET gene testing (sequencing and deletion/duplication analysis)")}
 # where a piece of evidence comes from, shown on every checked sentence and in the evidence popovers
 SOURCE_STYLE = {"patient record": ("Patient record", "#B45309", "#FEF3C7"),
                 "HPO annotation": ("HPO annotation", "#1D4ED8", "#DBEAFE"),
@@ -330,14 +328,15 @@ def stepper(active):
 
 
 def run(case, drop=(), with_results=True):
-    # run the pipeline (saved model replies only; a new question falls back to the template explanation)
+    # run the pipeline (saved model replies only, unless LLM_OFFLINE=0 and a model is running at LLM_ENDPOINT;
+    # a new question without a model falls back to the template explanation)
     cmd = [sys.executable, "demo_part4.py", str(case), "--out", str(RESULT)] + (["--drop", *drop] if drop else [])
     ss.last_case = str(case)
     if with_results and load_json(RESULTS, {}).get(str(case)):
         RESULTS_NOW.write_text(json.dumps(load_json(RESULTS, {})[str(case)]))
         cmd += ["--results", str(RESULTS_NOW)]
     with st.spinner("Reading the findings and ranking the diseases..."):
-        res = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, "LLM_OFFLINE": "1", "VISION_OFFLINE": "0"})
+        res = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, "LLM_OFFLINE": os.environ.get("LLM_OFFLINE", "1"), "VISION_OFFLINE": "0"})
     ss.stale = bool(res.returncode)
     for line in res.stderr.splitlines():                # image and model problems: server log, even when ranking worked
         if line.startswith(("[vision]", "[llm]")):
@@ -360,14 +359,15 @@ def page_patient():
     st.markdown("<span class='muted'>Enter who the patient is and what you found. Hoofbeats lists the likely "
                 "diseases, the evidence for each and the test to do next.</span>", unsafe_allow_html=True)
     f = ss.form
-    st.markdown("<div class='sub'>Try a published patient with a cancer predisposition syndrome</div>", unsafe_allow_html=True)
+    st.markdown("<div class='sub'>Try a published patient</div>", unsafe_allow_html=True)
     for col, (ex, label) in zip(st.columns(len(ONCOLOGY_EXAMPLES)), ONCOLOGY_EXAMPLES.items()):
         if col.button(label, key=f"ex-{ex}", width="stretch"):
             fill_form(load_json(ex, {}), Path(ex).parent, example=ex)
             go("clinical")
-    st.caption("De-identified patients from published case reports, with the findings curated by Phenopacket Store. "
-               "Each patient's own paper is removed from the knowledge base before scoring, so the system cannot "
-               "recognise the paper instead of the patient.")
+    st.caption("De-identified patients: four with a cancer predisposition syndrome from published case reports, with "
+               "the findings curated by Phenopacket Store (each patient's own paper is removed from the knowledge base "
+               "before scoring, so the system cannot recognise the paper instead of the patient), and one MedPix "
+               "teaching case whose MRI images are described by the image model.")
     if st.button("How well does the cancer predisposition check work?"):
         ss.back_to = "patient"
         go("validation")
@@ -906,13 +906,17 @@ def page_results():
     if fu:
         lines = [f"{shown[d]['name'] if d in shown else d}: "
                  f"{pct(fu['before'][d]) if fu['before'].get(d) is not None else 'new'} to {pct(p)}"
-                 for d, p in fu["after"].items()]
+                 for d, p in fu["after"].items()
+                 if fu["before"].get(d) is None or pct(fu["before"][d]) != pct(p)]
         conf = [shown[d]["name"] for d in confirmed_ids if d in shown]
         st.success(("**Molecular evidence reported for " + ", ".join(conf) + ".** It needs clinical review (the "
                     "report and the findings) before the diagnosis is confirmed.  \n" if conf else
                     "**Updated with your test results.**  \n") + "; ".join(lines))
         for w in [x.get("warning") for x in fu.get("results") or [] if x.get("warning")]:
             st.warning(w[0].upper() + w[1:] + ".")
+        for x in fu.get("results") or []:       # what each result did to the case
+            if x.get("effect"):
+                st.caption(f"{x['test']}: {x['result']} → " + "; ".join(x["effect"]))
 
     def boxed(key):
         try:
@@ -923,15 +927,20 @@ def page_results():
     def short(name, n=48):
         return name if len(name) <= n else name[:n - 1].rstrip(" ,") + "…"
 
+    def why(d):         # the follow-up's reason for this disease's status, shown on hover
+        return html.escape(((fu or {}).get("status") or {}).get(d["id"], {}).get("why", ""), quote=True)
+
     def status(d):
         if d["id"] in confirmed_ids:
-            return "<span class='pill ok'>Molecular evidence reported: needs clinical review</span>"
+            return f"<span class='pill ok' title='{why(d)}'>Molecular evidence reported: needs clinical review</span>"
         if actions["picked"] == d["id"]:
             return "<span class='pill pick'>Your pick</span>"
         if d["id"] in actions["rejected"]:
             return "<span class='pill out'>Ruled out</span>"
         if d["id"] in (fu or {}).get("same_gene", []):
-            return "<span class='pill out'>Same gene, fits less well</span>"
+            return f"<span class='pill out' title='{why(d)}'>Same gene, fits less well</span>"
+        if ((fu or {}).get("status") or {}).get(d["id"], {}).get("status") == "strongly supported":
+            return f"<span class='pill ok' title='{why(d)}'>Strongly supported by a test</span>"
         return ""
 
     def details(d, nxt=None, first=False):
@@ -1175,6 +1184,9 @@ def page_results():
                 cls_txt = " or ".join(dict.fromkeys(x["classification"] for x in gene_rows)) or "disease-causing"
                 st.markdown(f"A {cls_txt} variant was reported in **{genes_txt}**. This supports "
                             f"**{shown[confirmed_ids[0]]['name']}**, but the ranking cannot confirm a diagnosis.")
+                reason = ((fu or {}).get("status") or {}).get(confirmed_ids[0], {}).get("why")
+                if reason:
+                    st.caption(reason[0].upper() + reason[1:] + ".")
                 st.caption("Check the report (variant, zygosity, inheritance) against the findings, then record your "
                            "decision with Pick as most likely.")
             elif picked:
@@ -1201,7 +1213,10 @@ def page_results():
                     [x["test"] for d in ordered for x in (([d["tests"]["gene_test"]] if (d.get("tests") or {}).get("gene_test")
                                                           else []) + (d.get("tests") or {}).get("tests", []))]
                     + [x["test"] for x in data.get("separate", [])]))
-                test = st.selectbox("Test", options, index=None, placeholder="Choose a test")
+                test = st.selectbox("Test", options, index=None, accept_new_options=True,
+                                    placeholder="Choose a test, or type one (a gene symbol for a gene test)")
+                if test and test not in options and re.fullmatch(r"[A-Z][A-Z0-9-]{2,}", test.strip()):
+                    test = f"{test.strip()} gene testing"   # a typed gene symbol, e.g. from an exome report
                 res = st.radio("Result", ["positive", "negative"], index=None, horizontal=True)
                 cls = st.selectbox("Variant classification (gene tests only)",
                                    ["not stated", "pathogenic", "likely pathogenic", "uncertain significance (VUS)",
@@ -1232,6 +1247,18 @@ def page_results():
                     RESULTS.write_text(json.dumps(allr, indent=1))
                     if run(case_key, data["dropped"], with_results=False):
                         st.rerun()
+        vp = data.get("virtual_panel") or {}
+        if vp.get("genes"):
+            with st.expander("Ranked gene list for exome or genome analysis"):
+                g = vp["genes"]
+                st.markdown(", ".join(g[:25]) + (f" … ({len(g)} listed)" if len(g) > 25 else ""))
+                tiers = vp.get("tiers") or []
+                st.caption("If exome or genome sequencing is done, these are the genes to look at first, in this order "
+                           "(genes of the diseases above, weighted by their probability)."
+                           + (" In the evaluation phenopackets the first " + " / ".join(str(t["n"]) for t in tiers)
+                              + " genes held the causal gene in "
+                              + " / ".join(f"{t['found_in_calibration_cases']:.0%}" for t in tiers) + " of cases."
+                              if tiers else ""))
         st.download_button("Download a summary for the chart", summary_text(), width="stretch",
                            file_name=f"hoofbeats_{data['case']}.txt", mime="text/plain")
         if st.button("Start a new patient", width="stretch"):
