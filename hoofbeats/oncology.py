@@ -145,12 +145,54 @@ def _germline_tumours() -> list[dict]:
     return _germline_tumours.rows
 
 
+def _dx_age(c) -> float:
+    # the age taken as the age at diagnosis: the record's age, else a phenopacket's age at the last encounter (later)
+    age = _age(c)
+    if age != age:
+        age = _num((c.meta or {}).get("age_years"))
+    return math.nan if age is None else age
+
+
+BETHESDA = "Revised Bethesda guidelines (Umar et al., J Natl Cancer Inst 2004)"
+MMR = ["MLH1", "MSH2", "MSH6", "PMS2", "EPCAM"]
+LYNCH_CRC = ("HP:0003003", "HP:0100743", "HP:0006716", "HP:0031497")       # colon, rectal, HNPCC, mucinous colorectal
+LYNCH_OTHER = {"HP:0012114": "endometrial", "HP:0012126": "stomach", "HP:0033770": "stomach", "HP:0031498": "stomach", "HP:0025318": "ovarian", "HP:0006725": "pancreatic",
+               "HP:0030409": "renal pelvis", "HP:0100574": "biliary tract", "HP:0012174": "glioblastoma",
+               "HP:0006771": "small bowel", "HP:0030410": "sebaceous", "HP:0009720": "sebaceous", "HP:0031525": "keratoacanthoma"}
+MSI_HISTOLOGY = ("HP:0031497",)     # mucinous colorectal carcinoma (HPO's signet-ring and lymphocyte terms are not phenotypes)
+
+
+def _lynch_types(r, terms) -> set[str]:
+    out = set()
+    for t in terms:
+        anc = r.ont.ancestors(t)
+        out |= {"colorectal"} if any(a in anc for a in LYNCH_CRC) else set()
+        out |= {name for root, name in LYNCH_OTHER.items() if root in anc}
+    return out
+
+
+def bethesda(r, c) -> list[dict]:
+    # Revised Bethesda criteria 2 and 3, which need only the patient (1, colorectal cancer before 50, is in
+    # germline_tumours.tsv; 4 and 5 need relatives and are in family_rules). They call for tumour MSI or mismatch-repair
+    # testing, then germline testing if it is abnormal.
+    present = [t for t in map(r.ont.resolve, c.present) if t]
+    kinds = _lynch_types(r, present)
+    if "colorectal" not in kinds:
+        return []
+    out, age = [], _dx_age(c)
+    if kinds - {"colorectal"}:
+        out.append({"rule": "Revised Bethesda: colorectal and another Lynch cancer",
+                    "reason": f"colorectal cancer and {', '.join(sorted(kinds - {'colorectal'}))} cancer at any age"})
+    hist = sorted({r.ont.name(t) for t in present if any(a in MSI_HISTOLOGY for a in r.ont.ancestors(t))})
+    if hist and age == age and age < 60:
+        out.append({"rule": "Revised Bethesda: MSI-type histology before 60",
+                    "reason": f"colorectal cancer with {', '.join(h.lower() for h in hist)} before 60"})
+    return [dict(x, tumour="colorectal cancer", hpo_id="", genes=MMR, syndromes="Lynch", source=BETHESDA) for x in out]
+
+
 def tumour_rules(r, c) -> list[dict]:
     # the patient's own tumours that guidelines say warrant germline testing on their own (resources/germline_tumours.tsv)
-    age, sex = _age(c), str((c.meta or {}).get("sex") or "").lower()
-    if age != age:                                   # phenopackets: age at the last encounter (later than diagnosis)
-        age = _num((c.meta or {}).get("age_years"))
-        age = math.nan if age is None else age
+    age, sex = _dx_age(c), str((c.meta or {}).get("sex") or "").lower()
     out, seen = [], set()
     for t in tumour_findings(r, c):
         anc = r.ont.ancestors(t)
@@ -170,7 +212,7 @@ def tumour_rules(r, c) -> list[dict]:
             out.append({"rule": f"{row['tumour'].capitalize()} {when}", "tumour": r.ont.name(t), "hpo_id": t,
                         "genes": row["genes"].split(";"), "syndromes": row["syndromes"], "source": row["source"],
                         "reason": f"{r.ont.name(t)} {when} warrants germline testing on its own"})
-    return out
+    return out + bethesda(r, c)
 
 
 def check(r, c, order: list[str], exclude: frozenset[str] = frozenset(), k: int = 10, family: list[dict] | None = None,
@@ -270,6 +312,7 @@ LYNCH = ("HP:0003003", "HP:0012114", "HP:0100833", "HP:0100516")
 HBOC_ANY = ("HP:0025318", "HP:0002894")
 BREAST, PROSTATE = "HP:0003002", "HP:0012125"
 RULE_GENES = {"Chompret (Li-Fraumeni)": ["TP53"], "Amsterdam II-style (Lynch)": ["EPCAM", "MLH1", "MSH2", "MSH6", "PMS2"],
+              "Revised Bethesda (Lynch)": ["EPCAM", "MLH1", "MSH2", "MSH6", "PMS2"],
               "NCCN-style (hereditary breast and ovarian cancer)": ["BRCA1", "BRCA2", "PALB2", "TP53"]}
 
 
@@ -297,6 +340,19 @@ def family_rules(r, c, family: list[dict], age=None, tumours: list[dict] | None 
         out.append({"rule": "Amsterdam II-style (Lynch)",
                     "reason": "three or more Lynch-spectrum cancers among the patient and close relatives, one in a "
                               "first-degree relative and one before 50"})
+    my_crc = [a for t, a in people[0] if "colorectal" in _lynch_types(r, [t])]
+    kin = [x for x in close if _lynch_types(r, x["terms"])]
+    if my_crc:
+        young = any(a is not None and a < 50 for a in my_crc) or any(
+            x.get("degree") == 1 and x.get("age") is not None and x["age"] < 50 for x in kin)
+        if any(x.get("degree") == 1 for x in kin) and young:
+            out.append({"rule": "Revised Bethesda (Lynch)",
+                        "reason": "colorectal cancer in the patient and a Lynch-spectrum cancer in a first-degree "
+                                  "relative, one of them before 50"})
+        elif len(kin) >= 2:
+            out.append({"rule": "Revised Bethesda (Lynch)",
+                        "reason": "colorectal cancer in the patient and Lynch-spectrum cancers in two or more first- "
+                                  "or second-degree relatives"})
     near = [[(t["hpo"], t["age"]) for t in me]] + [[(t, x.get("age")) for t in x["terms"]] for x in rel if x.get("degree") in (1, 2, 3)]
     first = [[(t["hpo"], t["age"]) for t in me]] + [[(t, x.get("age")) for t in x["terms"]] for x in rel if x.get("degree") == 1]
     bp = sum(under(t, (BREAST, PROSTATE)) for p in near for t, _ in p)
