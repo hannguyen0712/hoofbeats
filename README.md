@@ -195,6 +195,22 @@ python scripts/add_case_notes.py examples/published/men2a.json --paragraphs men2
 Syndrome names and gene symbols are masked (`--no-mask` keeps them); `--keep-terms` keeps the curated findings beside
 the note. Each patient's own paper stays excluded from the knowledge base.
 
+The figures a PMC case text cites ("Figure 2A", "Figs. 3-5"; supplementary figures are skipped) come from the PMC
+Cloud Service. `hoofbeats/figures.py` finds them in the article, checks the licence (Creative Commons only) and each
+file's checksum, and caches them unchanged under `data/pmc/figures/<PMCID>/`; cases with only a PMID are looked up
+with the NCBI ID converter. Case files get the figures copied next to them and added to their `images`, so the site
+shows them in the imaging section and the image model describes them; for the PMC text set and the case-report
+notes, `data/pmc/figures/index.json` lists each case's figures and nothing frozen is changed:
+
+```bash
+python scripts/fetch_figures.py --dry-run                       # the published examples: figures cited
+python scripts/fetch_figures.py                                 # download and add them to the examples
+python scripts/fetch_figures.py my_case.json                    # any case file with source.pmcid or source_pmids
+python scripts/fetch_figures.py --manifest                      # the PMC text set (after python eval_text.py fetch)
+python scripts/fetch_figures.py data/cancer_sets/pmc_selected.jsonl   # case-report notes (id, pmid/pmcid, text)
+python scripts/fetch_figures.py --all                           # all of the above
+```
+
 ### Epic (SMART on FHIR)
 
 `hoofbeats/fhir.py` reads one patient from Epic over FHIR R4 into a case file. It reads the patient, problem list and

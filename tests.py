@@ -1693,6 +1693,19 @@ class TestFollowup(unittest.TestCase):
         self.assertEqual(surveillance(["FBN1"]), [])                     # not a cancer predisposition gene
         self.assertIsNone(surveillance(["VHL"])[0]["now"])               # age unknown
 
+    def test_ranked_gene_list(self):
+        from types import SimpleNamespace as NS
+        import numpy as np
+        from hoofbeats.workup import Workupper
+        genes = {"D1": ["A", "B"], "D2": ["B"], "D3": ["C"], "D4": []}
+        wk = Workupper.__new__(Workupper)
+        wk.r = NS(diseases=list(genes))
+        wk.gene_list = lambda d: (genes[d], "")
+        p = np.array([0.5, 0.3, 0.15, 0.05])
+        self.assertEqual(wk.ranked_genes(p), ["B", "A", "C"])            # B: 0.5 + 0.3
+        self.assertEqual(wk.ranked_genes(p, known={"B"}), ["A", "C"])     # a known gene is not listed again
+        self.assertEqual(wk.ranked_genes(p, top=1), ["A", "B"])           # only the top disease: ties by name
+
     def test_negative_result_details_read_as_absent(self):
         from hoofbeats.followup import result_line
         line = result_line({"test": "Slit lamp examination", "result": "negative", "details": "ectopia lentis, cataract"})
@@ -4131,6 +4144,24 @@ class TestFhir(unittest.TestCase):
         claims = js.loads(b64.urlsafe_b64decode(pad(b)))
         self.assertEqual((claims["iss"], claims["aud"], claims["exp"]), ("cid", "https://a/token", 1240))
         self.assertEqual(js.loads(b64.urlsafe_b64decode(pad(h)))["alg"], "RS384")
+
+
+class TestFigures(unittest.TestCase):
+    def test_cited(self):
+        from hoofbeats.figures import cited
+        self.assertEqual(cited("lip mucosa ( Figure\u00a02A ), hump ( Figure\u00a02B )"), [2])
+        self.assertEqual(cited("see Figs. 3-5 and Figure 7B, C"), [3, 4, 5, 7])
+        self.assertEqual(cited("Figures 1 and 2; Supplementary Figure 4; Figure S1; in 2 figures"), [1, 2])
+
+    def test_article_figures(self):
+        from hoofbeats.figures import article_figures, https, modality
+        xml = (b'<article xmlns:xlink="http://www.w3.org/1999/xlink"><fig><label>Figure 2</label><caption><p>Axial '
+               b'MRI</p></caption><graphic xlink:href="f-g002"/></fig><fig><label>Supplementary Figure 1</label>'
+               b'<graphic xlink:href="s1"/></fig></article>')
+        self.assertEqual(article_figures(xml), [{"number": 2, "label": "Figure 2", "caption": "Axial MRI", "files": ["f-g002"]}])
+        self.assertEqual((modality("Axial MRI"), modality("(A) skin (B) CT")), ("MRI", "Other"))
+        self.assertEqual(https("s3://pmc-oa-opendata/PMC1.1/f-g002.jpg?md5=ab"),
+                         ("https://pmc-oa-opendata.s3.amazonaws.com/PMC1.1/f-g002.jpg", "ab"))
 
 
 if __name__ == "__main__":
