@@ -1214,7 +1214,10 @@ def page_results():
                     [x["test"] for d in ordered for x in (([d["tests"]["gene_test"]] if (d.get("tests") or {}).get("gene_test")
                                                           else []) + (d.get("tests") or {}).get("tests", []))]
                     + [x["test"] for x in data.get("separate", [])]))
-                test = st.selectbox("Test", options, index=None, placeholder="Choose a test")
+                test = st.selectbox("Test", options, index=None, accept_new_options=True,
+                                    placeholder="Choose a test, or type one (a gene symbol for a gene test)")
+                if test and test not in options and re.fullmatch(r"[A-Z][A-Z0-9-]{2,}", test.strip()):
+                    test = f"{test.strip()} gene testing"   # a typed gene symbol, e.g. from an exome report
                 res = st.radio("Result", ["positive", "negative"], index=None, horizontal=True)
                 cls = st.selectbox("Variant classification (gene tests only)",
                                    ["not stated", "pathogenic", "likely pathogenic", "uncertain significance (VUS)",
