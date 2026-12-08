@@ -1,0 +1,1353 @@
+group,label,case,age,sex,fires,rules,gene_in_rules
+syndrome,Ataxia-telangiectasia,pmcp:8513963-1,30.0,male,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:3646200-1,8.0,male,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:10556495-1,45.0,female,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:8831727-6,3.0,male,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:8289441-1,28.0,female,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:8831727-5,14.0,female,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:8831727-4,25.0,male,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:8795590-2,24.0,female,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:10478427-1,7.0,female,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:4207493-1,5.0,female,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:7869391-1,34.0,female,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:8795590-1,13.0,female,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:6821675-1,6.0,female,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:3261689-1,44.0,female,True,Breast carcinoma before 51,True
+syndrome,Ataxia-telangiectasia,pmcp:4432829-1,15.0,female,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:8831727-1,7.0,male,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:7711070-1,6.0,male,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:8831727-3,10.0,female,False,,False
+syndrome,Ataxia-telangiectasia,pmcp:8831727-2,29.0,male,False,,False
+syndrome,BAP1,pmcp:6044070-1,45.0,female,False,,False
+syndrome,BAP1,pmcp:6842488-1,27.0,female,False,,False
+syndrome,BAP1,pmcp:8478628-1,45.0,male,False,,False
+syndrome,BAP1,pmcp:9059789-1,36.0,female,True,Breast carcinoma before 51,False
+syndrome,BAP1,pmcp:4488956-1,72.0,female,False,,False
+syndrome,BAP1,pmcp:8421801-1,24.0,female,False,,False
+syndrome,Beckwith-Wiedemann,pmcp:7652604-1,5.0,female,False,,False
+syndrome,Beckwith-Wiedemann,pmcp:9623357-1,27.0,female,False,,False
+syndrome,Beckwith-Wiedemann,pmcp:8258411-1,18.0,male,False,,False
+syndrome,Beckwith-Wiedemann,pmcp:4168987-2,32.0,female,False,,False
+syndrome,Beckwith-Wiedemann,pmcp:6873727-1,0.2,female,False,,False
+syndrome,Beckwith-Wiedemann,pmcp:10343939-1,23.0,female,True,Pheochromocytoma at any age; Paraganglioma at any age,False
+syndrome,Beckwith-Wiedemann,pmcp:4168987-1,31.0,female,False,,False
+syndrome,Beckwith-Wiedemann,pmcp:3514203-1,19.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:6192299-1,29.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:8409184-1,26.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:7071710-1,60.0,male,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:10359194-1,87.0,male,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:10849385-1,25.0,male,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:5930857-1,59.0,male,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:6681850-1,75.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:5628968-1,32.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:10069485-1,55.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:10093781-1,58.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:9670559-1,45.0,male,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:10235213-1,72.0,male,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:10328714-1,51.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:2862043-1,60.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:3876010-1,45.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:10523416-1,55.0,male,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:6247678-1,34.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:8599113-1,70.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:4088368-2,19.0,male,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:8599113-2,50.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:3521818-1,44.0,female,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:4088368-1,14.0,male,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:3229063-1,54.0,male,False,,False
+syndrome,Birt-Hogg-Dube,pmcp:8443214-1,52.0,male,False,,False
+syndrome,Bloom,pmcp:10119849-1,2.0,female,False,,False
+syndrome,Bloom,pmcp:6552343-1,32.0,male,True,Pancreatic adenocarcinoma at any age,False
+syndrome,Bloom,pmcp:8220076-1,19.0,male,False,,False
+syndrome,Bloom,pmcp:9465695-1,31.0,female,False,,False
+syndrome,CMMRD,pmcp:10423501-1,21.0,male,True,Colorectal cancer before 50,True
+syndrome,CMMRD,pmcp:7985791-1,19.0,female,True,Colorectal cancer before 50,True
+syndrome,CMMRD,pmcp:5411392-1,24.0,male,True,Colorectal cancer before 50; Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,CMMRD,pmcp:7876783-1,11.0,female,True,Colorectal cancer before 50,True
+syndrome,CMMRD,pmcp:7752390-1,11.0,male,False,,False
+syndrome,CMMRD,pmcp:8274000-1,11.0,female,True,Colorectal cancer before 50; Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,CMMRD,pmcp:5243902-1,14.0,male,True,Colorectal cancer before 50,True
+syndrome,CMMRD,pmcp:8381554-1,6.0,male,True,Colorectal cancer before 50; Rectal cancer before 50,True
+syndrome,Carney complex,pmcp:6052824-1,18.0,male,False,,False
+syndrome,Carney complex,pmcp:4828420-1,78.0,female,False,,False
+syndrome,Carney complex,pmcp:4349715-1,14.0,male,False,,False
+syndrome,Carney complex,pmcp:4963963-1,31.0,male,False,,False
+syndrome,Carney complex,pmcp:7127885-1,9.0,male,False,,False
+syndrome,Carney complex,pmcp:10728359-1,31.0,female,False,,False
+syndrome,Carney complex,pmcp:7225262-1,31.0,female,False,,False
+syndrome,Carney complex,pmcp:6051319-1,21.0,female,False,,False
+syndrome,Carney complex,pmcp:6073037-1,20.0,female,False,,False
+syndrome,Carney complex,pmcp:5904097-1,69.0,female,False,,False
+syndrome,Carney complex,pmcp:8831319-1,54.0,female,False,,False
+syndrome,Carney complex,pmcp:7382823-1,24.0,male,False,,False
+syndrome,Carney complex,pmcp:3540340-1,19.0,female,False,,False
+syndrome,Carney complex,pmcp:3249579-2,16.0,male,False,,False
+syndrome,Carney complex,pmcp:9538310-1,36.0,male,False,,False
+syndrome,Carney complex,pmcp:8166596-1,32.5,female,False,,False
+syndrome,Carney complex,pmcp:4531633-1,27.0,female,True,Pheochromocytoma at any age,False
+syndrome,Carney complex,pmcp:3249579-1,14.0,male,False,,False
+syndrome,Carney complex,pmcp:5996328-1,16.0,male,False,,False
+syndrome,Cowden,pmcp:3405564-1,26.0,female,True,Breast carcinoma before 51,True
+syndrome,Cowden,pmcp:10209666-1,52.0,female,False,,False
+syndrome,Cowden,pmcp:5894182-1,48.0,male,False,,False
+syndrome,Cowden,pmcp:9625556-1,40.0,female,False,,False
+syndrome,Cowden,pmcp:2892650-1,26.0,male,False,,False
+syndrome,Cowden,pmcp:11088722-1,13.0,female,False,,False
+syndrome,Cowden,pmcp:10112363-1,21.0,female,False,,False
+syndrome,Cowden,pmcp:7992722-1,21.0,male,True,Rectal cancer before 50,False
+syndrome,Cowden,pmcp:4581503-1,37.0,female,True,Breast carcinoma before 51,True
+syndrome,Cowden,pmcp:10681804-1,4.0,female,False,,False
+syndrome,Cowden,pmcp:4862217-1,60.0,male,False,,False
+syndrome,Cowden,pmcp:7204884-1,47.0,female,True,Breast carcinoma before 51,True
+syndrome,Cowden,pmcp:10313238-1,38.0,female,False,,False
+syndrome,Cowden,pmcp:3572359-1,52.0,male,False,,False
+syndrome,Cowden,pmcp:4466284-1,53.0,female,False,,False
+syndrome,Cowden,pmcp:10959054-1,18.0,female,True,Colorectal cancer before 50,False
+syndrome,Cowden,pmcp:9320325-1,40.0,male,True,Breast carcinoma in a male; Breast carcinoma before 51; Colorectal cancer before 50; Endometrial carcinoma before 50; Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Cowden,pmcp:9829268-1,50.0,female,True,Breast carcinoma before 51,True
+syndrome,Cowden,pmcp:9084904-1,33.0,male,False,,False
+syndrome,Cowden,pmcp:3703684-1,19.0,female,False,,False
+syndrome,Cowden,pmcp:4432404-1,7.0,male,False,,False
+syndrome,Cowden,pmcp:10536452-1,41.0,female,True,Endometrial carcinoma before 50,False
+syndrome,Cowden,pmcp:6819610-1,31.0,female,True,Endometrial carcinoma before 50,False
+syndrome,Cowden,pmcp:4458935-1,41.0,female,False,,False
+syndrome,Cowden,pmcp:3900354-1,0.8,male,False,,False
+syndrome,Cowden,pmcp:4965257-1,29.0,female,True,Endometrial carcinoma before 50,False
+syndrome,Cowden,pmcp:5134167-1,45.0,female,True,Breast carcinoma before 51,True
+syndrome,Cowden,pmcp:10889125-1,41.0,male,False,,False
+syndrome,Cowden,pmcp:4574149-1,75.0,male,False,,False
+syndrome,Cowden,pmcp:7462819-1,51.0,female,False,,False
+syndrome,Cowden,pmcp:7667626-1,41.0,female,False,,False
+syndrome,Cowden,pmcp:4973052-1,57.0,female,False,,False
+syndrome,DICER1,pmcp:10377263-1,10.0,male,False,,False
+syndrome,DICER1,pmcp:5320664-1,2.0,female,True,Cystic nephroma before 18; Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:4299626-1,3.3,male,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:5398112-1,3.0,female,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:8570905-1,2.9,male,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:11049647-1,16.0,female,False,,False
+syndrome,DICER1,pmcp:10398616-1,18.0,female,False,,False
+syndrome,DICER1,pmcp:4131777-1,0.6,female,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:10398616-2,18.0,female,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:11049647-2,12.0,male,False,,False
+syndrome,DICER1,pmcp:7752408-1,16.0,female,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:8116104-1,0.3,male,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:6087000-1,3.0,female,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:7533407-1,6.0,female,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:7542690-1,4.2,female,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:4142298-1,3.2,male,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:1361803-1,3.0,female,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:7542690-2,1.6,female,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:3736521-1,0.8,female,True,Pleuropulmonary blastoma at any age,True
+syndrome,DICER1,pmcp:1361803-2,4.0,male,True,Pleuropulmonary blastoma at any age,True
+syndrome,Dyskeratosis congenita,pmcp:10986892-1,7.0,male,False,,False
+syndrome,Dyskeratosis congenita,pmcp:9631271-1,49.0,female,False,,False
+syndrome,Dyskeratosis congenita,pmcp:9724540-1,13.0,female,False,,False
+syndrome,Dyskeratosis congenita,pmcp:4998378-1,6.0,male,False,,False
+syndrome,Dyskeratosis congenita,pmcp:3221235-1,21.0,female,False,,False
+syndrome,Dyskeratosis congenita,pmcp:4003724-1,9.0,male,False,,False
+syndrome,Dyskeratosis congenita,pmcp:8136308-1,3.0,male,False,,False
+syndrome,Dyskeratosis congenita,pmcp:9589946-1,63.0,male,False,,False
+syndrome,Dyskeratosis congenita,pmcp:6486685-1,15.0,male,True,Rectal cancer before 50,False
+syndrome,Dyskeratosis congenita,pmcp:4290661-1,10.0,male,False,,False
+syndrome,Dyskeratosis congenita,pmcp:2726487-1,31.0,female,False,,False
+syndrome,FAP,pmcp:5080505-1,45.0,male,False,,False
+syndrome,FAP,pmcp:4823497-1,28.0,female,True,Colorectal cancer before 50,True
+syndrome,FAP,pmcp:10229314-1,21.0,male,False,,False
+syndrome,FAP,pmcp:11140427-1,30.0,male,False,,False
+syndrome,FAP,pmcp:4683764-1,24.0,female,False,,False
+syndrome,FAP,pmcp:9521297-1,31.0,male,True,Rectal cancer before 50,True
+syndrome,FAP,pmcp:4906882-1,52.0,male,False,,False
+syndrome,FAP,pmcp:10968805-1,67.0,male,False,,False
+syndrome,FAP,pmcp:7843828-1,20.0,female,False,,False
+syndrome,FAP,pmcp:4585446-1,18.0,female,False,,False
+syndrome,FAP,pmcp:5192025-1,7.0,male,False,,False
+syndrome,FAP,pmcp:4067724-1,24.0,female,True,Rectal cancer before 50,True
+syndrome,FAP,pmcp:7980625-1,29.0,female,False,,False
+syndrome,FAP,pmcp:5604288-1,37.0,male,True,Colorectal cancer before 50,True
+syndrome,FAP,pmcp:5828192-1,37.0,female,False,,False
+syndrome,FAP,pmcp:5976295-1,34.0,male,False,,False
+syndrome,FAP,pmcp:9415979-1,45.0,male,True,Colorectal cancer before 50; Rectal cancer before 50,True
+syndrome,FAP,pmcp:6107328-1,73.0,male,False,,False
+syndrome,FAP,pmcp:10280101-1,48.0,male,True,Colorectal cancer before 50,True
+syndrome,FAP,pmcp:7588306-1,22.0,female,True,Rectal cancer before 50,True
+syndrome,FAP,pmcp:7370583-1,38.0,male,False,,False
+syndrome,FAP,pmcp:9759120-1,48.0,male,False,,False
+syndrome,FAP,pmcp:8222643-1,29.0,male,False,,False
+syndrome,FAP,pmcp:3014836-1,37.0,male,False,,False
+syndrome,FAP,pmcp:4507323-1,46.0,female,True,Rectal cancer before 50,True
+syndrome,FAP,pmcp:4913719-1,15.0,female,False,,False
+syndrome,FAP,pmcp:4528792-1,32.0,male,False,,False
+syndrome,FAP,pmcp:3481819-1,18.0,female,True,Rectal cancer before 50,True
+syndrome,FAP,pmcp:3247868-1,59.0,female,False,,False
+syndrome,FAP,pmcp:9664904-1,23.0,male,False,,False
+syndrome,FAP,pmcp:9831633-2,34.0,female,False,,False
+syndrome,FAP,pmcp:3764940-1,29.0,male,False,,False
+syndrome,FAP,pmcp:3600192-2,65.0,female,False,,False
+syndrome,Familial melanoma,pmcp:4983003-1,0.2,female,True,Breast carcinoma before 51,False
+syndrome,Familial melanoma,pmcp:5685299-1,39.0,male,False,,False
+syndrome,Familial melanoma,pmcp:5628627-1,23.0,male,False,,False
+syndrome,Familial melanoma,pmcp:5605340-1,69.0,female,False,,False
+syndrome,Fanconi anemia,pmcp:3932600-1,14.0,male,False,,False
+syndrome,Fanconi anemia,pmcp:4375704-1,10.0,female,False,,False
+syndrome,Fanconi anemia,pmcp:8570958-1,26.0,male,False,,False
+syndrome,Fanconi anemia,pmcp:6042331-1,5.0,male,False,,False
+syndrome,Fanconi anemia,pmcp:10765047-1,10.0,male,False,,False
+syndrome,Fanconi anemia,pmcp:4462002-1,1.2,female,True,Breast carcinoma before 51,True
+syndrome,Fanconi anemia,pmcp:7085353-1,10.0,male,False,,False
+syndrome,Fanconi anemia,pmcp:8654145-1,25.0,female,False,,False
+syndrome,Fanconi anemia,pmcp:9017844-1,41.0,female,False,,False
+syndrome,Fanconi anemia,pmcp:9309707-1,35.0,female,False,,False
+syndrome,Fanconi anemia,pmcp:6617641-1,3.5,female,False,,False
+syndrome,Fanconi anemia,pmcp:3427829-1,4.0,male,False,,False
+syndrome,Fanconi anemia,pmcp:10953360-1,10.0,male,False,,False
+syndrome,Gorlin,pmcp:3883343-1,13.0,male,False,,False
+syndrome,Gorlin,pmcp:3667306-1,60.0,male,False,,False
+syndrome,Gorlin,pmcp:3251791-1,23.0,male,False,,False
+syndrome,Gorlin,pmcp:3461617-1,25.0,female,False,,False
+syndrome,Gorlin,pmcp:6786843-1,38.0,female,False,,False
+syndrome,Gorlin,pmcp:9408996-1,3.0,male,False,,False
+syndrome,Gorlin,pmcp:3129069-1,22.0,female,False,,False
+syndrome,Gorlin,pmcp:3035593-1,10.0,male,False,,False
+syndrome,Gorlin,pmcp:3268711-1,26.0,male,False,,False
+syndrome,Gorlin,pmcp:4258375-1,66.0,male,False,,False
+syndrome,Gorlin,pmcp:9976865-2,19.0,male,False,,False
+syndrome,Gorlin,pmcp:4086581-1,12.0,male,False,,False
+syndrome,Gorlin,pmcp:5016041-2,10.0,male,False,,False
+syndrome,Gorlin,pmcp:5016041-3,26.0,male,False,,False
+syndrome,Gorlin,pmcp:4374303-1,16.0,male,False,,False
+syndrome,Gorlin,pmcp:10121211-1,11.0,female,False,,False
+syndrome,Gorlin,pmcp:9603755-1,0.2,male,False,,False
+syndrome,Gorlin,pmcp:3469076-1,38.0,male,False,,False
+syndrome,Gorlin,pmcp:6942748-1,9.0,male,False,,False
+syndrome,Gorlin,pmcp:5767939-1,25.0,female,False,,False
+syndrome,Gorlin,pmcp:3304191-1,11.0,female,False,,False
+syndrome,Gorlin,pmcp:3283966-1,9.0,female,False,,False
+syndrome,Gorlin,pmcp:8107455-1,40.0,male,False,,False
+syndrome,HBOC,pmcp:6821909-4,48.0,female,True,Breast carcinoma before 51,True
+syndrome,HBOC,pmcp:7443654-1,59.0,female,False,,False
+syndrome,HBOC,pmcp:7044386-1,57.0,female,False,,False
+syndrome,HBOC,pmcp:10918601-1,66.0,female,False,,False
+syndrome,HBOC,pmcp:8882722-1,56.0,female,False,,False
+syndrome,HBOC,pmcp:10228719-1,83.0,male,False,,False
+syndrome,HBOC,pmcp:6197605-1,35.0,female,True,Breast carcinoma before 51,True
+syndrome,HBOC,pmcp:8020432-1,57.0,female,False,,False
+syndrome,HBOC,pmcp:6821909-5,35.0,female,True,Breast carcinoma before 51,True
+syndrome,HBOC,pmcp:10586885-1,54.0,female,False,,False
+syndrome,HBOC,pmcp:5471796-1,50.0,female,False,,False
+syndrome,HBOC,pmcp:4766327-1,35.0,female,True,Breast carcinoma before 51,True
+syndrome,HBOC,pmcp:6192270-1,67.0,male,False,,False
+syndrome,HBOC,pmcp:10981852-1,83.0,male,False,,False
+syndrome,HBOC,pmcp:2075500-1,33.0,female,False,,False
+syndrome,HBOC,pmcp:6821909-3,47.0,female,True,Breast carcinoma before 51,True
+syndrome,HBOC,pmcp:3788828-1,55.0,female,False,,False
+syndrome,HBOC,pmcp:9957471-1,39.0,female,True,Breast carcinoma before 51,True
+syndrome,HBOC,pmcp:8787530-1,68.0,female,False,,False
+syndrome,HBOC,pmcp:5378570-1,48.0,female,True,Breast carcinoma before 51,True
+syndrome,HBOC,pmcp:6966703-1,52.0,female,False,,False
+syndrome,HBOC,pmcp:6282289-1,25.0,female,True,Breast carcinoma before 51,True
+syndrome,HBOC,pmcp:4852335-1,34.0,female,False,,False
+syndrome,HBOC,pmcp:10519093-1,65.0,female,False,,False
+syndrome,HBOC,pmcp:10184889-1,30.0,female,True,Breast carcinoma before 51,True
+syndrome,HBOC,pmcp:4025152-1,51.0,female,False,,False
+syndrome,HBOC,pmcp:5023896-1,50.0,male,True,Breast carcinoma in a male; Breast carcinoma before 51,True
+syndrome,HBOC,pmcp:6821909-2,35.0,female,True,Breast carcinoma before 51,True
+syndrome,HBOC,pmcp:6821909-1,42.0,female,True,Breast carcinoma before 51,True
+syndrome,HBOC,pmcp:10644634-1,64.0,female,False,,False
+syndrome,HDGC,pmcp:9889585-3,36.0,female,False,,False
+syndrome,HDGC,pmcp:9889585-2,53.0,female,False,,False
+syndrome,HDGC,pmcp:11142867-1,35.0,male,False,,False
+syndrome,HDGC,pmcp:3716915-1,51.0,female,False,,False
+syndrome,HDGC,pmcp:9889585-1,65.0,female,False,,False
+syndrome,HDGC,pmcp:6046101-2,32.0,male,False,,False
+syndrome,HDGC,pmcp:5412046-1,44.0,male,False,,False
+syndrome,HDGC,pmcp:6046101-3,23.0,female,False,,False
+syndrome,HDGC,pmcp:10314645-1,26.0,female,True,Breast carcinoma before 51,True
+syndrome,HDGC,pmcp:8094596-1,28.0,male,False,,False
+syndrome,HDGC,pmcp:6046101-1,34.0,male,False,,False
+syndrome,HLRCC,pmcp:3723004-1,37.0,female,False,,False
+syndrome,HLRCC,pmcp:9623055-1,25.0,female,False,,False
+syndrome,HLRCC,pmcp:8293224-1,18.0,male,False,,False
+syndrome,HLRCC,pmcp:5791447-1,27.0,female,False,,False
+syndrome,HLRCC,pmcp:4794818-1,48.0,female,False,,False
+syndrome,HLRCC,pmcp:10048203-1,32.0,female,False,,False
+syndrome,HLRCC,pmcp:3509594-1,39.0,female,False,,False
+syndrome,HLRCC,pmcp:10048203-2,30.0,female,False,,False
+syndrome,HLRCC,pmcp:11021952-1,40.0,female,False,,False
+syndrome,HLRCC,pmcp:4837255-1,49.0,female,False,,False
+syndrome,HLRCC,pmcp:9430984-1,41.0,female,False,,False
+syndrome,HLRCC,pmcp:9199906-1,46.0,male,False,,False
+syndrome,HLRCC,pmcp:5726688-1,20.0,female,False,,False
+syndrome,Hereditary PGL/PCC,pmcp:3487740-1,37.0,female,True,Pheochromocytoma at any age; Paraganglioma at any age; Breast carcinoma before 51,True
+syndrome,Hereditary PGL/PCC,pmcp:7897353-1,14.0,male,True,Paraganglioma at any age,True
+syndrome,Hereditary PGL/PCC,pmcp:11021846-1,17.0,female,True,Paraganglioma at any age; Pheochromocytoma at any age,True
+syndrome,Hereditary PGL/PCC,pmcp:11021846-2,37.0,male,True,Paraganglioma at any age,True
+syndrome,Hereditary PGL/PCC,pmcp:7254674-1,23.0,female,False,,False
+syndrome,Hereditary PGL/PCC,pmcp:7693473-1,19.0,male,True,Pheochromocytoma at any age,True
+syndrome,Hereditary PGL/PCC,pmcp:10225074-1,4.0,female,False,,False
+syndrome,Hereditary PGL/PCC,pmcp:10977335-1,49.0,male,True,Paraganglioma at any age,True
+syndrome,Hereditary PGL/PCC,pmcp:10751293-1,38.0,female,False,,False
+syndrome,Hereditary PGL/PCC,pmcp:4156988-1,12.0,female,True,Pheochromocytoma at any age; Paraganglioma at any age,True
+syndrome,Hereditary PGL/PCC,pmcp:9149216-1,4.0,male,False,,False
+syndrome,Heritable retinoblastoma,pmcp:3423696-1,0.7,female,True,Retinoblastoma at any age,True
+syndrome,Heritable retinoblastoma,pmcp:7008771-1,3.0,male,True,Retinoblastoma at any age,True
+syndrome,Heritable retinoblastoma,pmcp:4626926-1,30.0,male,False,,False
+syndrome,Heritable retinoblastoma,pmcp:2854451-1,3.0,female,True,Retinoblastoma at any age,True
+syndrome,Heritable retinoblastoma,pmcp:8597815-1,3.0,female,True,Retinoblastoma at any age,True
+syndrome,Heritable retinoblastoma,pmcp:10826275-1,1.2,male,True,Retinoblastoma at any age,True
+syndrome,Juvenile polyposis,pmcp:7545562-1,35.0,male,False,,False
+syndrome,Juvenile polyposis,pmcp:6599469-1,13.0,female,True,Colorectal cancer before 50,False
+syndrome,Juvenile polyposis,pmcp:8787499-1,47.0,female,False,,False
+syndrome,Juvenile polyposis,pmcp:9403026-1,64.0,female,False,,False
+syndrome,Juvenile polyposis,pmcp:9793055-1,17.0,male,False,,False
+syndrome,Juvenile polyposis,pmcp:9344582-1,48.0,female,True,Colorectal cancer before 50; Revised Bethesda: colorectal and another Lynch cancer,False
+syndrome,Juvenile polyposis,pmcp:10025567-1,50.0,male,False,,False
+syndrome,Juvenile polyposis,pmcp:6057863-1,63.0,male,False,,False
+syndrome,Juvenile polyposis,pmcp:9344582-2,54.0,female,False,,False
+syndrome,Juvenile polyposis,pmcp:3848546-1,21.0,male,True,Colorectal cancer before 50,False
+syndrome,Juvenile polyposis,pmcp:7738017-1,20.0,female,False,,False
+syndrome,Juvenile polyposis,pmcp:9636285-1,50.0,female,False,,False
+syndrome,Juvenile polyposis,pmcp:5385889-1,8.0,male,True,Colorectal cancer before 50,False
+syndrome,Li-Fraumeni,pmcp:4445439-1,11.0,female,False,,False
+syndrome,Li-Fraumeni,pmcp:3487792-1,40.0,female,True,Breast carcinoma before 51,True
+syndrome,Li-Fraumeni,pmcp:5784673-1,56.0,female,False,,False
+syndrome,Li-Fraumeni,pmcp:7789227-1,6.0,female,False,,False
+syndrome,Li-Fraumeni,pmcp:11036521-1,30.0,female,True,Breast carcinoma before 51,True
+syndrome,Li-Fraumeni,pmcp:10323706-1,50.0,female,True,Breast carcinoma before 51,True
+syndrome,Li-Fraumeni,pmcp:7106707-1,43.0,female,False,,False
+syndrome,Li-Fraumeni,pmcp:11010357-3,32.0,male,False,,False
+syndrome,Li-Fraumeni,pmcp:8527636-1,25.0,female,True,Breast carcinoma before 51,True
+syndrome,Li-Fraumeni,pmcp:8053471-1,49.0,female,False,,False
+syndrome,Li-Fraumeni,pmcp:10286347-1,28.0,female,True,Endometrial carcinoma before 50,False
+syndrome,Li-Fraumeni,pmcp:11010357-1,43.0,female,True,Breast carcinoma before 51,True
+syndrome,Li-Fraumeni,pmcp:11010357-2,45.0,male,True,Colorectal cancer before 50; Revised Bethesda: colorectal and another Lynch cancer,False
+syndrome,Li-Fraumeni,pmcp:9509207-1,41.0,female,False,,False
+syndrome,Li-Fraumeni,pmcp:4312462-1,54.0,female,False,,False
+syndrome,Li-Fraumeni,pmcp:10583736-1,27.0,female,False,,False
+syndrome,Li-Fraumeni,pmcp:8399826-1,36.0,female,True,Breast carcinoma before 51,True
+syndrome,Li-Fraumeni,pmcp:9555176-1,29.0,female,False,,False
+syndrome,Li-Fraumeni,pmcp:9386298-1,4.0,female,False,,False
+syndrome,Li-Fraumeni,pmcp:9705063-1,12.0,female,False,,False
+syndrome,Li-Fraumeni,pmcp:9148616-1,57.0,female,False,,False
+syndrome,Lynch,pmcp:3694008-1,58.0,female,True,Ovarian carcinoma at any age; Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Lynch,pmcp:4162978-1,73.0,male,True,Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Lynch,pmcp:9989154-4,55.0,male,False,,False
+syndrome,Lynch,pmcp:9932521-1,26.0,male,True,Colorectal cancer before 50,True
+syndrome,Lynch,pmcp:5126084-1,61.0,female,False,,False
+syndrome,Lynch,pmcp:10545008-1,45.0,female,False,,False
+syndrome,Lynch,pmcp:2795749-1,47.0,male,True,Colorectal cancer before 50,True
+syndrome,Lynch,pmcp:8380012-1,69.0,male,False,,False
+syndrome,Lynch,pmcp:8931483-1,45.0,female,False,,False
+syndrome,Lynch,pmcp:6559999-1,62.0,male,False,,False
+syndrome,Lynch,pmcp:10066623-1,61.0,male,False,,False
+syndrome,Lynch,pmcp:8176696-1,45.0,female,True,Endometrial carcinoma before 50,True
+syndrome,Lynch,pmcp:4438563-1,54.0,male,False,,False
+syndrome,Lynch,pmcp:8212847-1,70.0,female,True,Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Lynch,pmcp:10613082-1,62.0,female,False,,False
+syndrome,Lynch,pmcp:9989154-1,60.0,female,False,,False
+syndrome,Lynch,pmcp:6631613-1,43.0,female,True,Breast carcinoma before 51,False
+syndrome,Lynch,pmcp:9989154-3,30.0,female,False,,False
+syndrome,Lynch,pmcp:3862310-1,34.0,female,True,Colorectal cancer before 50,True
+syndrome,Lynch,pmcp:4720496-1,50.0,female,False,,False
+syndrome,Lynch,pmcp:6943092-1,33.0,female,False,,False
+syndrome,Lynch,pmcp:9035908-1,29.0,female,True,Colorectal cancer before 50,True
+syndrome,Lynch,pmcp:10240835-1,36.0,female,True,Colorectal cancer before 50,True
+syndrome,Lynch,pmcp:4439484-1,28.0,female,True,Colorectal cancer before 50; Rectal cancer before 50,True
+syndrome,MEN1,pmcp:7700542-1,53.0,female,False,,False
+syndrome,MEN1,pmcp:9514100-1,55.0,male,False,,False
+syndrome,MEN1,pmcp:6188020-1,65.0,female,False,,False
+syndrome,MEN1,pmcp:6009035-1,9.0,female,False,,False
+syndrome,MEN1,pmcp:8337156-1,56.0,female,False,,False
+syndrome,MEN1,pmcp:7809309-1,40.0,male,False,,False
+syndrome,MEN1,pmcp:6785959-1,35.0,male,False,,False
+syndrome,MEN1,pmcp:8238345-1,32.0,female,False,,False
+syndrome,MEN1,pmcp:8572323-1,43.0,male,False,,False
+syndrome,MEN1,pmcp:7905909-1,43.0,male,False,,False
+syndrome,MEN1,pmcp:10762544-1,53.0,male,False,,False
+syndrome,MEN1,pmcp:7371388-1,39.0,female,False,,False
+syndrome,MEN1,pmcp:5314667-3,49.0,male,False,,False
+syndrome,MEN1,pmcp:5687133-1,35.0,female,False,,False
+syndrome,MEN1,pmcp:4853657-1,9.0,female,False,,False
+syndrome,MEN1,pmcp:6722186-1,21.0,male,False,,False
+syndrome,MEN1,pmcp:10728356-1,54.0,male,False,,False
+syndrome,MEN1,pmcp:9088025-1,52.0,male,False,,False
+syndrome,MEN1,pmcp:7565931-1,16.0,female,False,,False
+syndrome,MEN1,pmcp:5314667-2,47.0,female,False,,False
+syndrome,MEN1,pmcp:4317207-1,69.0,male,False,,False
+syndrome,MEN1,pmcp:8359094-1,28.0,male,False,,False
+syndrome,MEN1,pmcp:10781903-1,31.0,male,False,,False
+syndrome,MEN1,pmcp:2615331-1,39.0,female,False,,False
+syndrome,MEN1,pmcp:6091168-1,12.0,female,False,,False
+syndrome,MEN1,pmcp:7402866-1,60.0,female,True,Medullary thyroid carcinoma at any age,False
+syndrome,MEN1,pmcp:8719911-1,33.0,male,False,,False
+syndrome,MEN1,pmcp:8965320-1,53.0,female,False,,False
+syndrome,MEN1,pmcp:8925226-1,23.0,female,False,,False
+syndrome,MEN1,pmcp:5785647-1,16.0,male,False,,False
+syndrome,MEN1,pmcp:8193151-1,22.0,male,False,,False
+syndrome,MEN1,pmcp:10169261-1,29.0,female,False,,False
+syndrome,MEN1,pmcp:3046561-1,35.0,male,False,,False
+syndrome,MEN1,pmcp:5314667-1,50.0,male,False,,False
+syndrome,MEN1,pmcp:6902565-1,68.0,male,False,,False
+syndrome,MEN2,pmcp:7802859-1,43.0,male,True,Pheochromocytoma at any age,True
+syndrome,MEN2,pmcp:9509527-1,16.0,female,True,Medullary thyroid carcinoma at any age,True
+syndrome,MEN2,pmcp:2778145-1,4.0,male,False,,False
+syndrome,MEN2,pmcp:5141630-1,25.0,male,True,Pheochromocytoma at any age,True
+syndrome,MEN2,pmcp:4208584-1,54.0,male,True,Pheochromocytoma at any age,True
+syndrome,MEN2,pmcp:10972702-1,46.0,female,True,Medullary thyroid carcinoma at any age,True
+syndrome,MEN2,pmcp:7411486-1,7.0,female,False,,False
+syndrome,MEN2,pmcp:8560458-1,35.0,male,True,Pheochromocytoma at any age; Paraganglioma at any age; Medullary thyroid carcinoma at any age,True
+syndrome,MEN2,pmcp:8632216-1,52.0,female,True,Pheochromocytoma at any age,True
+syndrome,MEN2,pmcp:10655645-1,27.0,female,True,Pheochromocytoma at any age; Medullary thyroid carcinoma at any age,True
+syndrome,MEN2,pmcp:7322851-1,12.0,female,False,,False
+syndrome,Muir-Torre,pmcp:9941027-3,59.0,male,True,Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Muir-Torre,pmcp:6760355-1,44.0,male,True,Sebaceous gland carcinoma at any age,True
+syndrome,Muir-Torre,pmcp:9941027-1,67.0,male,True,Sebaceous gland carcinoma at any age,True
+syndrome,Muir-Torre,pmcp:3640225-1,58.0,male,True,Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Muir-Torre,pmcp:4772623-1,56.0,male,True,Sebaceous gland carcinoma at any age; Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Muir-Torre,pmcp:9941027-2,74.0,male,False,,False
+syndrome,Muir-Torre,pmcp:4540540-1,41.0,male,False,,False
+syndrome,Muir-Torre,pmcp:10510334-1,67.0,male,False,,False
+syndrome,Muir-Torre,pmcp:1386670-1,62.0,female,True,Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Muir-Torre,pmcp:7606394-1,67.0,female,False,,False
+syndrome,Muir-Torre,pmcp:3663064-1,71.0,female,True,Sebaceous gland carcinoma at any age; Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Muir-Torre,pmcp:4829704-1,66.0,male,False,,False
+syndrome,Muir-Torre,pmcp:8379813-1,73.0,male,True,Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Muir-Torre,pmcp:5429559-1,40.0,female,True,Breast carcinoma before 51; Rectal cancer before 50; Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Muir-Torre,pmcp:5086352-1,57.0,female,True,Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,NF1,pmcp:4393914-1,65.0,male,False,,False
+syndrome,NF1,pmcp:5429116-1,35.0,female,False,,False
+syndrome,NF1,pmcp:7291009-1,40.0,male,False,,False
+syndrome,NF1,pmcp:4372231-3,43.0,female,False,,False
+syndrome,NF1,pmcp:4049554-1,32.0,male,False,,False
+syndrome,NF1,pmcp:10264555-1,17.0,male,False,,False
+syndrome,NF1,pmcp:9013239-1,13.0,male,False,,False
+syndrome,NF1,pmcp:9398895-1,51.0,male,False,,False
+syndrome,NF1,pmcp:5122723-1,46.0,female,False,,False
+syndrome,NF1,pmcp:3205378-1,59.0,female,False,,False
+syndrome,NF1,pmcp:5708999-1,23.0,female,False,,False
+syndrome,NF1,pmcp:4372231-2,40.0,female,True,Breast carcinoma before 51,False
+syndrome,NF1,pmcp:3502806-1,16.0,male,False,,False
+syndrome,NF1,pmcp:4601456-1,40.0,male,False,,False
+syndrome,NF1,pmcp:4182008-4,12.0,female,False,,False
+syndrome,NF1,pmcp:4100269-1,59.0,male,False,,False
+syndrome,NF1,pmcp:4617023-1,33.0,female,False,,False
+syndrome,NF1,pmcp:3741700-1,60.0,male,False,,False
+syndrome,NF1,pmcp:4104827-1,5.0,female,False,,False
+syndrome,NF1,pmcp:9043663-1,62.0,male,False,,False
+syndrome,NF1,pmcp:3228383-1,27.0,male,False,,False
+syndrome,NF1,pmcp:3683222-1,33.0,male,True,Pheochromocytoma at any age,True
+syndrome,NF1,pmcp:10586333-1,18.0,male,False,,False
+syndrome,NF1,pmcp:7189718-1,7.0,male,False,,False
+syndrome,NF1,pmcp:9729990-1,65.0,male,False,,False
+syndrome,NF1,pmcp:5686992-1,40.0,male,False,,False
+syndrome,NF1,pmcp:5306974-1,34.0,female,False,,False
+syndrome,NF1,pmcp:4372231-1,39.0,female,True,Breast carcinoma before 51,False
+syndrome,NF1,pmcp:4182008-1,13.0,female,False,,False
+syndrome,NF2,pmcp:6852346-2,18.0,female,False,,False
+syndrome,NF2,pmcp:6852346-1,28.0,female,True,Bilateral vestibular schwannoma at any age,True
+syndrome,NF2,pmcp:11172463-2,62.0,female,False,,False
+syndrome,NF2,pmcp:11172463-4,30.0,male,False,,False
+syndrome,NF2,pmcp:7320571-1,20.0,male,True,Bilateral vestibular schwannoma at any age,True
+syndrome,NF2,pmcp:10696461-1,17.0,male,True,Bilateral vestibular schwannoma at any age,True
+syndrome,NF2,pmcp:11172463-1,41.0,male,True,Bilateral vestibular schwannoma at any age,True
+syndrome,NF2,pmcp:5050348-1,23.0,female,False,,False
+syndrome,NF2,pmcp:5477962-1,24.0,female,False,,False
+syndrome,NF2,pmcp:5381323-2,43.0,female,False,,False
+syndrome,NF2,pmcp:10331633-1,76.0,female,False,,False
+syndrome,NF2,pmcp:11172463-3,52.0,female,False,,False
+syndrome,NF2,pmcp:6477501-1,41.0,male,False,,False
+syndrome,NF2,pmcp:9456353-1,3.0,male,False,,False
+syndrome,NF2,pmcp:6205313-1,13.0,female,True,Bilateral vestibular schwannoma at any age,True
+syndrome,NF2,pmcp:5307647-1,35.0,female,True,Bilateral vestibular schwannoma at any age,True
+syndrome,NF2,pmcp:5381323-1,17.0,female,True,Bilateral vestibular schwannoma at any age,True
+syndrome,Nijmegen breakage,pmcp:3849883-1,12.0,female,False,,False
+syndrome,Nijmegen breakage,pmcp:3898043-1,23.0,male,False,,False
+syndrome,Peutz-Jeghers,pmcp:4706732-1,6.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:8087392-1,32.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:3895680-1,21.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:10043356-1,68.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:9339141-1,30.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:2726128-1,29.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:10520397-1,42.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:8483869-1,7.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:8105654-1,34.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:7819471-1,62.0,male,False,,False
+syndrome,Peutz-Jeghers,pmcp:6396794-1,19.0,male,False,,False
+syndrome,Peutz-Jeghers,pmcp:2515291-1,19.0,male,False,,False
+syndrome,Peutz-Jeghers,pmcp:4062448-1,12.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:8907407-1,21.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:3920993-1,32.0,female,True,Colorectal cancer before 50,False
+syndrome,Peutz-Jeghers,pmcp:2726128-4,17.0,male,False,,False
+syndrome,Peutz-Jeghers,pmcp:2726128-3,46.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:10072263-1,31.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:6507206-1,9.0,male,False,,False
+syndrome,Peutz-Jeghers,pmcp:5916640-1,18.0,male,False,,False
+syndrome,Peutz-Jeghers,pmcp:10656115-1,19.0,male,False,,False
+syndrome,Peutz-Jeghers,pmcp:5585911-1,24.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:6683803-1,60.0,male,False,,False
+syndrome,Peutz-Jeghers,pmcp:5648433-1,48.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:2726128-2,7.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:9239520-1,26.0,male,False,,False
+syndrome,Peutz-Jeghers,pmcp:4314827-1,46.0,female,False,,False
+syndrome,Peutz-Jeghers,pmcp:9067348-1,20.0,female,False,,False
+syndrome,Rhabdoid predisposition,pmcp:9482400-1,4.0,female,False,,False
+syndrome,Rhabdoid predisposition,pmcp:9717724-1,58.0,female,False,,False
+syndrome,Rhabdoid predisposition,pmcp:10248439-1,3.0,male,False,,False
+syndrome,Rhabdoid predisposition,pmcp:8033741-1,61.0,male,False,,False
+syndrome,Rothmund-Thomson,pmcp:7781574-1,18.0,female,False,,False
+syndrome,Rothmund-Thomson,pmcp:4906872-1,2.0,female,False,,False
+syndrome,Rothmund-Thomson,pmcp:3864084-1,11.0,female,False,,False
+syndrome,Schwannomatosis,pmcp:5078658-1,40.0,male,False,,False
+syndrome,Schwannomatosis,pmcp:4654091-1,46.0,male,False,,False
+syndrome,Schwannomatosis,pmcp:9022045-1,55.0,female,False,,False
+syndrome,Schwannomatosis,pmcp:9001870-1,48.0,female,False,,False
+syndrome,Schwannomatosis,pmcp:9297415-1,40.0,male,False,,False
+syndrome,Schwannomatosis,pmcp:6883891-1,48.0,male,False,,False
+syndrome,Schwannomatosis,pmcp:6767708-1,72.0,male,False,,False
+syndrome,Schwannomatosis,pmcp:9282769-1,49.0,male,False,,False
+syndrome,Schwannomatosis,pmcp:2721946-1,21.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:9288079-1,0.9,male,False,,False
+syndrome,Tuberous sclerosis,pmcp:7103033-1,32.0,male,False,,False
+syndrome,Tuberous sclerosis,pmcp:7466204-1,30.0,female,True,Subependymal giant-cell astrocytoma at any age,True
+syndrome,Tuberous sclerosis,pmcp:7719313-1,40.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:5981599-2,29.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:10120429-1,60.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:6292060-1,62.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:11135441-1,16.0,male,False,,False
+syndrome,Tuberous sclerosis,pmcp:7574276-1,42.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:7460776-1,40.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:5141676-1,8.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:9767712-1,42.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:9932741-1,38.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:2803921-1,31.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:7336739-1,57.0,male,False,,False
+syndrome,Tuberous sclerosis,pmcp:10292187-1,19.0,male,True,Subependymal giant-cell astrocytoma at any age,True
+syndrome,Tuberous sclerosis,pmcp:4977818-1,19.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:3952315-1,30.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:9509684-1,33.0,male,True,Subependymal giant-cell astrocytoma at any age,True
+syndrome,Tuberous sclerosis,pmcp:3513845-1,1.1,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:3639072-1,35.0,female,True,Subependymal giant-cell astrocytoma at any age,True
+syndrome,Tuberous sclerosis,pmcp:9909168-1,26.0,female,False,,False
+syndrome,Tuberous sclerosis,pmcp:3789394-1,21.0,female,False,,False
+syndrome,VHL,pmcp:10676564-1,14.0,male,True,Pheochromocytoma at any age; Paraganglioma at any age,True
+syndrome,VHL,pmcp:4166471-1,32.0,male,False,,False
+syndrome,VHL,pmcp:3665139-1,22.0,male,True,Pheochromocytoma at any age,True
+syndrome,VHL,pmcp:8902760-2,36.0,female,True,Pheochromocytoma at any age; Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:3909852-1,52.0,female,True,Pheochromocytoma at any age; Paraganglioma at any age; Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:4955248-3,46.0,female,False,,False
+syndrome,VHL,pmcp:9618664-1,50.0,male,False,,False
+syndrome,VHL,pmcp:3474994-1,31.0,male,True,Pheochromocytoma at any age; Paraganglioma at any age,True
+syndrome,VHL,pmcp:4955248-8,59.0,female,True,Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:4955248-6,38.0,male,True,Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:8180858-1,12.0,male,True,Pheochromocytoma at any age,True
+syndrome,VHL,pmcp:6168996-1,66.0,female,True,Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:3873355-1,51.0,female,False,,False
+syndrome,VHL,pmcp:8185264-2,39.0,male,True,Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:10384223-1,39.0,male,True,Pheochromocytoma at any age,True
+syndrome,VHL,pmcp:6819818-1,30.0,male,False,,False
+syndrome,VHL,pmcp:2430573-1,23.0,male,True,Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:3977687-1,18.0,male,True,Pheochromocytoma at any age; Paraganglioma at any age,True
+syndrome,VHL,pmcp:11015853-1,28.0,female,True,Pheochromocytoma at any age,True
+syndrome,VHL,pmcp:11015853-2,41.0,male,True,Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:10739370-1,55.0,male,False,,False
+syndrome,VHL,pmcp:4389714-1,41.0,male,True,Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:4063595-1,20.0,male,True,Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:3730032-1,15.0,male,False,,False
+syndrome,VHL,pmcp:10739370-2,21.0,female,False,,False
+syndrome,VHL,pmcp:7154253-1,55.0,female,False,,False
+syndrome,VHL,pmcp:8684656-1,19.0,female,True,Pheochromocytoma at any age; Paraganglioma at any age,True
+syndrome,VHL,pmcp:6076969-1,53.0,male,True,Paraganglioma at any age; Pheochromocytoma at any age,True
+syndrome,VHL,pmcp:6381457-1,38.0,female,False,,False
+syndrome,VHL,pmcp:2169240-1,27.0,female,True,Pheochromocytoma at any age; Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:4955248-4,20.0,female,False,,False
+syndrome,VHL,pmcp:4955248-5,14.0,male,False,,False
+syndrome,VHL,pmcp:8939037-1,35.0,female,True,Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:3846582-1,38.0,male,True,Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:3676950-1,19.0,female,True,Pheochromocytoma at any age; Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:8802053-1,45.0,female,True,Hemangioblastoma at any age,True
+syndrome,VHL,pmcp:9704853-1,30.0,male,True,Pheochromocytoma at any age; Hemangioblastoma at any age,True
+syndrome,Werner,pmcp:5498902-1,44.0,female,False,,False
+syndrome,Werner,pmcp:9334726-1,40.0,male,False,,False
+syndrome,Werner,pmcp:2820261-1,20.0,female,False,,False
+syndrome,Werner,pmcp:3995689-1,35.0,male,False,,False
+syndrome,Werner,pmcp:6663278-1,29.0,male,False,,False
+syndrome,Werner,pmcp:5429123-1,38.0,male,False,,False
+syndrome,Werner,pmcp:3770039-1,47.0,male,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:8008549-1,75.0,female,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:4183081-1,23.0,female,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:3858702-1,9.0,female,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:7501962-1,78.0,female,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:3482803-1,20.0,male,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:6896572-1,16.0,male,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:7506222-1,73.0,male,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:10421935-2,13.0,female,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:10014019-1,8.0,male,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:7106656-1,28.0,female,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:3968566-1,3.0,male,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:10421935-1,19.0,female,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:10671442-1,65.0,female,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:2577106-1,8.0,female,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:6611241-1,18.0,female,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:6824248-1,32.0,male,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:4000305-1,55.0,female,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:10902605-1,10.0,male,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:7476405-1,39.0,female,False,,False
+syndrome,Xeroderma pigmentosum,pmcp:5309409-1,12.0,male,False,,False
+other tumour,,pmcp:10009067-1,61.0,male,False,,False
+other tumour,,pmcp:10021297-1,71.0,male,False,,False
+other tumour,,pmcp:10034102-1,52.0,male,False,,False
+other tumour,,pmcp:10039981-1,12.0,male,False,,False
+other tumour,,pmcp:10070017-1,35.0,male,False,,False
+other tumour,,pmcp:10184207-1,6.0,female,False,,False
+other tumour,,pmcp:10184302-1,50.0,female,False,,False
+other tumour,,pmcp:10217086-1,57.0,female,False,,False
+other tumour,,pmcp:10230846-1,34.0,female,False,,False
+other tumour,,pmcp:10239262-1,62.0,male,False,,False
+other tumour,,pmcp:10265333-1,49.0,female,False,,False
+other tumour,,pmcp:10295882-1,54.0,female,False,,False
+other tumour,,pmcp:10393912-1,69.0,male,False,,False
+other tumour,,pmcp:10439829-1,52.0,female,False,,False
+other tumour,,pmcp:10457472-1,73.0,female,False,,False
+other tumour,,pmcp:10491460-1,40.0,male,False,,False
+other tumour,,pmcp:10534040-9,64.0,male,False,,False
+other tumour,,pmcp:10543199-1,54.0,female,False,,False
+other tumour,,pmcp:10727592-1,31.0,female,False,,False
+other tumour,,pmcp:10783232-1,15.0,female,False,,False
+other tumour,,pmcp:10800925-1,57.0,male,False,,False
+other tumour,,pmcp:10851099-1,55.0,female,False,,False
+other tumour,,pmcp:10907077-1,30.0,male,False,,False
+other tumour,,pmcp:10962930-1,84.0,female,False,,False
+other tumour,,pmcp:11008925-1,52.0,female,False,,False
+other tumour,,pmcp:11052588-1,57.5,male,False,,False
+other tumour,,pmcp:11084788-1,64.0,male,False,,False
+other tumour,,pmcp:11090618-3,59.0,female,False,,False
+other tumour,,pmcp:11096631-1,18.0,male,False,,False
+other tumour,,pmcp:11102117-1,78.0,male,False,,False
+other tumour,,pmcp:11113087-1,81.0,female,False,,False
+other tumour,,pmcp:11127726-1,9.0,female,False,,False
+other tumour,,pmcp:11129070-1,58.0,male,False,,False
+other tumour,,pmcp:11135372-5,59.0,male,False,,False
+other tumour,,pmcp:11162514-1,1.0,male,False,,False
+other tumour,,pmcp:1420325-1,22.0,female,False,,False
+other tumour,,pmcp:1634861-1,70.0,male,False,,False
+other tumour,,pmcp:2117013-1,64.0,female,True,Adrenocortical carcinoma at any age,False
+other tumour,,pmcp:2147019-1,43.0,female,False,,False
+other tumour,,pmcp:2627182-1,37.0,female,True,Paraganglioma at any age,False
+other tumour,,pmcp:2647932-1,64.0,female,False,,False
+other tumour,,pmcp:2726485-1,73.0,male,False,,False
+other tumour,,pmcp:2726502-1,56.0,female,False,,False
+other tumour,,pmcp:2726502-2,49.0,female,False,,False
+other tumour,,pmcp:2740292-1,74.0,female,False,,False
+other tumour,,pmcp:2762241-1,69.0,male,False,,False
+other tumour,,pmcp:2907399-1,66.0,female,False,,False
+other tumour,,pmcp:2930167-1,70.0,female,False,,False
+other tumour,,pmcp:2939476-1,78.0,male,False,,False
+other tumour,,pmcp:2941599-1,33.0,male,False,,False
+other tumour,,pmcp:3023681-1,28.0,female,False,,False
+other tumour,,pmcp:3031237-1,65.0,male,False,,False
+other tumour,,pmcp:3069582-1,70.0,female,False,,False
+other tumour,,pmcp:3142844-1,55.0,male,False,,False
+other tumour,,pmcp:3162801-1,39.0,male,False,,False
+other tumour,,pmcp:3205364-1,12.0,male,False,,False
+other tumour,,pmcp:3217854-1,64.0,female,False,,False
+other tumour,,pmcp:3223705-1,4.0,male,True,Retinoblastoma at any age,False
+other tumour,,pmcp:3304631-3,66.0,male,False,,False
+other tumour,,pmcp:3343251-2,2.0,female,False,,False
+other tumour,,pmcp:3364685-1,58.0,male,False,,False
+other tumour,,pmcp:3395409-1,43.0,female,False,,False
+other tumour,,pmcp:3395413-1,53.0,female,False,,False
+other tumour,,pmcp:3404905-1,49.0,male,False,,False
+other tumour,,pmcp:3424181-1,62.0,male,False,,False
+other tumour,,pmcp:3464696-1,52.0,female,False,,False
+other tumour,,pmcp:3522498-1,58.0,male,False,,False
+other tumour,,pmcp:3523475-1,54.0,female,False,,False
+other tumour,,pmcp:3544906-8,74.0,male,False,,False
+other tumour,,pmcp:3604270-1,50.0,female,False,,False
+other tumour,,pmcp:3606420-1,25.0,female,False,,False
+other tumour,,pmcp:3611904-1,0.2,female,False,,False
+other tumour,,pmcp:3614032-1,38.0,male,False,,False
+other tumour,,pmcp:3616297-1,55.0,male,False,,False
+other tumour,,pmcp:3628259-2,51.0,female,False,,False
+other tumour,,pmcp:3703419-1,35.0,male,False,,False
+other tumour,,pmcp:3731974-1,17.0,male,False,,False
+other tumour,,pmcp:3797944-2,51.0,male,False,,False
+other tumour,,pmcp:3876629-1,60.0,female,False,,False
+other tumour,,pmcp:3884178-1,45.0,male,False,,False
+other tumour,,pmcp:3895048-1,71.0,male,False,,False
+other tumour,,pmcp:3912759-1,17.0,male,False,,False
+other tumour,,pmcp:3926318-1,70.0,male,False,,False
+other tumour,,pmcp:3950436-1,19.0,female,False,,False
+other tumour,,pmcp:3977172-1,33.0,male,False,,False
+other tumour,,pmcp:3996762-1,22.0,male,False,,False
+other tumour,,pmcp:4017524-1,40.0,female,False,,False
+other tumour,,pmcp:4049709-1,12.0,male,False,,False
+other tumour,,pmcp:4065436-1,65.0,female,False,,False
+other tumour,,pmcp:4067084-1,60.0,male,True,Pheochromocytoma at any age,False
+other tumour,,pmcp:4104226-1,58.0,male,False,,False
+other tumour,,pmcp:4114595-1,47.0,female,False,,False
+other tumour,,pmcp:4121938-1,25.0,female,False,,False
+other tumour,,pmcp:4129931-2,65.0,male,False,,False
+other tumour,,pmcp:4134861-1,54.0,female,False,,False
+other tumour,,pmcp:4142537-1,41.0,female,False,,False
+other tumour,,pmcp:4144082-1,85.0,female,False,,False
+other tumour,,pmcp:4184527-1,91.0,male,False,,False
+other tumour,,pmcp:4269308-1,52.0,male,False,,False
+other tumour,,pmcp:4296473-1,83.0,male,False,,False
+other tumour,,pmcp:4301517-1,43.0,female,True,Pheochromocytoma at any age,False
+other tumour,,pmcp:4349102-1,27.0,female,False,,False
+other tumour,,pmcp:4407635-1,83.0,female,False,,False
+other tumour,,pmcp:4422884-1,77.0,female,False,,False
+other tumour,,pmcp:4502247-1,23.0,male,False,,False
+other tumour,,pmcp:4505113-1,69.0,male,False,,False
+other tumour,,pmcp:4508554-1,19.0,female,False,,False
+other tumour,,pmcp:4554126-1,58.0,male,False,,False
+other tumour,,pmcp:4563064-2,61.0,female,False,,False
+other tumour,,pmcp:4572715-2,77.0,male,False,,False
+other tumour,,pmcp:4575733-1,82.0,male,False,,False
+other tumour,,pmcp:4589098-1,32.0,male,False,,False
+other tumour,,pmcp:4600993-1,77.0,female,False,,False
+other tumour,,pmcp:4616290-1,74.0,male,False,,False
+other tumour,,pmcp:4617094-2,70.0,female,False,,False
+other tumour,,pmcp:4621341-3,63.0,male,False,,False
+other tumour,,pmcp:4639669-1,69.0,male,False,,False
+other tumour,,pmcp:4691467-1,78.0,female,False,,False
+other tumour,,pmcp:4720062-1,65.0,male,False,,False
+other tumour,,pmcp:4754237-1,47.0,male,False,,False
+other tumour,,pmcp:4782568-1,65.0,male,True,Revised Bethesda: colorectal and another Lynch cancer,False
+other tumour,,pmcp:4789425-1,59.0,male,False,,False
+other tumour,,pmcp:4832896-1,42.0,female,False,,False
+other tumour,,pmcp:4874049-1,68.0,male,False,,False
+other tumour,,pmcp:4899912-1,21.0,female,False,,False
+other tumour,,pmcp:4900011-1,49.0,female,False,,False
+other tumour,,pmcp:4933844-2,60.0,male,False,,False
+other tumour,,pmcp:4940967-1,26.0,male,False,,False
+other tumour,,pmcp:4967671-1,56.0,male,False,,False
+other tumour,,pmcp:5020800-1,72.0,female,False,,False
+other tumour,,pmcp:5093176-1,61.0,female,False,,False
+other tumour,,pmcp:5093177-1,65.0,male,False,,False
+other tumour,,pmcp:5234203-1,51.0,female,False,,False
+other tumour,,pmcp:524360-1,47.0,male,False,,False
+other tumour,,pmcp:5296208-3,85.0,male,False,,False
+other tumour,,pmcp:5357928-1,10.0,male,False,,False
+other tumour,,pmcp:5358171-1,47.0,female,True,Breast carcinoma before 51,False
+other tumour,,pmcp:5362718-1,58.0,female,False,,False
+other tumour,,pmcp:5379633-1,57.0,male,False,,False
+other tumour,,pmcp:5422743-1,67.0,male,False,,False
+other tumour,,pmcp:5449368-1,60.0,female,False,,False
+other tumour,,pmcp:5484213-1,55.0,female,False,,False
+other tumour,,pmcp:5565896-1,39.0,male,False,,False
+other tumour,,pmcp:5588789-1,45.0,female,False,,False
+other tumour,,pmcp:5604112-1,69.0,male,False,,False
+other tumour,,pmcp:5611527-2,50.0,male,False,,False
+other tumour,,pmcp:5630340-3,69.0,female,False,,False
+other tumour,,pmcp:5637384-1,52.0,male,False,,False
+other tumour,,pmcp:5649226-1,68.0,male,False,,False
+other tumour,,pmcp:5657083-1,62.0,female,False,,False
+other tumour,,pmcp:5662949-1,76.0,male,True,Pancreatic adenocarcinoma at any age,False
+other tumour,,pmcp:5669532-2,73.0,female,False,,False
+other tumour,,pmcp:5716683-1,3.0,female,False,,False
+other tumour,,pmcp:5726692-1,82.0,male,False,,False
+other tumour,,pmcp:5745994-1,47.0,male,False,,False
+other tumour,,pmcp:5759073-5,60.0,male,False,,False
+other tumour,,pmcp:5791471-1,52.0,male,False,,False
+other tumour,,pmcp:5804290-1,39.0,female,False,,False
+other tumour,,pmcp:5820874-1,32.0,female,False,,False
+other tumour,,pmcp:5836435-1,31.0,female,False,,False
+other tumour,,pmcp:5843208-2,20.0,female,False,,False
+other tumour,,pmcp:5880224-1,60.0,female,False,,False
+other tumour,,pmcp:5951082-1,4.0,male,False,,False
+other tumour,,pmcp:5987480-1,64.0,female,False,,False
+other tumour,,pmcp:6006888-2,60.0,female,False,,False
+other tumour,,pmcp:6062665-1,72.0,female,False,,False
+other tumour,,pmcp:6069027-2,65.0,male,False,,False
+other tumour,,pmcp:6182949-1,0.5,male,False,,False
+other tumour,,pmcp:6256883-3,31.0,female,False,,False
+other tumour,,pmcp:6275832-2,83.0,male,False,,False
+other tumour,,pmcp:6287080-1,1.5,male,False,,False
+other tumour,,pmcp:6307234-1,35.0,male,False,,False
+other tumour,,pmcp:6311407-2,62.0,female,False,,False
+other tumour,,pmcp:6347353-2,52.0,female,False,,False
+other tumour,,pmcp:6350541-1,60.0,male,False,,False
+other tumour,,pmcp:6351118-1,75.0,female,False,,False
+other tumour,,pmcp:6355687-1,34.0,female,False,,False
+other tumour,,pmcp:6370146-1,57.0,male,False,,False
+other tumour,,pmcp:6392636-1,51.0,female,False,,False
+other tumour,,pmcp:6452762-2,68.0,male,False,,False
+other tumour,,pmcp:6460839-1,64.0,female,False,,False
+other tumour,,pmcp:6460898-1,49.0,male,False,,False
+other tumour,,pmcp:6476214-1,29.0,male,False,,False
+other tumour,,pmcp:6487443-1,71.0,female,False,,False
+other tumour,,pmcp:6541151-1,64.0,female,False,,False
+other tumour,,pmcp:6541760-1,33.0,female,False,,False
+other tumour,,pmcp:6591504-1,67.0,male,False,,False
+other tumour,,pmcp:6663044-1,72.0,male,False,,False
+other tumour,,pmcp:6734619-1,14.0,male,False,,False
+other tumour,,pmcp:6738248-1,68.0,male,False,,False
+other tumour,,pmcp:6816533-1,28.0,female,True,Pheochromocytoma at any age,False
+other tumour,,pmcp:6854402-1,40.0,female,False,,False
+other tumour,,pmcp:6857249-1,59.0,female,False,,False
+other tumour,,pmcp:6875264-1,73.0,male,False,,False
+other tumour,,pmcp:6905303-1,81.0,male,False,,False
+other tumour,,pmcp:6922538-1,52.0,male,False,,False
+other tumour,,pmcp:6927257-1,44.0,female,False,,False
+other tumour,,pmcp:6992716-2,28.0,female,False,,False
+other tumour,,pmcp:7037062-1,60.0,male,False,,False
+other tumour,,pmcp:7061104-1,51.0,female,False,,False
+other tumour,,pmcp:7105942-3,62.0,male,False,,False
+other tumour,,pmcp:7111056-1,60.0,male,False,,False
+other tumour,,pmcp:7171650-2,51.0,female,False,,False
+other tumour,,pmcp:7265421-1,27.0,male,False,,False
+other tumour,,pmcp:7297557-1,56.0,male,False,,False
+other tumour,,pmcp:7305577-1,71.0,male,False,,False
+other tumour,,pmcp:7325675-2,31.0,female,False,,False
+other tumour,,pmcp:7361490-1,52.0,female,False,,False
+other tumour,,pmcp:7381870-1,71.0,male,False,,False
+other tumour,,pmcp:7397377-1,46.0,female,False,,False
+other tumour,,pmcp:7429769-1,10.0,male,False,,False
+other tumour,,pmcp:7458707-1,55.0,male,False,,False
+other tumour,,pmcp:7532210-1,55.0,male,False,,False
+other tumour,,pmcp:7590767-1,65.0,male,False,,False
+other tumour,,pmcp:7642565-1,59.0,male,False,,False
+other tumour,,pmcp:7758269-1,45.0,male,False,,False
+other tumour,,pmcp:7814419-1,67.0,male,False,,False
+other tumour,,pmcp:7837636-1,78.0,female,False,,False
+other tumour,,pmcp:7847568-1,66.0,male,False,,False
+other tumour,,pmcp:7850841-1,13.0,male,False,,False
+other tumour,,pmcp:7859002-1,75.0,male,False,,False
+other tumour,,pmcp:7896660-1,45.0,male,False,,False
+other tumour,,pmcp:7933711-1,31.0,female,False,,False
+other tumour,,pmcp:7992551-1,41.0,male,False,,False
+other tumour,,pmcp:8007360-2,24.0,female,False,,False
+other tumour,,pmcp:8078144-1,18.0,male,False,,False
+other tumour,,pmcp:8110647-1,31.0,male,False,,False
+other tumour,,pmcp:8147493-1,67.0,female,False,,False
+other tumour,,pmcp:8168801-2,20.0,female,False,,False
+other tumour,,pmcp:8171155-1,62.0,male,False,,False
+other tumour,,pmcp:8223862-1,45.0,female,False,,False
+other tumour,,pmcp:8228871-3,63.0,female,False,,False
+other tumour,,pmcp:8255484-1,48.0,female,False,,False
+other tumour,,pmcp:8292069-1,18.0,male,False,,False
+other tumour,,pmcp:8293259-2,66.0,female,False,,False
+other tumour,,pmcp:8346260-1,52.0,male,False,,False
+other tumour,,pmcp:8550837-1,69.0,female,False,,False
+other tumour,,pmcp:8554430-1,40.0,male,False,,False
+other tumour,,pmcp:8560445-1,72.0,male,False,,False
+other tumour,,pmcp:8567505-1,24.0,female,False,,False
+other tumour,,pmcp:8601349-1,58.0,male,False,,False
+other tumour,,pmcp:8650527-2,27.0,male,False,,False
+other tumour,,pmcp:8693740-1,58.0,male,False,,False
+other tumour,,pmcp:8758025-1,53.0,female,False,,False
+other tumour,,pmcp:8784184-1,42.0,male,False,,False
+other tumour,,pmcp:8788893-1,42.0,female,False,,False
+other tumour,,pmcp:8813632-1,59.0,male,False,,False
+other tumour,,pmcp:8815802-1,71.0,male,False,,False
+other tumour,,pmcp:8822337-5,11.0,female,False,,False
+other tumour,,pmcp:8850004-1,40.0,female,False,,False
+other tumour,,pmcp:8901589-1,71.0,female,False,,False
+other tumour,,pmcp:8906157-4,84.0,female,False,,False
+other tumour,,pmcp:8935729-1,56.0,female,False,,False
+other tumour,,pmcp:8958591-2,65.0,female,False,,False
+other tumour,,pmcp:9057747-1,57.0,female,False,,False
+other tumour,,pmcp:9081424-1,79.0,female,False,,False
+other tumour,,pmcp:9098745-1,61.0,female,False,,False
+other tumour,,pmcp:9116585-1,55.0,female,False,,False
+other tumour,,pmcp:9162887-1,35.0,male,False,,False
+other tumour,,pmcp:9165913-1,30.0,male,False,,False
+other tumour,,pmcp:9172050-1,72.0,female,False,,False
+other tumour,,pmcp:9186047-2,6.0,male,False,,False
+other tumour,,pmcp:9202792-1,58.0,female,False,,False
+other tumour,,pmcp:9227531-1,68.0,male,False,,False
+other tumour,,pmcp:9271260-4,61.0,female,False,,False
+other tumour,,pmcp:9300506-2,64.0,male,False,,False
+other tumour,,pmcp:9336830-2,1.5,male,False,,False
+other tumour,,pmcp:9345127-1,60.0,female,False,,False
+other tumour,,pmcp:9372841-1,11.0,male,False,,False
+other tumour,,pmcp:9379976-1,62.0,male,False,,False
+other tumour,,pmcp:9398514-1,12.0,male,False,,False
+other tumour,,pmcp:9436659-1,54.0,male,False,,False
+other tumour,,pmcp:9439765-1,80.0,male,False,,False
+other tumour,,pmcp:9439787-1,67.0,male,False,,False
+other tumour,,pmcp:9611195-1,70.0,male,False,,False
+other tumour,,pmcp:9616610-1,42.0,female,False,,False
+other tumour,,pmcp:9641636-1,67.0,female,False,,False
+other tumour,,pmcp:9722241-1,13.0,female,False,,False
+other tumour,,pmcp:9724507-1,60.0,male,False,,False
+other tumour,,pmcp:9743171-1,12.0,male,False,,False
+other tumour,,pmcp:9755655-1,45.0,female,False,,False
+other tumour,,pmcp:9775603-1,70.0,female,False,,False
+other tumour,,pmcp:9794288-1,73.0,male,False,,False
+other tumour,,pmcp:9794922-1,48.0,male,False,,False
+other tumour,,pmcp:9808302-1,32.0,male,False,,False
+other tumour,,pmcp:9900132-1,55.0,female,False,,False
+other tumour,,pmcp:9905423-1,70.0,female,False,,False
+other tumour,,pmcp:9926943-1,47.0,male,False,,False
+other tumour,,pmcp:9940327-1,36.0,male,False,,False
+other tumour,,pmcp:9954424-1,74.0,male,True,Breast carcinoma in a male,False
+syndrome,Ataxia-telangiectasia,multicare:PMC6056779_01,26.0,female,False,,False
+syndrome,Ataxia-telangiectasia,multicare:PMC3885782_01,18.0,female,False,,False
+syndrome,Ataxia-telangiectasia,multicare:PMC12979526_01,12.0,male,False,,False
+syndrome,Ataxia-telangiectasia,multicare:PMC11758811_01,19.0,female,False,,False
+syndrome,BAP1,multicare:PMC9344137_01,10.0,female,False,,False
+syndrome,Beckwith-Wiedemann,multicare:PMC11104766_01,16.0,female,False,,False
+syndrome,Birt-Hogg-Dube,multicare:PMC5345590_01,29.0,female,False,,False
+syndrome,Birt-Hogg-Dube,multicare:PMC11757237_01,61.0,female,False,,False
+syndrome,Birt-Hogg-Dube,multicare:PMC5243871_02,59.0,female,False,,False
+syndrome,Birt-Hogg-Dube,multicare:PMC10373902_01,53.0,female,False,,False
+syndrome,Birt-Hogg-Dube,multicare:PMC5243871_01,58.0,female,False,,False
+syndrome,CMMRD,multicare:PMC10471184_01,,male,False,,False
+syndrome,Carney complex,multicare:PMC11266075_01,23.0,male,False,,False
+syndrome,Cowden,multicare:PMC3764966_01,14.0,female,False,,False
+syndrome,Cowden,multicare:PMC4323714_01,37.0,female,False,,False
+syndrome,Cowden,multicare:PMC12963780_02,16.0,female,True,Breast carcinoma before 51; Endometrial carcinoma before 50,True
+syndrome,DICER1,multicare:PMC10196141_01,2.0,,False,,False
+syndrome,DICER1,multicare:PMC11831959_01,11.0,female,False,,False
+syndrome,DICER1,multicare:PMC11214142_01,13.0,male,True,Pleuropulmonary blastoma at any age,True
+syndrome,Dyskeratosis congenita,multicare:PMC11324264_01,24.0,male,False,,False
+syndrome,FAP,multicare:PMC3180149_01,29.0,female,False,,False
+syndrome,FAP,multicare:PMC10212671_01,27.0,female,False,,False
+syndrome,FAP,multicare:PMC3180149_02,,,False,,False
+syndrome,FAP,multicare:PMC10032430_01,42.0,male,False,,False
+syndrome,FAP,multicare:PMC4362620_01,20.0,female,False,,False
+syndrome,FAP,multicare:PMC10434623_01,,female,False,,False
+syndrome,FAP,multicare:PMC7426784_01,21.0,male,False,,False
+syndrome,Familial melanoma,multicare:PMC7476331_02,,female,False,,False
+syndrome,Familial melanoma,multicare:PMC7476331_01,32.0,female,False,,False
+syndrome,Fanconi anemia,multicare:PMC6540739_01,33.0,male,False,,False
+syndrome,Fanconi anemia,multicare:PMC12503968_01,39.0,female,False,,False
+syndrome,Fanconi anemia,multicare:PMC6346677_02,10.0,female,False,,False
+syndrome,Fanconi anemia,multicare:PMC5967207_01,29.0,male,False,,False
+syndrome,Fanconi anemia,multicare:PMC6540739_02,27.0,male,False,,False
+syndrome,Fanconi anemia,multicare:PMC6438155_01,3.0,female,False,,False
+syndrome,Fanconi anemia,multicare:PMC12375905_01,7.0,male,False,,False
+syndrome,Fanconi anemia,multicare:PMC6346677_01,11.0,female,False,,False
+syndrome,Gorlin,multicare:PMC6384928_01,18.0,female,False,,False
+syndrome,Gorlin,multicare:PMC5554634_01,21.0,male,False,,False
+syndrome,Gorlin,multicare:PMC6384928_02,39.0,female,False,,False
+syndrome,HBOC,multicare:PMC6681253_01,62.0,female,False,,False
+syndrome,HBOC,multicare:PMC10034383_01,52.0,male,False,,False
+syndrome,HBOC,multicare:PMC6884546_01,,female,False,,False
+syndrome,HBOC,multicare:PMC12945401_01,40.0,female,False,,False
+syndrome,HBOC,multicare:PMC8255550_01,34.0,female,True,Breast carcinoma before 51,True
+syndrome,HBOC,multicare:PMC6884546_03,,female,False,,False
+syndrome,HBOC,multicare:PMC11802412_01,,male,False,,False
+syndrome,HBOC,multicare:PMC1201178_01,49.0,female,False,,False
+syndrome,HBOC,multicare:PMC6884546_02,,female,False,,False
+syndrome,HBOC,multicare:PMC1201178_02,52.0,,False,,False
+syndrome,HBOC,multicare:PMC11405160_01,54.0,female,False,,False
+syndrome,HBOC,multicare:PMC6319674_01,66.0,male,False,,False
+syndrome,HBOC,multicare:PMC8254587_01,71.0,male,False,,False
+syndrome,HLRCC,multicare:PMC12858729_01,31.0,,True,Paraganglioma at any age,True
+syndrome,HLRCC,multicare:PMC11199679_01,26.0,female,False,,False
+syndrome,HLRCC,multicare:PMC11396326_01,80.0,female,False,,False
+syndrome,Heritable retinoblastoma,multicare:PMC8138227_03,,female,False,,False
+syndrome,Heritable retinoblastoma,multicare:PMC8138227_02,,female,False,,False
+syndrome,Li-Fraumeni,multicare:PMC5367777_01,27.0,female,True,Breast carcinoma before 51,True
+syndrome,Li-Fraumeni,multicare:PMC5367777_04,28.0,female,False,,False
+syndrome,Li-Fraumeni,multicare:PMC8440986_01,64.0,female,False,,False
+syndrome,Li-Fraumeni,multicare:PMC5367777_03,16.0,female,True,Breast carcinoma before 51,True
+syndrome,Li-Fraumeni,multicare:PMC5367777_02,21.0,female,False,,False
+syndrome,Li-Fraumeni,multicare:PMC9934963_01,60.0,male,False,,False
+syndrome,Li-Fraumeni,multicare:PMC12925254_01,53.0,female,False,,False
+syndrome,Lynch,multicare:PMC9185004_01,34.0,male,False,,False
+syndrome,Lynch,multicare:PMC6205820_01,38.0,male,False,,False
+syndrome,Lynch,multicare:PMC6013486_01,43.0,male,False,,False
+syndrome,Lynch,multicare:PMC6839014_01,64.0,female,False,,False
+syndrome,Lynch,multicare:PMC13171380_01,44.0,male,False,,False
+syndrome,Lynch,multicare:PMC9618861_01,36.0,female,True,Endometrial carcinoma before 50,True
+syndrome,Lynch,multicare:PMC12540401_01,50.0,female,False,,False
+syndrome,Lynch,multicare:PMC10134052_01,46.0,female,False,,False
+syndrome,Lynch,multicare:PMC6205820_03,,male,False,,False
+syndrome,Lynch,multicare:PMC6577306_03,,,False,,False
+syndrome,Lynch,multicare:PMC9891846_01,38.0,female,False,,False
+syndrome,Lynch,multicare:PMC5784535_02,43.0,male,True,Colorectal cancer before 50,True
+syndrome,Lynch,multicare:PMC12713438_01,55.0,female,False,,False
+syndrome,Lynch,multicare:PMC5784535_01,48.0,male,True,Colorectal cancer before 50; Rectal cancer before 50; Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Lynch,multicare:PMC6577306_02,,,False,,False
+syndrome,Lynch,multicare:PMC9807341_01,49.0,female,True,Breast carcinoma before 51; Colorectal cancer before 50,True
+syndrome,Lynch,multicare:PMC13070620_01,51.0,female,True,Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Lynch,multicare:PMC6577306_01,44.0,,True,Colorectal cancer before 50; Pancreatic adenocarcinoma at any age; Endometrial carcinoma before 50; Revised Bethesda: colorectal and another Lynch cancer,True
+syndrome,Lynch,multicare:PMC11345190_01,39.0,female,True,Endometrial carcinoma before 50,True
+syndrome,Lynch,multicare:PMC10448983_02,13.0,male,False,,False
+syndrome,Lynch,multicare:PMC10448983_01,47.0,male,True,Colorectal cancer before 50,True
+syndrome,Lynch,multicare:PMC6205820_02,,,False,,False
+syndrome,MEN1,multicare:PMC11298364_03,21.0,female,False,,False
+syndrome,MEN1,multicare:PMC11418346_01,41.0,male,True,Adrenocortical carcinoma at any age,False
+syndrome,MEN1,multicare:PMC5521080_01,76.0,female,False,,False
+syndrome,MEN1,multicare:PMC11298364_02,48.0,male,False,,False
+syndrome,MEN1,multicare:PMC11298364_01,24.0,female,False,,False
+syndrome,MEN1,multicare:PMC4503293_01,11.0,male,False,,False
+syndrome,MEN1,multicare:PMC6165877_01,17.0,male,False,,False
+syndrome,MEN2,multicare:PMC10578370_01,38.0,male,True,Pheochromocytoma at any age,True
+syndrome,MEN2,multicare:PMC7592389_02,26.0,male,False,,False
+syndrome,MEN2,multicare:PMC7592389_01,11.0,male,True,Medullary thyroid carcinoma at any age,True
+syndrome,MEN2,multicare:PMC12645412_01,54.0,male,True,Pheochromocytoma at any age; Medullary thyroid carcinoma at any age,True
+syndrome,Muir-Torre,multicare:PMC8064920_01,85.0,male,True,Sebaceous gland carcinoma at any age,True
+syndrome,NF1,multicare:PMC10213385_01,5.0,female,False,,False
+syndrome,NF1,multicare:PMC10062105_01,2.0,male,False,,False
+syndrome,NF1,multicare:PMC11832379_01,4.0,male,True,Endometrial carcinoma before 50,False
+syndrome,NF1,multicare:PMC9939850_01,2.0,male,False,,False
+syndrome,NF1,multicare:PMC6736565_01,73.0,male,True,Pheochromocytoma at any age,True
+syndrome,NF1,multicare:PMC4378869_01,28.0,male,False,,False
+syndrome,NF1,multicare:PMC6384234_02,23.0,male,False,,False
+syndrome,NF1,multicare:PMC7212385_01,62.0,female,True,Pheochromocytoma at any age,True
+syndrome,NF1,multicare:PMC5757098_01,59.0,female,False,,False
+syndrome,NF1,multicare:PMC10800395_01,,female,False,,False
+syndrome,NF1,multicare:PMC10083540_01,40.0,female,False,,False
+syndrome,NF1,multicare:PMC9815498_01,67.0,female,False,,False
+syndrome,NF1,multicare:PMC10890804_01,27.0,female,False,,False
+syndrome,NF1,multicare:PMC10543094_01,38.0,female,True,Breast carcinoma before 51,False
+syndrome,NF1,multicare:PMC10408635_02,27.0,female,False,,False
+syndrome,NF1,multicare:PMC6714493_02,,female,False,,False
+syndrome,NF1,multicare:PMC9815498_02,39.0,,False,,False
+syndrome,NF1,multicare:PMC2667581_01,31.0,male,False,,False
+syndrome,NF1,multicare:PMC4886423_01,25.0,female,False,,False
+syndrome,NF1,multicare:PMC8287350_01,54.0,female,False,,False
+syndrome,NF1,multicare:PMC11825153_01,33.0,female,True,Pheochromocytoma at any age,True
+syndrome,NF1,multicare:PMC11102664_01,63.0,male,False,,False
+syndrome,NF2,multicare:PMC4838925_01,58.0,male,False,,False
+syndrome,NF2,multicare:PMC6189417_01,,female,False,,False
+syndrome,NF2,multicare:PMC5812145_02,45.0,female,False,,False
+syndrome,NF2,multicare:PMC4838925_02,58.0,male,False,,False
+syndrome,NF2,multicare:PMC5812145_01,45.0,female,False,,False
+syndrome,Peutz-Jeghers,multicare:PMC6169222_01,6.0,male,False,,False
+syndrome,Peutz-Jeghers,multicare:PMC6159284_02,,,False,,False
+syndrome,Peutz-Jeghers,multicare:PMC12583209_01,19.0,male,False,,False
+syndrome,Peutz-Jeghers,multicare:PMC11650254_01,36.0,female,True,Rectal cancer before 50,False
+syndrome,Peutz-Jeghers,multicare:PMC4153222_01,44.0,male,False,,False
+syndrome,Peutz-Jeghers,multicare:PMC6159284_01,,male,False,,False
+syndrome,Peutz-Jeghers,multicare:PMC12830000_01,36.0,female,True,Breast carcinoma before 51,False
+syndrome,Peutz-Jeghers,multicare:PMC3959306_01,21.0,male,False,,False
+syndrome,Rhabdoid predisposition,multicare:PMC2361463_01,0.0,female,True,Choroid plexus carcinoma at any age; Atypical teratoid/rhabdoid tumor at any age,True
+syndrome,Rhabdoid predisposition,multicare:PMC11790585_01,40.0,female,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC5932521_01,9.0,male,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC10162764_01,22.0,male,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC11322118_01,22.0,male,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC5006295_02,,,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC7085840_01,0.0,male,True,Subependymal giant-cell astrocytoma at any age,True
+syndrome,Tuberous sclerosis,multicare:PMC10788076_03,12.0,male,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC9379948_01,30.0,female,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC10919150_01,4.0,female,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC11788273_01,26.0,female,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC10788076_01,,male,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC12977260_01,3.0,male,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC10788076_06,,,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC10597626_01,0.0,male,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC10788076_07,,male,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC11306133_01,33.0,male,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC5398028_01,1.0,female,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC5803940_01,24.0,male,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC4205983_01,46.0,female,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC8426085_01,42.0,female,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC11062765_01,15.0,female,True,Subependymal giant-cell astrocytoma at any age,True
+syndrome,Tuberous sclerosis,multicare:PMC10445650_01,45.0,female,True,Endometrial carcinoma before 50,False
+syndrome,Tuberous sclerosis,multicare:PMC10788076_04,,male,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC10788076_05,,male,False,,False
+syndrome,Tuberous sclerosis,multicare:PMC5006295_01,12.0,male,False,,False
+syndrome,VHL,multicare:PMC7428957_01,17.0,female,True,Pheochromocytoma at any age,True
+syndrome,VHL,multicare:PMC9479570_01,37.0,male,False,,False
+syndrome,VHL,multicare:PMC11225424_04,,female,False,,False
+syndrome,VHL,multicare:PMC11782811_01,50.0,male,True,Hemangioblastoma at any age; Retinal capillary hemangioma at any age,True
+syndrome,VHL,multicare:PMC11225424_02,,male,False,,False
+syndrome,VHL,multicare:PMC11225424_01,,male,True,Pheochromocytoma at any age; Endolymphatic sac tumor at any age,True
+syndrome,VHL,multicare:PMC11225424_03,,,False,,False
+syndrome,VHL,multicare:PMC4720105_01,74.0,male,True,Pheochromocytoma at any age; Hemangioblastoma at any age,True
+syndrome,VHL,multicare:PMC6343171_01,40.0,male,True,Hemangioblastoma at any age,True
+syndrome,VHL,multicare:PMC10601739_01,64.0,male,True,Hemangioblastoma at any age,True
+syndrome,VHL,multicare:PMC10894456_01,25.0,female,True,Hemangioblastoma at any age,True
+syndrome,VHL,multicare:PMC10404985_01,37.0,male,True,Hemangioblastoma at any age,True
+syndrome,VHL,multicare:PMC9699871_01,59.0,female,True,Hemangioblastoma at any age,True
+syndrome,VHL,multicare:PMC5588357_01,22.0,female,True,Pheochromocytoma at any age; Hemangioblastoma at any age,True
+syndrome,Werner,multicare:PMC11809173_01,45.0,male,False,,False
+syndrome,Werner,multicare:PMC4695635_01,55.0,male,False,,False
+syndrome,Xeroderma pigmentosum,multicare:PMC10349632_01,29.0,female,False,,False
+syndrome,Xeroderma pigmentosum,multicare:PMC8415299_01,14.0,female,False,,False
+syndrome,Xeroderma pigmentosum,multicare:PMC10349632_02,0.0,female,False,,False
+syndrome,Xeroderma pigmentosum,multicare:PMC6543889_01,36.0,female,False,,False
+syndrome,Xeroderma pigmentosum,multicare:PMC6875256_01,26.0,female,False,,False
+syndrome,Xeroderma pigmentosum,multicare:PMC11372404_01,50.0,male,False,,False
+other tumour,,multicare:PMC10033756_03,,female,False,,False
+other tumour,,multicare:PMC10034269_01,52.0,female,False,,False
+other tumour,,multicare:PMC10070268_01,43.0,,False,,False
+other tumour,,multicare:PMC10075358_01,28.0,female,False,,False
+other tumour,,multicare:PMC10080460_01,53.0,female,False,,False
+other tumour,,multicare:PMC10080460_02,39.0,female,True,Breast carcinoma before 51,False
+other tumour,,multicare:PMC10159297_01,72.0,female,False,,False
+other tumour,,multicare:PMC10169616_01,55.0,male,False,,False
+other tumour,,multicare:PMC10171766_01,24.0,male,False,,False
+other tumour,,multicare:PMC10171769_05,76.0,male,False,,False
+other tumour,,multicare:PMC10200991_01,53.0,female,False,,False
+other tumour,,multicare:PMC10201373_02,,,False,,False
+other tumour,,multicare:PMC10213227_01,58.0,male,False,,False
+other tumour,,multicare:PMC10224690_01,,,False,,False
+other tumour,,multicare:PMC10224690_03,,,False,,False
+other tumour,,multicare:PMC10235763_01,,female,False,,False
+other tumour,,multicare:PMC10266344_01,45.0,male,False,,False
+other tumour,,multicare:PMC10293938_01,74.0,female,False,,False
+other tumour,,multicare:PMC10328559_02,66.0,male,False,,False
+other tumour,,multicare:PMC10408608_01,30.0,female,False,,False
+other tumour,,multicare:PMC10417012_01,74.0,,False,,False
+other tumour,,multicare:PMC10547860_01,79.0,female,False,,False
+other tumour,,multicare:PMC10556467_01,38.0,female,True,Pheochromocytoma at any age; Paraganglioma at any age,False
+other tumour,,multicare:PMC10559693_01,79.0,male,False,,False
+other tumour,,multicare:PMC10601725_01,52.0,male,True,Breast carcinoma in a male,False
+other tumour,,multicare:PMC10601736_01,83.0,male,False,,False
+other tumour,,multicare:PMC10625816_01,14.0,female,False,,False
+other tumour,,multicare:PMC10708901_01,80.0,male,False,,False
+other tumour,,multicare:PMC10749716_01,80.0,male,False,,False
+other tumour,,multicare:PMC10781937_01,35.0,female,False,,False
+other tumour,,multicare:PMC10790800_01,65.0,female,False,,False
+other tumour,,multicare:PMC10793717_01,3.0,female,False,,False
+other tumour,,multicare:PMC10793718_03,12.0,female,False,,False
+other tumour,,multicare:PMC10808161_01,18.0,,False,,False
+other tumour,,multicare:PMC10808634_01,35.0,male,False,,False
+other tumour,,multicare:PMC10824918_05,,female,False,,False
+other tumour,,multicare:PMC10853027_01,44.0,female,False,,False
+other tumour,,multicare:PMC10869450_01,39.0,male,False,,False
+other tumour,,multicare:PMC10893774_01,56.0,female,False,,False
+other tumour,,multicare:PMC10925680_01,28.0,female,True,Rectal cancer before 50,False
+other tumour,,multicare:PMC10937743_05,82.0,male,False,,False
+other tumour,,multicare:PMC10983085_01,46.0,male,False,,False
+other tumour,,multicare:PMC10991726_01,68.0,male,False,,False
+other tumour,,multicare:PMC10994698_03,,,False,,False
+other tumour,,multicare:PMC10999613_01,79.0,male,False,,False
+other tumour,,multicare:PMC11034507_04,,,False,,False
+other tumour,,multicare:PMC11034507_06,,,False,,False
+other tumour,,multicare:PMC11061524_01,8.0,male,False,,False
+other tumour,,multicare:PMC11151415_01,43.0,male,False,,False
+other tumour,,multicare:PMC11176462_01,64.0,female,False,,False
+other tumour,,multicare:PMC11181713_02,,,False,,False
+other tumour,,multicare:PMC11182251_03,63.0,male,False,,False
+other tumour,,multicare:PMC11184913_01,0.0,female,False,,False
+other tumour,,multicare:PMC11288952_02,74.0,male,False,,False
+other tumour,,multicare:PMC11340849_01,54.0,male,False,,False
+other tumour,,multicare:PMC11372402_02,54.0,female,False,,False
+other tumour,,multicare:PMC11372402_03,45.0,female,True,Breast carcinoma before 51,False
+other tumour,,multicare:PMC11729272_01,53.0,female,False,,False
+other tumour,,multicare:PMC11736962_01,5.0,male,False,,False
+other tumour,,multicare:PMC11746038_02,49.0,female,False,,False
+other tumour,,multicare:PMC11754233_01,49.0,male,False,,False
+other tumour,,multicare:PMC11788011_01,68.0,female,True,Pheochromocytoma at any age,False
+other tumour,,multicare:PMC11799895_01,61.0,male,False,,False
+other tumour,,multicare:PMC11825378_02,67.0,male,False,,False
+other tumour,,multicare:PMC11828642_01,49.0,female,True,Paraganglioma at any age,False
+other tumour,,multicare:PMC11835092_01,70.0,male,False,,False
+other tumour,,multicare:PMC12408584_02,,,False,,False
+other tumour,,multicare:PMC12408584_03,,,False,,False
+other tumour,,multicare:PMC1242220_01,61.0,female,False,,False
+other tumour,,multicare:PMC12425744_02,2.0,female,False,,False
+other tumour,,multicare:PMC12433790_01,55.0,female,False,,False
+other tumour,,multicare:PMC12503850_01,42.0,male,False,,False
+other tumour,,multicare:PMC12586032_01,70.0,male,False,,False
+other tumour,,multicare:PMC12631611_01,34.0,female,False,,False
+other tumour,,multicare:PMC12683335_01,28.0,female,False,,False
+other tumour,,multicare:PMC12711506_01,73.0,male,False,,False
+other tumour,,multicare:PMC12731769_01,70.0,male,False,,False
+other tumour,,multicare:PMC12848345_01,65.0,female,False,,False
+other tumour,,multicare:PMC12928715_01,17.0,male,False,,False
+other tumour,,multicare:PMC13155392_01,56.0,male,False,,False
+other tumour,,multicare:PMC13167971_01,41.0,female,False,,False
+other tumour,,multicare:PMC1373662_01,52.0,male,False,,False
+other tumour,,multicare:PMC1373662_02,54.0,female,False,,False
+other tumour,,multicare:PMC2253526_01,83.0,female,False,,False
+other tumour,,multicare:PMC2782214_01,38.0,male,False,,False
+other tumour,,multicare:PMC2821649_01,52.0,male,False,,False
+other tumour,,multicare:PMC2913531_01,73.0,male,False,,False
+other tumour,,multicare:PMC2965433_01,59.0,male,False,,False
+other tumour,,multicare:PMC3087490_01,5.0,female,False,,False
+other tumour,,multicare:PMC3101984_01,,female,False,,False
+other tumour,,multicare:PMC3129122_01,25.0,male,False,,False
+other tumour,,multicare:PMC3195327_01,42.0,female,False,,False
+other tumour,,multicare:PMC3195365_01,47.0,female,False,,False
+other tumour,,multicare:PMC3198605_01,59.0,female,False,,False
+other tumour,,multicare:PMC3199123_01,47.0,female,False,,False
+other tumour,,multicare:PMC3201602_01,17.0,female,False,,False
+other tumour,,multicare:PMC3293075_02,,,True,Pheochromocytoma at any age,False
+other tumour,,multicare:PMC3303504_01,14.0,female,False,,False
+other tumour,,multicare:PMC3303509_01,50.0,,False,,False
+other tumour,,multicare:PMC3335648_01,58.0,female,False,,False
+other tumour,,multicare:PMC3350126_01,50.0,male,False,,False
+other tumour,,multicare:PMC3350268_01,74.0,male,False,,False
+other tumour,,multicare:PMC3350288_02,77.0,male,False,,False
+other tumour,,multicare:PMC3385281_02,38.0,female,False,,False
+other tumour,,multicare:PMC3388291_01,50.0,male,False,,False
+other tumour,,multicare:PMC3420371_01,72.0,male,False,,False
+other tumour,,multicare:PMC3420532_01,68.0,male,False,,False
+other tumour,,multicare:PMC3432386_01,79.0,female,False,,False
+other tumour,,multicare:PMC3437693_01,79.0,female,False,,False
+other tumour,,multicare:PMC3465873_01,57.0,male,False,,False
+other tumour,,multicare:PMC3509421_01,48.0,male,False,,False
+other tumour,,multicare:PMC3521634_01,74.0,female,False,,False
+other tumour,,multicare:PMC3539345_01,24.0,female,False,,False
+other tumour,,multicare:PMC3540696_01,52.0,female,False,,False
+other tumour,,multicare:PMC3542424_01,68.0,male,False,,False
+other tumour,,multicare:PMC3542944_01,59.0,male,False,,False
+other tumour,,multicare:PMC3546902_01,7.0,male,False,,False
+other tumour,,multicare:PMC3591278_01,45.0,female,True,Breast carcinoma before 51,False
+other tumour,,multicare:PMC3603195_01,79.0,female,False,,False
+other tumour,,multicare:PMC3622496_01,55.0,male,False,,False
+other tumour,,multicare:PMC3654354_01,5.0,female,False,,False
+other tumour,,multicare:PMC3680894_01,10.0,female,False,,False
+other tumour,,multicare:PMC3687175_01,40.0,male,False,,False
+other tumour,,multicare:PMC3708421_01,,,False,,False
+other tumour,,multicare:PMC3715981_01,79.0,female,False,,False
+other tumour,,multicare:PMC3745635_01,34.0,male,False,,False
+other tumour,,multicare:PMC3804805_01,59.0,male,False,,False
+other tumour,,multicare:PMC3829233_01,22.0,male,False,,False
+other tumour,,multicare:PMC3882933_01,40.0,female,False,,False
+other tumour,,multicare:PMC3891746_01,51.0,female,False,,False
+other tumour,,multicare:PMC3919916_01,60.0,male,False,,False
+other tumour,,multicare:PMC3923505_04,27.0,female,False,,False
+other tumour,,multicare:PMC3931217_01,72.0,female,False,,False
+other tumour,,multicare:PMC3931243_01,64.0,male,False,,False
+other tumour,,multicare:PMC3959316_02,,male,False,,False
+other tumour,,multicare:PMC3965717_01,41.0,male,False,,False
+other tumour,,multicare:PMC3978918_01,55.0,,False,,False
+other tumour,,multicare:PMC4021862_03,,,False,,False
+other tumour,,multicare:PMC4089307_01,48.0,male,False,,False
+other tumour,,multicare:PMC4139984_02,,,False,,False
+other tumour,,multicare:PMC4150428_01,15.0,male,False,,False
+other tumour,,multicare:PMC4153532_01,26.0,male,False,,False
+other tumour,,multicare:PMC4172788_01,31.0,female,False,,False
+other tumour,,multicare:PMC4178366_01,22.0,male,False,,False
+other tumour,,multicare:PMC4283249_01,55.0,female,False,,False
+other tumour,,multicare:PMC4289506_01,89.0,male,False,,False
+other tumour,,multicare:PMC4345054_02,35.0,female,False,,False
+other tumour,,multicare:PMC4397510_01,51.0,male,False,,False
+other tumour,,multicare:PMC4410591_01,85.0,male,False,,False
+other tumour,,multicare:PMC4458002_01,63.0,male,False,,False
+other tumour,,multicare:PMC4629592_01,8.0,male,False,,False
+other tumour,,multicare:PMC4698998_01,76.0,male,False,,False
+other tumour,,multicare:PMC4706875_01,66.0,male,False,,False
+other tumour,,multicare:PMC4719501_01,53.0,female,False,,False
+other tumour,,multicare:PMC4785692_01,38.0,female,False,,False
+other tumour,,multicare:PMC4832897_01,40.0,male,False,,False
+other tumour,,multicare:PMC4833871_01,9.0,female,False,,False
+other tumour,,multicare:PMC4860450_01,68.0,female,False,,False
+other tumour,,multicare:PMC4904704_01,75.0,male,False,,False
+other tumour,,multicare:PMC5124665_01,5.0,male,False,,False
+other tumour,,multicare:PMC5139839_01,39.0,female,False,,False
+other tumour,,multicare:PMC5290631_03,13.0,female,False,,False
+other tumour,,multicare:PMC5299196_02,63.0,female,False,,False
+other tumour,,multicare:PMC5345512_01,21.0,female,False,,False
+other tumour,,multicare:PMC535804_01,36.0,male,False,,False
+other tumour,,multicare:PMC5366774_01,70.0,male,False,,False
+other tumour,,multicare:PMC5397295_01,6.0,female,False,,False
+other tumour,,multicare:PMC5406802_01,11.0,female,False,,False
+other tumour,,multicare:PMC5441222_01,32.0,male,False,,False
+other tumour,,multicare:PMC546198_05,55.0,female,False,,False
+other tumour,,multicare:PMC5551464_01,48.0,male,False,,False
+other tumour,,multicare:PMC5583647_01,41.0,female,False,,False
+other tumour,,multicare:PMC5629862_01,54.0,female,True,Hemangioblastoma at any age,False
+other tumour,,multicare:PMC5632927_01,2.0,female,False,,False
+other tumour,,multicare:PMC5671977_01,8.0,male,True,Atypical teratoid/rhabdoid tumor at any age,False
+other tumour,,multicare:PMC5674498_02,45.0,male,False,,False
+other tumour,,multicare:PMC5674498_05,,male,False,,False
+other tumour,,multicare:PMC5738886_01,12.0,female,True,Pheochromocytoma at any age,False
+other tumour,,multicare:PMC5766653_01,76.0,female,False,,False
+other tumour,,multicare:PMC5784222_01,51.0,female,False,,False
+other tumour,,multicare:PMC5793021_01,,male,True,Pheochromocytoma at any age,False
+other tumour,,multicare:PMC5795732_01,45.0,male,False,,False
+other tumour,,multicare:PMC5828143_01,81.0,male,False,,False
+other tumour,,multicare:PMC5828537_01,48.0,female,False,,False
+other tumour,,multicare:PMC5830024_01,61.0,male,False,,False
+other tumour,,multicare:PMC5843968_01,44.0,female,False,,False
+other tumour,,multicare:PMC5899877_01,68.0,male,False,,False
+other tumour,,multicare:PMC5910524_03,4.0,male,False,,False
+other tumour,,multicare:PMC5946595_01,65.0,male,False,,False
+other tumour,,multicare:PMC5960523_01,26.0,female,False,,False
+other tumour,,multicare:PMC6032668_01,29.0,male,False,,False
+other tumour,,multicare:PMC6093066_02,2.0,male,False,,False
+other tumour,,multicare:PMC6108165_01,55.0,male,False,,False
+other tumour,,multicare:PMC6127913_01,72.0,male,False,,False
+other tumour,,multicare:PMC6159154_02,65.0,female,False,,False
+other tumour,,multicare:PMC6159232_01,79.0,male,False,,False
+other tumour,,multicare:PMC6164205_02,81.0,male,False,,False
+other tumour,,multicare:PMC6186371_01,77.0,female,False,,False
+other tumour,,multicare:PMC6305443_01,2.0,female,False,,False
+other tumour,,multicare:PMC6327331_01,58.0,male,False,,False
+other tumour,,multicare:PMC6332978_01,67.0,male,False,,False
+other tumour,,multicare:PMC6333076_01,55.0,male,False,,False
+other tumour,,multicare:PMC6343255_01,,,False,,False
+other tumour,,multicare:PMC6344925_01,57.0,female,True,Ovarian carcinoma at any age,False
+other tumour,,multicare:PMC6349978_01,73.0,female,False,,False
+other tumour,,multicare:PMC6350341_01,76.0,male,False,,False
+other tumour,,multicare:PMC6381922_01,74.0,female,False,,False
+other tumour,,multicare:PMC6386336_01,40.0,male,False,,False
+other tumour,,multicare:PMC6394358_01,57.0,female,False,,False
+other tumour,,multicare:PMC6419248_01,44.0,female,False,,False
+other tumour,,multicare:PMC6419255_01,77.0,male,False,,False
+other tumour,,multicare:PMC6421763_01,31.0,female,False,,False
+other tumour,,multicare:PMC6432679_01,,male,False,,False
+other tumour,,multicare:PMC6477498_01,65.0,male,False,,False
+other tumour,,multicare:PMC6489369_01,,male,False,,False
+other tumour,,multicare:PMC6557966_01,43.0,male,False,,False
+other tumour,,multicare:PMC6581979_01,46.0,female,False,,False
+other tumour,,multicare:PMC6605631_02,54.0,female,False,,False
+other tumour,,multicare:PMC6620850_01,42.0,female,False,,False
+other tumour,,multicare:PMC6629888_03,43.0,male,False,,False
+other tumour,,multicare:PMC6700401_01,38.0,female,True,Colorectal cancer before 50,False
+other tumour,,multicare:PMC6757244_01,74.0,male,False,,False
+other tumour,,multicare:PMC6815480_01,34.0,female,False,,False
+other tumour,,multicare:PMC6914894_01,24.0,male,False,,False
+other tumour,,multicare:PMC7060918_01,66.0,male,False,,False
+other tumour,,multicare:PMC7136772_01,38.0,male,False,,False
+other tumour,,multicare:PMC7154255_01,37.0,female,True,Breast carcinoma before 51,False
+other tumour,,multicare:PMC7187677_01,79.0,female,False,,False
+other tumour,,multicare:PMC7229230_01,86.0,male,False,,False
+other tumour,,multicare:PMC7269287_01,48.0,female,False,,False
+other tumour,,multicare:PMC7282614_01,50.0,female,False,,False
+other tumour,,multicare:PMC7306531_02,45.0,female,False,,False
+other tumour,,multicare:PMC7307284_01,72.0,male,False,,False
+other tumour,,multicare:PMC7344120_01,8.0,male,False,,False
+other tumour,,multicare:PMC7436804_01,32.0,male,False,,False
+other tumour,,multicare:PMC7453141_02,90.0,male,False,,False
+other tumour,,multicare:PMC7479477_01,30.0,female,False,,False
+other tumour,,multicare:PMC7485469_05,65.0,female,False,,False
+other tumour,,multicare:PMC7519339_01,7.0,male,False,,False
+other tumour,,multicare:PMC7591277_01,60.0,male,False,,False
+other tumour,,multicare:PMC7594217_01,31.0,male,False,,False
+other tumour,,multicare:PMC7757297_01,50.0,female,False,,False
+other tumour,,multicare:PMC7874807_01,23.0,female,True,Paraganglioma at any age,False
+other tumour,,multicare:PMC8034788_01,71.0,female,False,,False
+other tumour,,multicare:PMC8071213_02,68.0,male,False,,False
+other tumour,,multicare:PMC8105107_01,45.0,male,False,,False
+other tumour,,multicare:PMC8164541_01,27.0,male,False,,False
+other tumour,,multicare:PMC8177669_01,78.0,male,False,,False
+other tumour,,multicare:PMC8219433_01,52.0,male,False,,False
+other tumour,,multicare:PMC8264061_01,40.0,female,False,,False
+other tumour,,multicare:PMC8272674_01,29.0,male,False,,False
+other tumour,,multicare:PMC8302471_01,86.0,male,False,,False
+other tumour,,multicare:PMC8326907_02,,,False,,False
+other tumour,,multicare:PMC8352713_01,91.0,male,False,,False
+other tumour,,multicare:PMC8358150_06,50.0,female,False,,False
+other tumour,,multicare:PMC8423354_01,38.0,female,False,,False
+other tumour,,multicare:PMC8559658_01,40.0,male,False,,False
+other tumour,,multicare:PMC8601830_02,65.0,male,False,,False
+other tumour,,multicare:PMC8717010_01,56.0,female,False,,False
+other tumour,,multicare:PMC8720449_01,12.0,male,False,,False
+other tumour,,multicare:PMC8841587_01,29.0,female,False,,False
+other tumour,,multicare:PMC9046988_01,47.0,male,False,,False
+other tumour,,multicare:PMC9062895_01,36.0,female,False,,False
+other tumour,,multicare:PMC9132464_03,60.0,female,False,,False
+other tumour,,multicare:PMC9136437_01,59.0,female,False,,False
+other tumour,,multicare:PMC9243496_01,61.0,female,False,,False
+other tumour,,multicare:PMC9288148_04,54.0,male,False,,False
+other tumour,,multicare:PMC9300412_01,62.0,female,True,Pheochromocytoma at any age,False
+other tumour,,multicare:PMC9355247_02,78.0,male,False,,False
+other tumour,,multicare:PMC9357382_01,65.0,female,False,,False
+other tumour,,multicare:PMC9379252_05,38.0,female,False,,False
+other tumour,,multicare:PMC9403894_01,46.0,male,False,,False
+other tumour,,multicare:PMC9534663_01,42.0,female,False,,False
+other tumour,,multicare:PMC9574441_01,52.0,male,False,,False
+other tumour,,multicare:PMC9576937_03,,,False,,False
+other tumour,,multicare:PMC9597019_02,32.0,male,False,,False
+other tumour,,multicare:PMC9634959_02,75.0,male,False,,False
+other tumour,,multicare:PMC9635034_03,25.0,male,False,,False
+other tumour,,multicare:PMC9699834_01,75.0,male,False,,False
+other tumour,,multicare:PMC9709304_05,,,False,,False
+other tumour,,multicare:PMC9716014_01,13.0,female,False,,False
+other tumour,,multicare:PMC9742587_01,55.0,female,False,,False
+other tumour,,multicare:PMC9800515_01,45.0,female,False,,False
+other tumour,,multicare:PMC9877286_01,80.0,male,False,,False
+other tumour,,multicare:PMC9881437_02,70.0,male,False,,False
+other tumour,,multicare:PMC9971949_01,72.0,male,False,,False
+other tumour,,multicare:PMC9983128_01,67.0,male,False,,False
