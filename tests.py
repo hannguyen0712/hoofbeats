@@ -3710,6 +3710,16 @@ class TestCancerSets(unittest.TestCase):
         self.assertTrue(all(r["basis"] and r["source"] for r in rows))
         self.assertTrue(all(0 <= r["p"] <= 1 for r in rows))
 
+    def test_tissue_tests(self):
+        from hoofbeats.markers import tissue_tests
+        got = lambda t: [(x["marker"], x["tumour"]) for x in tissue_tests(t)]
+        self.assertEqual(got("Adenocarcinoma of the ascending colon at 38."), [("mmr", "colorectal")])
+        self.assertEqual(got("Carotid body paraganglioma resected."), [("sdhb", "paraganglioma")])
+        self.assertEqual(got("Her mother had endometrial carcinoma at 45."), [])        # a relative's tumour
+        self.assertEqual(got("Colon cancer; MMR proteins intact."), [])                  # already tested
+        self.assertEqual(got("Breast cancer at 35."), [])
+        self.assertTrue(all(x["source"] for x in tissue_tests("Rhabdoid tumour of the kidney. Sertoli-Leydig cell tumour.")))
+
     def test_tumour_markers_case_report_sentences(self):
         from hoofbeats.markers import read
         cases = {

@@ -109,3 +109,53 @@ def read(text: str, weigh: bool = True) -> list[dict]:
             out[m["marker"]] = {"marker": m["marker"], "families": row["families"], "p": row["p"], "context": row["context"],
                                 "basis": row["basis"], "source": row["source"], "evidence": s.strip()[:300]}
     return list(out.values())
+
+
+# Tests on the tumour itself, suggested when the note names a tumour of their context and does not mention the test
+# (a result already given is read by read()). p: share with an inherited cause if the result is abnormal, from
+# tumour_markers.tsv (the highest for the contexts named).
+TISSUE_TESTS = [
+    {"key": "mmr", "contexts": ("colorectal", "endometrial", "sebaceous"),
+     "test": "mismatch repair immunohistochemistry (MLH1, MSH2, MSH6, PMS2) or microsatellite instability testing of the "
+             "tumour; if MLH1 is lost, MLH1 promoter methylation (or BRAF V600E in colorectal cancer)",
+     "named": r"MLH1|MSH2|MSH6|PMS2|mismatch repair|\bd?MMR\b|microsatellite|\bMSI(?:-H)?\b|\bMSS\b"},
+    {"key": "sdhb", "contexts": ("paraganglioma", "gist"), "test": "SDHB immunohistochemistry of the tumour",
+     "named": r"\bSDH[ABCD]?\b|succinate dehydrogenase"},
+    {"key": "smarcb1", "contexts": ("rhabdoid",), "test": "INI1 (SMARCB1) immunohistochemistry of the tumour",
+     "named": r"\bINI-?1\b|SMARCB1|BAF47"},
+    {"key": "smarca4", "contexts": ("sccoht",), "test": "BRG1 (SMARCA4) immunohistochemistry of the tumour",
+     "named": r"\bBRG-?1\b|SMARCA4"},
+    {"key": "dicer1", "contexts": ("slct", "ppb"), "test": "DICER1 sequencing of the tumour (RNase IIIb hotspots)",
+     "named": r"DICER1"},
+]
+
+
+RELATIVE = re.compile(r"\b(mother|father|sister|brother|sibling|aunt|uncle|grand\w*|cousin|niece|nephew|son|daughter|"
+                      r"relative|famil\w*|parent|maternal|paternal)\b", re.I)
+SITE_OF = {"colorectal": r"(?:carcinoma|cancer|adenocarcinoma|tumou?r|mass) of the (?:ascending |descending |transverse |"
+                         r"sigmoid |right |left )?(?:colon|rectum|caecum|cecum|rectosigmoid)",
+           "endometrial": r"(?:carcinoma|cancer|adenocarcinoma|tumou?r) of the (?:endometrium|uterus|uterine corpus)"}
+
+
+def own_contexts(text: str) -> set[str]:
+    # tumour contexts in sentences about the patient (a relative's tumour is usually not there to test)
+    have = set()
+    for s in re.split(r"(?<=[.;])\s+|\n+", text or ""):
+        if RELATIVE.search(s):
+            continue
+        have |= contexts(s) | {k for k, rx in SITE_OF.items() if re.search(rx, s, re.I)}
+    return have
+
+
+def tissue_tests(text: str) -> list[dict]:
+    have, out = own_contexts(text), []
+    for t in TISSUE_TESTS:
+        ctx = [c for c in t["contexts"] if c in have]
+        if not ctx or re.search(t["named"], text or "", re.I):
+            continue
+        rows = [x for x in table().get(t["key"], []) if x["context"] in ctx and x["p"] > 0]
+        best = max(rows, key=lambda x: x["p"]) if rows else None
+        out.append({"test": t["test"], "marker": t["key"], "tumour": ", ".join(ctx),
+                    "families": best["families"] if best else [], "p_inherited_if_abnormal": best["p"] if best else None,
+                    "basis": best["basis"] if best else "", "source": best["source"] if best else ""})
+    return out

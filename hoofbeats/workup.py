@@ -509,6 +509,7 @@ class Workup:
     gtr_panels: list[dict] = field(default_factory=list)
     separate: list[dict] = field(default_factory=list)   # tests that best tell the leading diseases apart
     broad: dict | None = None                             # exome / genome sequencing (Workupper.broad)
+    tissue: list[dict] = field(default_factory=list)      # tests on a tumour the note names (markers.tissue_tests)
 
 
 # "may already be answered": a finding the test looks for that Stage 1 did not pick up, but whose name or synonym is
@@ -657,8 +658,10 @@ class Workupper:
                          "or genome sequencing as a first- or second-tier test (onset before 18).")
         gtr_panels = self.gtr.panels([(d, float(p[r.d_index[d]])) for d in targets]) if self.gtr else []
         broad = self.broad(case, targets, p, yes)
+        from .markers import tissue_tests
+        tissue = tissue_tests("\n".join(str(case.meta.get(k) or "") for k in ("history", "followup", "image_context")))
         return Workup(case.case_id, out, panel, self.verify(case), sorted(self.cat.tests[t].name for t in done),
-                      notes, gtr_panels, separate, broad)
+                      notes, gtr_panels, separate, broad, tissue)
 
     def broad(self, case, targets, p, yes) -> dict | None:
         # exome / genome sequencing: finds the cause even if it is not among the diseases shown (see BROAD_FIRST).
@@ -904,6 +907,12 @@ def print_workup(w: Workup, wk: Workupper, per_list: int = 3) -> tuple[int, int]
                   + ("" if ok else "  [NOT VERIFIED]"))
     for n in w.notes:
         print(f"Note: {n}")
+    if w.tissue:
+        print("\nTests on the tumour (the note names the tumour but not this test):")
+        for x in w.tissue:
+            p = x["p_inherited_if_abnormal"]
+            print(f"   {x['tumour']}: {x['test']}" + (f"; if abnormal, an inherited cause ({', '.join(x['families'])}) in "
+                                                     f"~{p:.0%} ({x['source']})" if p else ""))
     if w.verify:
         print("\nFindings to verify:")
         for v in w.verify:
@@ -937,6 +946,8 @@ def print_compact(w: Workup):
                   "positive in " + ", ".join(f"{names.get(d, d)[:28]} {pct(v)}" for d, v in x["p_pos"].items()))
     if w.broad:
         print(f"   broad genetic test{' (FIRST)' if w.broad['first'] else ''}: {w.broad['test']} - {w.broad['why']}")
+    for x in w.tissue:
+        print(f"   test on the {x['tumour']} tumour: {x['test']}")
     if w.verify:
         print("   findings to verify: " + "; ".join(f"{v['term']} ({' or '.join(v['tests'])})" for v in w.verify))
 
@@ -956,7 +967,7 @@ def workup_json(w: Workup, per_list: int = 3) -> dict:
                                          "targeted": [gt(t) for t in g["targeted"]],
                                          "biochemical": [gt(t) for t in g["biochemical"]]}
     return {"case_id": w.case_id, "tests_done": w.done, "notes": w.notes, "panel": w.panel, "verify": w.verify,
-            "broad_test": w.broad,
+            "broad_test": w.broad, "tissue_tests": w.tissue,
             "gtr_panels": [{**gt(x["test"]), "covers": x["covers"], "pre_test_covered": round(x["p"], 4)}
                            for x in w.gtr_panels],
             "separate": [{k: v for k, v in x.items() if k != "score"} for x in w.separate],
