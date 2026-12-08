@@ -62,6 +62,13 @@ DD_ID = ("HP:0012758", "HP:0001249")    # neurodevelopmental delay, intellectual
 # as before; on the next 1000 Phenopacket cases, when the top 10's calibrated probabilities summed to < 0.37 (12% of
 # cases) the diagnosis was missing from the top 10 in 72% of them (46% otherwise).
 BROAD_FIRST = 0.37
+# ranked gene list for exome or genome analysis (a virtual panel): genes ordered by the summed probability of the
+# ranker's diseases that have them. Share of cases whose causal gene is among the first n, measured on the workup-eval
+# calibration cases (first 400 evaluable phenopackets, seed 13; 397 with a gene; 2026-12-08). workup-eval reports it
+# on its evaluation cases.
+VIRTUAL_SIZES = (25, 50, 100)
+VIRTUAL_FOUND = {25: 0.617, 50: 0.698, 100: 0.773}
+VIRTUAL_DISEASES = 600      # the ranker's top diseases whose genes are summed
 # Gene tests that need a special method (EuroGentest: standard sequencing misses repeat expansions; imprinting
 # disorders need methylation analysis): read from how GTR's registered tests for the disease are made. A disease needs
 # repeat-expansion testing when >= 15% of its targeted tests are repeat tests (>= 3 tests), methylation analysis when
@@ -510,6 +517,7 @@ class Workup:
     separate: list[dict] = field(default_factory=list)   # tests that best tell the leading diseases apart
     broad: dict | None = None                             # exome / genome sequencing (Workupper.broad)
     tissue: list[dict] = field(default_factory=list)      # tests on a tumour the note names (markers.tissue_tests)
+    virtual: dict | None = None                           # ranked gene list for exome/genome analysis (ranked_genes)
 
 
 # "may already be answered": a finding the test looks for that Stage 1 did not pick up, but whose name or synonym is
@@ -660,8 +668,25 @@ class Workupper:
         broad = self.broad(case, targets, p, yes)
         from .markers import tissue_tests
         tissue = tissue_tests("\n".join(str(case.meta.get(k) or "") for k in ("history", "followup", "image_context")))
+        virtual = None
+        if not phenotype_only:
+            known = set(case.genes) | set((case.meta or {}).get("genes_negative") or ())
+            genes = self.ranked_genes(p, known)[:max(VIRTUAL_SIZES)]
+            if genes:
+                virtual = {"genes": genes, "tiers": [{"n": n, "found_in_calibration_cases": VIRTUAL_FOUND[n]}
+                                                     for n in VIRTUAL_SIZES if n <= len(genes)]}
         return Workup(case.case_id, out, panel, self.verify(case), sorted(self.cat.tests[t].name for t in done),
-                      notes, gtr_panels, separate, broad, tissue)
+                      notes, gtr_panels, separate, broad, tissue, virtual)
+
+    def ranked_genes(self, p, known=(), top: int = VIRTUAL_DISEASES) -> list[str]:
+        # genes ordered by the summed probability of the ranker's top diseases that have them (ties: the gene of the
+        # higher-ranked disease first); genes already known (found, or tested negative) are left out
+        score, first = {}, {}
+        for rank, i in enumerate(np.argsort(-p, kind="stable")[:top]):
+            for g in self.gene_list(self.r.diseases[i])[0]:
+                score[g] = score.get(g, 0.0) + float(p[i])
+                first.setdefault(g, rank)
+        return sorted((g for g in score if g not in known), key=lambda g: (-score[g], first[g], g))
 
     def broad(self, case, targets, p, yes) -> dict | None:
         # exome / genome sequencing: finds the cause even if it is not among the diseases shown (see BROAD_FIRST).
@@ -895,6 +920,12 @@ def print_workup(w: Workup, wk: Workupper, per_list: int = 3) -> tuple[int, int]
               f"{', '.join(g[:15])}{' ...' if n_g > 15 else ''} ({n_g} gene{'s' if n_g > 1 else ''}); "
               f"finds the cause with probability ~{w.panel['expected_yield']:.0%} "
               "(if the diagnosis is among them and the test detects the variant)")
+    if w.virtual:
+        g, tiers = w.virtual["genes"], w.virtual["tiers"]
+        print(f"\nRanked gene list for exome or genome analysis (look at these genes first): {', '.join(g[:25])}"
+              + (f" ... ({len(g)} listed)" if len(g) > 25 else "") + "; the first "
+              + " / ".join(str(t["n"]) for t in tiers) + " genes held the causal gene in "
+              + " / ".join(f"{t['found_in_calibration_cases']:.0%}" for t in tiers) + " of the calibration phenopackets")
     if w.gtr_panels:
         names = {d.disease: d.name for d in w.diseases}
         print("Registered panels covering several of these diseases (GTR):")
@@ -967,7 +998,7 @@ def workup_json(w: Workup, per_list: int = 3) -> dict:
                                          "targeted": [gt(t) for t in g["targeted"]],
                                          "biochemical": [gt(t) for t in g["biochemical"]]}
     return {"case_id": w.case_id, "tests_done": w.done, "notes": w.notes, "panel": w.panel, "verify": w.verify,
-            "broad_test": w.broad, "tissue_tests": w.tissue,
+            "broad_test": w.broad, "tissue_tests": w.tissue, "virtual_panel": w.virtual,
             "gtr_panels": [{**gt(x["test"]), "covers": x["covers"], "pre_test_covered": round(x["p"], 4)}
                            for x in w.gtr_panels],
             "separate": [{k: v for k, v in x.items() if k != "score"} for x in w.separate],
@@ -1239,11 +1270,16 @@ def gene_yield(wk: Workupper, c: Case, ex: frozenset, calib, ks=(1, 3, 5, 10)) -
         panel = sorted(set().union(*(set(wk.gene_list(d)[0]) for d in top[:k])))
         out[f"found@{k}"] = bool(set(c.genes) & set(panel))
         out[f"panel@{k}"] = len(panel)
+    ranked = wk.ranked_genes(p)      # the ranked gene list (virtual panel), genes unknown to the case
+    for n in VIRTUAL_SIZES:
+        out[f"virtual@{n}"] = bool(set(c.genes) & set(ranked[:n]))
     if wk.gtr:      # the best registered GTR panel for the top 5 (section 3.4 of the docs)
         best = wk.gtr.panels([(d, float(p[wk.r.d_index[d]])) for d in top[:5]], 1)
         out["gtr_panel_found"] = bool(best) and bool(set(c.genes) & set(best[0]["test"].genes))
         out["gtr_panel_genes"] = len(best[0]["test"].genes) if best else 0
         out["gtr_panel_exists"] = bool(best)
+        n = out["gtr_panel_genes"]      # the ranked list cut to the same number of genes
+        out["virtual@gtr_size"] = bool(best) and bool(set(c.genes) & set(ranked[:n]))
     return out
 
 
@@ -1347,6 +1383,16 @@ def cmd_workup_eval(a, hb):
                   f"{has.gtr_panel_genes.median():.0f} (a panel exists for {len(has)} of {len(gy)} cases) |")
             summary["gtr_panel_found"] = round(float(gy.gtr_panel_found.mean()), 4)
             summary["gtr_panel_exists"] = round(float(gy.gtr_panel_exists.mean()), 4)
+        for n in VIRTUAL_SIZES:
+            print(f"| ranked gene list, first {n} genes | {gy[f'virtual@{n}'].mean():.3f} | {n} |")
+            summary[f"virtual_found@{n}"] = round(float(gy[f"virtual@{n}"].mean()), 4)
+        if "virtual@gtr_size" in gy and len(has):
+            d = (has["virtual@gtr_size"].astype(float) - has.gtr_panel_found.astype(float)).to_numpy()
+            lo, hi = bootstrap(d)
+            print(f"\nCases with a registered panel ({len(has)}): best GTR panel {has.gtr_panel_found.mean():.3f}, ranked "
+                  f"gene list cut to the same size {has['virtual@gtr_size'].mean():.3f}; difference {d.mean():+.3f} "
+                  f"[{lo:+.3f}, {hi:+.3f}]")
+            summary["virtual_minus_gtr_same_size"] = round(float(d.mean()), 4)
     hb.note("workup_eval", **summary)
     hb.log_compare(a, summary)
 

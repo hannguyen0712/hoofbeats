@@ -1675,6 +1675,19 @@ class TestFollowup(unittest.TestCase):
         self.assertEqual(surveillance(["FBN1"]), [])                     # not a cancer predisposition gene
         self.assertIsNone(surveillance(["VHL"])[0]["now"])               # age unknown
 
+    def test_ranked_gene_list(self):
+        from types import SimpleNamespace as NS
+        import numpy as np
+        from hoofbeats.workup import Workupper
+        genes = {"D1": ["A", "B"], "D2": ["B"], "D3": ["C"], "D4": []}
+        wk = Workupper.__new__(Workupper)
+        wk.r = NS(diseases=list(genes))
+        wk.gene_list = lambda d: (genes[d], "")
+        p = np.array([0.5, 0.3, 0.15, 0.05])
+        self.assertEqual(wk.ranked_genes(p), ["B", "A", "C"])            # B: 0.5 + 0.3
+        self.assertEqual(wk.ranked_genes(p, known={"B"}), ["A", "C"])     # a known gene is not listed again
+        self.assertEqual(wk.ranked_genes(p, top=1), ["A", "B"])           # only the top disease: ties by name
+
     def test_zygosity_picks_the_disease(self):
         from types import SimpleNamespace as NS
         from hoofbeats.followup import statuses, zygosity
