@@ -38,20 +38,25 @@ WORK.mkdir(parents=True, exist_ok=True)
 r = load_kb(SimpleNamespace(kb="data/kb", common=os.environ.get("COMMON_PROFILES", "data/kb/common_profiles.json"), common_hpo=os.environ.get("COMMON_HPO"), prior_weight=1.0, absent_weight=0.5, absent_min_freq=0.8,
                             use_onset=False, use_sex=False))
 ext = Extractor(r.ont)
+# rare diseases are always ranked on a knowledge base without common diseases, so the combined ranker (fitted on rare
+# diseases only) still orders them when common-disease profiles are loaded; the common list comes from r
+RC = r if not r.db.prior else load_kb(SimpleNamespace(kb="data/kb", common="none", prior_weight=1.0, absent_weight=0.5,
+                                                      absent_min_freq=0.8, use_onset=False, use_sex=False))
 try:
     from hoofbeats.workup import done_texts, load_workupper, ranker_probs, workup_json
     wk = load_workupper(r, "data/kb")             # Part 3; None if the test data is not downloaded
+    wk_rare = wk if RC is r else load_workupper(RC, "data/kb")
 except Exception as e:
     print(f"[part4] test suggestions unavailable: {e}")
-    wk = None
+    wk = wk_rare = None
 
 
 def load_combined():
     # the diseases are ordered by the combined ranker (hoofbeats/similar.py: the ranker + how well the findings match
     # each disease's profile + published patients with the disease) and its % is calibrated for it (CombinedRanker.CALIB).
     # The explanations still list each finding's likelihood ratio from the ranker. RANKING=original: the ranker alone.
-    # Its weights were chosen for rare diseases, so it is not used when common diseases are loaded.
-    if os.environ.get("RANKING", "combined") != "combined" or r.db.prior:
+    # Its weights were chosen for rare diseases, so it ranks only the rare list (on RC); common diseases use the ranker.
+    if os.environ.get("RANKING", "combined") != "combined":
         return None
     try:
         from hoofbeats import model as _model
@@ -67,7 +72,7 @@ def load_combined():
         finally:
             _model.SERIES_PRIOR = keep
         lib = [c for c in found if c.present and any(t in rc.db.names for t in c.truth)]
-        if lib and rc.diseases == r.diseases:
+        if lib and rc.diseases == RC.diseases:
             return CombinedRanker(rc, lib)
         print("[part4] combined ranker unavailable (no patient library); using the ranker")
     except Exception as e:
@@ -77,6 +82,7 @@ def load_combined():
 
 CR = load_combined()
 CALIB = CR.CALIB if CR is not None else (CALIB_T, CALIB_IN)
+CALIB_COMMON = (CALIB_T, CALIB_IN)
 
 VERSION = os.environ.get("PROMPT_VERSION", "v3")
 make_prompt = {"v1": g.make_prompt, "v2": g.make_prompt_v2, "v3": g.make_prompt_v3}[VERSION]
@@ -172,13 +178,18 @@ def analyse(path, drop):
         case = Case(case.case_id, [f for f in case.findings if r.ont.resolve(f.hpo_id) not in drop],
                     case.truth, case.genes, case.source_pmids, case.meta)
     ex = frozenset(case.source_pmids)                                   # leakage control
-    ranking = alone = r.score(case, ex)
+    ranking = alone = RC.score(case, ex)
     if CR is not None:                         # genes only count once a test result is entered, as for the ranker
-        ranking = CR.ranking(case if r.use_genes else replace(case, genes=[]), ex)
+        ranking = CR.ranking(case if RC.use_genes else replace(case, genes=[]), ex)
     calibrated = ranker_probs(ranking, CALIB) if wk is not None else None
     rare, common = [], []
     for d, _, p in ranking.top(400):
-        (common if d in r.db.prior else rare).append((d, p))
+        (common if d in RC.db.prior else rare).append((d, p))
+    cranking, cal_common = ranking, None
+    if RC is not r:                            # common diseases: the ranker on the knowledge base with their profiles
+        cranking = r.score(case, ex)
+        common = [(d, p) for d, _, p in cranking.top(400) if d in r.db.prior]
+        cal_common = ranker_probs(cranking, CALIB_COMMON) if wk is not None else None
     lists = {"rare": rare[:a.k], "common": common[:a.k]}
     ALONE.clear()
     if CR is not None:
@@ -187,16 +198,30 @@ def analyse(path, drop):
         place = {d: i + 1 for i, d in enumerate(alone.diseases[j] for j in alone.order)}
         first = alone.diseases[alone.order[0]]
         if first not in dict(lists["rare"]):
-            lists["rare"].append((first, float(ranking.probs[r.d_index[first]])))
+            lists["rare"].append((first, float(ranking.probs[RC.d_index[first]])))
         ALONE.update({d: place[d] for d, _ in lists["rare"]}, first=first)
     tests = {"diseases": {}, "separate": []}
     if wk is not None:
         shown = [d for lst in lists.values() for d, _ in lst]
         case.meta["done_texts"] = done_texts(path)
-        w = workup_json(wk.build(case, ranking, ex, len(shown), 3, calib=CALIB, shown=shown))
-        tests = {"diseases": {x["id"]: x for x in w["diseases"]}, "separate": w["separate"]}
-    prob = lambda d, p: float(calibrated[r.d_index[d]]) if calibrated is not None else p
-    return case, ex, ranking, lists, tests, prob
+        if RC is r:
+            w = workup_json(wk.build(case, ranking, ex, len(shown), 3, calib=CALIB, shown=shown))
+            tests = {"diseases": {x["id"]: x for x in w["diseases"]}, "separate": w["separate"]}
+        else:                                  # each list's tests from its own ranking
+            rare_shown, common_shown = [d for d, _ in lists["rare"]], [d for d, _ in lists["common"]]
+            w = workup_json(wk_rare.build(case, ranking, ex, len(rare_shown), 3, calib=CALIB, shown=rare_shown))
+            tests = {"diseases": {x["id"]: x for x in w["diseases"]}, "separate": w["separate"]}
+            if common_shown:
+                wc = workup_json(wk.build(case, cranking, ex, len(common_shown), 3, calib=CALIB_COMMON,
+                                          shown=common_shown))
+                tests["diseases"].update({x["id"]: x for x in wc["diseases"] if x["id"] in common_shown})
+
+    def prob(d, p):
+        if RC is not r and d in r.db.prior:
+            return float(cal_common[r.d_index[d]]) if cal_common is not None else p
+        return float(calibrated[RC.d_index[d]]) if calibrated is not None else p
+    ctx = {"rare": (RC, ranking, CALIB), "common": (r, cranking, CALIB_COMMON if RC is not r else CALIB)}
+    return case, ex, ranking, lists, tests, prob, ctx
 
 
 dropped = {r.ont.resolve(h) for h in a.drop}
@@ -206,7 +231,7 @@ results = json.loads(Path(a.results).read_text()) if a.results and Path(a.result
 if results and Path(a.case).suffix == ".json" and "case_id" in json.loads(Path(a.case).read_text()):
     # Part 3's follow-up: read the results, turn them into findings, and analyse the merged case again
     from hoofbeats.followup import interpret, merge
-    c0, ex0, rk0, lists0, tests0, prob0 = analyse(a.case, dropped)
+    c0, ex0, rk0, lists0, tests0, prob0, _ = analyse(a.case, dropped)
     before = {"top": [{"id": d} for lst in lists0.values() for d, _ in lst], "tests": tests0}
     terms, genes, negative, rows = interpret(wk, before, c0, ex0, results)
     orig = json.loads(Path(a.case).read_text())
@@ -216,10 +241,10 @@ if results and Path(a.case).suffix == ".json" and "case_id" in json.loads(Path(a
     merged["genes_negative"] = list(dict.fromkeys(list(merged.get("genes_negative") or []) + negative))
     case_path = str(WORK / "part4_followup_case.json")
     Path(case_path).write_text(json.dumps(merged, indent=1))
-    r.use_genes = bool(merged["genes"])
+    r.use_genes = RC.use_genes = bool(merged["genes"])
     followup = {"results": rows, "before": {d: prob0(d, p) for lst in lists0.values() for d, p in lst}}
 
-case, ex, ranking, lists, tests, prob = analyse(case_path, dropped)
+case, ex, ranking, lists, tests, prob, ctx = analyse(case_path, dropped)
 if followup:
     followup["after"] = {d: prob(d, p) for lst in lists.values() for d, p in lst}
     followup["before"] = {d: followup["before"].get(d) for d in set(followup["before"]) | set(followup["after"])}
@@ -318,7 +343,7 @@ def similar_patient(d):
     if CR is None or d in r.db.prior:
         return None
     near = CR.similar_patient(case, d) or {}
-    lib, j, ok = CR.library, r.d_index[d], CR.library.allowed(case)
+    lib, j, ok = CR.library, RC.d_index[d], CR.library.allowed(case)
     return {**near, "shared": [r.ont.name(t) for t in near.get("shared", [])],
             "library_patients": int(sum(1 for i, x in zip(lib.pair_case, lib.pair_disease) if x == j and ok[i])),
             "findings_rank": ALONE.get(d), "added": d == ALONE.get("first") and d not in dict(lists["rare"][:a.k])}
@@ -342,16 +367,17 @@ out = {"ranking": "combined" if CR is not None else "ranker", "case": case.case_
        "images_described_by": IMAGES["described_by"], "images_note": IMAGES["note"],
        "separate": tests["separate"], "followup": followup, "can_enter_results": "case_id" in json.loads(Path(a.case).read_text()),
        "lists": {}}
-order = [ranking.diseases[i] for i in ranking.order]
 for label, lst in lists.items():
     out["lists"][label] = []
+    kb, rk, cal = ctx[label]                   # rare list: RC and its ranking; common list: r and the ranker's
+    order = [rk.diseases[i] for i in rk.order]
     for n, (d, p) in enumerate(lst, 1):
         runner = order[order.index(d) + 1]
-        only = Ranking(ranking.diseases, ranking.log_scores, ranking.probs, np.array([r.d_index[d]]))
-        claims = explain(r, case, only, 1, ex, max_claims=8)[0][2]
-        pack = g.build_pack(r, case, d, p, ex, runner, claims)
-        trace, source = explain_with_model(pack, d, float(ranker_probs(ranking, CALIB)[r.d_index[d]]), runner)
-        kept, removed = g.check_trace(trace, pack, r, case, [r.db.names[d], r.db.names[runner]])
+        only = Ranking(rk.diseases, rk.log_scores, rk.probs, np.array([kb.d_index[d]]))
+        claims = explain(kb, case, only, 1, ex, max_claims=8)[0][2]
+        pack = g.build_pack(kb, case, d, p, ex, runner, claims)
+        trace, source = explain_with_model(pack, d, float(ranker_probs(rk, cal)[kb.d_index[d]]), runner)
+        kept, removed = g.check_trace(trace, pack, kb, case, [kb.db.names[d], kb.db.names[runner]])
         fits, missing, against = key_points(pack)
         print(f"{label} {n}. {r.db.names[d]} ({d}) {prob(d, p):.1%} | {source} | kept {sum(len(v) for v in kept.values())}, "
               f"removed {len(removed)}")
@@ -378,9 +404,7 @@ def oncology_card(case, ex):
     if not ONC:
         from hoofbeats.similar import CombinedRanker as C
         from hoofbeats.evaluate import using
-        rare = r if not r.db.prior else load_kb(SimpleNamespace(kb="data/kb", common="none", prior_weight=1.0,
-                                                                absent_weight=0.5, absent_min_freq=0.8,
-                                                                use_onset=False, use_sex=False))
+        rare = RC
         ONC.update(r=rare, cr=CR, using=using, C=C)
         from hoofbeats.similar import load_library
         src = os.environ.get("LIBRARY") or next((p for p in ("data/kb/patient_library.json.gz", "data/phenopacket-store")
