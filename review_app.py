@@ -23,11 +23,9 @@ ONCOLOGY_EXAMPLES = {"examples/published/carney_complex.json": "Cardiac myxoma, 
                      "examples/published/men2a.json": "Thyroid nodule, high calcitonin, pheochromocytoma",
                      "examples/published/men1.json": "Pituitary macroadenoma, gastrinoma, thymoma",
                      "examples/published/peutz_jeghers.json": "Lip and mouth freckles, hamartomatous polyps",
-                     "examples/published/rhabdoid_predisposition.json": "Atypical teratoid/rhabdoid tumour, schwannoma"}
+                     "examples/published/pkan.json": "Dystonia in a child, brain MRI (2 images)"}
 EXAMPLES = {"": "(start empty)", **ONCOLOGY_EXAMPLES}
-GENE_DEMO = {"examples/published/men2a.json": ("RET", "RET gene testing (sequencing and deletion/duplication analysis)"),
-             "examples/published/rhabdoid_predisposition.json":
-                 ("SMARCB1", "SMARCB1 gene testing (sequencing and deletion/duplication analysis)")}
+GENE_DEMO = {"examples/published/men2a.json": ("RET", "RET gene testing (sequencing and deletion/duplication analysis)")}
 # where a piece of evidence comes from, shown on every checked sentence and in the evidence popovers
 SOURCE_STYLE = {"patient record": ("Patient record", "#B45309", "#FEF3C7"),
                 "HPO annotation": ("HPO annotation", "#1D4ED8", "#DBEAFE"),
@@ -361,14 +359,15 @@ def page_patient():
     st.markdown("<span class='muted'>Enter who the patient is and what you found. Hoofbeats lists the likely "
                 "diseases, the evidence for each and the test to do next.</span>", unsafe_allow_html=True)
     f = ss.form
-    st.markdown("<div class='sub'>Try a published patient with a cancer predisposition syndrome</div>", unsafe_allow_html=True)
+    st.markdown("<div class='sub'>Try a published patient</div>", unsafe_allow_html=True)
     for col, (ex, label) in zip(st.columns(len(ONCOLOGY_EXAMPLES)), ONCOLOGY_EXAMPLES.items()):
         if col.button(label, key=f"ex-{ex}", width="stretch"):
             fill_form(load_json(ex, {}), Path(ex).parent, example=ex)
             go("clinical")
-    st.caption("De-identified patients from published case reports, with the findings curated by Phenopacket Store. "
-               "Each patient's own paper is removed from the knowledge base before scoring, so the system cannot "
-               "recognise the paper instead of the patient.")
+    st.caption("De-identified patients: four with a cancer predisposition syndrome from published case reports, with "
+               "the findings curated by Phenopacket Store (each patient's own paper is removed from the knowledge base "
+               "before scoring, so the system cannot recognise the paper instead of the patient), and one MedPix "
+               "teaching case whose MRI images are described by the image model.")
     if st.button("How well does the cancer predisposition check work?"):
         ss.back_to = "patient"
         go("validation")
