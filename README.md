@@ -195,6 +195,16 @@ python scripts/add_case_notes.py examples/published/men2a.json --paragraphs men2
 Syndrome names and gene symbols are masked (`--no-mask` keeps them); `--keep-terms` keeps the curated findings beside
 the note. Each patient's own paper stays excluded from the knowledge base.
 
+The figures a note cites ("Figure 2A") come from the PMC Cloud Service: the script finds the cited figures in the
+article, downloads them unchanged into `examples/published/figures/` (Creative Commons articles only, checksums
+checked) and adds them to the example's `images`, so the site shows them in the imaging section and the image model
+describes them:
+
+```bash
+python scripts/fetch_figures.py --dry-run           # lists the figures each example's note cites
+python scripts/fetch_figures.py                     # downloads them and adds them to the examples
+```
+
 ### Epic (SMART on FHIR)
 
 `hoofbeats/fhir.py` reads one patient from Epic over FHIR R4 into a case file. It reads the patient, problem list and
