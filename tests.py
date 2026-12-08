@@ -1693,6 +1693,32 @@ class TestFollowup(unittest.TestCase):
         self.assertEqual(surveillance(["FBN1"]), [])                     # not a cancer predisposition gene
         self.assertIsNone(surveillance(["VHL"])[0]["now"])               # age unknown
 
+    def test_negative_result_details_read_as_absent(self):
+        from hoofbeats.followup import result_line
+        line = result_line({"test": "Slit lamp examination", "result": "negative", "details": "ectopia lentis, cataract"})
+        self.assertEqual(line, "Slit lamp examination: negative; no ectopia lentis, cataract.")
+        self.assertEqual(result_line({"test": "Echo", "result": "normal", "details": "no aortic root dilatation"}),
+                         "Echo: normal (no aortic root dilatation).")              # already negated: as written
+        self.assertEqual(result_line({"test": "Slit lamp examination", "result": "positive", "details": "ectopia lentis"}),
+                         "Slit lamp examination: positive (ectopia lentis).")
+        self.assertEqual(result_line({"test": "MLH1 gene testing", "result": "negative", "genes": ["MLH1"]}),
+                         "MLH1 gene testing: negative.")
+
+    def test_test_names_as_people_write_them(self):
+        from types import SimpleNamespace as NS
+        from hoofbeats.followup import match_test_name, test_words
+        names = {"E": "echocardiography", "M": "MRI of the brain", "H": "MRI of the head", "R": "renal ultrasonography",
+                 "K": "circulating creatine kinase activity (LOINC test)", "C": "cardiologist evaluation",
+                 "N": "nerve conduction study", "G": "electromyography procedure", "B": "blood cell count",
+                 "S": "slit-lamp examination", "A": "abdominal ultrasonography"}
+        wk = NS(cat=NS(tests={k: NS(name=v) for k, v in names.items()}))
+        for q, want in (("Echocardiogram", "E"), ("TTE", "E"), ("brain MRI", "M"), ("MR brain", "M"), ("MRI head", "H"),
+                        ("kidney ultrasound", "R"), ("Renal US", "R"), ("CK", "K"), ("serum CK level", "K"),
+                        ("cardiology review", "C"), ("NCS/EMG", "N"), ("CBC", "B"), ("slit lamp exam", "S"),
+                        ("abdominal sonography", "A"), ("Holter monitor", None), ("serum ammonia", None)):
+            self.assertEqual(match_test_name(wk, q), want, q)
+        self.assertEqual(test_words("slit-lamp examination"), test_words("Slit lamp exam"))
+
     def test_zygosity_picks_the_disease(self):
         from types import SimpleNamespace as NS
         from hoofbeats.followup import statuses, zygosity
