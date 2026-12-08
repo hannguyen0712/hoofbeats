@@ -1,142 +1,142 @@
-# Case-report notes: cancer predisposition syndromes (test half) (2026-12-06)
+# Case-report notes: cancer predisposition syndromes (test half) (2026-12-08)
 
-First run on the test half (reader and table version f7b69f6e8828).
+**Re-test:** the reader or tumour-marker table changed since the first test-half run (2026-12-06 00:09, version f7b69f6e8828; now d64762cd38d3). Report this as a re-test, not a held-out result.
 
-Sources: multicare, pmc-patients. 897 notes whose title names one syndrome (36 syndromes), 609 tumour notes that name no syndrome or predisposition gene. Syndrome names and predisposition gene symbols are masked in the text; the rules reader turns the rest into findings; the note's own paper is removed from the knowledge base. A hit is any disease in the named syndrome's family. '+ gene' uses predisposition genes the note reports as mutated. 'By family' ranks syndrome families (cancer_sets.ALIASES, plus pediatric adrenocortical carcinoma, choroid plexus papilloma and glioma susceptibility 1 as Li-Fraumeni) by their best entry. '+ markers' adds tumour results read from the unmasked text outside germline sentences (mismatch repair deficiency, SDHB, SMARCB1/INI1 or SMARCA4 loss, DICER1 hotspot), each weighted by the germline fraction for that tumour type in hoofbeats/tumour_markers.tsv (cited; not tuned here), and ignored for tumour types without a row. Other tumour notes were selected for naming no predisposition gene, so notes reporting e.g. 'loss of MLH1' are under-represented and marker specificity is optimistic. Intervals: bootstrap over syndromes for syndrome notes.
+Sources: multicare, pmc-patients. 804 notes whose title names one syndrome (36 syndromes), 609 tumour notes that name no syndrome or predisposition gene. Syndrome names and predisposition gene symbols are masked in the text; the rules reader turns the rest into findings; the note's own paper is removed from the knowledge base. A hit is any disease in the named syndrome's family. '+ gene' uses predisposition genes the note reports as mutated. 'By family' ranks syndrome families (cancer_sets.ALIASES, plus pediatric adrenocortical carcinoma, choroid plexus papilloma and glioma susceptibility 1 as Li-Fraumeni) by their best entry. '+ markers' adds tumour results read from the unmasked text outside germline sentences (mismatch repair deficiency, SDHB, SMARCB1/INI1 or SMARCA4 loss, DICER1 hotspot), each weighted by the germline fraction for that tumour type in hoofbeats/tumour_markers.tsv (cited; not tuned here), and ignored for tumour types without a row. Other tumour notes were selected for naming no predisposition gene, so notes reporting e.g. 'loss of MLH1' are under-represented and marker specificity is optimistic. Intervals: bootstrap over syndromes for syndrome notes. 202 syndrome notes whose title no longer names the syndrome under cancer_sets.title_label are left out.
 
-## all: 897 syndrome notes, 609 other tumour notes
-
-| method | Top-1 | Top-10 | MRR |
-|---|---|---|---|
-| ranker | 15.8 (9.8 to 22.1) | 35.6 (28.1 to 43.0) | 22.8 (16.5 to 29.3) |
-| combined | 26.5 (16.8 to 36.7) | 47.9 (38.1 to 56.8) | 34.1 (24.5 to 43.7) |
-| among syndromes | 35.3 (24.3 to 46.6) | 65.0 (55.1 to 73.5) | 45.3 (34.9 to 55.9) |
-| ranker + gene | 23.5 (17.2 to 29.9) | 43.9 (36.3 to 51.4) | 30.7 (24.0 to 37.1) |
-| combined + gene | 40.5 (31.8 to 48.9) | 68.3 (61.4 to 74.1) | 51.0 (43.5 to 58.1) |
+## all: 804 syndrome notes, 609 other tumour notes
 
 | method | Top-1 | Top-10 | MRR |
 |---|---|---|---|
-| combined | 26.5 (16.8 to 36.7) | 47.9 (38.1 to 56.8) | 34.1 (24.5 to 43.7) |
-| combined + markers | 26.8 (17.2 to 36.8) | 48.5 (38.9 to 57.2) | 34.4 (24.9 to 43.9) |
-| among syndromes | 35.3 (24.3 to 46.6) | 65.0 (55.1 to 73.5) | 45.3 (34.9 to 55.9) |
-| among syndromes + markers | 36.0 (25.3 to 47.1) | 65.7 (56.5 to 73.9) | 45.9 (35.7 to 56.1) |
-| combined, by family | 26.9 (17.3 to 36.9) | 50.8 (41.6 to 59.5) | 34.9 (25.5 to 44.4) |
-| combined + markers, by family | 27.1 (17.6 to 37.0) | 51.5 (42.4 to 59.9) | 35.2 (26.0 to 44.7) |
-| among syndromes, by family | 35.8 (25.0 to 46.8) | 69.0 (59.3 to 77.4) | 46.6 (36.3 to 56.7) |
-| among syndromes + markers, by family | 36.5 (26.0 to 47.5) | 69.7 (60.5 to 77.8) | 47.1 (37.2 to 57.1) |
+| ranker | 19.5 (12.7 to 26.6) | 40.9 (33.5 to 48.1) | 27.2 (20.4 to 34.0) |
+| combined | 31.5 (21.6 to 41.4) | 56.1 (47.7 to 63.3) | 40.2 (31.0 to 49.0) |
+| among syndromes | 41.5 (31.0 to 51.8) | 72.9 (65.8 to 79.0) | 52.2 (43.1 to 61.0) |
+| ranker + gene | 26.7 (19.9 to 33.8) | 49.1 (41.4 to 56.3) | 34.8 (28.1 to 41.8) |
+| combined + gene | 45.1 (36.6 to 53.5) | 74.0 (68.3 to 78.9) | 56.5 (49.7 to 62.8) |
+
+| method | Top-1 | Top-10 | MRR |
+|---|---|---|---|
+| combined | 31.5 (21.6 to 41.4) | 56.1 (47.7 to 63.3) | 40.2 (31.0 to 49.0) |
+| combined + markers | 31.7 (21.9 to 41.6) | 56.3 (48.2 to 63.6) | 40.5 (31.4 to 49.2) |
+| among syndromes | 41.5 (31.0 to 51.8) | 72.9 (65.8 to 79.0) | 52.2 (43.1 to 61.0) |
+| among syndromes + markers | 41.8 (31.3 to 52.1) | 73.4 (66.6 to 79.2) | 52.5 (43.4 to 61.3) |
+| combined, by family | 31.8 (22.2 to 41.5) | 59.2 (51.9 to 66.0) | 41.1 (32.3 to 49.6) |
+| combined + markers, by family | 32.1 (22.4 to 41.9) | 59.8 (52.8 to 66.3) | 41.4 (32.8 to 49.8) |
+| among syndromes, by family | 42.0 (31.5 to 52.3) | 78.1 (72.2 to 83.5) | 53.4 (44.6 to 61.9) |
+| among syndromes + markers, by family | 42.3 (31.8 to 52.5) | 78.6 (73.0 to 83.6) | 53.8 (45.3 to 62.3) |
 
 | measure | value |
 |---|---|
-| flag sensitivity (syndrome notes) | 74.2 (69.8 to 78.4) |
-| flag specificity (other tumour notes) | 40.6 (36.8 to 44.5) |
-| flag or tumour marker, sensitivity | 75.1 (70.3 to 79.5) |
-| flag or tumour marker, specificity | 40.4 (36.6 to 44.3) |
-| syndrome notes with a tumour marker read | 46 |
+| flag sensitivity (syndrome notes) | 73.4 (68.3 to 77.8) |
+| flag specificity (other tumour notes) | 40.7 (36.9 to 44.7) |
+| flag or tumour marker, sensitivity | 74.3 (68.8 to 79.2) |
+| flag or tumour marker, specificity | 40.6 (36.8 to 44.3) |
+| syndrome notes with a tumour marker read | 41 |
 | other tumour notes with a tumour marker read | 1 |
-| causal gene family among suggested genes | 51.5 (42.2 to 59.6) |
+| causal gene family among suggested genes | 61.2 (54.4 to 67.3) |
 | median findings read per note | 6 |
 
-## multicare: 221 syndrome notes, 299 other tumour notes
+## multicare: 203 syndrome notes, 299 other tumour notes
 
 | method | Top-1 | Top-10 | MRR |
 |---|---|---|---|
-| ranker | 13.6 (7.1 to 21.6) | 34.4 (26.3 to 43.5) | 20.7 (14.4 to 28.5) |
-| combined | 30.8 (15.6 to 46.4) | 50.2 (36.5 to 62.4) | 37.9 (23.2 to 51.9) |
-| among syndromes | 36.7 (19.9 to 53.0) | 62.9 (49.5 to 73.7) | 46.8 (31.5 to 61.2) |
-| ranker + gene | 19.9 (13.5 to 27.6) | 43.4 (33.8 to 55.1) | 27.7 (20.5 to 36.3) |
-| combined + gene | 43.4 (30.1 to 56.3) | 69.2 (60.9 to 75.5) | 52.9 (42.2 to 62.8) |
+| ranker | 15.3 (8.0 to 23.9) | 36.9 (28.9 to 45.7) | 23.1 (16.5 to 31.1) |
+| combined | 34.0 (18.5 to 49.4) | 57.1 (44.6 to 67.8) | 41.8 (27.6 to 55.4) |
+| among syndromes | 39.9 (23.5 to 55.8) | 69.5 (59.1 to 78.1) | 51.1 (36.6 to 64.6) |
+| ranker + gene | 21.2 (14.3 to 29.4) | 47.3 (38.2 to 58.4) | 30.0 (22.7 to 38.9) |
+| combined + gene | 46.8 (32.8 to 59.5) | 74.9 (67.5 to 81.4) | 57.2 (47.1 to 66.9) |
 
 | method | Top-1 | Top-10 | MRR |
 |---|---|---|---|
-| combined | 30.8 (15.6 to 46.4) | 50.2 (36.5 to 62.4) | 37.9 (23.2 to 51.9) |
-| combined + markers | 30.8 (15.6 to 46.4) | 50.7 (37.0 to 62.6) | 38.0 (23.4 to 52.0) |
-| among syndromes | 36.7 (19.9 to 53.0) | 62.9 (49.5 to 73.7) | 46.8 (31.5 to 61.2) |
-| among syndromes + markers | 37.6 (21.1 to 53.5) | 63.8 (51.1 to 74.0) | 47.6 (32.5 to 61.8) |
-| combined, by family | 31.7 (16.5 to 47.4) | 52.0 (39.1 to 63.6) | 38.9 (24.5 to 53.1) |
-| combined + markers, by family | 31.7 (16.5 to 47.4) | 52.5 (39.5 to 63.8) | 39.1 (24.8 to 53.2) |
-| among syndromes, by family | 37.6 (21.1 to 53.7) | 67.9 (54.9 to 78.4) | 48.0 (32.9 to 62.2) |
-| among syndromes + markers, by family | 38.5 (22.2 to 54.5) | 68.3 (55.8 to 78.5) | 48.8 (34.2 to 62.8) |
+| combined | 34.0 (18.5 to 49.4) | 57.1 (44.6 to 67.8) | 41.8 (27.6 to 55.4) |
+| combined + markers | 34.0 (18.5 to 49.4) | 57.1 (44.6 to 67.8) | 42.0 (27.9 to 55.6) |
+| among syndromes | 39.9 (23.5 to 55.8) | 69.5 (59.1 to 78.1) | 51.1 (36.6 to 64.6) |
+| among syndromes + markers | 40.4 (24.0 to 56.1) | 69.5 (59.1 to 78.1) | 51.5 (37.3 to 64.9) |
+| combined, by family | 35.0 (19.7 to 50.2) | 59.1 (47.6 to 68.8) | 42.8 (29.0 to 56.0) |
+| combined + markers, by family | 35.0 (19.7 to 50.2) | 59.1 (47.6 to 68.8) | 43.1 (29.4 to 56.1) |
+| among syndromes, by family | 40.9 (24.8 to 56.5) | 74.9 (64.5 to 82.9) | 52.3 (38.1 to 65.5) |
+| among syndromes + markers, by family | 41.4 (25.3 to 56.9) | 74.9 (64.5 to 82.9) | 52.8 (39.0 to 65.7) |
 
 | measure | value |
 |---|---|
-| flag sensitivity (syndrome notes) | 75.1 (69.6 to 80.8) |
-| flag specificity (other tumour notes) | 43.1 (37.1 to 48.8) |
-| flag or tumour marker, sensitivity | 77.4 (71.4 to 83.7) |
-| flag or tumour marker, specificity | 43.1 (37.1 to 48.8) |
-| syndrome notes with a tumour marker read | 11 |
+| flag sensitivity (syndrome notes) | 73.9 (67.9 to 79.8) |
+| flag specificity (other tumour notes) | 43.5 (37.5 to 49.2) |
+| flag or tumour marker, sensitivity | 76.4 (70.0 to 83.3) |
+| flag or tumour marker, specificity | 43.5 (37.5 to 49.2) |
+| syndrome notes with a tumour marker read | 10 |
 | other tumour notes with a tumour marker read | 0 |
-| causal gene family among suggested genes | 54.8 (41.7 to 65.7) |
-| median findings read per note | 5 |
+| causal gene family among suggested genes | 61.6 (50.6 to 70.9) |
+| median findings read per note | 6 |
 
-## pmc-patients: 676 syndrome notes, 310 other tumour notes
-
-| method | Top-1 | Top-10 | MRR |
-|---|---|---|---|
-| ranker | 16.6 (10.1 to 23.3) | 35.9 (27.9 to 43.7) | 23.5 (16.9 to 30.3) |
-| combined | 25.1 (16.6 to 34.4) | 47.2 (37.9 to 55.9) | 32.8 (24.3 to 41.7) |
-| among syndromes | 34.9 (24.7 to 45.3) | 65.7 (56.1 to 74.4) | 44.8 (34.9 to 54.4) |
-| ranker + gene | 24.7 (17.8 to 31.8) | 44.1 (36.0 to 51.6) | 31.6 (24.5 to 38.6) |
-| combined + gene | 39.5 (31.3 to 48.0) | 68.0 (61.1 to 74.3) | 50.4 (43.0 to 57.7) |
+## pmc-patients: 601 syndrome notes, 310 other tumour notes
 
 | method | Top-1 | Top-10 | MRR |
 |---|---|---|---|
-| combined | 25.1 (16.6 to 34.4) | 47.2 (37.9 to 55.9) | 32.8 (24.3 to 41.7) |
-| combined + markers | 25.4 (17.2 to 34.6) | 47.8 (38.7 to 56.3) | 33.2 (24.7 to 41.9) |
-| among syndromes | 34.9 (24.7 to 45.3) | 65.7 (56.1 to 74.4) | 44.8 (34.9 to 54.4) |
-| among syndromes + markers | 35.5 (25.6 to 45.6) | 66.3 (57.2 to 74.8) | 45.3 (35.6 to 54.8) |
-| combined, by family | 25.3 (16.9 to 34.5) | 50.4 (41.5 to 59.0) | 33.5 (25.1 to 42.3) |
-| combined + markers, by family | 25.6 (17.3 to 34.7) | 51.2 (42.3 to 59.5) | 33.9 (25.5 to 42.6) |
-| among syndromes, by family | 35.2 (25.3 to 45.5) | 69.4 (59.9 to 78.0) | 46.1 (36.6 to 55.5) |
-| among syndromes + markers, by family | 35.8 (26.2 to 45.9) | 70.1 (61.1 to 78.5) | 46.6 (37.2 to 55.8) |
+| ranker | 21.0 (13.6 to 28.3) | 42.3 (34.7 to 49.5) | 28.5 (21.3 to 35.9) |
+| combined | 30.6 (21.1 to 40.4) | 55.7 (47.5 to 63.6) | 39.7 (30.7 to 48.5) |
+| among syndromes | 42.1 (30.9 to 53.1) | 74.0 (66.5 to 81.4) | 52.5 (42.6 to 62.0) |
+| ranker + gene | 28.6 (21.4 to 36.1) | 49.8 (42.9 to 56.7) | 36.4 (29.6 to 43.3) |
+| combined + gene | 44.6 (35.5 to 53.6) | 73.7 (67.1 to 79.6) | 56.2 (48.9 to 63.5) |
+
+| method | Top-1 | Top-10 | MRR |
+|---|---|---|---|
+| combined | 30.6 (21.1 to 40.4) | 55.7 (47.5 to 63.6) | 39.7 (30.7 to 48.5) |
+| combined + markers | 30.9 (21.4 to 40.7) | 56.1 (47.7 to 63.9) | 40.0 (31.2 to 48.8) |
+| among syndromes | 42.1 (30.9 to 53.1) | 74.0 (66.5 to 81.4) | 52.5 (42.6 to 62.0) |
+| among syndromes + markers | 42.3 (31.1 to 53.3) | 74.7 (67.3 to 81.7) | 52.8 (42.9 to 62.2) |
+| combined, by family | 30.8 (21.3 to 40.4) | 59.2 (51.8 to 66.2) | 40.5 (31.9 to 49.0) |
+| combined + markers, by family | 31.1 (21.7 to 40.7) | 60.1 (52.6 to 66.8) | 40.9 (32.3 to 49.3) |
+| among syndromes, by family | 42.4 (31.4 to 53.3) | 79.2 (72.9 to 85.0) | 53.8 (44.5 to 62.7) |
+| among syndromes + markers, by family | 42.6 (31.6 to 53.5) | 79.9 (74.0 to 85.5) | 54.1 (44.9 to 62.9) |
 
 | measure | value |
 |---|---|
-| flag sensitivity (syndrome notes) | 74.0 (68.8 to 78.3) |
+| flag sensitivity (syndrome notes) | 73.2 (67.7 to 78.5) |
 | flag specificity (other tumour notes) | 38.1 (32.9 to 43.5) |
-| flag or tumour marker, sensitivity | 74.4 (69.0 to 78.9) |
+| flag or tumour marker, sensitivity | 73.5 (67.9 to 79.1) |
 | flag or tumour marker, specificity | 37.7 (32.6 to 42.9) |
-| syndrome notes with a tumour marker read | 35 |
+| syndrome notes with a tumour marker read | 31 |
 | other tumour notes with a tumour marker read | 1 |
-| causal gene family among suggested genes | 50.4 (41.6 to 58.8) |
-| median findings read per note | 6 |
+| causal gene family among suggested genes | 61.1 (53.9 to 67.7) |
+| median findings read per note | 7 |
 
 ## By syndrome (Top-10)
 
 | syndrome | notes | combined | among syndromes | among syndromes, by family | + tumour markers, by family | notes with a marker | flagged | flagged or marker |
 |---|---|---|---|---|---|---|---|---|
 | Ataxia-telangiectasia | 25 | 20 | 76 | 80 | 80 | 0 | 28 | 28 |
-| BAP1 | 10 | 30 | 50 | 50 | 50 | 0 | 80 | 80 |
+| BAP1 | 4 | 50 | 75 | 75 | 75 | 0 | 100 | 100 |
 | Beckwith-Wiedemann | 10 | 50 | 90 | 90 | 90 | 0 | 60 | 60 |
 | Birt-Hogg-Dube | 29 | 66 | 76 | 83 | 83 | 0 | 72 | 72 |
 | Bloom | 6 | 83 | 100 | 100 | 100 | 0 | 67 | 67 |
-| CMMRD | 8 | 38 | 50 | 62 | 62 | 5 | 88 | 100 |
+| CMMRD | 8 | 38 | 50 | 75 | 75 | 5 | 88 | 100 |
 | Carney complex | 20 | 60 | 65 | 65 | 65 | 0 | 90 | 90 |
-| Cowden | 36 | 56 | 75 | 75 | 75 | 0 | 67 | 67 |
-| DICER1 | 33 | 15 | 33 | 42 | 45 | 2 | 88 | 88 |
-| Dyskeratosis congenita | 20 | 45 | 80 | 90 | 90 | 0 | 65 | 65 |
-| FAP | 40 | 35 | 45 | 45 | 45 | 0 | 75 | 75 |
-| Familial melanoma | 13 | 31 | 38 | 38 | 38 | 0 | 69 | 69 |
-| Fanconi anemia | 21 | 43 | 81 | 86 | 86 | 0 | 57 | 57 |
-| Gorlin | 44 | 39 | 75 | 80 | 80 | 0 | 70 | 70 |
-| HBOC | 31 | 32 | 39 | 39 | 39 | 1 | 81 | 81 |
+| Cowden | 36 | 58 | 75 | 75 | 75 | 0 | 64 | 64 |
+| DICER1 | 19 | 58 | 68 | 74 | 74 | 1 | 58 | 58 |
+| Dyskeratosis congenita | 20 | 50 | 80 | 90 | 90 | 0 | 70 | 70 |
+| FAP | 40 | 50 | 55 | 60 | 60 | 0 | 75 | 75 |
+| Familial melanoma | 5 | 20 | 40 | 40 | 40 | 0 | 80 | 80 |
+| Fanconi anemia | 21 | 43 | 76 | 81 | 81 | 0 | 57 | 57 |
+| Gorlin | 44 | 50 | 80 | 86 | 86 | 0 | 73 | 73 |
+| HBOC | 27 | 37 | 44 | 44 | 44 | 1 | 81 | 81 |
 | HDGC | 3 | 33 | 33 | 33 | 33 | 0 | 100 | 100 |
-| HLRCC | 22 | 36 | 41 | 45 | 45 | 0 | 95 | 95 |
-| Hereditary PGL/PCC | 22 | 50 | 59 | 59 | 59 | 2 | 82 | 82 |
+| HLRCC | 12 | 25 | 33 | 42 | 42 | 0 | 92 | 92 |
+| Hereditary PGL/PCC | 8 | 100 | 100 | 100 | 100 | 1 | 88 | 88 |
 | Heritable retinoblastoma | 6 | 83 | 83 | 100 | 100 | 0 | 100 | 100 |
 | Juvenile polyposis | 13 | 38 | 92 | 92 | 92 | 0 | 46 | 46 |
 | Li-Fraumeni | 32 | 22 | 34 | 66 | 66 | 0 | 91 | 91 |
-| Lynch | 51 | 27 | 35 | 37 | 41 | 28 | 78 | 90 |
-| MEN1 | 39 | 77 | 87 | 87 | 87 | 0 | 77 | 77 |
-| MEN2 | 23 | 74 | 91 | 91 | 91 | 0 | 87 | 87 |
-| Muir-Torre | 10 | 30 | 50 | 60 | 70 | 4 | 90 | 100 |
-| NF1 | 66 | 76 | 83 | 86 | 86 | 0 | 67 | 67 |
+| Lynch | 51 | 43 | 49 | 55 | 61 | 28 | 82 | 92 |
+| MEN1 | 39 | 79 | 90 | 90 | 90 | 0 | 77 | 77 |
+| MEN2 | 23 | 83 | 96 | 96 | 96 | 0 | 87 | 87 |
+| Muir-Torre | 10 | 30 | 60 | 70 | 80 | 4 | 90 | 100 |
+| NF1 | 66 | 77 | 83 | 86 | 86 | 0 | 67 | 67 |
 | NF2 | 17 | 59 | 71 | 71 | 71 | 0 | 82 | 82 |
 | Nijmegen breakage | 8 | 25 | 100 | 100 | 100 | 0 | 38 | 38 |
 | Peutz-Jeghers | 39 | 79 | 90 | 90 | 90 | 0 | 85 | 85 |
-| Rhabdoid predisposition | 39 | 3 | 10 | 10 | 15 | 4 | 79 | 79 |
+| Rhabdoid predisposition | 2 | 50 | 50 | 50 | 50 | 1 | 100 | 100 |
 | Rothmund-Thomson | 6 | 33 | 50 | 67 | 67 | 0 | 17 | 17 |
 | Schwannomatosis | 12 | 58 | 75 | 75 | 75 | 0 | 92 | 92 |
 | Tuberous sclerosis | 57 | 84 | 93 | 96 | 96 | 0 | 81 | 81 |
-| VHL | 40 | 42 | 65 | 70 | 70 | 0 | 75 | 75 |
-| Werner | 12 | 67 | 100 | 100 | 100 | 0 | 50 | 50 |
-| Xeroderma pigmentosum | 34 | 38 | 59 | 68 | 68 | 0 | 62 | 62 |
+| VHL | 40 | 40 | 68 | 75 | 75 | 0 | 75 | 75 |
+| Werner | 12 | 67 | 92 | 100 | 100 | 0 | 50 | 50 |
+| Xeroderma pigmentosum | 34 | 47 | 71 | 79 | 79 | 0 | 65 | 65 |
