@@ -299,6 +299,19 @@ Phenopackets give the age at the last encounter, so the age-limited rules are un
 rhabdoid tumour predisposition: the rule mostly adds the syndromes the ranking already finds; its value is the
 guideline reason on the card, not the ranking.
 
+Revised Bethesda criteria for Lynch (Umar et al., JNCI 2004; `oncology.bethesda`, `family_rules`): colorectal cancer
+with another Lynch-spectrum cancer, or with mucinous histology before 60 (HPO's signet-ring and lymphocyte terms are
+not phenotypes, so the reader cannot give them); with relatives, colorectal cancer plus a Lynch-spectrum cancer in a
+first-degree relative with one of them before 50, or in two first- or second-degree relatives. Colorectal cancer
+before 50 is in the table. They call for tumour MSI or mismatch-repair testing first.
+
+On the masked case-report notes (`eval_tumour_rules.py notes`; `results/oncology/tumour_rules_notes_*.md`), any rule
+fires for 25.5% of 775 dev syndrome notes and 4.9% of 577 other tumour notes (test: 22.9% of 804 and 5.9% of 609); a
+gene of the true syndrome is among the rule's genes for 170 of 198 (test 152 of 184). Lynch, Muir-Torre and CMMRD
+notes meeting any rule: 37 of 71 dev, 36 of 69 test. Bethesda fires for 19 dev syndrome notes (16 in the Lynch family)
+and 1 other tumour note; test 23 (19) and 2. Other tumour notes were selected for naming no predisposition gene, so
+some fires there may be real carriers. All of this came after reading both halves' titles; treat test as a re-test.
+
 ## TP53 database: germline carriers (`eval_cancer_sets.py tp53`)
 
 1,827 confirmed or obligatory TP53 carriers with a tumour, from 1,418 families (NCI TP53 Database r21). Findings:
@@ -374,6 +387,17 @@ Only 2 of 39 rhabdoid notes and 19 of 33 DICER1 notes on test describe an inheri
 after reading the titles of both halves, so these numbers describe a cleaner set, not a held-out test of the rule.
 The masking and reader changes need the note texts (`notes --half dev`) before their effect can be measured.
 
+
+Rerun on the notes with Han's files (Dec 8; `notes --half dev`, then `--half test`, which the lock records as a re-test
+because the reader changed). Same notes before and after (relabelled), Top-10, %:
+
+| half (syndrome notes) | combined | among syndromes, by family | ranker | combined + gene |
+|---|---|---|---|---|
+| dev (775) | 57.2 → 62.8 (+5.7, +2.5 to +10.8) | 74.1 → 79.0 (+4.9, +1.4 to +9.4) | 39.0 → 40.9 | 75.5 → 78.5 |
+| test (804) | 51.6 → 56.1 (+4.5, +1.7 to +7.8) | 74.0 → 78.1 (+4.1, +1.5 to +7.3) | 38.4 → 40.9 | 71.0 → 74.0 |
+
+Largest test gains: DICER1 16 → 58 (masking keeps pleuropulmonary blastoma), Lynch 27 → 43, FAP 35 → 50, Gorlin 39 →
+50, MEN2 74 → 83; losses: one BAP1 and one VHL note. Flag sensitivity and specificity unchanged (test 73.4 / 40.7).
 ## Text reading against curated findings (`eval_cancer_sets.py pairs`)
 
 67 PMC-Patients notes from papers with exactly one note and one Phenopacket Store patient (54 diseases); gold is the
