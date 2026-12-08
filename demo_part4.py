@@ -206,11 +206,13 @@ def analyse(path, drop):
         case.meta["done_texts"] = done_texts(path)
         if RC is r:
             w = workup_json(wk.build(case, ranking, ex, len(shown), 3, calib=CALIB, shown=shown))
-            tests = {"diseases": {x["id"]: x for x in w["diseases"]}, "separate": w["separate"]}
+            tests = {"diseases": {x["id"]: x for x in w["diseases"]}, "separate": w["separate"],
+                     "virtual_panel": w.get("virtual_panel")}
         else:                                  # each list's tests from its own ranking
             rare_shown, common_shown = [d for d, _ in lists["rare"]], [d for d, _ in lists["common"]]
             w = workup_json(wk_rare.build(case, ranking, ex, len(rare_shown), 3, calib=CALIB, shown=rare_shown))
-            tests = {"diseases": {x["id"]: x for x in w["diseases"]}, "separate": w["separate"]}
+            tests = {"diseases": {x["id"]: x for x in w["diseases"]}, "separate": w["separate"],
+                     "virtual_panel": w.get("virtual_panel")}
             if common_shown:
                 wc = workup_json(wk.build(case, cranking, ex, len(common_shown), 3, calib=CALIB_COMMON,
                                           shown=common_shown))
@@ -248,11 +250,19 @@ case, ex, ranking, lists, tests, prob, ctx = analyse(case_path, dropped)
 if followup:
     followup["after"] = {d: prob(d, p) for lst in lists.values() for d, p in lst}
     followup["before"] = {d: followup["before"].get(d) for d in set(followup["before"]) | set(followup["after"])}
-    # a gene result classified pathogenic / likely pathogenic confirms the shown diseases of that gene
-    causal = {gn for x in rows if x.get("kind") == "positive" and (x.get("classification") or "") in
-              ("pathogenic", "likely pathogenic") for gn in x.get("genes", [])}
-    hits = [d for d in followup["after"] if wk is not None and causal & set(wk.genes.get(d, ()))]
-    followup["confirmed"], followup["same_gene"] = hits[:1], hits[1:]     # several diseases of one gene: the best-ranked
+    # each shown disease's status as `followup` gives it (hoofbeats/followup.py statuses): a gene result classified
+    # pathogenic / likely pathogenic confirms, of that gene's diseases, the best-ranked one whose inheritance fits the
+    # variant's zygosity ("heterozygous" in the details: a dominant disease); the gene's other diseases fit less
+    if wk_rare is not None:
+        from hoofbeats.followup import statuses
+        names = lambda d: RC.db.names.get(d) or r.db.names.get(d, d)
+        after = {"top": [{"id": d, "name": names(d)} for lst in lists.values() for d, _ in lst], "tests": tests}
+        st_ = statuses(wk_rare, before, after, rows, followup["after"])
+    else:
+        st_ = []
+    followup["status"] = {x["id"]: {"status": x["status"], "why": x["why"]} for x in st_}
+    followup["confirmed"] = [x["id"] for x in st_ if x["status"] == "confirmed"]
+    followup["same_gene"] = [x["id"] for x in st_ if x["status"] == "same gene, fits less"]
 
 
 def explain_with_model(pack, d, p, runner):
@@ -365,7 +375,7 @@ out = {"ranking": "combined" if CR is not None else "ranker", "case": case.case_
        "images": [{"path": x["path"], "modality": x.get("modality", ""), "name": Path(x["path"]).name}
                   for x in raw.get("images") or []],
        "images_described_by": IMAGES["described_by"], "images_note": IMAGES["note"],
-       "separate": tests["separate"], "followup": followup, "can_enter_results": "case_id" in json.loads(Path(a.case).read_text()),
+       "separate": tests["separate"], "virtual_panel": tests.get("virtual_panel"), "followup": followup, "can_enter_results": "case_id" in json.loads(Path(a.case).read_text()),
        "lists": {}}
 for label, lst in lists.items():
     out["lists"][label] = []

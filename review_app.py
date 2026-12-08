@@ -913,6 +913,9 @@ def page_results():
                     "**Updated with your test results.**  \n") + "; ".join(lines))
         for w in [x.get("warning") for x in fu.get("results") or [] if x.get("warning")]:
             st.warning(w[0].upper() + w[1:] + ".")
+        for x in fu.get("results") or []:       # what each result did to the case
+            if x.get("effect"):
+                st.caption(f"{x['test']}: {x['result']} → " + "; ".join(x["effect"]))
 
     def boxed(key):
         try:
@@ -923,15 +926,20 @@ def page_results():
     def short(name, n=48):
         return name if len(name) <= n else name[:n - 1].rstrip(" ,") + "…"
 
+    def why(d):         # the follow-up's reason for this disease's status, shown on hover
+        return html.escape(((fu or {}).get("status") or {}).get(d["id"], {}).get("why", ""), quote=True)
+
     def status(d):
         if d["id"] in confirmed_ids:
-            return "<span class='pill ok'>Molecular evidence reported: needs clinical review</span>"
+            return f"<span class='pill ok' title='{why(d)}'>Molecular evidence reported: needs clinical review</span>"
         if actions["picked"] == d["id"]:
             return "<span class='pill pick'>Your pick</span>"
         if d["id"] in actions["rejected"]:
             return "<span class='pill out'>Ruled out</span>"
         if d["id"] in (fu or {}).get("same_gene", []):
-            return "<span class='pill out'>Same gene, fits less well</span>"
+            return f"<span class='pill out' title='{why(d)}'>Same gene, fits less well</span>"
+        if ((fu or {}).get("status") or {}).get(d["id"], {}).get("status") == "strongly supported":
+            return f"<span class='pill ok' title='{why(d)}'>Strongly supported by a test</span>"
         return ""
 
     def details(d, nxt=None, first=False):
@@ -1175,6 +1183,9 @@ def page_results():
                 cls_txt = " or ".join(dict.fromkeys(x["classification"] for x in gene_rows)) or "disease-causing"
                 st.markdown(f"A {cls_txt} variant was reported in **{genes_txt}**. This supports "
                             f"**{shown[confirmed_ids[0]]['name']}**, but the ranking cannot confirm a diagnosis.")
+                reason = ((fu or {}).get("status") or {}).get(confirmed_ids[0], {}).get("why")
+                if reason:
+                    st.caption(reason[0].upper() + reason[1:] + ".")
                 st.caption("Check the report (variant, zygosity, inheritance) against the findings, then record your "
                            "decision with Pick as most likely.")
             elif picked:
@@ -1232,6 +1243,18 @@ def page_results():
                     RESULTS.write_text(json.dumps(allr, indent=1))
                     if run(case_key, data["dropped"], with_results=False):
                         st.rerun()
+        vp = data.get("virtual_panel") or {}
+        if vp.get("genes"):
+            with st.expander("Ranked gene list for exome or genome analysis"):
+                g = vp["genes"]
+                st.markdown(", ".join(g[:25]) + (f" … ({len(g)} listed)" if len(g) > 25 else ""))
+                tiers = vp.get("tiers") or []
+                st.caption("If exome or genome sequencing is done, these are the genes to look at first, in this order "
+                           "(genes of the diseases above, weighted by their probability)."
+                           + (" In the evaluation phenopackets the first " + " / ".join(str(t["n"]) for t in tiers)
+                              + " genes held the causal gene in "
+                              + " / ".join(f"{t['found_in_calibration_cases']:.0%}" for t in tiers) + " of cases."
+                              if tiers else ""))
         st.download_button("Download a summary for the chart", summary_text(), width="stretch",
                            file_name=f"hoofbeats_{data['case']}.txt", mime="text/plain")
         if st.button("Start a new patient", width="stretch"):
