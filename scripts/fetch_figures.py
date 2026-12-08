@@ -1,122 +1,114 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import os
-import re
 import sys
-import urllib.request
-import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import urlparse, parse_qs
 
-BUCKET = "https://pmc-oa-opendata.s3.amazonaws.com"
-OPEN = re.compile(r"^CC", re.I)
-REF = re.compile(r"\bFig(?:ure)?s?\.?\s*(\d+)", re.I)
-MODALITY = [("MRI", r"\bMRI?\b|magnetic resonance|T1-?weighted|T2-?weighted"), ("CT", r"\bCT\b|computed tomograph"),
-            ("Ultrasound", r"ultraso|sonograph|echocardiogra|doppler"), ("X-ray", r"x-ray|radiograph"),
-            ("Photo", r"photograph|appearance|skin|mucosa|face|hump|striae|clinical (?:image|feature)|pigmentation")]
-XLINK = "{http://www.w3.org/1999/xlink}href"
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from hoofbeats import figures as fg  # noqa: E402
+from hoofbeats.pmc import load_case_text  # noqa: E402
 
-
-def get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "hoofbeats-fetch-figures"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read()
+INDEX = fg.FIGS / "index.json"
+MANIFEST = Path("pmc_eval/manifest_v1.json")
+CANCER_SETS = Path("data/cancer_sets")
 
 
-def https(s3_url: str) -> tuple[str, str | None]:
-    u = urlparse(s3_url)
-    return BUCKET + u.path, (parse_qs(u.query).get("md5") or [None])[0]
+def case_files(paths):
+    # case files (examples, intake format): id, PMCID or PMID, note text, and where to write the images
+    for p in paths:
+        c = json.loads(Path(p).read_text())
+        src = c.get("source") or {}
+        pmids = [x.split(":")[-1] for x in c.get("source_pmids", [])] + ([src["pmid"]] if src.get("pmid") else [])
+        yield {"id": c.get("case_id") or Path(p).stem, "pmcid": src.get("pmcid") or "", "pmid": (pmids or [""])[0],
+               "text": c.get("note_text") or "", "file": Path(p)}
 
 
-def versions(pmcid: str) -> list[str]:
-    xml = get(f"{BUCKET}/?list-type=2&delimiter=/&prefix={pmcid}.").decode()
-    found = re.findall(rf"<Prefix>({re.escape(pmcid)}\.\d+)/</Prefix>", xml)
-    return sorted(set(found), key=lambda v: int(v.rsplit(".", 1)[1]))
+def manifest_cases(path):
+    for c in json.loads(Path(path).read_text())["cases"]:
+        try:
+            text = load_case_text(c)
+        except SystemExit as e:
+            print(f"[figures] {e}; run python eval_text.py fetch first", file=sys.stderr)
+            continue
+        yield {"id": c["case_id"], "pmcid": c["pmcid"], "pmid": c.get("pmid", ""), "text": text}
 
 
-def modality(caption: str) -> str:
-    kinds = [m for m, rx in MODALITY if re.search(rx, caption, re.I)]
-    return kinds[0] if len(kinds) == 1 else "Other"
-
-
-def figures(xml: bytes) -> list[dict]:
-    out = []
-    for fig in ET.fromstring(xml).iter("fig"):
-        label = " ".join("".join(fig.find("label").itertext()).split()) if fig.find("label") is not None else ""
-        num = re.search(r"\d+", label)
-        cap = " ".join("".join(fig.find("caption").itertext()).split()) if fig.find("caption") is not None else ""
-        files = [g.get(XLINK) for g in fig.iter("graphic") if g.get(XLINK)]
-        if num and files:
-            out.append({"number": int(num.group()), "label": label, "caption": cap, "files": files})
-    return out
-
-
-def fetch(example: Path, out_dir: Path, version: str | None, dry: bool, log=print) -> list[dict]:
-    case = json.loads(example.read_text())
-    src = case.get("source") or {}
-    pmcid, note = src.get("pmcid"), case.get("note_text") or ""
-    cited = sorted({int(n) for n in REF.findall(note)})
-    if not pmcid or not cited:
-        log(f"{example.name}: no PMC article or no figure cited in the note; skipped")
-        return []
-    have = versions(pmcid)
-    if not have:
-        log(f"{example.name}: {pmcid} is not in the PMC Open Access cloud dataset; skipped")
-        return []
-    ver = version or have[0]
-    meta = json.loads(get(f"{BUCKET}/{ver}/{ver}.json"))
-    lic = meta.get("license_code") or ""
-    if not OPEN.search(lic):
-        log(f"{example.name}: {ver} licence is '{lic}', not open for reuse; skipped")
-        return []
-    media = {Path(urlparse(u).path).stem: u for u in meta.get("media_urls", [])}
-    xml_url, _ = https(meta["xml_url"])
-    images = []
-    for fig in (f for f in figures(get(xml_url)) if f["number"] in cited):
-        for name in fig["files"]:
-            s3 = media.get(Path(name).stem)
-            if not s3:
-                log(f"{example.name}: {fig['label']}: {name} not among the article's media files")
-                continue
-            url, md5 = https(s3)
-            dest = out_dir / Path(urlparse(url).path).name
-            rel = Path(os.path.relpath(dest.resolve(), example.resolve().parent)).as_posix()
-            images.append({"path": rel, "id": fig["label"], "modality": modality(fig["caption"])})
-            log(f"{example.name}: {fig['label']} ({images[-1]['modality']}) <- {url}")
-            if dry:
-                continue
-            data = get(url)
-            if md5 and hashlib.md5(data).hexdigest() != md5:
-                raise SystemExit(f"{url}: checksum does not match")
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_bytes(data)
-    if images and not dry:
-        case["images"] = images
-        case["source"] = {**src, "figures": {"version": ver, "licence": lic,
-                                             "from": f"{BUCKET}/{ver}/", "cited_in_note": cited}}
-        example.write_text(json.dumps(case, indent=1, ensure_ascii=False) + "\n")
-    return images
+def jsonl_cases(path):
+    for line in Path(path).read_text().splitlines():
+        if line.strip():
+            x = json.loads(line)
+            yield {"id": x["id"], "pmcid": x.get("pmcid") or "", "pmid": str(x.get("pmid") or ""),
+                   "text": x.get("text") or x.get("note_text") or ""}
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description="Download the figures a published example's note cites from the "
-                                "PMC Cloud Service and add them to its images.")
-    p.add_argument("examples", nargs="*", type=Path, help="example case files (default: examples/published/*.json)")
-    p.add_argument("--out", type=Path, default=Path("examples/published/figures"))
-    p.add_argument("--version", help="article version, e.g. PMC11266075.1 (default: the lowest available)")
-    p.add_argument("--dry-run", action="store_true", help="list the figures without downloading or editing")
+    p = argparse.ArgumentParser(description="Download the figures that PMC case texts cite (PMC Cloud Service) and "
+                                            "attach them as images.")
+    p.add_argument("files", nargs="*", type=Path,
+                   help="case files (.json: images are copied next to them and added to the file) or record files "
+                        "(.jsonl with id, pmid or pmcid, and text: images are listed in the index)")
+    p.add_argument("--manifest", nargs="?", const=MANIFEST, type=Path, help=f"the frozen PMC text set ({MANIFEST})")
+    p.add_argument("--all", action="store_true", help="the published examples, the PMC text set and every "
+                                                      f"{CANCER_SETS}/*_selected.jsonl")
+    p.add_argument("--version", help="article version for a single article, e.g. PMC11266075.1")
+    p.add_argument("--dry-run", action="store_true", help="list the cited figures; download nothing")
     a = p.parse_args(argv)
-    files = a.examples or sorted(Path("examples/published").glob("*.json"))
-    n = 0
-    for f in files:
+
+    files = list(a.files) or ([] if a.manifest and not a.all else sorted(Path("examples/published").glob("*.json")))
+    if a.all:
+        files += sorted(Path("examples/published").glob("*.json")) + sorted(CANCER_SETS.glob("*_selected.jsonl"))
+        a.manifest = a.manifest or MANIFEST
+    cases = []
+    for f in dict.fromkeys(files):
+        cases += list(case_files([f]) if f.suffix == ".json" else jsonl_cases(f))
+    if a.manifest:
+        cases += list(manifest_cases(a.manifest))
+
+    for c in cases:
+        c["cited"] = fg.cited(c["text"])
+    cases = [c for c in cases if c["cited"]]
+    need = sorted({c["pmid"] for c in cases if not c["pmcid"] and c["pmid"]})
+    ids = fg.pmcids(need) if need and not a.dry_run else {}
+    for c in cases:
+        c["pmcid"] = c["pmcid"] or ids.get(c["pmid"], "")
+    print(f"[figures] {len(cases)} case(s) cite figures in {len({c['pmcid'] or c['pmid'] for c in cases})} paper(s)")
+    if a.dry_run:
+        for c in cases:
+            print(f"  {c['id']}: {c['pmcid'] or 'PMID ' + c['pmid']}: figure(s) {', '.join(map(str, c['cited']))}")
+        return
+
+    index = json.loads(INDEX.read_text()) if INDEX.exists() else {}
+    got = skipped = 0
+    for c in cases:
+        if not c["pmcid"]:
+            skipped += 1
+            continue
         try:
-            n += len(fetch(f, a.out / f.stem, a.version, a.dry_run))
-        except OSError as e:
-            print(f"{f.name}: could not reach the PMC Cloud Service ({e})", file=sys.stderr)
-    print(f"{n} figure file(s)" + (" found" if a.dry_run else " saved and added to the examples' images"))
+            res = fg.figures(c["pmcid"], c["cited"], a.version)
+        except Exception as e:
+            print(f"[figures] {c['id']}: {c['pmcid']}: {e}", file=sys.stderr)
+            skipped += 1
+            continue
+        if res.get("skipped") or not res["images"]:
+            print(f"[figures] {c['id']}: {c['pmcid']}: {res.get('skipped') or 'no cited figure found'}")
+            skipped += 1
+            continue
+        got += 1
+        entry = {k: res[k] for k in ("pmcid", "version", "licence", "images", "missing")}
+        index[c["id"]] = entry
+        if c.get("file"):
+            case = json.loads(c["file"].read_text())
+            case["images"] = fg.copy_to(res["images"], c["file"].parent / "figures" / c["file"].stem, c["file"].parent)
+            case["source"] = {**(case.get("source") or {}), "figures": {
+                "version": res["version"], "licence": res["licence"], "cited_in_note": c["cited"],
+                "from": f"{fg.BUCKET}/{res['version']}/"}}
+            c["file"].write_text(json.dumps(case, indent=1, ensure_ascii=False) + "\n")
+        print(f"[figures] {c['id']}: {c['pmcid']}: " + ", ".join(f"{i['id']} ({i['modality']})" for i in res["images"])
+              + (f"; not found: {', '.join(map(str, sorted(set(res['missing']))))}" if res["missing"] else ""))
+    INDEX.parent.mkdir(parents=True, exist_ok=True)
+    INDEX.write_text(json.dumps(index, indent=1) + "\n")
+    print(f"[figures] {got} case(s) with figures, {skipped} without; index: {INDEX}")
 
 
 if __name__ == "__main__":
