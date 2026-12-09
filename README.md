@@ -502,3 +502,11 @@ HPO and annotations (HPO license), Phenopacket Store (BSD-3), MAxO, LOINC2HPO, N
 redistributing), MedGemma (HAI-DEF terms). Scoring follows LIRICAL (Robinson et al., AJHG 2020).
 
 This is a research tool. It is not for clinical decisions.
+## License
+
+The code and documentation in this repository are released under the GNU General Public License v3.0 (see `LICENSE`). The license does not cover third-party data, ontologies or models, which keep their own licenses and notices (see Data and credits above).
+
+© 2026 Anushree Bhure, Han Nguyen, Deepanjali Thota, Kumar Chaudhary, Varshan Reddy Mallipeddi
+
+Developed as a course project for CSE 576: Topics in NLP, Fall 2026, at Arizona State University.
+Course instructor: Dr. Vivek Gupta.
