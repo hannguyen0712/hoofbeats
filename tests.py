@@ -4029,6 +4029,17 @@ class TestPredispositionReport(unittest.TestCase):
         self.assertEqual(rows[0], ["Disease A", 3, 1, "100", "0", "Lookalike (not a CPS)"])
         self.assertEqual(summary, {"each disease once": [50.0, 50.0], "without Disease A (3 patients)": [0.0, 100.0]})
 
+    def test_numbers_regions(self):
+        import tempfile
+        from eval_numbers import cap, fill
+        self.assertEqual(cap("fresh2"), "FreshTwo")
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d, "README.md")
+            f.write_text("a\n<!-- numbers:t -->\n<!-- /numbers -->\nb\n<!-- numbers:other -->\nold\n<!-- /numbers -->\n")
+            self.assertEqual(fill(f, {"t": "| x |"}), 1)
+            self.assertEqual(fill(f, {"t": "| y |"}), 1)
+            self.assertEqual(f.read_text(), "a\n<!-- numbers:t -->\n| y |\n<!-- /numbers -->\nb\n<!-- numbers:other -->\nold\n<!-- /numbers -->\n")
+
     def test_llm_referral_parsing(self):
         import eval_llm_referral as m
         text, n = m.without_masked("A boy with [masked] syndrome. He had a renal tumour. His father had [masked].")
