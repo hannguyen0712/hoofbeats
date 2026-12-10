@@ -2,6 +2,7 @@
 #   python eval_predisposition.py notes                  dev half of data/cancer_sets -> results/oncology/predisposition_dev.md
 #   python eval_predisposition.py notes --half fresh     the *_fresh.jsonl papers, once (a rerun needs --again)
 #   python eval_predisposition.py tp53 <csv>             test families -> results/oncology/predisposition_tp53_test.md
+#   python eval_predisposition.py cues <half>            adds the cue column to a run made before cues were recorded
 import argparse
 import json
 import math
@@ -98,12 +99,34 @@ def notes(a):
             continue
         c = cs.note_case(x, e.r.ont, ext, e.r.db.names)
         rows.append({"id": x["id"], "label": x["label"] or "", "group": "syndrome" if x["label"] else "other tumour",
-                     **assess(e, c, hb.leak(c), pr.relatives(c))})
+                     **assess(e, c, hb.leak(c), pr.relatives(c)), "cues": "; ".join(c.meta.get("cues", []))})
         if i % 100 == 0:
             print(f"[predisposition] {i}", flush=True)
     df = pd.DataFrame(rows)
     df.to_csv(OUT / f"predisposition_{a.half}_cases.csv", index=False)
+    report(df, a.half, reruns if a.half == "fresh" else 0)
+
+
+def cue_section(pos, neg) -> list[str]:
+    # syndrome notes that say no more than the masked note shows: no leftover abbreviation, inheritance wording or test result
+    if "cues" not in pos:
+        return []
+    has = lambda d: d.cues.fillna("").astype(str).str.len() > 0
+    pct = lambda v: f"{100 * np.mean(v):.1f}" if len(v) else "-"
+    rows = [[name, len(d), pct(d.criteria.astype(bool)), pct(d.refer.astype(bool)), pct(d.family_rank_evidence <= 1),
+             pct(d.family_rank_evidence <= 3)]
+            for name, d in (("no cue (closest to an undiagnosed patient)", pos[~has(pos)]), ("a cue", pos[has(pos)]), ("all", pos))]
+    return ["## Syndrome notes that already reveal the diagnosis",
+            f"A cue is a syndrome abbreviation or eponym, inheritance wording or a genetic test result in the note "
+            f"(hoofbeats/cancer_sets.cues). {pct(has(pos))}% of syndrome notes and {pct(has(neg))}% of other tumour notes "
+            "have one. The reader takes no findings from these words, but notes with a cue describe a known diagnosis, "
+            "usually more fully, so the no-cue row is the better estimate for an undiagnosed patient.",
+            table(["syndrome notes", "notes", "any criterion %", "referred %", "family Top-1 %", "family Top-3 %"], rows)]
+
+
+def report(df, half, reruns=0):
     pos, neg = df[df.group == "syndrome"], df[df.group == "other tumour"]
+    a = argparse.Namespace(half=half)
     pct = lambda v: f"{100 * np.mean(v):.1f}" if len(v) else "-"
     hit = lambda s, col, k: pct(s[col] <= k)
     sens_spec = lambda col: [pct(pos[col]), pct(~neg[col].astype(bool))]
@@ -135,7 +158,8 @@ def notes(a):
                  ["probability share on syndromes", f"{auc(pos.share, neg.share):.2f}"],
                  ["expected testing yield", f"{auc(pos['yield'].fillna(0), neg['yield'].fillna(0)):.2f}"],
                  [f"PREMM5 ({', '.join(LYNCH_LABELS)} notes against other tumour notes)",
-                  f"{auc(pos[pos.label.isin(LYNCH_LABELS)].premm5.fillna(0), neg.premm5.fillna(0)):.2f}"]])]
+                  f"{auc(pos[pos.label.isin(LYNCH_LABELS)].premm5.fillna(0), neg.premm5.fillna(0)):.2f}"]]),
+             *cue_section(pos, neg)]
     by = pos.groupby("label").agg(n=("id", "size"), top3=("family_rank", lambda v: np.mean(v <= 3)),
                                   top3_ev=("family_rank_evidence", lambda v: np.mean(v <= 3)),
                                   whole=("patient_rules", "mean"), refer=("refer", "mean")).reset_index().sort_values("n", ascending=False)
@@ -185,6 +209,16 @@ def tp53(a):
     print("\n\n".join(parts))
 
 
+def add_cues(a):
+    # an earlier run's csv gets the cue column from the unmasked notes; nothing is scored again
+    path = OUT / f"predisposition_{a.half}_cases.csv"
+    df = pd.read_csv(path)
+    text = {x["id"]: x["text"] for x in records(a.half)}
+    df["cues"] = ["; ".join(cs.cues(text[i])) if i in text else "" for i in df.id]
+    df.to_csv(path, index=False)
+    report(df, a.half)
+
+
 def main():
     p = argparse.ArgumentParser(description="the cancer predisposition module on notes and TP53 carriers")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -195,8 +229,10 @@ def main():
     s = sub.add_parser("tp53")
     s.add_argument("csv")
     s.add_argument("--half", choices=["dev", "test"], default="test")
+    s = sub.add_parser("cues")
+    s.add_argument("half", choices=["dev", "fresh"])
     a = p.parse_args()
-    {"notes": notes, "tp53": tp53}[a.cmd](a)
+    {"notes": notes, "tp53": tp53, "cues": add_cues}[a.cmd](a)
 
 
 if __name__ == "__main__":

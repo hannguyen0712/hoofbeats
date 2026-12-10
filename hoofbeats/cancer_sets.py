@@ -362,7 +362,8 @@ def label(rec, truth) -> str | None:
 
 def mentions_cps(rec) -> bool:
     blob = rec["title"] + "\n" + rec["text"]
-    return bool(GENE_WORD.search(blob)) or any(re.search(txt, blob, re.I) for _, txt, _ in ALIASES)
+    return (bool(GENE_WORD.search(blob)) or any(re.search(txt, blob, re.I) for _, txt, _ in ALIASES)
+            or bool(ABBREV.search(blob) or EPONYM.search(blob)))
 
 
 def other_tumour(rec) -> bool:
@@ -377,10 +378,35 @@ MASK = {"DICER1": r"\bdicer1\b(?:[- ](?:tumou?r predisposition )?syndrome)?|pleu
         "Heritable retinoblastoma": r"\b(hereditary|heritable|familial)\b(?= retinoblastoma)"}
 
 
+# syndrome abbreviations (capitals only) and eponyms that ALIASES misses, e.g. "TSC", "Birt-Hogg-Dub\u00e9" with en dashes
+ABBREV = re.compile(r"\b(?:TSC|BHD|PJS|JPS|XP|LFS|FAP|AFAP|VHL|HLRCC|PHTS|HBOC|CMMRD|BCNS|NBCCS|MEN ?(?:1|2|2A|2B|I|II|IIA|IIB))\b")
+DASH = r"[\s\-\u2010-\u2015]*"
+EPONYM = re.compile(rf"birt{DASH}hogg{DASH}dub[e\u00e9]|(?:von )?recklinghausen|bourneville|gorlin{DASH}goltz|\bgoltz\b|\bwermer|"
+                    rf"\bsipple|\bturcot|bannayan{DASH}riley{DASH}ruvalcaba|nae?void basal{DASH}cell carcinoma syndrome|"
+                    rf"basal{DASH}cell nae?vus syndrome|multiple endocrine neoplasia|muir{DASH}torre|\breed(?:'s)? syndrome|"
+                    rf"hippel{DASH}lindau", re.I)
+# wording that tells a reader the diagnosis is already known; kept in the text, recorded per note
+CUES = {"inheritance wording": re.compile(r"\b(?:germ-?line|hereditary|heritable|inherited|autosomal dominant|pathogenic "
+                                          r"variant|mutation carrier|predisposition syndrome)\b", re.I),
+        "genetic test result": re.compile(r"genetic testing (?:revealed|showed|confirmed|identified)|molecular (?:testing|"
+                                          r"analysis) (?:revealed|showed|confirmed)|heterozygous (?:pathogenic )?(?:variant|"
+                                          r"mutation)|\bc\.\d+", re.I)}
+
+
 def mask(text: str) -> str:
     for lab, txt, _ in ALIASES:
         text = re.sub(MASK.get(lab, txt), "[masked]", text, flags=re.I)
+    text = EPONYM.sub("[masked]", ABBREV.sub("[masked]", text))
     return GENE_WORD.sub("[masked]", text)
+def cues(text: str) -> list[str]:
+    # on the unmasked note: what besides the syndrome's own name says the diagnosis is known (a spectrum check: case
+    # reports of a diagnosed syndrome describe it more fully than an undiagnosed patient's note would)
+    for lab, txt, _ in ALIASES:
+        text = re.sub(MASK.get(lab, txt), "[masked]", text, flags=re.I)
+    out = ["syndrome abbreviation or eponym"] if ABBREV.search(text) or EPONYM.search(text) else []
+    return out + [k for k, r in CUES.items() if r.search(text)]
+
+
 
 
 def genes_mentioned(text: str) -> list[str]:
@@ -428,4 +454,5 @@ def note_case(rec, ont, ext, names) -> Case:
     c.truth, c.source_pmids = list(rec["truth"]), [f"PMID:{rec['pmid']}"] if rec.get("pmid") else []
     c.genes = genes_mentioned(rec["text"])
     c.meta["markers"] = tumour_markers(rec["text"])
+    c.meta["cues"] = cues(rec["text"])
     return c

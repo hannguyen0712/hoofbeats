@@ -3995,6 +3995,15 @@ class TestCancerSets(unittest.TestCase):
         self.assertEqual(cs.mask("Bilateral retinoblastoma; hereditary retinoblastoma."),
                          "Bilateral retinoblastoma; [masked] retinoblastoma.")
 
+    def test_mask_abbreviations_and_cues(self):
+        from hoofbeats import cancer_sets as cs
+        self.assertEqual(cs.mask("Known TSC; Birt\u2013Hogg\u2013Dub\u00e9 syndrome; Gorlin-Goltz; xp and tsc in lower case."),
+                         "Known [masked]; [masked] syndrome; [masked]-[masked]; xp and tsc in lower case.")
+        self.assertEqual(cs.cues("Lynch syndrome was diagnosed in this 40-year-old with colon cancer."), [])
+        self.assertEqual(cs.cues("Hereditary leiomyomatosis and renal cell cancer in a woman with fibroids."), [])
+        self.assertEqual(cs.cues("Known BHD. Genetic testing revealed a germline variant, c.1285dupC."),
+                         ["syndrome abbreviation or eponym", "inheritance wording", "genetic test result"])
+
 
 class TestFhir(unittest.TestCase):
     ISS = "https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4"

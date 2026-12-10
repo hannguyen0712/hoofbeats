@@ -84,6 +84,7 @@ hoofbeats/grounding.py  Stage 3: evidence packs and sentence checks
 hoofbeats/pubmed.py     PubMed evidence
 hoofbeats/oncology.py   cancer predisposition check: syndrome families, referral level, family-history rules
 hoofbeats/markers.py    tumour results in notes (MMR, SDHB, SMARCB1/SMARCA4, DICER1)
+hoofbeats/predisposition.py   whole-patient criteria, PREMM5, carrier risks by age, pedigree likelihood, expected yield
 hoofbeats/tumour_markers.tsv  germline fraction by marker and tumour type, with sources
 hoofbeats/cancer_sets.py      TP53 database, PMC-Patients and MultiCaRe loaders
 hoofbeats/report.py     figures, tables and notes from saved runs
@@ -179,6 +180,50 @@ python eval_cancer_sets.py relabel      # saved note results under the current t
   `--half test` run records the reader version, and later runs with a changed reader are marked as re-tests.
 - `pairs`: compares what the reader takes from a note with the curated phenopacket of the same patient, and the
   ranking from each.
+
+### Whole-patient criteria, carrier risks and expected yield
+
+`hoofbeats/predisposition.py` adds to the cancer predisposition check (it runs inside `oncology.check`, so the card,
+`diagnose --oncology` and the evaluations all get it):
+
+- **Whole-patient criteria.** Two or more primary cancers, bilateral breast cancer, two tumours of one syndrome
+  (MEN1, MEN2, VHL, breast and ovarian), polyp counts, the Jongmans checklist for children, and the published clinical
+  diagnostic criteria for NF1, tuberous sclerosis, NF2-related schwannomatosis, Birt-Hogg-Dube, HLRCC and Gorlin
+  syndrome, counted as major and minor features. Counts and ages the findings cannot hold ("numerous cafe-au-lait
+  spots", "a jaw cyst removed at the age of 8") are read from the note. Each raises the level to at least germline
+  review suggested, with its source.
+- **PREMM5** for Lynch syndrome (Kastrinos et al., J Clin Oncol 2017), from the patient's and relatives' cancers and
+  ages; a criterion at 2.5% or more when a Lynch-spectrum cancer is present.
+- **Relatives** come from the family history table, or else from the note, with degree, side of the family, sex and age.
+- **Tumour and age evidence.** `resources/age_risk.tsv` (built by `scripts/build_age_risk.py`, which holds every cited
+  input) gives how much more often carriers develop each cancer at each age than the population: Lynch syndrome by gene
+  and sex (Prospective Lynch Syndrome Database), BRCA1/2 (Antoniou et al. 2003) and Li-Fraumeni (Mai et al. 2016),
+  against SEER (`resources/population_cancers.tsv`). A cancer at an age gives a likelihood ratio among cancer patients
+  of that age.
+- **Pedigree likelihood.** Each relative's cancers are scored the same way, weighted by the chance that relative carries
+  the patient's variant under dominant inheritance from either parent.
+- Both are added to the combined ranking of the matching syndromes (Li-Fraumeni, Lynch, HBOC) with weights 4 and 8,
+  tuned on the dev case-report notes by syndrome-family MRR in the oncology repository.
+- **Expected yield.** The chance a germline panel finds a pathogenic variant: 13.3% of unselected adults with cancer
+  (INTERCEPT; odds x1.38 below 50) and 8.5% of children (Zhang et al. 2015), updated by the gene likelihood ratios
+  weighted by each gene's share of carriers; PREMM5 or a tumour result's germline fraction is used when higher.
+
+```bash
+python eval_predisposition.py notes                  # dev half -> results/oncology/predisposition_dev.md
+python eval_predisposition.py notes --half fresh     # papers never used before (eval_cancer_sets.py filter --fresh), once
+python eval_predisposition.py tp53 GermlineDownload_r21.csv     # test families
+```
+
+`notes` reports the ranking with and without the carrier evidence, sensitivity and specificity of each referral
+signal, and AUCs; `tp53` ranks Li-Fraumeni four ways (no evidence, tumour and age, pedigree, both). The fresh set
+writes `results/oncology/predisposition_fresh_started.json`, and a second run needs `--again`. The note test half
+was read once by `eval_cancer_sets.py`, so it is not offered here.
+
+Masking also removes syndrome abbreviations and eponyms ("TSC", "Birt-Hogg-Dube", "Gorlin-Goltz"). Each note records
+its cues (`cancer_sets.cues`): a leftover abbreviation, inheritance wording or a genetic test result, which tell a
+reader the diagnosis is already known. `notes` reports syndrome notes with and without a cue; the no-cue row is the
+better estimate for an undiagnosed patient. `python eval_predisposition.py cues fresh` adds the column to a run made
+before cues were recorded, without scoring again.
 
 ### Case notes for the published examples
 
