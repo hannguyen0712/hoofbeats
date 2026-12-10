@@ -1,0 +1,203 @@
+# hoofbeats/predisposition.py on the case-report notes and the NCI TP53 database
+#   python eval_predisposition.py notes                  dev half of data/cancer_sets -> results/oncology/predisposition_dev.md
+#   python eval_predisposition.py notes --half fresh     the *_fresh.jsonl papers, once (a rerun needs --again)
+#   python eval_predisposition.py tp53 <csv>             test families -> results/oncology/predisposition_tp53_test.md
+import argparse
+import json
+import math
+import time
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+import hoofbeats.__main__ as hb
+from eval_cancer_sets import Engine, _half, read_jsonl
+from hoofbeats import cancer_sets as cs
+from hoofbeats import oncology as on
+from hoofbeats import predisposition as pr
+from hoofbeats.data import Extractor
+from hoofbeats.evaluate import table, using
+from hoofbeats.similar import CombinedRanker as C
+
+OUT, DATA = Path("results/oncology"), Path("data/cancer_sets")
+FILES = {"dev": ("pmc_selected.jsonl", "multicare_selected.jsonl"), "fresh": ("pmc_fresh.jsonl", "multicare_fresh.jsonl")}
+FOCUS = ("Li-Fraumeni", "Lynch", "HBOC")
+LYNCH_LABELS = ("Lynch", "Muir-Torre", "CMMRD")
+SETTINGS = (("without the evidence", {"tumour_age": 0.0, "pedigree": 0.0}), ("tumour and age only", {"pedigree": 0.0}),
+            ("pedigree only", {"tumour_age": 0.0}), ("both (current weights)", {}))
+
+
+def records(half):
+    # dev: the tuning half of the selected notes (the test half was read once in eval_cancer_sets); fresh: every note
+    seen = {}
+    for f in FILES[half]:
+        if not (DATA / f).exists():
+            continue
+        for x in read_jsonl([DATA / f]):
+            k = x.get("paper") or x["id"]
+            if seen.setdefault(k, x["source"]) == x["source"] and (half == "fresh" or _half(k) == "tune"):
+                yield x
+
+
+def ranked(e, c, ex, rel, weights=None):
+    bare, keep = replace(c, genes=[]), dict(pr.WEIGHTS)
+    pr.WEIGHTS.update(weights or {})
+    try:
+        with using(e.cr.r, **C.RANKER):
+            return pr.ranked(e.cr, bare, ex, rel)
+    finally:
+        pr.WEIGHTS.clear()
+        pr.WEIGHTS.update(keep)
+
+
+def assess(e, c, ex, rel) -> dict:
+    fr = lambda o: on.family_rank(e.r, o, c.truth, e.cps) if c.truth else math.nan
+    base, ev = ranked(e, c, ex, rel, SETTINGS[0][1]), ranked(e, c, ex, rel)
+    ref = on.check(e.r, replace(c, genes=[]), ev, ex, 10, rel or None, c.meta.get("markers") or [])["referral"]
+    pm, y = ref.get("premm5"), ref.get("expected_yield")
+    return {"family_rank": fr(base), "family_rank_evidence": fr(ev), "share": ref["share"],
+            "share_flag": ref["share"] >= on.FLAG, "model": ref["in_scope"] and ref["score"] >= on.REFERRAL["suggested"],
+            "family_rules": bool(ref["family_rules"]), "markers": bool(ref["markers"]), "tumour_rules": bool(ref["tumour_rules"]),
+            "patient_rules": bool(ref["patient_rules"]),
+            "criteria": bool(ref["family_rules"] or ref["markers"] or ref["tumour_rules"] or ref["patient_rules"]),
+            "refer": ref["refer"], "level": ref["level"], "yield": y["yield"] if y else math.nan,
+            "premm5": pm["probability"] if pm and pm["lynch_cancer"] else math.nan,
+            "rules": "; ".join(w["rule"] for w in ref["patient_rules"])}
+
+
+def auc(pos, neg) -> float:
+    pos, neg = np.asarray(pos, float), np.asarray(neg, float)
+    if not len(pos) or not len(neg):
+        return math.nan
+    return float((pos[:, None] > neg[None]).mean() + 0.5 * (pos[:, None] == neg[None]).mean())
+
+
+def lock(half, again):
+    guard = OUT / f"predisposition_{half}_started.json"
+    if guard.exists() and not again:
+        raise SystemExit(f"the {half} set was already run ({guard}); it is a one-time test. --again reruns it and records the rerun")
+    runs = json.loads(guard.read_text())["runs"] if guard.exists() else []
+    guard.write_text(json.dumps({"runs": runs + [{"time": time.strftime("%Y-%m-%d %H:%M"), "weights": dict(pr.WEIGHTS)}]}, indent=1))
+    return len(runs)
+
+
+def notes(a):
+    OUT.mkdir(parents=True, exist_ok=True)
+    if a.half == "fresh":
+        if not any((DATA / f).exists() for f in FILES["fresh"]):
+            raise SystemExit("no *_fresh.jsonl in data/cancer_sets: run eval_cancer_sets.py filter <source> <path> --fresh")
+        reruns = lock("fresh", a.again)
+    e = Engine()
+    ext, truth, rows = Extractor(e.r.ont), cs.alias_truth(e.r), []
+    for i, x in enumerate(records(a.half)):
+        if a.limit and i >= a.limit:
+            break
+        if x["label"] and cs.label(x, truth) != x["label"]:
+            continue
+        c = cs.note_case(x, e.r.ont, ext, e.r.db.names)
+        rows.append({"id": x["id"], "label": x["label"] or "", "group": "syndrome" if x["label"] else "other tumour",
+                     **assess(e, c, hb.leak(c), pr.relatives(c))})
+        if i % 100 == 0:
+            print(f"[predisposition] {i}", flush=True)
+    df = pd.DataFrame(rows)
+    df.to_csv(OUT / f"predisposition_{a.half}_cases.csv", index=False)
+    pos, neg = df[df.group == "syndrome"], df[df.group == "other tumour"]
+    pct = lambda v: f"{100 * np.mean(v):.1f}" if len(v) else "-"
+    hit = lambda s, col, k: pct(s[col] <= k)
+    sens_spec = lambda col: [pct(pos[col]), pct(~neg[col].astype(bool))]
+    focus = pos[pos.label.isin(FOCUS)]
+    parts = [f"# Cancer predisposition module on case-report notes ({a.half}, {time.strftime('%Y-%m-%d')})",
+             (f"Fresh set, run {'once' if not reruns else f'again ({reruns} earlier run(s)): report it as a re-test'}. "
+              if a.half == "fresh" else "")
+             + f"{len(pos)} syndrome notes, {len(neg)} other tumour notes; names masked, rules reader, each note's paper "
+               "removed from the knowledge base. Ranks are syndrome families among the 304 syndromes (combined ranking).",
+             table(["", "family Top-1 / Top-3 / Top-10 %"], [
+                 ["without the tumour-age and pedigree evidence", " / ".join(hit(pos, "family_rank", k) for k in (1, 3, 10))],
+                 ["with the evidence", " / ".join(hit(pos, "family_rank_evidence", k) for k in (1, 3, 10))],
+                 [f"{', '.join(FOCUS)} notes ({len(focus)}): without", " / ".join(hit(focus, "family_rank", k) for k in (1, 3, 10))],
+                 [f"{', '.join(FOCUS)} notes: with", " / ".join(hit(focus, "family_rank_evidence", k) for k in (1, 3, 10))]]),
+             "## Referral: syndrome notes referred (sensitivity) and other tumour notes not referred (specificity)",
+             table(["signal", "sensitivity %", "specificity %"], [
+                 ["probability share on syndromes >= 1.4%", *sens_spec("share_flag")],
+                 ["referral model (germline review suggested or higher)", *sens_spec("model")],
+                 ["family history criteria (from the note)", *sens_spec("family_rules")],
+                 ["tumour result", *sens_spec("markers")],
+                 ["tumour testing guidelines", *sens_spec("tumour_rules")],
+                 ["whole-patient criteria (incl. PREMM5)", *sens_spec("patient_rules")],
+                 ["any criterion", *sens_spec("criteria")],
+                 ["referred (a criterion or the model)", *sens_spec("refer")],
+                 ["expected yield >= 20%", pct(pos["yield"] >= 0.2), pct(~(neg["yield"] >= 0.2))]]),
+             "Other tumour notes name no syndrome or predisposition gene, but some of those patients may carry one, so "
+             "specificity is a lower bound.",
+             table(["score", "AUC"], [
+                 ["probability share on syndromes", f"{auc(pos.share, neg.share):.2f}"],
+                 ["expected testing yield", f"{auc(pos['yield'].fillna(0), neg['yield'].fillna(0)):.2f}"],
+                 [f"PREMM5 ({', '.join(LYNCH_LABELS)} notes against other tumour notes)",
+                  f"{auc(pos[pos.label.isin(LYNCH_LABELS)].premm5.fillna(0), neg.premm5.fillna(0)):.2f}"]])]
+    by = pos.groupby("label").agg(n=("id", "size"), top3=("family_rank", lambda v: np.mean(v <= 3)),
+                                  top3_ev=("family_rank_evidence", lambda v: np.mean(v <= 3)),
+                                  whole=("patient_rules", "mean"), refer=("refer", "mean")).reset_index().sort_values("n", ascending=False)
+    parts.append("## By syndrome\n\n" + table(
+        ["syndrome", "notes", "family Top-3 %, without", "with evidence", "whole-patient criteria %", "referred %"],
+        [[x.label, x.n, f"{100 * x.top3:.0f}", f"{100 * x.top3_ev:.0f}", f"{100 * x.whole:.0f}", f"{100 * x.refer:.0f}"]
+         for x in by.itertuples()]))
+    (OUT / f"predisposition_{a.half}.md").write_text("\n\n".join(parts) + "\n")
+    print("\n\n".join(parts))
+
+
+def tp53(a):
+    OUT.mkdir(parents=True, exist_ok=True)
+    e, rows = Engine(), []
+    people = [x for x in cs.load_tp53(a.csv) if _half(x["family"]) == ("tune" if a.half == "dev" else "test")]
+    for i, x in enumerate(people):
+        c = x["case"]
+        ex, rel = hb.leak(c), pr.with_side(x["relatives"])
+        ranks = {name: on.family_rank(e.r, ranked(e, c, ex, rel, w), c.truth, e.cps) for name, w in SETTINGS}
+        ref = on.check(e.r, replace(c, genes=[]), ranked(e, c, ex, rel), ex, 10, rel or None)["referral"]
+        y = ref.get("expected_yield")
+        rows.append({"case": c.case_id, "family": x["family"], "proband": x["proband"], "n_tumours": len(x["tumours"]),
+                     "first_age": c.meta.get("age"), "relatives_with_tumour": x["relatives_with_tumour"], **ranks,
+                     "chompret": x["chompret"], "patient_rules": bool(ref["patient_rules"]), "refer": ref["refer"],
+                     "yield": y["yield"] if y else math.nan})
+        if i % 200 == 0:
+            print(f"[tp53] {i}/{len(people)}", flush=True)
+    df = pd.DataFrame(rows)
+    df.to_csv(OUT / f"predisposition_tp53_{a.half}_cases.csv", index=False)
+    hit = lambda s, col: " / ".join(f"{100 * np.mean(s[col] <= k):.1f}" for k in (1, 3, 10))
+    subsets = [("all carriers", df), ("probands", df[df.proband]), ("one tumour", df[df.n_tumours == 1]),
+               ("two or more tumours", df[df.n_tumours >= 2]), ("first tumour before 18", df[df.first_age < 18]),
+               ("with relatives' cancers", df[df.relatives_with_tumour > 0])]
+    parts = [f"# NCI TP53 database carriers, {a.half} families ({time.strftime('%Y-%m-%d')})",
+             "Every carrier with a tumour, from their tumours, ages and relatives' cancers. Li-Fraumeni counts as found when "
+             "its syndrome family is ranked first / in the top 3 / top 10 among the 304 syndromes (combined ranking). The "
+             "tumour-age and pedigree weights were tuned on case-report notes, not on this database.",
+             table(["carriers", "n"] + [f"{name}: Top-1 / 3 / 10 %" for name, _ in SETTINGS],
+                   [[name, len(s)] + [hit(s, k) for k, _ in SETTINGS] for name, s in subsets if len(s)]),
+             "## Referral\n\n" + table(
+                 ["carriers", "n", "Chompret met %", "whole-patient criteria %", "referred %", "median expected yield %",
+                  "yield >= 20% %"],
+                 [[name, len(s), f"{100 * s.chompret.mean():.1f}", f"{100 * s.patient_rules.mean():.1f}",
+                   f"{100 * s.refer.mean():.1f}", f"{100 * s['yield'].median():.0f}", f"{100 * (s['yield'] >= 0.2).mean():.1f}"]
+                  for name, s in subsets if len(s)])]
+    (OUT / f"predisposition_tp53_{a.half}.md").write_text("\n\n".join(parts) + "\n")
+    print("\n\n".join(parts))
+
+
+def main():
+    p = argparse.ArgumentParser(description="the cancer predisposition module on notes and TP53 carriers")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("notes")
+    s.add_argument("--half", choices=["dev", "fresh"], default="dev")
+    s.add_argument("--again", action="store_true", help="rerun the fresh set (recorded in the lock file)")
+    s.add_argument("--limit", type=int)
+    s = sub.add_parser("tp53")
+    s.add_argument("csv")
+    s.add_argument("--half", choices=["dev", "test"], default="test")
+    a = p.parse_args()
+    {"notes": notes, "tp53": tp53}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()

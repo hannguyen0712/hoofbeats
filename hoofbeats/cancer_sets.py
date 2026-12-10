@@ -148,7 +148,8 @@ def relative_meta(p, q) -> dict:
         d, sib = None, False
     ages = [t["age"] for t in q["tumours"] if t["age"] is not None]
     return {"degree": d, "sibling": sib, "terms": list(dict.fromkeys(t["hpo"] for t in q["tumours"])),
-            "age": min(ages) if ages else None, "tumours": q["tumours"]}
+            "age": min(ages) if ages else None, "tumours": q["tumours"],
+            "relative": (q.get("role") or "") if proband(p) else "", "sex": {"f": "female", "m": "male"}.get((q.get("sex") or "")[:1], "")}
 
 
 def _close(rel) -> bool:

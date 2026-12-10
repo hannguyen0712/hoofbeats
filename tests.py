@@ -3920,7 +3920,8 @@ class TestCancerSets(unittest.TestCase):
         mum = {"role": "Mother", "degree": "1st degree", "tumours": [t("HP:0003002", 40), t("HP:0003002", 52)]}
         cousin = {"role": "cousin", "degree": "3rd degree", "tumours": [t("HP:0030448", 30)]}
         self.assertEqual(cs.relative_meta(pro, mum),
-                         {"degree": 1, "sibling": False, "terms": ["HP:0003002"], "age": 40, "tumours": mum["tumours"]})
+                         {"degree": 1, "sibling": False, "terms": ["HP:0003002"], "age": 40, "tumours": mum["tumours"],
+                          "relative": "Mother", "sex": ""})
         self.assertEqual(cs.relative_meta(mum, pro)["degree"], 1)
         self.assertIsNone(cs.relative_meta(mum, cousin)["degree"])
         self.assertEqual(cs.relative_meta(pro, cousin)["degree"], 3)
