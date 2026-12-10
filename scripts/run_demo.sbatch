@@ -27,6 +27,6 @@ echo "model ready"
 for c in examples/marfan_note.json examples/tsc_imaging.json examples/wilson_labs.json \
          data/phenopacket-store/0.1.27/FBN1/PMID_12203992_Patient_B1.json; do
   echo "=== $c"
-  "$PY" demo_part4.py "$c" 2>&1 | grep -v "^ dropped\|^\[kb\]\|^\[workup\]"
+  "$PY" pipeline/demo_part4.py "$c" 2>&1 | grep -v "^ dropped\|^\[kb\]\|^\[workup\]"
 done
 kill $VLLM_PID

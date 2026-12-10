@@ -29,7 +29,7 @@ def manifest_cases(path):
         try:
             text = load_case_text(c)
         except SystemExit as e:
-            print(f"[figures] {e}; run python eval_text.py fetch first", file=sys.stderr)
+            print(f"[figures] {e}; run python evaluation/eval_text.py fetch first", file=sys.stderr)
             continue
         yield {"id": c["case_id"], "pmcid": c["pmcid"], "pmid": c.get("pmid", ""), "text": text}
 

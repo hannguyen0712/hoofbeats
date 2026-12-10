@@ -12,7 +12,7 @@ import streamlit.components.v1 as components
 SESSIONS = Path("results/sessions")                  # one private folder per browser session
 SESSION_TTL_HOURS = float(os.environ.get("SESSION_TTL_HOURS", "12"))   # idle sessions older than this are deleted
 try:                                                  # root-level Streamlit secrets (e.g. GEMINI_API_KEY) become
-    dict(st.secrets)                                  # environment variables, which demo_part4.py reads
+    dict(st.secrets)                                  # environment variables, which pipeline/demo_part4.py reads
 except Exception:                                     # no secrets file: nothing to load
     pass
 PUBLIC_DEMO = os.environ.get("PUBLIC_DEMO") == "1"   # shows the "no real patient data" banner on every page
@@ -330,7 +330,7 @@ def stepper(active):
 def run(case, drop=(), with_results=True):
     # run the pipeline (saved model replies only, unless LLM_OFFLINE=0 and a model is running at LLM_ENDPOINT;
     # a new question without a model falls back to the template explanation)
-    cmd = [sys.executable, "demo_part4.py", str(case), "--out", str(RESULT)] + (["--drop", *drop] if drop else [])
+    cmd = [sys.executable, "pipeline/demo_part4.py", str(case), "--out", str(RESULT)] + (["--drop", *drop] if drop else [])
     ss.last_case = str(case)
     if with_results and load_json(RESULTS, {}).get(str(case)):
         RESULTS_NOW.write_text(json.dumps(load_json(RESULTS, {})[str(case)]))
@@ -743,7 +743,7 @@ def oncology_card(onc):
                            if any(v >= 0.005 for _, v in top) else "")
                         + ". Built from published cohorts. Against published yields by cancer type it orders cancers "
                           "reasonably but overstates ovarian cancer and cannot go below the starting rate for cancers "
-                          "without carrier tables (eval_yield_calibration.py), so read it as a relative score.</div>",
+                          "without carrier tables (evaluation/eval_yield_calibration.py), so read it as a relative score.</div>",
                         unsafe_allow_html=True)
         ev = [x for x in onc.get("age_evidence") or [] if x["lr"] >= 1.5 or x["lr"] <= 0.67]
         if ev:

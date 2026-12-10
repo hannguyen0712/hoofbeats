@@ -4,17 +4,17 @@ Every number here comes from a saved file in the repo; the file is named next to
 (same seed, same commands, about 5 minutes on a laptop, no GPU):
 
 ```bash
-bash scripts/run_part5.sh        # benchmark (500 and all cases), next-test loop, eval_part5.py, report
+bash scripts/run_part5.sh        # benchmark (500 and all cases), next-test loop, evaluation/eval_part5.py, report
 ```
 
-`eval_part5.py` adds what the built-in commands do not print: Top-5, a 95% interval on every metric, and the data
+`evaluation/eval_part5.py` adds what the built-in commands do not print: Top-5, a 95% interval on every metric, and the data
 section. Intervals are bootstrap intervals that resample whole diseases (cases of one disease are not independent),
 via `boot_ci` in `hoofbeats/report.py`; differences between conditions are paired per case. Ties count against the
 true disease. Status: run on Nov 11 with `main` at `ee59354`; to be re-run at the code freeze.
 
 ## Data
 
-Full counts: `results/part5/data.md` (`python eval_part5.py data`).
+Full counts: `results/part5/data.md` (`python evaluation/eval_part5.py data`).
 
 | Source | What it is | Size | Used for |
 |---|---|---|---|
@@ -62,7 +62,7 @@ sample is the one the team asked for and lies inside the all-case intervals.
 Both use simGIC (shared / total information content, with HPO ancestors).
 Score = ranker + 64 x profile + 48 x patient. The weights were chosen by MRR on the dev split (842 cases), and the test
 split (2,164 cases; no disease or paper is in both) was run once with them. Sources: `results/similar/dev.md`,
-`results/similar/test.md`; the rules and how the method was chosen are at the top of `eval_similar.py`.
+`results/similar/test.md`; the rules and how the method was chosen are at the top of `evaluation/eval_similar.py`.
 
 Held-out test, all 2,164 cases (%, 95% intervals that resample diseases; chart:
 `results/similar/combined_vs_ranker.png`):
@@ -115,7 +115,7 @@ picture); under the current rule the numbers equal the table above.
   ranking: +5.2 → +5.8 / +7.0 on test.
 - The subtraction needs patient-level findings, so it covers frequencies backed by Phenopacket Store patients only.
   Don't call any result "leakage-free".
-- Code and rules: `eval_leakage.py` (`python eval_leakage.py dev`, then `test`); results `results/leakage/dev.md`,
+- Code and rules: `evaluation/eval_leakage.py` (`python evaluation/eval_leakage.py dev`, then `test`); results `results/leakage/dev.md`,
   `results/leakage/test.md`, with every case's ranks in the `.csv` files.
 
 ### On the website
@@ -162,7 +162,7 @@ results page is identical to before. The ranking is not used when common disease
 
 ## Ranker settings, alone and inside the combined ranking (test2)
 
-`python eval_ranker.py dev` (then `test2`) tries four settings inside the ranker:
+`python evaluation/eval_ranker.py dev` (then `test2`) tries four settings inside the ranker:
 
 | setting | what it does | shipped value |
 |---|---|---|
@@ -209,7 +209,7 @@ test2, all 1,137 cases (%, 95% intervals that resample diseases):
 
 ## Alternative ranking systems (dev)
 
-`python eval_ranker.py alt-dev` compares other ways of ranking with the current combined ranking on dev. Fitted methods use grouped
+`python evaluation/eval_ranker.py alt-dev` compares other ways of ranking with the current combined ranking on dev. Fitted methods use grouped
 5-fold cross-validation. Its rules were set before the run, together with a new held-out set, **test3**
 (`configs/eval_test3_v1.json`: 725 never-ranked patients, 166 diseases). The best alternative would run once on
 test3 only if it beat the current combined ranking on dev. None did, so **test3 is still unused**. Source:
@@ -239,7 +239,7 @@ Dev, all 842 cases (%, 95% intervals that resample diseases):
   ranker alone is best there; similar patients alone cannot rank such a disease at all.
 - **Not compared:** external systems (LIRICAL, Exomiser, PubCaseFinder) and LLM-based rankers.
 
-## External comparison, gene results and coverage (`eval_external.py`)
+## External comparison, gene results and coverage (`evaluation/eval_external.py`)
 
 LIRICAL 2.0.3 on 300 random test2 cases, with the same HPO release and leakage control:
 
@@ -263,7 +263,7 @@ Gene weight in the combined ranking (LR 1e10, chosen on dev), run once on test3 
 
 Orphanet annotations for 339 OMIM diseases (dev): combined MRR +0.4 (−0.2 to +1.1); not adopted.
 
-## Cancer predisposition syndromes (`eval_oncology.py`)
+## Cancer predisposition syndromes (`evaluation/eval_oncology.py`)
 
 304 syndromes: an HPO neoplasm annotation plus a predisposition gene or a cancer word in the name, and every Fanconi
 anemia group. Up to 10 patients per disease and group; held = diseases not on the dev side. Top-1 / Top-10, %:
@@ -281,7 +281,7 @@ Referral flag (CPS share ≥ 1.4%, set on dev for 90% sensitivity), held: sensit
 causal gene for 69.2% (42.8 to 92.0), median 4 genes. The cancer-clinic prior is not adopted. Six reviewed cases:
 `results/oncology/demo.json`.
 
-### Tumours that warrant germline testing on their own (`eval_tumour_rules.py`, Dec 8)
+### Tumours that warrant germline testing on their own (`evaluation/eval_tumour_rules.py`, Dec 8)
 
 Guidelines recommend germline testing for every patient with some tumours, whatever the family history: adrenocortical
 and choroid plexus carcinoma (TP53), pheochromocytoma and paraganglioma, medullary thyroid carcinoma (RET),
@@ -305,14 +305,14 @@ not phenotypes, so the reader cannot give them); with relatives, colorectal canc
 first-degree relative with one of them before 50, or in two first- or second-degree relatives. Colorectal cancer
 before 50 is in the table. They call for tumour MSI or mismatch-repair testing first.
 
-On the masked case-report notes (`eval_tumour_rules.py notes`; `results/oncology/tumour_rules_notes_*.md`), any rule
+On the masked case-report notes (`evaluation/eval_tumour_rules.py notes`; `results/oncology/tumour_rules_notes_*.md`), any rule
 fires for 25.5% of 775 dev syndrome notes and 4.9% of 577 other tumour notes (test: 22.9% of 804 and 5.9% of 609); a
 gene of the true syndrome is among the rule's genes for 170 of 198 (test 152 of 184). Lynch, Muir-Torre and CMMRD
 notes meeting any rule: 37 of 71 dev, 36 of 69 test. Bethesda fires for 19 dev syndrome notes (16 in the Lynch family)
 and 1 other tumour note; test 23 (19) and 2. Other tumour notes were selected for naming no predisposition gene, so
 some fires there may be real carriers. All of this came after reading both halves' titles; treat test as a re-test.
 
-## TP53 database: germline carriers (`eval_cancer_sets.py tp53`)
+## TP53 database: germline carriers (`evaluation/eval_cancer_sets.py tp53`)
 
 1,827 confirmed or obligatory TP53 carriers with a tumour, from 1,418 families (NCI TP53 Database r21). Findings:
 their tumours only, mapped to HPO. The families' papers are removed from the knowledge base. Top-1 / Top-10, %;
@@ -332,7 +332,7 @@ entry only lower; one tumour alone never puts Li-Fraumeni first. Chompret criter
 (47.6 to 52.6) of carriers, 65.6% with two or more tumours. TP53 is among the suggested genes for 76.7%. The referral
 flag fires for every carrier, but every profile here is tumours only, so this says nothing about its specificity.
 
-## Case-report notes: PMC-Patients and MultiCaRe (`eval_cancer_sets.py notes`)
+## Case-report notes: PMC-Patients and MultiCaRe (`evaluation/eval_cancer_sets.py notes`)
 
 PMC-Patients V2 and MultiCaRe v3 (open-access PMC case reports): 1,750 notes whose title names one of 36
 predisposition syndromes (1,520 papers, up to 60 per syndrome and source), and 1,186 tumour notes that name no syndrome
@@ -375,7 +375,7 @@ DICER1 changes, and masking removed "pleuropulmonary blastoma", DICER1's definin
   endometrial and thyroid cancer, pancreatic neuroendocrine tumour, adenomatous polyps, SCCOHT ...). "Colorectal
   cancer" was read as "Neoplasm", so Lynch notes lost their main tumour. No finding changes in the 64 PMC dev texts.
 
-Saved ranks under the new labels (`eval_cancer_sets.py relabel`, `results/cancer_sets/relabel.md`; nothing ranked
+Saved ranks under the new labels (`evaluation/eval_cancer_sets.py relabel`, `results/cancer_sets/relabel.md`; nothing ranked
 again; notes that no longer name a syndrome are left out):
 
 | Test half, % | syndrome notes | combined Top-10 | among syndromes, by family, Top-10 |
@@ -398,7 +398,7 @@ because the reader changed). Same notes before and after (relabelled), Top-10, %
 
 Largest test gains: DICER1 16 → 58 (masking keeps pleuropulmonary blastoma), Lynch 27 → 43, FAP 35 → 50, Gorlin 39 →
 50, MEN2 74 → 83; losses: one BAP1 and one VHL note. Flag sensitivity and specificity unchanged (test 73.4 / 40.7).
-## Text reading against curated findings (`eval_cancer_sets.py pairs`)
+## Text reading against curated findings (`evaluation/eval_cancer_sets.py pairs`)
 
 67 PMC-Patients notes from papers with exactly one note and one Phenopacket Store patient (54 diseases); gold is the
 phenopacket's present terms. Rules reader, no LLM, no spaCy lemma matching. Intervals: bootstrap over diseases;
@@ -417,7 +417,7 @@ From the curated findings the ranker reaches Top-10 58.2% and MRR 45.8, so readi
 rewording rules read 43 more findings (754 against 711) in 28 notes, and moved the true disease up in 20 notes and
 down in 9. Only syndrome names are masked here, so other diseases' names in the note may help the ranks.
 
-## Referral flag for notes (`eval_cancer_sets.py flag`)
+## Referral flag for notes (`evaluation/eval_cancer_sets.py flag`)
 
 The 1.4% share threshold flags too many ordinary tumour notes. The 2,936 notes above were split by paper: on the
 tune half (1,430) the share alone separates syndrome from other tumour notes weakly (AUC 0.60), so no threshold fixes
@@ -445,7 +445,7 @@ hold for the website card and `diagnose --oncology`.
 
 ## Accuracy by organ system
 
-`eval_systems.py` splits the saved ranks of the 2,164 test cases by organ system; nothing is ranked again. A case belongs
+`evaluation/eval_systems.py` splits the saved ranks of the 2,164 test cases by organ system; nothing is ranked again. A case belongs
 to the HPO organ system (one of the 23 children of "Phenotypic abnormality") that covers most of its present findings.
 Ties count in each system (293 cases), so the groups overlap. The 16 systems with 30 or more cases are all shown, whatever
 their result. Sources: `results/systems/systems.md`; chart: `results/systems/systems.png`.
@@ -483,13 +483,13 @@ No system has a difference whose interval is entirely below 0. The six systems w
 
 ## From patient text to diagnosis (PMC case reports)
 
-`eval_text.py` runs the system end to end: Stage 1 reads a published case report, and its findings are ranked. Reading
+`evaluation/eval_text.py` runs the system end to end: Stage 1 reads a published case report, and its findings are ranked. Reading
 uses rules + numbers, as on the website; the language-model reader was not used, because its replies from the Stage 1
 run are not available. The cases are Part 1's frozen PMC set, and every text matched its frozen hash. The case's own
 paper is left out of the knowledge base (current rule) and of the patient library. Nothing was tuned here. The test split
 (172 cases; 1 has a disease outside the knowledge base) was run once. The main measure, MRR for combined − ranker on
 text, was fixed after dev and before that run. Sources: `results/text/dev.md`, `results/text/test.md`; rules at the top
-of `eval_text.py`.
+of `evaluation/eval_text.py`.
 
 Test, all 171 cases (131 diseases; %, 95% intervals that resample diseases; chart:
 `results/text/text_to_diagnosis.png`):

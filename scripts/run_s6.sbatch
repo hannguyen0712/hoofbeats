@@ -26,5 +26,5 @@ done
 curl -s 127.0.0.1:8000/v1/models > /dev/null || { echo "vLLM did not start"; tail -30 vllm-$SLURM_JOB_ID.log; exit 1; }
 echo "model ready"
 
-"$PY" llm_part4.py ${CASES:-part4_cases.txt} 2>&1 | grep -v "^ dropped"
+"$PY" pipeline/llm_part4.py ${CASES:-evaluation/part4_cases.txt} 2>&1 | grep -v "^ dropped"
 kill $VLLM_PID

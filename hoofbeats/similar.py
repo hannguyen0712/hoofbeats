@@ -55,7 +55,7 @@ def combined_scores(ranker: np.ndarray, profile: np.ndarray, patient: np.ndarray
 
 class CombinedRanker:
     # ranker + disease profiles + similar patients, for `diagnose --combined`. The weights were chosen on dev
-    # (eval_similar.py) for rare diseases only. The scores are not calibrated, so only the order is shown.
+    # (evaluation/eval_similar.py) for rare diseases only. The scores are not calibrated, so only the order is shown.
     BETA, LAMBDA, SERIES, GENE_LR = 48.0, 48.0, "8,0.2", 1e10
     RANKER = {"partial_weight": 0.25, "lr_floor": 0.2, "relevance": 1.0, "most_specific": False}   # as tuned
     # website %: softmax temperature and the share of the top 20 (workup.ranker_probs), fitted like workup.CALIB_T on
