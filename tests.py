@@ -4238,6 +4238,16 @@ class TestPredisposition(unittest.TestCase):
         self.assertEqual(kids, ["Childhood: tumour type that suggests a predisposition",
                                 "Childhood: features of a predisposition syndrome", "Childhood: relatives with cancer before 45"])
 
+    def test_premm5(self):
+        from hoofbeats.predisposition import premm5
+        father = [{"relative": "father", "degree": 1, "terms": ["HP:0003003"], "age": 50}]
+        x = premm5(CANCERS, ["HP:0003003"], 45, "male", "", father)
+        self.assertAlmostEqual(x["probability"], 0.148, places=3)
+        self.assertTrue(x["test"])
+        self.assertAlmostEqual(premm5(CANCERS, ["HP:0003003"], 70, "female", "", [])["probability"], 0.013, places=3)
+        self.assertFalse(premm5(CANCERS, [], 22, "male", "", [])["test"])      # over 2.5% but no Lynch-spectrum cancer
+        self.assertIsNone(premm5(CANCERS, ["HP:0003003"], None, "male", "", []))
+
 
 if __name__ == "__main__":
     unittest.main()

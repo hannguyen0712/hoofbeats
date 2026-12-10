@@ -383,6 +383,9 @@ def print_check(r, x: dict):
     print(f"   germline genes to consider ({len(x['panel'])}): {', '.join(x['panel']) or 'none'}")
     for rule in ref.get("patient_rules") or []:
         print(f"   whole-patient criterion: {rule['rule']}: {rule['reason']} ({rule['source']})")
+    if ref.get("premm5"):
+        pm = ref["premm5"]
+        print(f"   PREMM5 (Lynch): {pm['probability']:.1%}" + ("" if pm["lynch_cancer"] else " (no Lynch-spectrum cancer, so not used)"))
 
 
 def order_ids(r, scores: np.ndarray) -> list[str]:

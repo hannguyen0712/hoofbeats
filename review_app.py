@@ -714,6 +714,12 @@ def oncology_card(onc):
                         + "</ul><div class='muted' style='font-size:0.85rem'>Several primary cancers, tumours of one "
                           "syndrome, polyp counts and the childhood checklist, read from the findings and the note. "
                           "Meeting one raises the level to at least germline review suggested.</div>", unsafe_allow_html=True)
+        pm = onc.get("premm5")
+        if pm and pm["lynch_cancer"]:
+            st.markdown(f"<div class='sub'>PREMM5 (Lynch syndrome): {pm['probability']:.1%}</div>"
+                        "<div class='muted' style='font-size:0.85rem'>Chance of a pathogenic variant in MLH1, MSH2/EPCAM, "
+                        "MSH6 or PMS2 from the patient's and relatives' cancers and ages; germline testing is advised at "
+                        f"2.5% or more. <i>{html.escape(pm['source'])}</i></div>", unsafe_allow_html=True)
         rules = onc.get("family_rules") or []
         if rules:
             st.markdown("<div class='sub'>Family history criteria met</div><ul style='margin:0;padding-left:20px'>"

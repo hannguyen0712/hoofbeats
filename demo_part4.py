@@ -477,6 +477,7 @@ def oncology_card(case, ex):
             card["panel"] = sorted(card["panel"] + extra)
             card["panel_groups"] = card["panel_groups"] + [{"family": rule["rule"], "genes": extra}]
     card["patient_rules"] = x["referral"].get("patient_rules") or []
+    card["premm5"] = x["referral"].get("premm5")
     for rule in card["patient_rules"]:
         extra = [g for g in rule["genes"] if g not in card["panel"]]
         if extra:
