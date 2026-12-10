@@ -4,6 +4,8 @@
     python pipeline/demo_part4.py examples/marfan_note.json [--drop HP:0002616 ...] [--results results/part4_results.json]
     --results: test results entered by the clinician, [{"test": ..., "result": "positive"/"negative", "details": ...}]
     model: LLM_ENDPOINT, LLM_MODEL, PROMPT_VERSION (default v3); LLM_OFFLINE=1 uses saved replies only
+    Stage 1: STAGE1_ENDPOINT (a local chat URL) adds the LLM reader of configs/stage1_v1.json to rules + numbers;
+    unset, or if the reader fails, Stage 1 reads with rules + numbers only
     images: VISION_MODEL (+ VISION_ENDPOINT) names a local vision model that describes them (Stage A); without one
     the images are kept with the case but not described. VISION_API_KEY, VISION_EXTRA (JSON added to each request)
     and VISION_IMAGES_PER_CALL (default 2: a case's images go to the model together) configure it.
@@ -121,6 +123,47 @@ REMOTE_BLOCKED = not describer.is_local and not public_demo
 IMAGES = {"described_by": None, "note": ""}
 
 
+def stage1_llm_reader():
+    # STAGE1_ENDPOINT (a local OpenAI-compatible chat URL, e.g. http://127.0.0.1:8000/v1/chat/completions) turns on
+    # the Stage 1 LLM reader, built as `python -m hoofbeats diagnose --llm-endpoint ...` builds it (stage1_reader:
+    # configs/stage1_v1.json, reply cache results/llm_cache, require_local). Unset: rules + numbers only, as before.
+    # The values below are the CLI's defaults, so replies cached by the CLI are reused (they are part of the cache key)
+    endpoint = os.environ.get("STAGE1_ENDPOINT")
+    if not endpoint:
+        return None
+    from hoofbeats.__main__ import stage1_reader
+    cli = SimpleNamespace(kb="data/kb", stage1_config="configs/stage1_v1.json", llm_model=None, prompt_version=None,
+                          chooser_version=None, llm=False, llm_endpoint=endpoint, llm_key_env=None, llm_vision="auto",
+                          llm_extra=None, llm_cache="results/llm_cache", llm_offline=False, json_mode=False,
+                          llm_max_tokens=2048, llm_rpm=None, dry_run=False, llm_timeout=600, llm_workers=32)
+    try:
+        reader, _ = stage1_reader(cli, r.ont)
+        require_local(reader.llm)
+        return reader
+    except (Exception, SystemExit) as e:                  # stage1_reader exits when torch/transformers are missing
+        print(f"[llm] warning: Stage 1 LLM reader not available ({e}); reading with rules + numbers only",
+              file=sys.stderr)
+        return None
+
+
+STAGE1 = {"reader": stage1_llm_reader(), "ran": False}
+
+
+def read_case(path, **kw):
+    # Stage 1 on a case file, with the LLM reader when STAGE1_ENDPOINT gave one; if it fails while reading (server
+    # down, bad reply), warn and read the case again with rules + numbers only
+    if STAGE1["reader"] is not None:
+        try:
+            c = load_case(path, r.ont, ext, disease_names=r.db.names, llm_reader=STAGE1["reader"], **kw)
+            STAGE1["ran"] = True
+            return c
+        except Exception as e:
+            print(f"[llm] warning: Stage 1 LLM reader failed ({type(e).__name__}: {e}); "
+                  "reading with rules + numbers only", file=sys.stderr)
+            STAGE1["ran"] = False
+    return load_case(path, r.ont, ext, disease_names=r.db.names, **kw)
+
+
 def vision_problem(e) -> str:
     # a short reason for the clinician, without the endpoint's details
     msg = str(e)
@@ -153,8 +196,7 @@ def load(path):
                           "to an online model in the public demo; the images were not described.")
     elif raw.get("images") and describer is not None:                   # images described first, then Stage 1
         try:
-            c = load_case(path, r.ont, ext, disease_names=r.db.names, describer=describer,
-                          images_per_call=IMAGES_PER_CALL)
+            c = read_case(path, describer=describer, images_per_call=IMAGES_PER_CALL)
             text = (c.meta.get("described") or {}).get("text")
             IMAGES.update(described_by=describer.model if text else None,
                           note="" if text else "The image model gave no description for these images.")
@@ -166,8 +208,8 @@ def load(path):
         IMAGES["note"] = IMAGES["note"] or "No image model is running here, so the images are saved but not described."
         tmp = WORK / "_case_without_images.json"
         tmp.write_text(json.dumps({k: v for k, v in raw.items() if k != "images"}))
-        return load_case(str(tmp), r.ont, ext, disease_names=r.db.names)
-    return load_case(path, r.ont, ext, disease_names=r.db.names)        # note / case file -> findings (Stage 1)
+        return read_case(str(tmp))
+    return read_case(path)                                              # note / case file -> findings (Stage 1)
 
 
 ALONE = {}     # combined ranking: each shown disease's place on the findings alone (the ranker), and the ranker's first
@@ -366,7 +408,7 @@ out = {"ranking": "combined" if CR is not None else "ranker", "case": case.case_
        "common_sources": {"labs": bool(r.db.scope), "symptoms": bool(getattr(r.db, "common_hpo", {}).get("diseases"))},
        "n_rare": len(r.db.names) - len(r.db.prior), "n_common": len(r.db.prior),
        "calibrated": wk is not None,
-       "pipeline": {"reader": "rules and number parsing",
+       "pipeline": {"reader": "rules, number parsing and LLM reader" if STAGE1["ran"] else "rules and number parsing",
                     "kb": "knowledge base HPO " + r.ont.version.rsplit("/", 1)[-1] + ", annotations " + r.db.version},
        "patient": {"age": raw.get("age") if raw.get("age") is not None else details.get("age"), "sex": raw.get("sex") or details.get("sex")},
        "source": {"kind": "clinical note" if "note_text" in texts else "structured record", "texts": texts},
