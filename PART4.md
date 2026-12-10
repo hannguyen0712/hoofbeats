@@ -54,9 +54,9 @@ off; profiles are learned from MIMIC-IV demo lab values, so a record without lab
 model (`VISION_MODEL`, else the main model if it reads images, else MedGemma on a local Ollama); without one running,
 the screen says the images could not be described.
 
-On Sol, `run_demo.sbatch` and `run_s6.sbatch` start the model server and run these; the replies are saved in
+On Sol, `scripts/run_demo.sbatch` and `scripts/run_s6.sbatch` (submitted from the repository root) start the model server and run these; the replies are saved in
 `results/llm_cache/`, and `LLM_OFFLINE=1` replays them on a laptop. The held-out run is
-`sbatch --export=ALL,PROMPT_VERSION=v3,CASES=part4_cases_test.txt run_s6.sbatch` (the script's defaults are prompt v1
+`sbatch --export=ALL,PROMPT_VERSION=v3,CASES=part4_cases_test.txt scripts/run_s6.sbatch` (the script's defaults are prompt v1
 and the dev cases). `llm_part4.py`, `demo_part4.py` and `walkthrough_part4.py` use the same reply limit
 (`LLM_MAX_TOKENS`, default 1,500), because it is part of the reply cache key.
 

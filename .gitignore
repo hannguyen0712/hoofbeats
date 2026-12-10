@@ -31,3 +31,6 @@ results/_case_without_images.json
 oci_launch.log
 .env
 results/case_notes_review.md
+# GTR test catalogue, downloaded by python -m hoofbeats download-tests
+/data/kb/test_condition_gene.txt
+/data/kb/test_version.gz
