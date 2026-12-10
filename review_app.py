@@ -721,6 +721,16 @@ def oncology_card(onc):
                         "<div class='muted' style='font-size:0.85rem'>Chance of a pathogenic variant in MLH1, MSH2/EPCAM, "
                         "MSH6 or PMS2 from the patient's and relatives' cancers and ages; germline testing is advised at "
                         f"2.5% or more. <i>{html.escape(pm['source'])}</i></div>", unsafe_allow_html=True)
+        y = onc.get("expected_yield")
+        if y:
+            top = sorted(y["by_gene"].items(), key=lambda kv: -kv[1])[:3]
+            st.markdown(f"<div class='sub'>Expected germline testing yield: {y['yield']:.0%}</div>"
+                        f"<div class='muted' style='font-size:0.85rem'>The chance a germline panel finds a pathogenic variant, "
+                        f"starting from {y['prior']:.0%} in unselected patients with cancer; driven by "
+                        f"{html.escape(y['driver'])}"
+                        + (" (largest contributions: " + ", ".join(f"{g} {v:.1%}" for g, v in top if v >= 0.005) + ")"
+                           if any(v >= 0.005 for _, v in top) else "")
+                        + ". Estimated from published cohorts, not calibrated on clinic patients.</div>", unsafe_allow_html=True)
         ev = [x for x in onc.get("age_evidence") or [] if x["lr"] >= 1.5 or x["lr"] <= 0.67]
         if ev:
             st.markdown("<div class='sub'>Tumour type and age against published carrier risks</div>"

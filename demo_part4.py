@@ -484,6 +484,7 @@ def oncology_card(case, ex):
     card["premm5"] = x["referral"].get("premm5")
     card["age_evidence"] = x["referral"].get("age_evidence") or []
     card["pedigree_evidence"] = x["referral"].get("pedigree_evidence") or []
+    card["expected_yield"] = x["referral"].get("expected_yield")
     for rule in card["patient_rules"]:
         extra = [g for g in rule["genes"] if g not in card["panel"]]
         if extra:

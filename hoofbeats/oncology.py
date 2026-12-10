@@ -386,6 +386,8 @@ def print_check(r, x: dict):
     if ref.get("premm5"):
         pm = ref["premm5"]
         print(f"   PREMM5 (Lynch): {pm['probability']:.1%}" + ("" if pm["lynch_cancer"] else " (no Lynch-spectrum cancer, so not used)"))
+    if ref.get("expected_yield"):
+        print(f"   expected germline testing yield: {ref['expected_yield']['yield']:.0%} ({ref['expected_yield']['driver']})")
 
 
 def order_ids(r, scores: np.ndarray) -> list[str]:

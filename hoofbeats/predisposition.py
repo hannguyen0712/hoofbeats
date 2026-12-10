@@ -1,4 +1,4 @@
-# Whole-patient referral rules, syndrome diagnostic criteria, relatives read from notes and carrier-risk evidence, added to oncology.referral
+# Whole-patient referral rules, syndrome diagnostic criteria, relatives read from notes, carrier-risk evidence and expected yield, added to oncology.referral
 from __future__ import annotations
 
 import math
@@ -521,6 +521,58 @@ def pedigree_log_lr(ont, gene: str, rel: list[dict]) -> float:
     return m + math.log(0.5 * sum(math.exp(h - m) for h in hyp))
 
 
+INTERCEPT = "Samadder et al., JAMA Oncol 2021 (INTERCEPT): 13.3% of 2,984 unselected adults with cancer; OR 1.38 below 50"
+ZHANG = "Zhang et al., N Engl J Med 2015: 8.5% of 1,120 children and adolescents with cancer; TP53 50, BRCA2 6, PMS2 4 of 95 carriers"
+TEMPUS = "Yap et al., JAMA Netw Open 2022, Table 2: share of 2,534 carriers among 34,642 patients with cancer"
+CARRIERS = {"BRCA2": 388, "BRCA1": 328, "TP53": 63, "PMS2": 53, "MSH6": 42, "MLH1": 25, "MSH2": 25}
+ALL_CARRIERS = 2534
+
+
+CHILD_CARRIERS = {"TP53": 50, "BRCA2": 6, "PMS2": 4}
+ALL_CHILD_CARRIERS = 95
+CHILD_DIRECT = {"HP:0006744": (27 / 39, "TP53 in 27 of 39 children with adrenocortical tumours (Zhang et al., N Engl J Med 2015)")}
+
+
+def expected_yield(ont, tumours: list[str], age, sex: str, rel: list[dict]) -> dict:
+    # chance that germline panel testing finds a pathogenic variant: the yield in unselected cancer patients, updated
+    # by the tumour and family evidence for the genes with published carrier risks (others count as uninformative)
+    child = age is not None and age < 18
+    if child:
+        prior, counts, total, src = 0.085, CHILD_CARRIERS, ALL_CHILD_CARRIERS, ZHANG
+        odds = prior / (1 - prior)
+    else:
+        prior, counts, total, src = 0.133, CARRIERS, ALL_CARRIERS, f"{INTERCEPT}; {TEMPUS}"
+        odds = prior / (1 - prior) * (1.38 if age is not None and age < 50 else 1.0)
+    share = {g: n / total for g, n in counts.items()}
+    lr = {g: math.exp(tumour_log_lr(ont, g, tumours, age, sex) + pedigree_log_lr(ont, g, rel)) for g in share}
+    mix = sum(share[g] * lr[g] for g in share) + (1 - sum(share.values()))
+    post = odds * mix
+    out = {"yield": post / (1 + post), "prior": odds / (1 + odds), "lr": mix, "source": src, "driver": "tumour, age and family history",
+           "by_gene": {g: share[g] * lr[g] / mix * post / (1 + post) for g in share}}
+    for t in tumours if child else []:
+        for h, (p, why) in CHILD_DIRECT.items():
+            if h in ont.ancestors(t) and p > out["yield"]:
+                out["yield"], out["driver"] = p, why
+    return out
+
+
+def best_yield(r, c, tumours, age, sex, rel, pm) -> dict:
+    # the panel model, or a direct published estimate when one is higher: PREMM5 (Lynch), or the germline fraction of a
+    # tumour result updated by the family history for that syndrome's genes
+    from .oncology import MARKER_GENES
+    y = expected_yield(r.ont, tumours, age, sex, rel)
+    cands = [(pm["probability"], "PREMM5")] if pm and pm["lynch_cancer"] else []
+    for m in (c.meta or {}).get("markers") or []:
+        genes = [g for f in m["families"] for g in MARKER_GENES.get(f, []) if g in risk_genes()]
+        lr = (sum(math.exp(pedigree_log_lr(r.ont, g, rel)) for g in genes) / len(genes)) if genes else 1.0
+        odds = m["p"] / max(1e-9, 1 - m["p"]) * lr
+        cands.append((odds / (1 + odds), f"{m['marker']} with the family history"))
+    for p, why in cands:
+        if p > y["yield"]:
+            y["yield"], y["driver"] = p, why
+    return y
+
+
 WEIGHTS = {"tumour_age": 4.0, "pedigree": 8.0}      # tuned on the dev case-report notes by syndrome-family MRR (oncology repo, onco notes --tune)
 
 
@@ -572,7 +624,8 @@ def assess(r, c, ref: dict, family: list[dict] | None = None) -> dict:
               if (lr := age_lr(r.ont, g, t, age, sex)) is not None]
     ped = [{"gene": g, "lr": math.exp(pedigree_log_lr(r.ont, g, rel))} for g in risk_genes()] if rel else []
     ref.update(patient_rules=whole, relatives=rel, premm5=pm, age_evidence=sorted(age_ev, key=lambda x: -x["lr"]),
-               pedigree_evidence=sorted(ped, key=lambda x: -x["lr"]))
+               pedigree_evidence=sorted(ped, key=lambda x: -x["lr"]),
+               expected_yield=best_yield(r, c, tumours, age, sex, rel, pm) if tumours else None)
     if whole:
         ref["refer"] = True
         if ref["level"] in ("low", "possible"):
