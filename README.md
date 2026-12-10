@@ -67,34 +67,55 @@ it. The review screen (`review_app.py`) shows the result; clicking a finding, or
 **Tests and follow-ups.** For every disease on screen, `workup` suggests up to three tests to confirm it and three
 to rule it out, its gene test, and exome or genome sequencing. `followup` re-scores the case when results come in.
 
-## Files
+## Repository layout
 
 ```
-hoofbeats/model.py      ontology, disease profiles, ranker, explanations, checks
-hoofbeats/data.py       loaders (Phenopacket Store, MIMIC, MedPix, Orphanet) and the rules reader
-hoofbeats/llm.py        LLM client, re-ranking, reply cache, privacy guard
-hoofbeats/llm_reader.py, linker.py, numbers.py, fusion.py, intake.py
-                        Stage 1: LLM reader, SapBERT linker, labs and vitals, merging, case files
-hoofbeats/context.py    Stage A: image context; multimodal and medpix-context
-hoofbeats/train.py      learned evidence weights
-hoofbeats/workup.py     test suggestions (MAxO, LOINC2HPO, GTR) and calibrated probabilities
-hoofbeats/followup.py   follow-up: before and after, confirmation status
-hoofbeats/common_hpo.py symptom-based common-disease profiles (HPO common-disease annotations)
-hoofbeats/grounding.py  Stage 3: evidence packs and sentence checks
-hoofbeats/pubmed.py     PubMed evidence
-hoofbeats/oncology.py   cancer predisposition check: syndrome families, referral level, family-history rules
-hoofbeats/markers.py    tumour results in notes (MMR, SDHB, SMARCB1/SMARCA4, DICER1)
-hoofbeats/predisposition.py   whole-patient criteria, PREMM5, carrier risks by age, pedigree likelihood, expected yield
-hoofbeats/tumour_markers.tsv  germline fraction by marker and tumour type, with sources
-hoofbeats/cancer_sets.py      TP53 database, PMC-Patients and MultiCaRe loaders
-hoofbeats/report.py     figures, tables and notes from saved runs
-hoofbeats/__main__.py   command line
-review_app.py           review screen (Streamlit)
-grounding.py, *_part4.py   Stage 3 scripts: demo, model explanations, adversarial set, re-checks (PART4.md)
-eval_part5.py           report tables with 95% intervals from saved runs (PART5.md)
-scripts/run_part5.sh    re-runs every Part 5 number
-docs/index.html         local results viewer
-tests.py                202 offline tests
+hoofbeats/                  the system as a Python package (python -m hoofbeats ...)
+  __main__.py               command line: download, diagnose, evaluation commands
+  data.py, intake.py        loaders (Phenopacket Store, MIMIC, MedPix, Orphanet), case files, the rules reader
+  llm.py                    LLM client, re-ranking, reply cache, privacy guard
+  config.py                 the frozen Stage 1 configuration (configs/stage1_v1.json)
+  llm_reader.py, llm_extract.py, linker.py, numbers.py, fusion.py
+                            Stage 1: LLM reader, SapBERT linker, labs and vitals, merging findings
+  context.py, ask.py        images: vision-model descriptions and targeted questions
+  model.py                  ontology, disease profiles, likelihood-ratio ranker, explanations
+  similar.py, train.py      combined ranking (published-patient and profile similarity), learned weights
+  workup.py, followup.py    test suggestions and calibrated probabilities; follow-up results
+  common_hpo.py             symptom-based common-disease profiles
+  grounding.py              findings tied to their exact source words and offsets
+  oncology.py, markers.py, cancer_sets.py
+                            cancer predisposition: syndrome families, referral level, tumour results, test sets
+  predisposition.py         whole-patient criteria, PREMM5, carrier risks by age, pedigree likelihood, expected yield
+  pubmed.py, figures.py     PubMed evidence and case-report figures
+  fhir.py                   Epic launch (SMART on FHIR, read-only)
+  pmc.py, pmc_checks.py, evaluate.py, extract_eval.py, llm_eval.py, chooser_eval.py, report.py
+                            evaluation helpers, hand-check sheets, figures and tables from saved runs
+  resources/                hand-made tables: abbreviations, negation cues, lab ranges, tumour rules, test burden
+review_app.py               review screen (Streamlit): streamlit run review_app.py
+grounding.py                Stage 3: evidence packs, cited explanations and the six sentence checks (V1-V6)
+demo_part4.py               one case through the whole pipeline, as the review screen runs it
+demo_oncology.py            the oncology card on the published demo patients
+*_part4.py                  Stage 3 scripts: model explanations, adversarial set, re-checks, end-to-end check (PART4.md)
+eval_*.py                   evaluations behind the report: ranking, leakage, similarity, text, external baseline
+                            (LIRICAL), oncology, cancer test sets, tumour rules, predisposition features, referral
+                            baselines, expected-yield calibration, grounding (PART5.md)
+make_label_sheet.py, score_labels.py
+                            blind labelling sheets for model sentences and their agreement scores
+part4_cases*.txt, part4_adversarial.jsonl
+                            Stage 3 case lists and the adversarial test set
+tests.py                    offline tests: python tests.py
+examples/                   synthetic and published demo cases (examples/heldout: notes never used for tuning)
+configs/                    frozen dev/test splits and the Stage 1 configuration
+data/kb/                    knowledge base files (HPO, annotations, test catalogues); the rest of data/ is downloaded
+results/                    saved runs behind every number in the report (README and PART5.md give the commands)
+pmc_eval/                   PMC reading test set: manifest and hand-check sheets
+scripts/                    Sol job scripts, figure fetching and the Part 5 re-run script
+docs/                       Sol guide, Stage 1 notes, test-suggestion notes and a local results viewer
+Dockerfile, docker-compose.yml, Caddyfile, .streamlit/
+                            deployment of the review screen
+run_demo.sbatch, run_s6.sbatch
+                            Sol jobs that start the model server for the Part 4 runs
+PART4.md, PART5.md          details and results for grounding and the review screen (4), data and evaluation (5)
 ```
 
 ## Setup
