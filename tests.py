@@ -4238,6 +4238,33 @@ class TestPredisposition(unittest.TestCase):
         self.assertEqual(kids, ["Childhood: tumour type that suggests a predisposition",
                                 "Childhood: features of a predisposition syndrome", "Childhood: relatives with cancer before 45"])
 
+    def test_diagnostic_criteria(self):
+        from hoofbeats.predisposition import diagnostic
+        ont = StubOnt({"HP:0009732": ["HP:0001067"], "HP:0033714": ["HP:0002858"], "HP:0009588": ["HP:0100008"]})
+        rules = lambda present: [x["rule"].split(":")[0] for x in diagnostic(ont, present)]
+        self.assertEqual(rules(["HP:0007565", "HP:0009732"]), ["NF1"])          # cafe-au-lait spots and a plexiform neurofibroma
+        self.assertEqual(rules(["HP:0007565"]), [])
+        self.assertEqual(rules(["HP:0009719", "HP:0009729"]), ["Tuberous sclerosis"])           # two major
+        self.assertEqual(rules(["HP:0009719", "HP:0009722", "HP:0005562"]), ["Tuberous sclerosis"])   # one major, two minor
+        self.assertEqual(rules(["HP:0009722", "HP:0005562", "HP:0007449"]), [])                 # minor features alone
+        self.assertEqual(rules(["HP:0009588", "HP:0033714"]), ["NF2-related schwannomatosis"])
+        self.assertEqual(rules(["HP:0033714", "HP:0002888"]), [])          # several meningiomas do not count again as a minor
+        self.assertEqual(rules(["HP:0005948", "HP:0005584"]), ["Birt-Hogg-Dube"])
+        self.assertEqual(rules(["HP:0005584"]), [])
+        self.assertEqual(rules(["HP:0007437"]), ["HLRCC"])
+        self.assertEqual(rules(["HP:0000131", "HP:0006766"]), ["HLRCC"])
+
+    def test_diagnostic_from_text(self):
+        from hoofbeats.predisposition import diagnostic
+        ont = StubOnt({})
+        rules = lambda present, text="", age=None: [x["rule"].split(":")[0] for x in diagnostic(ont, present, text, age)]
+        self.assertEqual(rules(["HP:0000957"], "numerous cafe-au-lait spots and freckling in the axillae"), ["NF1"])
+        self.assertEqual(rules(["HP:0000957"], "one cafe-au-lait spot and freckles on the face"), [])
+        gorlin = ["HP:0010603", "HP:0010610", "HP:0000316"]          # keratocyst, palmar pits, hypertelorism
+        self.assertEqual(rules(gorlin, "", 12), ["Gorlin"])
+        self.assertEqual(rules(gorlin, "", 40), [])                      # one keratocyst after 20 is not a major feature
+        self.assertEqual(rules(gorlin, "a jaw cyst was removed at the age of 9", 40), ["Gorlin"])
+
     def test_premm5(self):
         from hoofbeats.predisposition import premm5
         father = [{"relative": "father", "degree": 1, "terms": ["HP:0003003"], "age": 50}]

@@ -1,4 +1,4 @@
-# Whole-patient referral rules and relatives read from notes, added to oncology.referral
+# Whole-patient referral rules, syndrome diagnostic criteria and relatives read from notes, added to oncology.referral
 from __future__ import annotations
 
 import math
@@ -58,6 +58,97 @@ JONGMANS_TUMOURS = {"HP:0006744": "adrenocortical carcinoma", "HP:0034401": "aty
 JONGMANS_FEATURES = {"HP:0001249": "intellectual disability", "HP:0001507": "growth abnormality",
                      "HP:0001528": "hemihypertrophy", "HP:0000957": "cafe-au-lait macules", "HP:0002721": "immunodeficiency",
                      "HP:0000256": "macrocephaly", "HP:0001999": "facial dysmorphism", "HP:0025820": "consanguineous parents"}
+
+NF1_CRIT = "NF1 revised diagnostic criteria (Legius et al., Genet Med 2021;23:1506-13): two or more features"
+TSC_CRIT = "TSC diagnostic criteria (Northrup et al., Pediatr Neurol 2021;123:50-66): two major, or one major and two minor features"
+NF2_CRIT = "NF2-related schwannomatosis criteria (Plotkin et al., Genet Med 2022;24:1967-77): two major, or one major and two minor features"
+BHD_CRIT = "Birt-Hogg-Dube criteria (Menko et al., Lancet Oncol 2009;10:1199-206): one major or two minor features"
+HLRCC_CRIT = "HLRCC criteria (Menko et al., Fam Cancer 2014;13:637-44): multiple cutaneous leiomyomas, or two minor features"
+GORLIN_CRIT = ("Basal cell nevus syndrome criteria (Bree et al., Am J Med Genet A 2011;155A:2091-7): two major and one minor, "
+               "or one major and three minor features")
+WORDS_MANY = r"multiple|numerous|several|many|innumerable|countless"
+MANY = r"\b(?:" + WORDS_MANY + r"|two|three|four|five|six|seven|eight|nine|ten|[2-9]|[1-9]\d{1,2})\s+(?:[\w-]+\s+){0,3}?"
+SIX = r"\b(?:" + WORDS_MANY + r"|six|seven|eight|nine|ten|[6-9]|[1-9]\d{1,2})\s+(?:[\w-]+\s+){0,3}?"
+CALM_CUE = re.compile(SIX + r"caf[eé]\W*au\W*lait|caf[eé]\W*au\W*lait\s+(?:spots|macules|patches)\s+\(?(?:>|more than)?\s*\d", re.I)
+FRECKLE_CUE = re.compile(r"(?:axill|inguin|groin)\w*\s+(?:[\w-]+\s+){0,2}?(?:freckl|lentig)|"
+                         r"(?:freckl|lentig)\w*\s+(?:[\w-]+\s+){0,4}?(?:axill|inguin|groin)", re.I)
+BCC_CUE = re.compile(MANY + r"(?:basal cell carcinomas|bccs)\b", re.I)
+OKC_CUE = re.compile(MANY + r"(?:(?:odontogenic\s+)?keratocysts|(?:jaw|mandibular|maxillary)\s+cysts)\b", re.I)
+young = lambda age, text: age is not None and age < 20
+
+
+def before_20(words: str):
+    # a history such as "jaw cyst excision at the age of 8" in an adult's note
+    pat = re.compile(r"(?:" + words + r")[^.;]{0,60}?\b(?:at|aged?)\s+(?:the\s+)?(?:age\s+)?(?:of\s+)?(\d{1,2})\b", re.I)
+    return lambda text: any(int(m.group(1)) < 20 for m in pat.finditer(text))
+
+
+BCC_YOUNG = before_20(r"basal cell carcinoma|\bbcc")
+OKC_YOUNG = before_20(r"keratocyst|jaw cyst|(?:mandibular|maxillary) cyst|cysts? (?:of|in) the (?:jaw|mandible|maxilla)")
+# feature: (label, HPO roots, roots that do not count for it, text cues that count on their own, condition on the term)
+# rule: name, genes, source, major, minor, and the (major, minor) counts that meet it
+DIAGNOSTIC = [
+    ("NF1: two or more NIH features", ["NF1"], NF1_CRIT,
+     [("multiple cafe-au-lait macules", ("HP:0007565",), (), CALM_CUE, None),
+      ("axillary or inguinal freckling", ("HP:0000997", "HP:0030052"), (), FRECKLE_CUE, None),
+      ("neurofibromas", ("HP:0001067",), (), None, None), ("optic pathway glioma", ("HP:0009734",), (), None, None),
+      ("Lisch nodules", ("HP:0009737",), (), None, None),
+      ("sphenoid dysplasia or tibial bowing", ("HP:6001124", "HP:0009736", "HP:0002982"), (), None, None)],
+     [], [(2, 0)]),
+    ("Tuberous sclerosis: major and minor features", ["TSC1", "TSC2"], TSC_CRIT,
+     [("hypomelanotic macules", ("HP:0009719",), (), None, None), ("angiofibromas", ("HP:0010615",), (), None, None),
+      ("ungual fibromas", ("HP:0100804", "HP:0009724"), (), None, None), ("shagreen patch", ("HP:0009721",), (), None, None),
+      ("retinal hamartomas", ("HP:0009594",), (), None, None), ("cortical tubers", ("HP:0009717",), (), None, None),
+      ("subependymal nodules", ("HP:0009716",), (), None, None),
+      ("subependymal giant-cell astrocytoma", ("HP:0009718",), (), None, None),
+      ("cardiac rhabdomyoma", ("HP:0009729",), (), None, None),
+      ("lymphangioleiomyomatosis or angiomyolipomas", ("HP:0012798", "HP:0006772"), (), None, None)],
+     [("confetti skin lesions", ("HP:0007449",), (), None, None), ("dental enamel pits", ("HP:0009722",), (), None, None),
+      ("multiple renal cysts", ("HP:0005562",), (), None, None)], [(2, 0), (1, 2)]),
+    ("NF2-related schwannomatosis: major and minor features", ["NF2"], NF2_CRIT,
+     [("vestibular schwannoma", ("HP:0009588",), (), None, None), ("two or more meningiomas", ("HP:0033714",), (), None, None)],
+     [("ependymoma", ("HP:0002888",), (), None, None), ("single meningioma", ("HP:0002858",), ("HP:0033714",), None, None),
+      ("other schwannoma", ("HP:0100008",), ("HP:0009588",), None, None), ("juvenile cataract", ("HP:0001118",), (), None, None)],
+     [(2, 0), (1, 2)]),
+    ("Birt-Hogg-Dube: fibrofolliculomas, or lung cysts with renal cancer", ["FLCN"], BHD_CRIT,
+     [("fibrofolliculomas or trichodiscomas", ("HP:0030436", "HP:0032228"), (), None, None)],
+     [("lung cysts or spontaneous pneumothorax", ("HP:0005948", "HP:0032445", "HP:0002108"), (), None, None),
+      ("renal cell carcinoma", ("HP:0005584",), (), None, None)], [(1, 0), (0, 2)]),
+    ("HLRCC: cutaneous leiomyomas, or uterine leiomyomas with papillary renal cancer", ["FH"], HLRCC_CRIT,
+     [("cutaneous leiomyomas", ("HP:0007437", "HP:0007620"), (), None, None)],
+     [("uterine leiomyomas", ("HP:0000131",), (), None, None), ("papillary renal cell carcinoma", ("HP:0006766",), (), None, None)],
+     [(1, 0), (0, 2)]),
+    ("Gorlin: basal cell nevus syndrome features", ["PTCH1", "SUFU", "PTCH2"], GORLIN_CRIT,
+     [("basal cell carcinoma before 20 or many", ("HP:0002671",), (), (BCC_CUE.search, BCC_YOUNG), young),
+      ("odontogenic keratocyst before 20 or several", ("HP:0010603",), (), (OKC_CUE.search, OKC_YOUNG), young),
+      ("palmar or plantar pits", ("HP:0010610", "HP:0010612"), (), None, None),
+      ("calcification of the falx cerebri", ("HP:0005462",), (), None, None), ("medulloblastoma", ("HP:0002885",), (), None, None)],
+     [("rib anomalies", ("HP:0000772",), (), None, None),
+      ("vertebral anomalies, kyphoscoliosis, short 4th metacarpals or postaxial polydactyly",
+       ("HP:0003468", "HP:0002414", "HP:0002751", "HP:0010044", "HP:0100259"), (), None, None),
+      ("macrocephaly", ("HP:0000256",), (), None, None), ("cleft lip or palate", ("HP:0410030", "HP:0000175"), (), None, None),
+      ("ovarian or cardiac fibroma", ("HP:0010618", "HP:0010617"), (), None, None),
+      ("lymphomesenteric cysts", ("HP:0030451",), (), None, None),
+      ("strabismus, hypertelorism, congenital cataract, glaucoma or coloboma",
+       ("HP:0000486", "HP:0000316", "HP:0000519", "HP:0000501", "HP:0000589"), (), None, None)],
+     [(2, 1), (1, 3)])]
+
+
+def features(ont, present, feats, text="", age=None) -> list[str]:
+    found = lambda roots, skip: any(under(ont, t, roots) and not (skip and under(ont, t, skip)) for t in present)
+    cued = lambda cue: cue is not None and any(c(text or "") for c in (cue if isinstance(cue, tuple) else (cue.search,)))
+    return [label for label, roots, skip, cue, when in feats
+            if (found(roots, skip) and (when is None or when(age, text))) or cued(cue)]
+
+
+def diagnostic(ont, present, text="", age=None) -> list[dict]:
+    out = []
+    for name, genes, src, major, minor, enough in DIAGNOSTIC:
+        big, small = features(ont, present, major, text, age), features(ont, present, minor, text, age)
+        if any(len(big) >= a and len(small) >= b for a, b in enough):
+            out.append({"rule": name, "genes": genes, "source": src, "reason": ", ".join(big + small)})
+    return out
+
 
 WORDS = {"ten": 10, "eleven": 11, "twelve": 12, "fifteen": 15, "twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
          "dozens": 24, "dozens of": 24, "hundreds": 100, "hundreds of": 100, "thousands": 1000, "thousands of": 1000,
@@ -204,6 +295,7 @@ def patient_rules(ont, present: list[str], tumours: list[str], age, text: str, r
         hit = [label for label, roots in groups if any(under(ont, t, roots) for t in present)]
         if len(hit) >= 2:
             out.append({"rule": name, "genes": genes, "source": src, "reason": " and ".join(hit)})
+    out += diagnostic(ont, present, text, age)
     pc = polyp_counts(text)
     if pc["adenomas"] >= 10 or any(under(ont, t, ("HP:0005227",)) for t in present):
         out.append({"rule": "10 or more colorectal adenomas", "genes": ["APC", "MUTYH", "POLE", "POLD1", "NTHL1", "MSH3"],

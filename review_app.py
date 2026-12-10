@@ -712,7 +712,8 @@ def oncology_card(onc):
                                   + f"<br><span class='muted' style='font-size:0.85rem'><i>{html.escape(x['source'])}</i></span></li>"
                                   for x in whole)
                         + "</ul><div class='muted' style='font-size:0.85rem'>Several primary cancers, tumours of one "
-                          "syndrome, polyp counts and the childhood checklist, read from the findings and the note. "
+                          "syndrome, polyp counts, the childhood checklist and published syndrome diagnostic criteria, "
+                          "read from the findings and the note. "
                           "Meeting one raises the level to at least germline review suggested.</div>", unsafe_allow_html=True)
         pm = onc.get("premm5")
         if pm and pm["lynch_cancer"]:
