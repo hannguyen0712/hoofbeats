@@ -477,7 +477,51 @@ def syndrome_genes(r) -> dict[str, list[str]]:
     return out
 
 
-WEIGHTS = {"tumour_age": 4.0}      # tuned on the dev case-report notes by syndrome-family MRR (oncology repo, onco notes --tune)
+UNKNOWN_AGE = 50.0
+SIDED = re.compile(r"mother|father|parent|grand|aunt|uncle|cousin|half", re.I)
+DOWN = re.compile(r"\bson\b|daughter|child|niece|nephew|grandson|granddaughter", re.I)
+
+
+def carrier_chance(rel: dict, origin: str) -> float:
+    # chance a relative carries the patient's dominant variant if it came from the `origin` parent (no de novo)
+    who, d, side = (rel.get("relative") or "").lower(), rel.get("degree"), rel.get("side") or ""
+    if d is None:
+        return 0.25
+    if DOWN.search(who) and not re.search(r"grand(mother|father)", who):
+        return 0.5 ** d
+    if re.search(r"sister|brother|sibling|twin", who) and not re.search(r"half|grand", who):
+        return 0.5
+    if not SIDED.search(who):
+        return 0.5 ** d
+    if side and side != origin:
+        return 0.0
+    return 0.5 ** (d - 1)
+
+
+def pedigree_log_lr(ont, gene: str, rel: list[dict]) -> float:
+    # dominant inheritance from one parent, either side equally likely; each relative's cancers scored like the
+    # patient's (age_lr), weighted by the chance that relative carries the variant
+    if not rel:
+        return 0.0
+    hyp = []
+    for origin in ("maternal", "paternal"):
+        total = 0.0
+        for x in rel:
+            lr = 1.0
+            for t in x.get("terms", []):
+                v = age_lr(ont, gene, t, x.get("age") if x.get("age") is not None else UNKNOWN_AGE, x.get("sex") or "")
+                lr *= v if v is not None else 1.0
+            k = carrier_chance(x, origin)
+            f = k * lr + 1 - k
+            if not x.get("side") and SIDED.search(x.get("relative") or "") and not re.search(r"sister|brother", x.get("relative") or ""):
+                f = 0.5 * f + 0.5
+            total += math.log(max(f, 1e-9))
+        hyp.append(total)
+    m = max(hyp)
+    return m + math.log(0.5 * sum(math.exp(h - m) for h in hyp))
+
+
+WEIGHTS = {"tumour_age": 4.0, "pedigree": 8.0}      # tuned on the dev case-report notes by syndrome-family MRR (oncology repo, onco notes --tune)
 
 
 def evidence(r, c, rel: list[dict] | None = None) -> np.ndarray:
@@ -485,8 +529,9 @@ def evidence(r, c, rel: list[dict] | None = None) -> np.ndarray:
     if not hasattr(r, "_syndrome_genes"):
         r._syndrome_genes = syndrome_genes(r)
     age, sex = _age_sex(c)
-    tumours = tumour_findings(r, c)
-    per_gene = {"tumour_age": {g: tumour_log_lr(r.ont, g, tumours, age, sex) for g in risk_genes()}}
+    tumours, rel = tumour_findings(r, c), relatives(c) if rel is None else rel
+    per_gene = {"tumour_age": {g: tumour_log_lr(r.ont, g, tumours, age, sex) for g in risk_genes()},
+                "pedigree": {g: pedigree_log_lr(r.ont, g, rel) for g in risk_genes()}}
     out = np.zeros(len(r.diseases))
     for d, genes in r._syndrome_genes.items():
         for k, by_gene in per_gene.items():
@@ -525,7 +570,9 @@ def assess(r, c, ref: dict, family: list[dict] | None = None) -> dict:
                       "source": PREMM5_SRC, "reason": f"PREMM5 {pm['probability']:.1%}"})
     age_ev = [{"gene": g, "tumour": r.ont.name(t), "lr": lr} for g in risk_genes() for t in tumours
               if (lr := age_lr(r.ont, g, t, age, sex)) is not None]
-    ref.update(patient_rules=whole, relatives=rel, premm5=pm, age_evidence=sorted(age_ev, key=lambda x: -x["lr"]))
+    ped = [{"gene": g, "lr": math.exp(pedigree_log_lr(r.ont, g, rel))} for g in risk_genes()] if rel else []
+    ref.update(patient_rules=whole, relatives=rel, premm5=pm, age_evidence=sorted(age_ev, key=lambda x: -x["lr"]),
+               pedigree_evidence=sorted(ped, key=lambda x: -x["lr"]))
     if whole:
         ref["refer"] = True
         if ref["level"] in ("low", "possible"):
