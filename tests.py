@@ -4310,6 +4310,38 @@ class TestPredisposition(unittest.TestCase):
         self.assertEqual(rules(gorlin, "", 40), [])                      # one keratocyst after 20 is not a major feature
         self.assertEqual(rules(gorlin, "a jaw cyst was removed at the age of 9", 40), ["Gorlin"])
 
+    def test_more_syndrome_criteria(self):
+        from hoofbeats.predisposition import diagnostic
+        ont = StubOnt({"HP:0002066": ["HP:0001251"], "HP:0007565": ["HP:0000957"], "HP:0000957": ["HP:0000953"],
+                       "HP:0000953": ["HP:0001000"], "HP:0008404": ["HP:0001597"]})
+        rules = lambda present, text="": [x["rule"].split(":")[0] for x in diagnostic(ont, present, text)]
+        self.assertEqual(rules(["HP:0011672", "HP:0030428"]), ["Carney complex"])        # cardiac and skin myxomas
+        self.assertEqual(rules(["HP:0011672"], "spotty pigmentation of the lips"), ["Carney complex"])
+        self.assertEqual(rules(["HP:0011672"]), [])
+        self.assertEqual(rules(["HP:0002066", "HP:0001009", "HP:0006254"]), ["Ataxia-telangiectasia"])
+        self.assertEqual(rules(["HP:0002066", "HP:0001009"]), [])
+        self.assertEqual(rules(["HP:0007588", "HP:0008404", "HP:0002745"]), ["Dyskeratosis congenita"])   # the triad
+        self.assertEqual(rules(["HP:0002745", "HP:0001915", "HP:0009926", "HP:0002216"]), ["Dyskeratosis congenita"])
+        self.assertEqual(rules(["HP:0002745", "HP:0001915", "HP:0009926"]), [])
+        self.assertEqual(rules(["HP:0007565", "HP:0008404", "HP:0002745"]), [])          # cafe-au-lait spots are not DC pigmentation
+
+    def test_hdgc_and_jps(self):
+        from hoofbeats.predisposition import hdgc, jps
+        ont = StubOnt({"HP:0033770": ["HP:0012126"], "HP:0100336": ["HP:0000202"]})
+        dgc = "Biopsy of the gastric mass showed signet ring cell carcinoma."
+        self.assertTrue(hdgc(ont, ["HP:0033770"], ["HP:0033770"], 34, dgc, []))
+        self.assertFalse(hdgc(ont, ["HP:0033770"], ["HP:0033770"], 62, dgc, []))
+        self.assertTrue(hdgc(ont, ["HP:0033770"], ["HP:0033770"], 62, dgc, [{"degree": 1, "terms": ["HP:0100336"]}]))
+        self.assertTrue(hdgc(ont, ["HP:0033770"], ["HP:0033770"], 62, dgc, [{"degree": 1, "terms": ["HP:0033770"]}]))
+        self.assertFalse(hdgc(ont, [], [], 39, "Endoscopy showed diffuse-type nodular gastritis of the stomach.", []))
+        self.assertEqual(jps("Colonoscopy showed dozens of polyps. Histology was consistent with juvenile polyps.", [])[0]["rule"],
+                         "Juvenile polyposis: WHO criteria")
+        self.assertEqual(jps("Numerous polyps were removed; they were hamartomatous polyps.", [])[0]["rule"],
+                         "Multiple hamartomatous or juvenile polyps")
+        self.assertEqual(jps("A single juvenile polyp was removed.", []), [])
+        self.assertEqual(jps("One juvenile polyp was removed. Her brother also had colon polyps.", [])[0]["reason"],
+                         "juvenile polyps and a relative with polyps")
+
     def test_premm5(self):
         from hoofbeats.predisposition import premm5
         father = [{"relative": "father", "degree": 1, "terms": ["HP:0003003"], "age": 50}]

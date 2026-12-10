@@ -66,6 +66,16 @@ TSC_CRIT = "TSC diagnostic criteria (Northrup et al., Pediatr Neurol 2021;123:50
 NF2_CRIT = "NF2-related schwannomatosis criteria (Plotkin et al., Genet Med 2022;24:1967-77): two major, or one major and two minor features"
 BHD_CRIT = "Birt-Hogg-Dube criteria (Menko et al., Lancet Oncol 2009;10:1199-206): one major or two minor features"
 HLRCC_CRIT = "HLRCC criteria (Menko et al., Fam Cancer 2014;13:637-44): multiple cutaneous leiomyomas, or two minor features"
+CARNEY_CRIT = ("Carney complex criteria (Stratakis et al., J Clin Endocrinol Metab 2001;86:4041-6): two major "
+               "manifestations")
+AT_CRIT = ("ESID registry clinical diagnosis of ataxia-telangiectasia (Seidel et al., J Allergy Clin Immunol Pract "
+           "2019;7:1763-70): ataxia and two of telangiectasia, raised alpha-fetoprotein, 7;14 translocation or radiosensitivity, "
+           "cerebellar hypoplasia on MRI")
+DC_CRIT = ("Dyskeratosis congenita criteria (Vulliamy et al., Blood 2006;107:2680-5): the mucocutaneous triad, or one triad "
+           "feature with bone marrow failure and two other somatic features")
+HDGC_CRIT = "IGCLC hereditary diffuse gastric cancer testing criteria (Blair et al., Lancet Oncol 2020;21:e386-97)"
+JPS_CRIT = ("WHO juvenile polyposis criteria: more than five juvenile polyps of the colorectum, juvenile polyps throughout "
+            "the gastrointestinal tract, or any number with a family history")
 GORLIN_CRIT = ("Basal cell nevus syndrome criteria (Bree et al., Am J Med Genet A 2011;155A:2091-7): two major and one minor, "
                "or one major and three minor features")
 WORDS_MANY = r"multiple|numerous|several|many|innumerable|countless"
@@ -77,6 +87,14 @@ FRECKLE_CUE = re.compile(r"(?:axill|inguin|groin)\w*\s+(?:[\w-]+\s+){0,2}?(?:fre
 BCC_CUE = re.compile(MANY + r"(?:basal cell carcinomas|bccs)\b", re.I)
 OKC_CUE = re.compile(MANY + r"(?:(?:odontogenic\s+)?keratocysts|(?:jaw|mandibular|maxillary)\s+cysts)\b", re.I)
 young = lambda age, text: age is not None and age < 20
+LENTIGINES_CUE = re.compile(r"lentigin|spotty (?:skin )?pigmentation", re.I)
+PPNAD_CUE = re.compile(r"\bPPNAD\b|pigmented (?:micro)?nodular adrenocortical|micronodular adrenal", re.I)
+ACROMEGALY_CUE = re.compile(r"acromegal|growth hormone[- ](?:secreting|producing) (?:pituitary )?adenoma|somatotroph adenoma", re.I)
+LCCSCT_CUE = re.compile(r"large[- ]cell calcifying sertoli|\bLCCSCT\b", re.I)
+PMS_CUE = re.compile(r"(?:psammomatous )?melanotic schwannoma", re.I)
+BREAST_MYXOMA_CUE = re.compile(r"(?:breast|mammary) myxoma|myxoid fibroadenoma|breast myxomatosis", re.I)
+DUCTAL_ADENOMA_CUE = re.compile(r"ductal adenoma", re.I)
+AT_KARYOTYPE_CUE = re.compile(r"t\(7;\s*14\)|7;\s*14 translocation|radiosensitiv", re.I)
 
 
 def before_20(words: str):
@@ -133,11 +151,51 @@ DIAGNOSTIC = [
       ("lymphomesenteric cysts", ("HP:0030451",), (), None, None),
       ("strabismus, hypertelorism, congenital cataract, glaucoma or coloboma",
        ("HP:0000486", "HP:0000316", "HP:0000519", "HP:0000501", "HP:0000589"), (), None, None)],
-     [(2, 1), (1, 3)])]
+     [(2, 1), (1, 3)]),
+    ("Carney complex: two major manifestations", ["PRKAR1A"], CARNEY_CRIT,
+     [("spotty skin pigmentation (lentigines)", ("HP:0001003", "HP:0032451", "HP:0032454"), (), LENTIGINES_CUE, None),
+      ("cutaneous or mucosal myxoma", ("HP:0030428",), (), None, None), ("cardiac myxoma", ("HP:0011672",), (), None, None),
+      ("breast myxomatosis", (), (), BREAST_MYXOMA_CUE, None),
+      ("primary pigmented nodular adrenocortical disease", ("HP:0001580",), (), PPNAD_CUE, None),
+      ("acromegaly from a growth hormone adenoma", ("HP:0011760",), (), ACROMEGALY_CUE, None),
+      ("large-cell calcifying Sertoli cell tumour or testicular calcification", ("HP:0012215",), (), LCCSCT_CUE, None),
+      ("thyroid carcinoma or multinodular thyroid", ("HP:0002890", "HP:0005987"), ("HP:0002865",), None, None),
+      ("psammomatous melanotic schwannoma", (), (), PMS_CUE, None), ("blue nevus", ("HP:0100814",), (), None, None),
+      ("breast ductal adenoma", (), (), DUCTAL_ADENOMA_CUE, None), ("osteochondromyxoma", ("HP:0034951",), (), None, None)],
+     [], [(2, 0)]),
+    ("Ataxia-telangiectasia: ataxia and two supporting findings", ["ATM"], AT_CRIT,
+     [("ataxia", ("HP:0001251",), (), None, None)],
+     [("telangiectasia", ("HP:0001009",), (), None, None),
+      ("raised alpha-fetoprotein", ("HP:0006254",), (), None, None),
+      ("chromosome breakage or radiosensitivity", ("HP:0040012", "HP:0010997", "HP:0011133"), (), AT_KARYOTYPE_CUE, None),
+      ("cerebellar hypoplasia or atrophy on MRI (atrophy counted too)", ("HP:0001321", "HP:0001272"), (), None, None)],
+     [(1, 2)]),
+    ("Dyskeratosis congenita: mucocutaneous triad, or one triad feature with marrow failure", ["DKC1", "TERT", "TERC",
+                                                                                              "TINF2", "RTEL1"], DC_CRIT,
+     [("abnormal skin pigmentation", ("=HP:0001000", "=HP:0000953", "HP:0007427", "HP:0007588", "HP:0001029", "HP:0001070",
+                                      "HP:0009123"), (), None, None),
+      ("nail dystrophy", ("HP:0001597",), (), None, None), ("oral leukoplakia", ("HP:0002745",), (), None, None),
+      ("bone marrow failure", ("HP:0001915", "HP:0001876", "HP:0005528"), (), None, None)],
+     [("epiphora", ("HP:0009926",), (), None, None), ("developmental delay", ("HP:0001263",), (), None, None),
+      ("pulmonary fibrosis", ("HP:0002206",), (), None, None), ("short stature", ("HP:0004322",), (), None, None),
+      ("dental caries or loss", ("HP:0000670", "HP:0006480"), (), None, None),
+      ("oesophageal stricture", ("HP:0002043",), (), None, None),
+      ("premature greying or hair loss", ("HP:0002216", "HP:0001596"), (), None, None),
+      ("hyperhidrosis", ("HP:0000975",), (), None, None), ("cerebellar hypoplasia", ("HP:0001321",), (), None, None),
+      ("microcephaly", ("HP:0000252",), (), None, None), ("liver fibrosis or cirrhosis", ("HP:0001395", "HP:0001394"), (), None, None),
+      ("hypogonadism", ("HP:0000135",), (), None, None), ("osteoporosis", ("HP:0000939",), (), None, None),
+      ("intrauterine growth retardation", ("HP:0001511",), (), None, None)],
+     lambda big, small: (len(set(big) - {"bone marrow failure"}) >= 3
+                         or (len(set(big) - {"bone marrow failure"}) >= 1 and "bone marrow failure" in big and len(small) >= 2)))]
+
+
+def _hit(ont, t, roots) -> bool:
+    # "=HP:..." counts that term only, not its descendants
+    return any(t == r[1:] for r in roots if r.startswith("=")) or under(ont, t, [r for r in roots if not r.startswith("=")])
 
 
 def features(ont, present, feats, text="", age=None) -> list[str]:
-    found = lambda roots, skip: any(under(ont, t, roots) and not (skip and under(ont, t, skip)) for t in present)
+    found = lambda roots, skip: any(_hit(ont, t, roots) and not (skip and under(ont, t, skip)) for t in present)
     cued = lambda cue: cue is not None and any(c(text or "") for c in (cue if isinstance(cue, tuple) else (cue.search,)))
     return [label for label, roots, skip, cue, when in feats
             if (found(roots, skip) and (when is None or when(age, text))) or cued(cue)]
@@ -147,7 +205,7 @@ def diagnostic(ont, present, text="", age=None) -> list[dict]:
     out = []
     for name, genes, src, major, minor, enough in DIAGNOSTIC:
         big, small = features(ont, present, major, text, age), features(ont, present, minor, text, age)
-        if any(len(big) >= a and len(small) >= b for a, b in enough):
+        if enough(big, small) if callable(enough) else any(len(big) >= a and len(small) >= b for a, b in enough):
             out.append({"rule": name, "genes": genes, "source": src, "reason": ", ".join(big + small)})
     return out
 
@@ -284,6 +342,74 @@ def primaries(ont, tumours: list[str]) -> list[str]:
     return out
 
 
+SENTENCES = re.compile(r"(?<=[.;])\s+|\n+")
+DGC_WORDS = re.compile(r"signet[- ]ring|diffuse[- ]type|diffuse gastric|diffuse(?:ly)? infiltrat|linitis plastica|poorly cohesive", re.I)
+GASTRIC = re.compile(r"gastr|stomach", re.I)
+MALIGNANT_WORDS = re.compile(r"signet|carcinoma|cancer|tumou?r|malignan|neoplas|linitis", re.I)
+LOBULAR = re.compile(r"lobular (?:breast )?(?:carcinoma|cancer)|lobular carcinoma in situ|\bILC\b|\bLCIS\b", re.I)
+KIN = re.compile(r"\b(?:mother|father|sister|brother|sibling|aunt|uncle|cousin|niece|nephew|son|daughter|grand\w+|parent)s?\b", re.I)
+NEGATED = re.compile(r"\bno\b|\bnot\b|negative|without|denie|unremarkable", re.I)
+POLYP = re.compile(r"polyp", re.I)
+JUV = re.compile(r"juvenile|hamartom", re.I)
+MANY_POLYPS = re.compile(r"(?:numerous|dozens|hundreds|innumerable|countless|carpet\w*|more than (?:[6-9]|\d{2,})|"
+                         r"\b(?:[6-9]|\d{2,})\b)\s+(?:[\w-]+\s+){0,4}?polyp", re.I)
+UPPER, LOWER = re.compile(r"stomach|gastric|duoden", re.I), re.compile(r"colon|colorectal|rectum|rectal|cecum|cecal|jejun|ileum|ileal|small (?:bowel|intestine)", re.I)
+
+
+def hdgc(ont, present, tumours, age, text, rel) -> list[dict]:
+    # IGCLC 2020 criteria that a note can show; diffuse type is read from the note (signet ring, linitis plastica ...)
+    sents = [x for x in SENTENCES.split(text or "") if x.strip()]
+    gastric = any(under(ont, t, ("HP:0012126",)) for t in tumours)
+    own = [x for x in sents if not KIN.search(x)]
+    dgc_sents = [x for x in own if DGC_WORDS.search(x) and MALIGNANT_WORDS.search(x)]
+    dgc = any(GASTRIC.search(x) for x in dgc_sents) or (gastric and bool(dgc_sents))
+    kin_gastric = [x for x in rel if any(under(ont, t, ("HP:0012126",)) for t in x.get("terms", []))]
+    kin_lobular = [x for x in sents if KIN.search(x) and LOBULAR.search(x) and not NEGATED.search(x)]
+    lobular = any(under(ont, t, ("HP:0030076",)) for t in present) or any(LOBULAR.search(x) for x in own)
+    cleft = any(under(ont, t, ("HP:0000202",)) for t in present) or any(
+        under(ont, t, ("HP:0000202",)) for x in rel if x.get("degree") in (1, None) for t in x.get("terms", []))
+    why = []
+    if dgc and age is not None and age < 50:
+        why.append("diffuse-type gastric cancer or signet ring cells before 50")
+    if dgc and cleft:
+        why.append("diffuse-type gastric cancer with cleft lip or palate in the patient or a first-degree relative")
+    if dgc and lobular and (age is None or age < 70):
+        why.append("diffuse-type gastric cancer and lobular breast cancer")
+    if lobular and BILATERAL.search(text or "") and (age is None or age < 70):
+        why.append("bilateral lobular breast cancer before 70")
+    if dgc and kin_gastric:
+        why.append("diffuse-type gastric cancer and gastric cancer in a relative")
+    if dgc and kin_lobular:
+        why.append("diffuse-type gastric cancer and lobular breast cancer in a relative")
+    return [{"rule": "Hereditary diffuse gastric cancer: IGCLC criteria", "genes": ["CDH1", "CTNNA1"], "source": HDGC_CRIT,
+             "reason": "; ".join(why)}] if why else []
+
+
+def jps(text, rel) -> list[dict]:
+    # WHO juvenile polyposis: juvenile (or hamartomatous) polyps, and more than five, in the stomach and the bowel, or a
+    # relative with polyps
+    sents = [x for x in SENTENCES.split(text or "") if x.strip()]
+    histology = [x for x in sents if JUV.search(x) and POLYP.search(x) and not NEGATED.search(x)]
+    if not histology:
+        return []
+    why = []
+    if any(MANY_POLYPS.search(x) for x in sents):
+        why.append("more than five polyps")
+    polyp_sents = [x for x in sents if POLYP.search(x) and not NEGATED.search(x) and not KIN.search(x)]
+    if any(UPPER.search(x) for x in polyp_sents) and any(LOWER.search(x) for x in polyp_sents):
+        why.append("polyps in the stomach and the bowel")
+    if any(KIN.search(x) and POLYP.search(x) and not NEGATED.search(x) for x in sents):
+        why.append("a relative with polyps")
+    if not why:
+        return []
+    if any(re.search(r"juvenile", x, re.I) for x in histology):
+        return [{"rule": "Juvenile polyposis: WHO criteria", "genes": ["SMAD4", "BMPR1A"], "source": JPS_CRIT,
+                 "reason": "juvenile polyps and " + ", ".join(why)}]
+    # hamartomatous without "juvenile": Peutz-Jeghers, Cowden or juvenile polyposis
+    return [{"rule": "Multiple hamartomatous or juvenile polyps", "genes": ["STK11", "SMAD4", "BMPR1A", "PTEN"],
+             "source": JPS_PJS, "reason": "hamartomatous polyps and " + ", ".join(why)}]
+
+
 def patient_rules(ont, present: list[str], tumours: list[str], age, text: str, rel: list[dict]) -> list[dict]:
     out = []
     prim = primaries(ont, tumours)
@@ -298,6 +424,8 @@ def patient_rules(ont, present: list[str], tumours: list[str], age, text: str, r
         if len(hit) >= 2:
             out.append({"rule": name, "genes": genes, "source": src, "reason": " and ".join(hit)})
     out += diagnostic(ont, present, text, age)
+    out += hdgc(ont, present, tumours, age, text, rel)
+    out += [x for x in jps(text, rel) if x["rule"] not in {y["rule"] for y in out}]
     pc = polyp_counts(text)
     if pc["adenomas"] >= 10 or any(under(ont, t, ("HP:0005227",)) for t in present):
         out.append({"rule": "10 or more colorectal adenomas", "genes": ["APC", "MUTYH", "POLE", "POLD1", "NTHL1", "MSH3"],

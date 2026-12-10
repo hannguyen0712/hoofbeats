@@ -734,13 +734,17 @@ def oncology_card(onc):
         y = onc.get("expected_yield")
         if y:
             top = sorted(y["by_gene"].items(), key=lambda kv: -kv[1])[:3]
-            st.markdown(f"<div class='sub'>Expected germline testing yield: {y['yield']:.0%}</div>"
-                        f"<div class='muted' style='font-size:0.85rem'>The chance a germline panel finds a pathogenic variant, "
-                        f"starting from {y['prior']:.0%} in unselected patients with cancer; driven by "
-                        f"{html.escape(y['driver'])}"
+            st.markdown(f"<div class='sub'>Expected germline testing yield: x{y['yield'] / y['prior']:.1f} that of "
+                        f"unselected patients with cancer</div>"
+                        f"<div class='muted' style='font-size:0.85rem'>Relative to the {y['prior']:.0%} of unselected patients "
+                        f"with cancer in whom a germline panel finds a pathogenic variant (model rate {y['yield']:.0%}); "
+                        f"driven by {html.escape(y['driver'])}"
                         + (" (largest contributions: " + ", ".join(f"{g} {v:.1%}" for g, v in top if v >= 0.005) + ")"
                            if any(v >= 0.005 for _, v in top) else "")
-                        + ". Estimated from published cohorts, not calibrated on clinic patients.</div>", unsafe_allow_html=True)
+                        + ". Built from published cohorts. Against published yields by cancer type it orders cancers "
+                          "reasonably but overstates ovarian cancer and cannot go below the starting rate for cancers "
+                          "without carrier tables (eval_yield_calibration.py), so read it as a relative score.</div>",
+                        unsafe_allow_html=True)
         ev = [x for x in onc.get("age_evidence") or [] if x["lr"] >= 1.5 or x["lr"] <= 0.67]
         if ev:
             st.markdown("<div class='sub'>Tumour type and age against published carrier risks</div>"

@@ -114,7 +114,8 @@ def notes(a):
     report(df, a.half, reruns if a.half in FRESH else 0)
 
 
-DIAGNOSTIC_RULES = ("NF1:", "Tuberous sclerosis:", "NF2-related", "Birt-Hogg-Dube:", "HLRCC:", "Gorlin:")
+DIAGNOSTIC_RULES = ("NF1:", "Tuberous sclerosis:", "NF2-related", "Birt-Hogg-Dube:", "HLRCC:", "Gorlin:", "Carney complex:",
+                    "Ataxia-telangiectasia:", "Dyskeratosis congenita:", "Hereditary diffuse gastric cancer:", "Juvenile polyposis:")
 
 
 def boot(values, groups, n=2000, seed=0):

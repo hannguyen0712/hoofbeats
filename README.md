@@ -191,9 +191,14 @@ python eval_cancer_sets.py relabel      # saved note results under the current t
 
 - **Whole-patient criteria.** Two or more primary cancers, bilateral breast cancer, two tumours of one syndrome
   (MEN1, MEN2, VHL, breast and ovarian), polyp counts, the Jongmans checklist for children, and the published clinical
-  diagnostic criteria for NF1, tuberous sclerosis, NF2-related schwannomatosis, Birt-Hogg-Dube, HLRCC and Gorlin
-  syndrome, counted as major and minor features. Counts and ages the findings cannot hold ("numerous cafe-au-lait
-  spots", "a jaw cyst removed at the age of 8") are read from the note. Each raises the level to at least germline
+  diagnostic criteria for NF1, tuberous sclerosis, NF2-related schwannomatosis, Birt-Hogg-Dube, HLRCC, Gorlin
+  syndrome, Carney complex (Stratakis 2001), ataxia-telangiectasia (ESID registry; cerebellar atrophy counted as well
+  as hypoplasia) and dyskeratosis congenita (Vulliamy 2006), counted as major and minor features. Counts, ages and
+  wording the findings cannot hold ("numerous cafe-au-lait spots", "a jaw cyst removed at the age of 8", "PPNAD") are
+  read from the note. Hereditary diffuse gastric cancer (IGCLC 2020: diffuse-type gastric cancer or signet ring cells
+  before 50, with cleft lip or palate, with lobular breast cancer, or with gastric or lobular breast cancer in a
+  relative) and juvenile polyposis (WHO: juvenile polyps with more than five polyps, polyps in the stomach and the
+  bowel, or a relative with polyps) are read from the note. Each raises the level to at least germline
   review suggested, with its source.
 - **PREMM5** for Lynch syndrome (Kastrinos et al., J Clin Oncol 2017), from the patient's and relatives' cancers and
   ages; a criterion at 2.5% or more when a Lynch-spectrum cancer is present.
@@ -215,9 +220,15 @@ python eval_cancer_sets.py relabel      # saved note results under the current t
   the patient's variant under dominant inheritance from either parent.
 - Both are added to the combined ranking of the matching syndromes (Li-Fraumeni, Lynch, HBOC) with weights 4 and 8,
   tuned on the dev case-report notes by syndrome-family MRR in the oncology repository.
-- **Expected yield.** The chance a germline panel finds a pathogenic variant: 13.3% of unselected adults with cancer
-  (INTERCEPT; odds x1.38 below 50) and 8.5% of children (Zhang et al. 2015), updated by the gene likelihood ratios
-  weighted by each gene's share of carriers; PREMM5 or a tumour result's germline fraction is used when higher.
+- **Expected yield.** How much more likely a germline panel is to find a pathogenic variant than in unselected
+  patients with cancer: 13.3% of unselected adults (INTERCEPT; odds x1.38 below 50) and 8.5% of children (Zhang et
+  al. 2015), updated by the gene likelihood ratios weighted by each gene's share of carriers; PREMM5 or a tumour
+  result's germline fraction is used when higher. It is shown as a ratio ("x2.2 that of unselected patients with
+  cancer") with the model's rate beside it: `python eval_yield_calibration.py` checks it against published yields by
+  cancer type (INTERCEPT, Tempus, Zhang), relative to each cohort's overall rate, for a patient with one tumour and no
+  family history. The order is mostly right (Spearman 0.69 over 16 groups, median 1.15-fold error), but ovarian
+  cancer is overstated and cancers without carrier tables (melanoma, bladder, lung) stay at the starting rate, so the
+  rate is not a calibrated risk.
 
 ```bash
 python eval_predisposition.py notes                  # dev half -> results/oncology/predisposition_dev.md
