@@ -218,6 +218,8 @@ def tumour_rules(r, c) -> list[dict]:
 def check(r, c, order: list[str], exclude: frozenset[str] = frozenset(), k: int = 10, family: list[dict] | None = None,
           markers: list[dict] | None = None) -> dict:
     cps, ref = predisposition_diseases(r), referral(r, c, order, exclude, family, markers)
+    from .predisposition import assess
+    ref = assess(r, c, ref, family)
     return {"cps_share": ref["share"], "flag": ref["refer"], "referral": ref, "tumours": tumour_findings(r, c),
             "diseases": [{"id": d, "name": r.db.names[d], "genes": sorted(genes(r, d)),
                           "spectrum": spectrum(r, d, c, exclude)} for d in order[:k] if d in cps],
@@ -379,6 +381,8 @@ def print_check(r, x: dict):
         print(f"   - {d['name']} ({d['id']}; {', '.join(d['genes']) or 'no gene'}): "
               + "; ".join(s["term"] + (" (has)" if s["present"] else " (absent)" if s["absent"] else "") for s in d["spectrum"]))
     print(f"   germline genes to consider ({len(x['panel'])}): {', '.join(x['panel']) or 'none'}")
+    for rule in ref.get("patient_rules") or []:
+        print(f"   whole-patient criterion: {rule['rule']}: {rule['reason']} ({rule['source']})")
 
 
 def order_ids(r, scores: np.ndarray) -> list[str]:

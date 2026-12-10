@@ -361,7 +361,8 @@ class Tests(unittest.TestCase):
             c = Case("x", P("HP:0000098"))
             x = on.check(r, c, ["OMIM:4", "OMIM:1"], k=2)
             r.relevance, r.most_specific = 0.4, True            # the referral uses the settings it was fitted with
-            self.assertEqual(on.referral(r, c, ["OMIM:4", "OMIM:1"]), x["referral"])
+            base = on.referral(r, c, ["OMIM:4", "OMIM:1"])          # check() adds the predisposition module's fields
+            self.assertEqual(base, {k: x["referral"][k] for k in base})
             self.assertEqual((r.relevance, r.most_specific), (0.4, True))
             self.assertEqual((x["panel"], x["tumours"], [d["id"] for d in x["diseases"]]), (["FBN1"], ["HP:0000098"], ["OMIM:1"]))
             self.assertTrue(x["diseases"][0]["spectrum"][0]["present"])
@@ -4167,6 +4168,75 @@ class TestFigures(unittest.TestCase):
         self.assertEqual((modality("Axial MRI"), modality("(A) skin (B) CT")), ("MRI", "Other"))
         self.assertEqual(https("s3://pmc-oa-opendata/PMC1.1/f-g002.jpg?md5=ab"),
                          ("https://pmc-oa-opendata.s3.amazonaws.com/PMC1.1/f-g002.jpg", "ab"))
+
+
+class StubOnt:
+    # a small ontology for rule tests: term -> parents
+    def __init__(self, parents, names=None):
+        self.parents, self.names = parents, names or {}
+
+    def ancestors(self, t):
+        out, stack = {t}, [t]
+        while stack:
+            for p in self.parents.get(stack.pop(), ()):
+                if p not in out:
+                    out.add(p)
+                    stack.append(p)
+        return frozenset(out)
+
+    def name(self, t):
+        return self.names.get(t, t)
+
+
+CANCERS = StubOnt({"HP:0003003": ["HP:0030731"], "HP:0003002": ["HP:0030731"], "HP:0025318": ["HP:0030731"],
+                   "HP:0012114": ["HP:0030731"], "HP:0030731": ["HP:0002664"], "HP:0002669": ["HP:0100242"],
+                   "HP:0100242": ["HP:0002664"], "HP:0002893": ["HP:0002664"], "HP:0008200": ["HP:0000118"],
+                   "HP:0030405": ["HP:0002664"], "HP:0006744": ["HP:0030731"], "HP:0001249": ["HP:0000118"]})
+
+
+class TestPredisposition(unittest.TestCase):
+    def test_relatives_from_text(self):
+        from hoofbeats.predisposition import relatives_from_text
+        t = ("Her mother had breast cancer at age 42 and her maternal aunt was diagnosed with ovarian cancer at 55. "
+             "His father's brother died of colon cancer in his 40s. Her sister and her brother had sarcoma. "
+             "There was no family history of cancer in her cousins. The patient's son is healthy.")
+        got = [(x["relative"], x["degree"], x["side"], x["sex"], x["terms"], x["age"]) for x in relatives_from_text(t)]
+        self.assertEqual(got, [("mother", 1, "maternal", "female", ["HP:0003002"], 42.0),
+                               ("maternal aunt", 2, "maternal", "female", ["HP:0025318"], 55.0),
+                               ("father's brother", 2, "paternal", "male", ["HP:0003003"], 45.0),
+                               ("sister", 1, "", "female", ["HP:0030448"], None),
+                               ("brother", 1, "", "male", ["HP:0030448"], None)])
+
+    def test_relatives_of_a_case(self):
+        from hoofbeats.model import Case
+        from hoofbeats.predisposition import relatives
+        c = Case("x", [], meta={"history": "Her mother had breast cancer at 40."})
+        self.assertEqual([x["relative"] for x in relatives(c)], ["mother"])
+        form = [{"relative": "paternal aunt", "degree": 2, "sibling": False, "terms": ["HP:0003002"], "age": 38}]
+        self.assertEqual([(x["side"], x["sex"]) for x in relatives(c, form)], [("paternal", "female")])
+
+    def test_polyps_and_cues(self):
+        from hoofbeats.predisposition import CONSANGUINITY, polyp_counts
+        self.assertEqual(polyp_counts("more than 100 adenomatous polyps; 12 hamartomatous polyps"),
+                         {"adenomas": 101, "hamartomatous": 12})
+        self.assertEqual(polyp_counts("two tubular adenomas were removed"), {"adenomas": 2, "hamartomatous": 0})
+        self.assertIsNone(CONSANGUINITY.search("born of non-consanguineous parents"))
+        self.assertTrue(CONSANGUINITY.search("the parents are consanguineous"))
+
+    def test_patient_rules(self):
+        from hoofbeats.predisposition import patient_rules
+        rules = lambda present, age, text="", rel=(): [x["rule"] for x in patient_rules(
+            CANCERS, present, [t for t in present if "HP:0002664" in CANCERS.ancestors(t)], age, text, list(rel))]
+        self.assertEqual(rules(["HP:0003003", "HP:0012114"], 52), [])
+        self.assertEqual(rules(["HP:0003003", "HP:0012114"], 52, "a metachronous primary"), ["Two or more primary cancers"])
+        self.assertEqual(rules(["HP:0003002", "HP:0025318"], 60), ["Breast and ovarian cancer in the same person"])
+        self.assertIn("MEN1: two of parathyroid, pituitary and pancreatic tumours", rules(["HP:0002893", "HP:0008200"], 40))
+        self.assertEqual(rules(["HP:0003003"], 30, "Colonoscopy showed hundreds of adenomatous polyps."),
+                         ["10 or more colorectal adenomas"])
+        kids = rules(["HP:0006744", "HP:0001249"], 3, "", [{"relative": "mother", "degree": 1, "side": "maternal", "age": 30},
+                                                         {"relative": "maternal aunt", "degree": 2, "side": "maternal", "age": 40}])
+        self.assertEqual(kids, ["Childhood: tumour type that suggests a predisposition",
+                                "Childhood: features of a predisposition syndrome", "Childhood: relatives with cancer before 45"])
 
 
 if __name__ == "__main__":

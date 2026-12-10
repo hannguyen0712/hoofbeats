@@ -476,6 +476,12 @@ def oncology_card(case, ex):
         if extra:
             card["panel"] = sorted(card["panel"] + extra)
             card["panel_groups"] = card["panel_groups"] + [{"family": rule["rule"], "genes": extra}]
+    card["patient_rules"] = x["referral"].get("patient_rules") or []
+    for rule in card["patient_rules"]:
+        extra = [g for g in rule["genes"] if g not in card["panel"]]
+        if extra:
+            card["panel"] = sorted(card["panel"] + extra)
+            card["panel_groups"] = card["panel_groups"] + [{"family": rule["rule"], "genes": extra}]
     ch = oncology.chompret_check(rr, bare, raw.get("family_history") or [], raw.get("age"))
     if ch["relatives"] or ch["patient_tumours"]:
         card["chompret"] = ch

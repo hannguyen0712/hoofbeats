@@ -704,6 +704,16 @@ def oncology_card(onc):
                           "record as the age at diagnosis. The Revised Bethesda criteria call for tumour MSI or "
                           "mismatch-repair testing first. Meeting one raises the level to at least germline review "
                           "suggested.</div>", unsafe_allow_html=True)
+        whole = onc.get("patient_rules") or []
+        if whole:
+            st.markdown("<div class='sub'>Criteria met by the patient as a whole</div><ul style='margin:0;padding-left:20px'>"
+                        + "".join(f"<li><b>{html.escape(x['rule'])}</b>: {html.escape(x['reason'])}"
+                                  + (f" <span class='muted'>({html.escape(', '.join(x['genes']))})</span>" if x["genes"] else "")
+                                  + f"<br><span class='muted' style='font-size:0.85rem'><i>{html.escape(x['source'])}</i></span></li>"
+                                  for x in whole)
+                        + "</ul><div class='muted' style='font-size:0.85rem'>Several primary cancers, tumours of one "
+                          "syndrome, polyp counts and the childhood checklist, read from the findings and the note. "
+                          "Meeting one raises the level to at least germline review suggested.</div>", unsafe_allow_html=True)
         rules = onc.get("family_rules") or []
         if rules:
             st.markdown("<div class='sub'>Family history criteria met</div><ul style='margin:0;padding-left:20px'>"
