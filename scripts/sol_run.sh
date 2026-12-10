@@ -36,4 +36,8 @@ done
 ready || { echo "[sol] vLLM not ready after 15 minutes; last lines of $LOG:"; tail -40 "$LOG"; exit 1; }
 echo "[sol] vLLM ready: $MODEL on $URL (log $LOG)"
 
-python -m hoofbeats --llm-model "$MODEL" --llm-endpoint "$URL/v1/chat/completions" --llm-cache "$CACHE" "$@"
+if [ -n "${SCRIPT:-}" ]; then                         # a script that reads LLM_MODEL and LLM_ENDPOINT instead
+    LLM_MODEL="$MODEL" LLM_ENDPOINT="$URL/v1/chat/completions" python "$SCRIPT" "$@"
+else
+    python -m hoofbeats --llm-model "$MODEL" --llm-endpoint "$URL/v1/chat/completions" --llm-cache "$CACHE" "$@"
+fi

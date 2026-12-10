@@ -239,7 +239,12 @@ python eval_predisposition.py tp53 GermlineDownload_r21.csv     # test families
 
 `notes` reports the ranking with and without the carrier evidence, sensitivity and specificity of each referral
 signal and of the two tiers, the signals added one at a time (published guideline rules first, with 95% bootstrap
-intervals over syndromes for sensitivity and over papers for specificity), and AUCs; `tp53` ranks Li-Fraumeni four ways (no evidence, tumour and age, pedigree, both). Each fresh set
+intervals over syndromes for sensitivity and over papers for specificity), and AUCs. Family ranks count only the
+syndrome families (a random order would put the right one in the top 10 for about 5% of notes, as the report says).
+`eval_oncology.py` lists, for each group of Phenopacket Store patients, the diseases where the ranker and the
+combined ranking disagree at Top-1 and what the combined ranking puts first: for held-out patients with a tumour,
+ten metachondromatosis patients with the same two findings, ranked below a one-term bone dysplasia that is not a
+CPS, explain why the combined ranking trails the ranker there; `tp53` ranks Li-Fraumeni four ways (no evidence, tumour and age, pedigree, both). Each fresh set
 writes `results/oncology/predisposition_<half>_started.json`, and a second run needs `--again`. The note test half
 was read once by `eval_cancer_sets.py`, so it is not offered here.
 
@@ -248,6 +253,21 @@ its cues (`cancer_sets.cues`): a leftover abbreviation, inheritance wording or a
 reader the diagnosis is already known. `notes` reports syndrome notes with and without a cue; the no-cue row is the
 better estimate for an undiagnosed patient. `python eval_predisposition.py cues fresh` adds the column to a run made
 before cues were recorded, without scoring again.
+
+**Language-model baseline.** `eval_llm_referral.py` asks a language model alone whether to refer, given the same
+masked note (sentences that held a masked name are dropped), and compares it with the tiers on the same notes:
+
+```bash
+sbatch scripts/sol_llm_referral.sbatch                        # Sol: vLLM with Qwen2.5-7B-Instruct, dev notes
+ARGS="--half fresh" sbatch scripts/sol_llm_referral.sbatch    # a fresh set; the model is not tuned on it
+LLM_ENDPOINT=http://127.0.0.1:11434/v1/chat/completions LLM_MODEL=qwen2.5:7b-instruct python eval_llm_referral.py
+```
+
+It writes `results/oncology/llm_referral/notes_<half>_<model>.csv` and `.md`: sensitivity and specificity for the
+model and for tiers 1 and 1 + 2, on all notes and on syndrome notes without a cue, and the AUC of the model's
+probability. Run `eval_predisposition.py notes` on the same set first so the tiers can be compared. In the oncology
+repository, Qwen2.5-7B-Instruct referred 53.1% of fresh syndrome notes at 83.3% specificity, against 57.7% at 87.1%
+for the tiers. `scripts/sol_run.sh` runs such a script when `SCRIPT` is set.
 
 ### Case notes for the published examples
 

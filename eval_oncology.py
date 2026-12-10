@@ -70,6 +70,7 @@ def score_pool():
             order = on.order_ids(rc, base)
             ref = on.check(r0, replace(c, genes=[]), order, ex, 10)["referral"]
             rows.append({"split": split, "group": kind, "case": c.case_id, "truth": c.truth[0],
+                         "combined first": order[0], "findings": "|".join(sorted(c.present)),
                          "tier": ref["tier"], "refer": ref["refer"], "ref_share": ref["share"],
                          "evaluable": hb.evaluable(r0, c), "has_gene": bool(gene.any()),
                          "cps_share": on.cps_share(r0, p0.probs), **R,
@@ -83,6 +84,25 @@ def score_pool():
     return pd.DataFrame(rows)
 
 
+def by_disease(x, names, cps) -> tuple[list[list], dict]:
+    # where the ranker and the combined ranking disagree at Top-1, one row per disease, and the group's Top-1 with each
+    # disease counted once and without its largest disease
+    top1 = lambda v: float(np.mean([1.0 if r == r and r is not None and r <= 1 else 0.0 for r in v]))
+    rows = []
+    for d, g in x.groupby("truth"):
+        r, c = top1(g.ranker), top1(g.combined)
+        if r != c:
+            first = g["combined first"].mode().iloc[0]
+            rows.append([names.get(d, d), len(g), g.findings.nunique(), f"{100 * r:.0f}", f"{100 * c:.0f}",
+                         names.get(first, first) + (" (CPS)" if first in cps else " (not a CPS)")])
+    big = x.truth.value_counts().index[0]
+    rest, per = x[x.truth != big], x.groupby("truth")
+    summary = {"each disease once": [100 * per.ranker.apply(top1).mean(), 100 * per.combined.apply(top1).mean()],
+               f"without {names.get(big, big)} ({(x.truth == big).sum()} patients)": [100 * top1(rest.ranker),
+                                                                                  100 * top1(rest.combined)]}
+    return sorted(rows, key=lambda r: -r[1]), summary
+
+
 def flag_threshold(dev):
     pos = np.sort(dev[dev.group.str.startswith("cps")].cps_share.values)
     return float(pos[int(math.floor(0.1 * len(pos)))])
@@ -92,10 +112,11 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     df = score_pool()
     df.to_csv(OUT / "cases.csv", index=False)
+    r0 = er.kb("2,0.5")
     methods = ["ranker", "combined", "combined, cancer-clinic prior", "ranker + gene", "combined + gene"]
     t = flag_threshold(df[df.split == "dev"])
     parts, js = [f"# Oncology: cancer predisposition syndromes ({time.strftime('%Y-%m-%d')})",
-                 f"{len(on.predisposition_diseases(er.kb('2,0.5')))} syndromes (a neoplasm annotation and a gene from "
+                 f"{len(on.predisposition_diseases(r0))} syndromes (a neoplasm annotation and a gene from "
                  f"the CPS list or a cancer word in the name, plus every Fanconi anemia group). Up to {CAP} patients per disease and group; dev = "
                  "diseases on the dev side, held = the rest. Annotations supported only by the patient's own paper are "
                  f"removed. Referral: tier 1, a published criterion (tumour testing guideline, tumour result, whole-patient); "
@@ -113,6 +134,13 @@ def main():
             js[f"{split} {grp}"] = res
             parts.append(f"## {split}, {grp} ({len(x)} patients, {x.truth.nunique()} diseases)\n\n" + table(
                 ["method", "Top-1", "Top-10", "MRR"], [[m, *(pct(res[m][k]) for k in ("top1", "top10", "mrr"))] for m in methods]))
+            if grp.startswith("cps"):
+                diff, summary = by_disease(x, r0.db.names, on.predisposition_diseases(r0))
+                js[f"{split} {grp} by disease"] = {"diseases": diff, "summary": summary}
+                parts.append("Ranker against combined at Top-1, diseases where they differ:\n\n"
+                             + table(["disease", "patients", "distinct finding sets", "ranker Top-1 %", "combined Top-1 %",
+                                      "combined ranks first (most often)"], diff) + "\n\n"
+                             + table(["Top-1 %", "ranker", "combined"], [[k, f"{a:.1f}", f"{b:.1f}"] for k, (a, b) in summary.items()]))
         cp, ot = s[s.group.str.startswith("cps")], s[s.group == "other + tumour"]
         sens, spec = ci(cp.cps_share >= t, cp.truth), ci(ot.cps_share < t, ot.truth)
         auc = float(((cp.cps_share.values[:, None] > ot.cps_share.values[None]).mean()

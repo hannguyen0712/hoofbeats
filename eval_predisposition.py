@@ -111,7 +111,7 @@ def notes(a):
             print(f"[predisposition] {i}", flush=True)
     df = pd.DataFrame(rows)
     df.to_csv(OUT / f"predisposition_{a.half}_cases.csv", index=False)
-    report(df, a.half, reruns if a.half in FRESH else 0)
+    report(df, a.half, reruns if a.half in FRESH else 0, len(on.grouped(e.r, sorted(e.cps), e.cps)))
 
 
 DIAGNOSTIC_RULES = ("NF1:", "Tuberous sclerosis:", "NF2-related", "Birt-Hogg-Dube:", "HLRCC:", "Gorlin:", "Carney complex:",
@@ -185,7 +185,7 @@ def cue_section(pos, neg) -> list[str]:
             table(["syndrome notes", "notes", "any criterion %", "referred %", "family Top-1 %", "family Top-3 %"], rows)]
 
 
-def report(df, half, reruns=0):
+def report(df, half, reruns=0, families=None):
     pos, neg = df[df.group == "syndrome"], df[df.group == "other tumour"]
     a = argparse.Namespace(half=half)
     pct = lambda v: f"{100 * np.mean(v):.1f}" if len(v) else "-"
@@ -196,7 +196,9 @@ def report(df, half, reruns=0):
              (f"Fresh set, run {'once' if not reruns else f'again ({reruns} earlier run(s)): report it as a re-test'}. "
               if a.half in FRESH else "")
              + f"{len(pos)} syndrome notes, {len(neg)} other tumour notes; names masked, rules reader, each note's paper "
-               "removed from the knowledge base. Ranks are syndrome families among the 304 syndromes (combined ranking).",
+               "removed from the knowledge base. Ranks are syndrome families among the 304 syndromes (combined ranking)"
+             + (f", which form {families} families, not all 8,465 diseases: a random order would put the right family in "
+                f"the top 10 for {100 * 10 / families:.1f}% of notes." if families else "."),
              table(["", "family Top-1 / Top-3 / Top-10 %"], [
                  ["without the tumour-age and pedigree evidence", " / ".join(hit(pos, "family_rank", k) for k in (1, 3, 10))],
                  ["with the evidence", " / ".join(hit(pos, "family_rank_evidence", k) for k in (1, 3, 10))],

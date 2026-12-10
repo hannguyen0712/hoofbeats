@@ -4020,6 +4020,23 @@ class TestPredispositionReport(unittest.TestCase):
         self.assertEqual([r[1].split(" ")[0] for r in rows], ["25.0", "25.0", "25.0", "25.0", "50.0", "75.0", "100.0", "100.0"])
         self.assertEqual([r[3].split(" ")[0] for r in rows][-2:], ["50.0", "0.0"])
 
+    def test_ranker_against_combined(self):
+        import pandas as pd
+        from eval_oncology import by_disease
+        x = pd.DataFrame({"truth": ["A"] * 3 + ["B"], "ranker": [1, 1, 1, 2], "combined": [2, 2, 2, 1],
+                          "combined first": ["X"] * 3 + ["B"], "findings": ["t1|t2"] * 3 + ["t3"]})
+        rows, summary = by_disease(x, {"A": "Disease A", "B": "Disease B", "X": "Lookalike"}, {"A", "B"})
+        self.assertEqual(rows[0], ["Disease A", 3, 1, "100", "0", "Lookalike (not a CPS)"])
+        self.assertEqual(summary, {"each disease once": [50.0, 50.0], "without Disease A (3 patients)": [0.0, 100.0]})
+
+    def test_llm_referral_parsing(self):
+        import eval_llm_referral as m
+        text, n = m.without_masked("A boy with [masked] syndrome. He had a renal tumour. His father had [masked].")
+        self.assertEqual((text, n), ("He had a renal tumour.", 2))
+        x = m.parse('Sure: {"refer": "yes", "probability": 1.7, "reason": "young age"}')
+        self.assertEqual((x["llm_refer"], x["llm_probability"], x["parsed"]), (True, 1.0, True))
+        self.assertFalse(m.parse("no json here")["parsed"])
+
     def test_fresh_sets(self):
         import json
         import tempfile
