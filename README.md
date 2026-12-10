@@ -170,7 +170,10 @@ python eval_cancer_sets.py relabel      # saved note results under the current t
   use tumour ages and relatives.
 - `filter`: streams the large files and keeps notes whose title names one predisposition syndrome (up to 60 per
   syndrome), plus a sample of tumour notes that name no syndrome or predisposition gene. It also keeps PMC-Patients
-  notes from Phenopacket Store papers. MultiCaRe needs `cases.parquet` and `metadata.parquet` (pyarrow).
+  notes from Phenopacket Store papers. MultiCaRe needs `cases.parquet` and `metadata.parquet` (pyarrow). With
+  `--fresh` it leaves out every paper already in `*_selected.jsonl` or an earlier `*_fresh*.jsonl` and writes
+  `<source>_fresh.jsonl`, a test set of papers never used; `--tag fresh2` makes the next one, and an existing file
+  is never overwritten.
 - `family`: adds relatives' tumours to the ranking. `tune` picks the weight on half the families; `test` runs once
   on the other half and locks the settings. Also reports referral with the family-history rules (Chompret, Amsterdam
   II-style, NCCN-style).
@@ -219,13 +222,14 @@ python eval_cancer_sets.py relabel      # saved note results under the current t
 ```bash
 python eval_predisposition.py notes                  # dev half -> results/oncology/predisposition_dev.md
 python eval_predisposition.py notes --half fresh     # papers never used before (eval_cancer_sets.py filter --fresh), once
+python eval_predisposition.py notes --half fresh2    # the next new set (filter --fresh --tag fresh2), once
 python eval_predisposition.py tp53 GermlineDownload_r21.csv     # test families
 ```
 
 `notes` reports the ranking with and without the carrier evidence, sensitivity and specificity of each referral
 signal and of the two tiers, the signals added one at a time (published guideline rules first, with 95% bootstrap
-intervals over syndromes for sensitivity and over papers for specificity), and AUCs; `tp53` ranks Li-Fraumeni four ways (no evidence, tumour and age, pedigree, both). The fresh set
-writes `results/oncology/predisposition_fresh_started.json`, and a second run needs `--again`. The note test half
+intervals over syndromes for sensitivity and over papers for specificity), and AUCs; `tp53` ranks Li-Fraumeni four ways (no evidence, tumour and age, pedigree, both). Each fresh set
+writes `results/oncology/predisposition_<half>_started.json`, and a second run needs `--again`. The note test half
 was read once by `eval_cancer_sets.py`, so it is not offered here.
 
 Masking also removes syndrome abbreviations and eponyms ("TSC", "Birt-Hogg-Dube", "Gorlin-Goltz"). Each note records

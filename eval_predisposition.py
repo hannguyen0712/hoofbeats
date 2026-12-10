@@ -23,7 +23,12 @@ from hoofbeats.evaluate import table, using
 from hoofbeats.similar import CombinedRanker as C
 
 OUT, DATA = Path("results/oncology"), Path("data/cancer_sets")
-FILES = {"dev": ("pmc_selected.jsonl", "multicare_selected.jsonl"), "fresh": ("pmc_fresh.jsonl", "multicare_fresh.jsonl")}
+FILES = {"dev": ("pmc_selected.jsonl", "multicare_selected.jsonl")}
+FRESH = ("fresh", "fresh2", "fresh3")
+
+
+def files(half):
+    return FILES.get(half) or (f"pmc_{half}.jsonl", f"multicare_{half}.jsonl")
 FOCUS = ("Li-Fraumeni", "Lynch", "HBOC")
 LYNCH_LABELS = ("Lynch", "Muir-Torre", "CMMRD")
 SETTINGS = (("without the evidence", {"tumour_age": 0.0, "pedigree": 0.0}), ("tumour and age only", {"pedigree": 0.0}),
@@ -33,12 +38,12 @@ SETTINGS = (("without the evidence", {"tumour_age": 0.0, "pedigree": 0.0}), ("tu
 def records(half):
     # dev: the tuning half of the selected notes (the test half was read once in eval_cancer_sets); fresh: every note
     seen = {}
-    for f in FILES[half]:
+    for f in files(half):
         if not (DATA / f).exists():
             continue
         for x in read_jsonl([DATA / f]):
             k = x.get("paper") or x["id"]
-            if seen.setdefault(k, x["source"]) == x["source"] and (half == "fresh" or _half(k) == "tune"):
+            if seen.setdefault(k, x["source"]) == x["source"] and (half in FRESH or _half(k) == "tune"):
                 yield x
 
 
@@ -86,10 +91,11 @@ def lock(half, again):
 
 def notes(a):
     OUT.mkdir(parents=True, exist_ok=True)
-    if a.half == "fresh":
-        if not any((DATA / f).exists() for f in FILES["fresh"]):
-            raise SystemExit("no *_fresh.jsonl in data/cancer_sets: run eval_cancer_sets.py filter <source> <path> --fresh")
-        reruns = lock("fresh", a.again)
+    if a.half in FRESH:
+        if not any((DATA / f).exists() for f in files(a.half)):
+            raise SystemExit(f"no *_{a.half}.jsonl in data/cancer_sets: run eval_cancer_sets.py filter <source> <path> "
+                             f"--fresh --tag {a.half}")
+        reruns = lock(a.half, a.again)
     e = Engine()
     ext, truth, rows = Extractor(e.r.ont), cs.alias_truth(e.r), []
     for i, x in enumerate(records(a.half)):
@@ -105,7 +111,7 @@ def notes(a):
             print(f"[predisposition] {i}", flush=True)
     df = pd.DataFrame(rows)
     df.to_csv(OUT / f"predisposition_{a.half}_cases.csv", index=False)
-    report(df, a.half, reruns if a.half == "fresh" else 0)
+    report(df, a.half, reruns if a.half in FRESH else 0)
 
 
 DIAGNOSTIC_RULES = ("NF1:", "Tuberous sclerosis:", "NF2-related", "Birt-Hogg-Dube:", "HLRCC:", "Gorlin:")
@@ -187,7 +193,7 @@ def report(df, half, reruns=0):
     focus = pos[pos.label.isin(FOCUS)]
     parts = [f"# Cancer predisposition module on case-report notes ({a.half}, {time.strftime('%Y-%m-%d')})",
              (f"Fresh set, run {'once' if not reruns else f'again ({reruns} earlier run(s)): report it as a re-test'}. "
-              if a.half == "fresh" else "")
+              if a.half in FRESH else "")
              + f"{len(pos)} syndrome notes, {len(neg)} other tumour notes; names masked, rules reader, each note's paper "
                "removed from the knowledge base. Ranks are syndrome families among the 304 syndromes (combined ranking).",
              table(["", "family Top-1 / Top-3 / Top-10 %"], [
@@ -277,14 +283,14 @@ def main():
     p = argparse.ArgumentParser(description="the cancer predisposition module on notes and TP53 carriers")
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("notes")
-    s.add_argument("--half", choices=["dev", "fresh"], default="dev")
+    s.add_argument("--half", choices=["dev", *FRESH], default="dev")
     s.add_argument("--again", action="store_true", help="rerun the fresh set (recorded in the lock file)")
     s.add_argument("--limit", type=int)
     s = sub.add_parser("tp53")
     s.add_argument("csv")
     s.add_argument("--half", choices=["dev", "test"], default="test")
     s = sub.add_parser("cues")
-    s.add_argument("half", choices=["dev", "fresh"])
+    s.add_argument("half", choices=["dev", *FRESH])
     a = p.parse_args()
     {"notes": notes, "tp53": tp53, "cues": add_cues}[a.cmd](a)
 

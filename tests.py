@@ -4020,6 +4020,25 @@ class TestPredispositionReport(unittest.TestCase):
         self.assertEqual([r[1].split(" ")[0] for r in rows], ["25.0", "25.0", "25.0", "25.0", "50.0", "75.0", "100.0", "100.0"])
         self.assertEqual([r[3].split(" ")[0] for r in rows][-2:], ["50.0", "0.0"])
 
+    def test_fresh_sets(self):
+        import json
+        import tempfile
+        import eval_predisposition as ep
+        self.assertEqual(ep.files("fresh2"), ("pmc_fresh2.jsonl", "multicare_fresh2.jsonl"))
+        keep = ep.DATA, ep.OUT
+        with tempfile.TemporaryDirectory() as d:
+            ep.DATA = ep.OUT = Path(d)
+            try:
+                Path(d, "pmc_fresh2.jsonl").write_text(json.dumps({"id": "n1", "paper": "1", "source": "pmc", "label": ""}) + "\n")
+                self.assertEqual([x["id"] for x in ep.records("fresh2")], ["n1"])
+                self.assertEqual(list(ep.records("fresh3")), [])
+                self.assertEqual(ep.lock("fresh2", False), 0)
+                with self.assertRaises(SystemExit):
+                    ep.lock("fresh2", False)          # a fresh set runs once
+                self.assertEqual(ep.lock("fresh2", True), 1)
+            finally:
+                ep.DATA, ep.OUT = keep
+
 
 class TestFhir(unittest.TestCase):
     ISS = "https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4"
