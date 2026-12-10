@@ -109,12 +109,11 @@ configs/                    frozen dev/test splits and the Stage 1 configuration
 data/kb/                    knowledge base files (HPO, annotations, test catalogues); the rest of data/ is downloaded
 results/                    saved runs behind every number in the report (README and PART5.md give the commands)
 pmc_eval/                   PMC reading test set: manifest and hand-check sheets
-scripts/                    Sol job scripts, figure fetching and the Part 5 re-run script
+scripts/                    Sol job scripts (including the Part 4 model runs), figure fetching and the Part 5
+                            re-run script
 docs/                       Sol guide, Stage 1 notes, test-suggestion notes and a local results viewer
 Dockerfile, docker-compose.yml, Caddyfile, .streamlit/
                             deployment of the review screen
-run_demo.sbatch, run_s6.sbatch
-                            Sol jobs that start the model server for the Part 4 runs
 PART4.md, PART5.md          details and results for grounding and the review screen (4), data and evaluation (5)
 ```
 
