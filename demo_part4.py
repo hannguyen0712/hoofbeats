@@ -441,6 +441,10 @@ def oncology_card(case, ex):
         with ONC["using"](cr.r, **C.RANKER, **fam):
             return [cr.r.diseases[i] for i in cr.order(c, ex)]
     order = order_of(bare)
+    if cr is not None:
+        from hoofbeats import predisposition
+        with ONC["using"](cr.r, **C.RANKER, **fam):
+            order = predisposition.ranked(cr, bare, ex, predisposition.relatives(bare, family))
     x = oncology.check(rr, bare, order, ex, 10, family, markers)
     cps = oncology.predisposition_diseases(rr)
     pos = {d: i for i, d in enumerate(order, 1)}
@@ -478,6 +482,7 @@ def oncology_card(case, ex):
             card["panel_groups"] = card["panel_groups"] + [{"family": rule["rule"], "genes": extra}]
     card["patient_rules"] = x["referral"].get("patient_rules") or []
     card["premm5"] = x["referral"].get("premm5")
+    card["age_evidence"] = x["referral"].get("age_evidence") or []
     for rule in card["patient_rules"]:
         extra = [g for g in rule["genes"] if g not in card["panel"]]
         if extra:

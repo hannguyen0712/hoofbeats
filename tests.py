@@ -4275,6 +4275,14 @@ class TestPredisposition(unittest.TestCase):
         self.assertFalse(premm5(CANCERS, [], 22, "male", "", [])["test"])      # over 2.5% but no Lynch-spectrum cancer
         self.assertIsNone(premm5(CANCERS, ["HP:0003003"], None, "male", "", []))
 
+    def test_age_lr(self):
+        from hoofbeats.predisposition import age_lr, tumour_log_lr
+        self.assertAlmostEqual(age_lr(CANCERS, "MLH1", "HP:0003003", 35, "male"), 11.56, places=2)
+        self.assertAlmostEqual(age_lr(CANCERS, "TP53", "HP:0003002", 28, "female"), 3.73, places=2)    # conditional row
+        self.assertIsNone(age_lr(CANCERS, "MLH1", "HP:0003003", None, "male"))
+        self.assertIsNone(age_lr(CANCERS, "BRCA2", "HP:0003003", 50, "male"))                     # no row: no evidence
+        self.assertAlmostEqual(tumour_log_lr(CANCERS, "MLH1", ["HP:0003003", "HP:0003003"], 35, "male"),
+                               math.log(age_lr(CANCERS, "MLH1", "HP:0003003", 35, "male")))
 
 if __name__ == "__main__":
     unittest.main()
