@@ -609,6 +609,9 @@ def _age_sex(c):
     return (None if age != age else age), str((c.meta or {}).get("sex") or "").lower()
 
 
+TIER2_SHARE = 0.85     # tier 2: no criterion, but this share of the probability on syndromes (chosen on dev notes)
+
+
 def assess(r, c, ref: dict, family: list[dict] | None = None) -> dict:
     # adds the whole-patient criteria to oncology.referral's result; meeting one raises the level like the other rules
     age, sex = _age_sex(c)
@@ -630,4 +633,12 @@ def assess(r, c, ref: dict, family: list[dict] | None = None) -> dict:
         ref["refer"] = True
         if ref["level"] in ("low", "possible"):
             ref["level"] = "germline review suggested"
+    # tier 1: a published criterion; tier 2: none, but most of the probability is on syndromes. The referral model's
+    # level and score stay on the card; its "suggested" level referred about three in four tumour patients without a
+    # syndrome on held-out Phenopacket Store patients, so it no longer decides the referral.
+    from .oncology import REFERRAL
+    ref["model"] = bool(ref["in_scope"] and ref["score"] >= REFERRAL["suggested"])
+    ref["tier"] = ("criteria" if whole or ref["family_rules"] or ref["markers"] or ref["tumour_rules"]
+                   else "pattern" if ref["share"] >= TIER2_SHARE else "low")
+    ref["refer"] = ref["tier"] != "low"
     return ref

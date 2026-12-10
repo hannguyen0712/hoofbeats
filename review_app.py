@@ -648,11 +648,21 @@ def syndrome_row(x, k):
             f"<span class='muted'>{spec or 'no tumour types annotated'}</span>")
 
 
+TIER_LEVEL = {"criteria": ("Refer", "#A93A63", "#F8EAF0", "A published criterion is met; each one is listed below with its source."),
+              "pattern": ("Consider review", "#3B3486", "#EEEDF8", "No published criterion is met, but most of the probability "
+                                                                   "is on cancer predisposition syndromes."),
+              "low": ("Low", "#1C6B4F", "#E3F2EB", "No criterion is met and the findings do not point to a syndrome. This "
+                                                  "makes a syndrome less likely but does not rule it out.")}
+
+
 def oncology_card(onc):
     if not onc:
         return
-    label, fg, bg, note = ONC_LEVEL.get(onc["level"], ONC_LEVEL["possible"])
-    quiet = onc["level"] == "low" and not onc["tumours"]
+    tier = onc.get("tier")
+    label, fg, bg, note = TIER_LEVEL[tier] if tier in TIER_LEVEL else ONC_LEVEL.get(onc["level"], ONC_LEVEL["possible"])
+    if tier in TIER_LEVEL:
+        note += f" Referral model: {onc['level']} (score {onc.get('score', 0):.2f})."
+    quiet = (tier == "low" if tier in TIER_LEVEL else onc["level"] == "low") and not onc["tumours"]
     box = st.expander(f"Cancer predisposition check: {label.lower()}") if quiet else st.container(border=True)
     with box:
         st.markdown(f"<div class='sect' style='margin-top:0'>Cancer predisposition check "
@@ -1391,7 +1401,18 @@ def page_validation():
                 unsafe_allow_html=True)
     st.markdown(md_table(["", "Top-1 %", "Top-10 %", "with gene: Top-1 %", "with gene: Top-10 %"], e["held"]))
 
-    st.markdown("<div class='sect'>Referral level</div>", unsafe_allow_html=True)
+    st.markdown("<div class='sect'>Referral tiers (shown on the card)</div>", unsafe_allow_html=True)
+    c1, c2 = st.columns([2, 3])
+    c1.markdown(md_table(["", "Sensitivity %", "Specificity %"], [
+        ["Refer (a criterion), dev notes", "56.0", "89.9"], ["Refer or consider, dev notes", "62.2", "87.3"],
+        ["Refer, held-out Phenopacket Store", "40.0", "96.0"], ["Refer or consider, held-out Phenopacket Store", "60.0", "95.2"]]))
+    c2.markdown("*Refer* means a published criterion is met (family history, a tumour result, a tumour testing "
+                "guideline, or the patient as a whole), each shown with its source. *Consider review* means none is met "
+                "but 85% or more of the probability is on syndromes.\n\n"
+                "- These are development results (dev notes: 775 syndrome and 577 other tumour case reports), plus the "
+                "held-out Phenopacket Store patients, who come with findings only.\n"
+                "- Only 1 of 500 published patients with a non-cancer rare disease was referred.")
+    st.markdown("<div class='sect'>Referral model level (shown beside the tier)</div>", unsafe_allow_html=True)
     c1, c2 = st.columns([2, 3])
     c1.markdown(md_table(["Level", "Sensitivity %", "Specificity %"], e["levels"]))
     c2.markdown("Tested once on 1,506 held-out case reports: 897 with a syndrome and 609 with a tumour but no syndrome.\n\n"

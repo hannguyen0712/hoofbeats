@@ -1,5 +1,6 @@
 import json, math, random, time
 from collections import defaultdict
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +15,7 @@ from hoofbeats.similar import CombinedRanker as C
 OUT = Path("results/oncology")
 CAP = 10
 CLINIC = math.log(27)
+CONTROLS = 500
 
 
 def pool(r):
@@ -33,6 +35,14 @@ def pool(r):
         random.Random(f"oncology:{key}").shuffle(cs)
         out += [(key[0], key[2], c) for c in cs[:CAP]]
     return out
+
+
+def controls(r, n=CONTROLS) -> list:
+    # published patients with a rare disease that is not a CPS and no tumour: how often the oncology layer refers them
+    cps = on.predisposition_diseases(r)
+    cs = sorted((c for c in er.usable(r) if c.truth[0] not in cps and not on.tumour_findings(r, c)), key=lambda c: c.case_id)
+    random.Random("oncology:controls").shuffle(cs)
+    return cs[:n]
 
 
 def gold_rank(s, g):
@@ -58,10 +68,18 @@ def score_pool():
                  "combined": gold_rank(base, g), "combined + gene": gold_rank(base + math.log(C.GENE_LR) * gene, g),
                  "combined, cancer-clinic prior": gold_rank(base + CLINIC * cps, g)}
             order = on.order_ids(rc, base)
+            ref = on.check(r0, replace(c, genes=[]), order, ex, 10)["referral"]
             rows.append({"split": split, "group": kind, "case": c.case_id, "truth": c.truth[0],
+                         "tier": ref["tier"], "refer": ref["refer"], "ref_share": ref["share"],
                          "evaluable": hb.evaluable(r0, c), "has_gene": bool(gene.any()),
                          "cps_share": on.cps_share(r0, p0.probs), **R,
                          "panel_size": len(on.panel(rc, order)), "panel_hit": bool(set(on.panel(rc, order)) & set(c.genes))})
+        for c in controls(r0):
+            ex = hb.leak(c)
+            base = rc.score(c, ex).log_scores + C.BETA * prof.scores(c, ex) + C.LAMBDA * lib.disease_scores(c)[0]
+            ref = on.check(r0, replace(c, genes=[]), on.order_ids(rc, base), ex, 10)["referral"]
+            rows.append({"split": "control", "group": "other, no tumour", "case": c.case_id, "truth": c.truth[0],
+                         "tier": ref["tier"], "refer": ref["refer"], "ref_share": ref["share"]})
     return pd.DataFrame(rows)
 
 
@@ -80,9 +98,13 @@ def main():
                  f"{len(on.predisposition_diseases(er.kb('2,0.5')))} syndromes (a neoplasm annotation and a gene from "
                  f"the CPS list or a cancer word in the name, plus every Fanconi anemia group). Up to {CAP} patients per disease and group; dev = "
                  "diseases on the dev side, held = the rest. Annotations supported only by the patient's own paper are "
-                 f"removed. Referral threshold chosen on dev (90% sensitivity): {t:.3f}."], {"flag": t}
+                 f"removed. Referral: tier 1, a published criterion (tumour testing guideline, tumour result, whole-patient); "
+                 f"tier 2, none, but 85% or more of the probability on syndromes. These patients come with findings only, "
+                 f"so family history and note-based criteria cannot fire. The earlier share flag (threshold for 90% dev "
+                 f"sensitivity: {t:.3f}) is kept for comparison."], {"flag": t}
     for split in ("dev", "held"):
         s = df[df.split == split]
+        s = s.assign(refer=s.refer.astype(bool))
         for grp in sorted(s.group.unique()):
             x = s[s.group == grp]
             g = list(x.truth)
@@ -98,10 +120,27 @@ def main():
         cov = ci(cp.panel_hit, cp.truth)
         js[f"{split} flag"] = {"sensitivity": sens, "specificity": spec, "auc": auc, "panel_hit": cov,
                                "panel_median": float(cp.panel_size.median())}
-        parts.append(f"## {split}: referral flag and gene panel\n\n" + table(
-            ["measure", "value"], [["sensitivity, CPS patients", pct(sens)], ["specificity, other tumour patients", pct(spec)],
-                                   ["AUC", f"{auc:.2f}"], ["causal gene in panel (CPS of combined top 10)", pct(cov)],
-                                   ["median panel size", f"{cp.panel_size.median():.0f} genes"]]))
+        tiers = {}
+        for name, m in (("tier 1", lambda x: x.tier == "criteria"), ("tiers 1 and 2", lambda x: x.refer.astype(bool))):
+            tiers[name] = {"sensitivity": ci(m(cp), cp.truth), "specificity": ci(~m(ot), ot.truth)}
+        js[f"{split} referral"] = tiers
+        parts.append(f"## {split}: referral and gene panel\n\n" + table(
+            ["measure", "value"], [[f"referral, {k}: {w}", pct(v[q])] for k, v in tiers.items()
+                                   for q, w in (("sensitivity", "sensitivity, CPS patients"),
+                                                ("specificity", "specificity, other tumour patients"))]
+            + [["earlier share flag: sensitivity, CPS patients", pct(sens)],
+               ["earlier share flag: specificity, other tumour patients", pct(spec)], ["earlier share flag: AUC", f"{auc:.2f}"],
+               ["causal gene in panel (CPS of combined top 10)", pct(cov)],
+               ["median panel size", f"{cp.panel_size.median():.0f} genes"]]))
+    c = df[df.split == "control"]
+    if len(c):
+        js["control"] = {"patients": len(c), "diseases": int(c.truth.nunique()), "referred": int(c.refer.astype(bool).sum()),
+                         "tier 1": int((c.tier == "criteria").sum())}
+        parts.append(f"## Control: published patients without cancer ({len(c)} patients, {c.truth.nunique()} diseases)\n\n"
+                     "A seeded sample of patients whose disease is not a CPS and who have no tumour; the share referred is "
+                     "the false referral rate outside oncology. They have no notes or relatives, so the family and "
+                     "note-based rules cannot fire.\n\n" + table(["measure", "referred"], [
+                         ["tier 1", pct(ci(c.tier == "criteria", c.truth))], ["tiers 1 and 2", pct(ci(c.refer.astype(bool), c.truth))]]))
     (OUT / "results.md").write_text("\n\n".join(parts) + "\n")
     (OUT / "results.json").write_text(json.dumps(js, indent=1))
     print("\n\n".join(parts))

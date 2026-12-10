@@ -194,6 +194,14 @@ python eval_cancer_sets.py relabel      # saved note results under the current t
   review suggested, with its source.
 - **PREMM5** for Lynch syndrome (Kastrinos et al., J Clin Oncol 2017), from the patient's and relatives' cancers and
   ages; a criterion at 2.5% or more when a Lynch-spectrum cancer is present.
+- **Referral tiers.** `referral["tier"]` is `criteria` (tier 1, *refer*: a published criterion is met: family
+  history, a tumour result, a tumour testing guideline or a whole-patient criterion, each with its source), `pattern`
+  (tier 2, *consider review*: no criterion, but 85% or more of the probability is on syndromes, `TIER2_SHARE`) or
+  `low`; `referral["refer"]` is tier 1 or 2, and the card shows the tier. The referral model's level and score are
+  still computed and shown beside it, but no longer decide the referral: its *germline review suggested* referred
+  about three in four held-out Phenopacket Store tumour patients without a syndrome (tiers: one in twenty) and 4% of
+  published patients without cancer (tiers: 0.2%), and on the dev notes it gained 12 points of sensitivity for 17
+  of specificity (`eval_oncology.py`, `eval_predisposition.py notes`).
 - **Relatives** come from the family history table, or else from the note, with degree, side of the family, sex and age.
 - **Tumour and age evidence.** `resources/age_risk.tsv` (built by `scripts/build_age_risk.py`, which holds every cited
   input) gives how much more often carriers develop each cancer at each age than the population: Lynch syndrome by gene
@@ -215,7 +223,8 @@ python eval_predisposition.py tp53 GermlineDownload_r21.csv     # test families
 ```
 
 `notes` reports the ranking with and without the carrier evidence, sensitivity and specificity of each referral
-signal, and AUCs; `tp53` ranks Li-Fraumeni four ways (no evidence, tumour and age, pedigree, both). The fresh set
+signal and of the two tiers, the signals added one at a time (published guideline rules first, with 95% bootstrap
+intervals over syndromes for sensitivity and over papers for specificity), and AUCs; `tp53` ranks Li-Fraumeni four ways (no evidence, tumour and age, pedigree, both). The fresh set
 writes `results/oncology/predisposition_fresh_started.json`, and a second run needs `--again`. The note test half
 was read once by `eval_cancer_sets.py`, so it is not offered here.
 

@@ -373,7 +373,9 @@ def family_rules(r, c, family: list[dict], age=None, tumours: list[dict] | None 
 
 def print_check(r, x: dict):
     ref = x["referral"]
-    print(f"\nCancer predisposition check: {ref['level']} (referral score {ref['score']:.2f}; "
+    tier = {"criteria": "refer (a published criterion)", "pattern": "consider review (most probability on syndromes)",
+            "low": "low"}.get(ref.get("tier"), ref["level"])
+    print(f"\nCancer predisposition check: {tier} (referral model: {ref['level']}, score {ref['score']:.2f}; "
           f"{x['cps_share']:.0%} of the ranker's probability is on cancer predisposition syndromes)")
     print("   tumours reported: " + (", ".join(r.ont.name(t) for t in x["tumours"]) or "none"))
     print("   syndromes in the top list, with tumour types annotated in HPO (not lifetime risks):")

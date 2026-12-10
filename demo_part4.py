@@ -457,7 +457,7 @@ def oncology_card(case, ex):
                 "genes": sorted(set().union(*(oncology.genes(rr, m) for m in g["members"]))),
                 "members": [{"id": m, "name": rr.db.names[m], "rank": pos[m]} for m in g["members"][:6]],
                 "n_members": len(g["members"]), "spectrum": oncology.spectrum(rr, d, bare, ex, n=k)}
-    card = {"level": x["referral"]["level"], "score": x["referral"]["score"], "share": x["cps_share"],
+    card = {"level": x["referral"]["level"], "tier": x["referral"].get("tier"), "score": x["referral"]["score"], "share": x["cps_share"],
             "tumours": names(x["tumours"]), "panel": x["panel"], "panel_groups": x["panel_groups"], "ranking": "combined" if cr else "ranker",
             "syndromes": [group_row(n, g, 6) for n, g in enumerate(groups[:5], 1)]}
     card["syndromes_only"] = [group_row(n, g, 4) for n, g in enumerate(groups[:10], 1)]

@@ -4005,6 +4005,22 @@ class TestCancerSets(unittest.TestCase):
                          ["syndrome abbreviation or eponym", "inheritance wording", "genetic test result"])
 
 
+class TestPredispositionReport(unittest.TestCase):
+    def test_ablation(self):
+        import pandas as pd
+        from eval_predisposition import ablation
+        row = lambda i, group, label, refer, rules="", t=False: {
+            "id": i, "paper": i.split("-")[0], "group": group, "label": label, "refer": refer, "share_flag": True,
+            "tumour_rules": t, "markers": False, "family_rules": False, "patient_rules": bool(rules), "rules": rules}
+        df = pd.DataFrame([row("a-1", "syndrome", "NF1", True, "NF1: two or more NIH features"),
+                           row("b-1", "syndrome", "Lynch", True, "PREMM5 2.5% or more (Lynch)"),
+                           row("c-1", "syndrome", "VHL", True, t=True), row("d-1", "syndrome", "VHL", True),
+                           row("e-1", "other tumour", "", False), row("f-1", "other tumour", "", True, t=True)])
+        rows = ablation(df)
+        self.assertEqual([r[1].split(" ")[0] for r in rows], ["25.0", "25.0", "25.0", "25.0", "50.0", "75.0", "100.0", "100.0"])
+        self.assertEqual([r[3].split(" ")[0] for r in rows][-2:], ["50.0", "0.0"])
+
+
 class TestFhir(unittest.TestCase):
     ISS = "https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4"
 

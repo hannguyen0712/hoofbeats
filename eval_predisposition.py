@@ -63,7 +63,7 @@ def assess(e, c, ex, rel) -> dict:
             "family_rules": bool(ref["family_rules"]), "markers": bool(ref["markers"]), "tumour_rules": bool(ref["tumour_rules"]),
             "patient_rules": bool(ref["patient_rules"]),
             "criteria": bool(ref["family_rules"] or ref["markers"] or ref["tumour_rules"] or ref["patient_rules"]),
-            "refer": ref["refer"], "level": ref["level"], "yield": y["yield"] if y else math.nan,
+            "refer": ref["refer"], "tier": ref["tier"], "level": ref["level"], "yield": y["yield"] if y else math.nan,
             "premm5": pm["probability"] if pm and pm["lynch_cancer"] else math.nan,
             "rules": "; ".join(w["rule"] for w in ref["patient_rules"])}
 
@@ -98,13 +98,67 @@ def notes(a):
         if x["label"] and cs.label(x, truth) != x["label"]:
             continue
         c = cs.note_case(x, e.r.ont, ext, e.r.db.names)
-        rows.append({"id": x["id"], "label": x["label"] or "", "group": "syndrome" if x["label"] else "other tumour",
+        rows.append({"id": x["id"], "paper": x.get("paper") or x["id"], "label": x["label"] or "",
+                     "group": "syndrome" if x["label"] else "other tumour",
                      **assess(e, c, hb.leak(c), pr.relatives(c)), "cues": "; ".join(c.meta.get("cues", []))})
         if i % 100 == 0:
             print(f"[predisposition] {i}", flush=True)
     df = pd.DataFrame(rows)
     df.to_csv(OUT / f"predisposition_{a.half}_cases.csv", index=False)
     report(df, a.half, reruns if a.half == "fresh" else 0)
+
+
+DIAGNOSTIC_RULES = ("NF1:", "Tuberous sclerosis:", "NF2-related", "Birt-Hogg-Dube:", "HLRCC:", "Gorlin:")
+
+
+def boot(values, groups, n=2000, seed=0):
+    # 95% interval of a mean, resampling whole groups (syndromes or papers)
+    g = pd.Series(np.asarray(values, float)).groupby(np.asarray(groups))
+    sums, counts = g.sum().values, g.count().values
+    idx = np.random.default_rng(seed).integers(0, len(sums), (n, len(sums)))
+    return np.percentile(sums[idx].sum(1) / counts[idx].sum(1), [2.5, 97.5])
+
+
+def ablation(df) -> list[list[str]]:
+    # referral signals added one at a time: published tumour and family rules first, then the whole-patient criteria,
+    # then tier 2 (the referral model)
+    tf = lambda col: df[col].astype(str).str.lower().eq("true")
+    d = df.assign(paper=df.get("paper", df.id), **{c: tf(c) for c in ("tumour_rules", "markers", "family_rules", "patient_rules",
+                                                                     "refer", "share_flag")})
+    names = d.rules.fillna("").astype(str)
+    has = lambda pick: names.map(lambda v: any(pick(x) for x in v.split("; ") if x))
+    premm5, diag = has(lambda x: x.startswith("PREMM5")), has(lambda x: x.startswith(DIAGNOSTIC_RULES))
+    other = d.patient_rules & ~names.map(lambda v: all(x.startswith(("PREMM5",) + DIAGNOSTIC_RULES) for x in v.split("; ") if x))
+    steps, m = [], d.tumour_rules
+    steps.append(("tumour testing guidelines (tumour type and age alone; Revised Bethesda)", m.copy()))
+    m = m | d.markers
+    steps.append(("+ tumour results (MMR deficiency, SDHB, SMARCB1/SMARCA4 loss, DICER1)", m.copy()))
+    m = m | d.family_rules
+    steps.append(("+ family history criteria = published guideline rules", m.copy()))
+    m = m | other
+    steps.append(("+ several primaries, tumour pairs, polyp counts, childhood checklist", m.copy()))
+    m = m | diag
+    steps.append(("+ syndrome diagnostic criteria", m.copy()))
+    m = m | premm5
+    steps.append(("+ PREMM5 = tier 1", m.copy()))
+    steps.append(("+ tier 2: 85% or more of the probability on syndromes", d.refer))
+    steps.append(("reference: probability share on syndromes >= 1.4%", d.share_flag))
+    syn, oth = d.group == "syndrome", d.group != "syndrome"
+    rows = []
+    for name, m in steps:
+        s, o = d[syn].assign(m=m[syn]), d[oth].assign(m=m[oth])
+        a, b = boot(s.m, s.label), boot(~o.m, o.paper)
+        rows.append([name, f"{100 * s.m.mean():.1f} ({100 * a[0]:.1f} to {100 * a[1]:.1f})",
+                     f"{100 * s.groupby('label').m.mean().mean():.1f}",
+                     f"{100 * (1 - o.m.mean()):.1f} ({100 * b[0]:.1f} to {100 * b[1]:.1f})"])
+    return rows
+
+
+def ablation_section(df) -> list[str]:
+    return ["## Referral, one signal at a time",
+            "Cumulative. Sensitivity on syndrome notes (95% bootstrap over syndromes), its mean over syndromes (each "
+            "syndrome counted once), and specificity on other tumour notes (95% bootstrap over papers).",
+            table(["signals", "sensitivity % (95% CI)", "mean over syndromes %", "specificity % (95% CI)"], ablation(df))]
 
 
 def cue_section(pos, neg) -> list[str]:
@@ -149,8 +203,8 @@ def report(df, half, reruns=0):
                  ["tumour result", *sens_spec("markers")],
                  ["tumour testing guidelines", *sens_spec("tumour_rules")],
                  ["whole-patient criteria (incl. PREMM5)", *sens_spec("patient_rules")],
-                 ["any criterion", *sens_spec("criteria")],
-                 ["referred (a criterion or the model)", *sens_spec("refer")],
+                 ["tier 1: any criterion (refer)", *sens_spec("criteria")],
+                 ["tiers 1 and 2: a criterion, or 85% or more of the probability on syndromes", *sens_spec("refer")],
                  ["expected yield >= 20%", pct(pos["yield"] >= 0.2), pct(~(neg["yield"] >= 0.2))]]),
              "Other tumour notes name no syndrome or predisposition gene, but some of those patients may carry one, so "
              "specificity is a lower bound.",
@@ -159,7 +213,7 @@ def report(df, half, reruns=0):
                  ["expected testing yield", f"{auc(pos['yield'].fillna(0), neg['yield'].fillna(0)):.2f}"],
                  [f"PREMM5 ({', '.join(LYNCH_LABELS)} notes against other tumour notes)",
                   f"{auc(pos[pos.label.isin(LYNCH_LABELS)].premm5.fillna(0), neg.premm5.fillna(0)):.2f}"]]),
-             *cue_section(pos, neg)]
+             *ablation_section(df), *cue_section(pos, neg)]
     by = pos.groupby("label").agg(n=("id", "size"), top3=("family_rank", lambda v: np.mean(v <= 3)),
                                   top3_ev=("family_rank_evidence", lambda v: np.mean(v <= 3)),
                                   whole=("patient_rules", "mean"), refer=("refer", "mean")).reset_index().sort_values("n", ascending=False)
