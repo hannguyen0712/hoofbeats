@@ -125,7 +125,7 @@ def load_common_hpo(db: AnnotationDB, path, default_freq: float = DEFAULT_FREQ, 
         db.annos[did] = [Annotation(hpo, freq, frozenset(refs[did, hpo, neg]), neg) for (hpo, neg), freq in terms[did].items()]
         for r in set().union(*(a.refs for a in db.annos[did])):
             db.ref_index[r].add(did)
-    # read by grounding.py: diseases whose frequencies are the default, not measured
+    # read by pipeline/grounding.py: diseases whose frequencies are the default, not measured
     db.common_hpo = {"source": str(root), "diseases": set(added), "estimated": estimated & set(added),
                      "default_freq": default_freq}
     return {"path": str(root), "files": len(files), "diseases": len(added), "estimated": len(db.common_hpo["estimated"]),

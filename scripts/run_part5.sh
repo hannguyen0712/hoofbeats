@@ -11,5 +11,5 @@ PY=${PY:-python}
 $PY -m hoofbeats --common none --note "$NOTE main benchmark, 500" benchmark --sample 500 --out results/main
 $PY -m hoofbeats --common none --note "$NOTE main benchmark, all cases" benchmark --sample 0 --out results/full
 $PY -m hoofbeats --common none --note "$NOTE next-test loop, 300" sequential --sample 300 --out results/main
-$PY eval_part5.py all                                   # results/part5/: data section and main tables
+$PY evaluation/eval_part5.py all                                   # results/part5/: data section and main tables
 $PY -m hoofbeats report --results results --latex       # reports/report-<n>/: figures and LaTeX tables

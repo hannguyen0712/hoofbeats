@@ -4,7 +4,7 @@
 #   images      MedPix tumour cases (data/cancer_baseline/medpix_oncology.csv): text alone, + image description,
 #               + radiologist findings; Qwen3.5-9B describes (2 images per request), Qwen2.5-7B reads; default
 #               scoring (a_none) and the three scoring fixes (e_all), as in sol_ranking_fixes.sbatch
-#   ranking     masked case-report notes, tuning half only (eval_cancer_sets.py notes --half dev) and the TP53 database;
+#   ranking     masked case-report notes, tuning half only (evaluation/eval_cancer_sets.py notes --half dev) and the TP53 database;
 #               the test half stays locked
 #   next tests  workup-eval on Phenopacket Store cases with a cancer predisposition syndrome (stored calibration)
 #   follow-ups  the fixed written results in results/baseline_2026-12-07/followup_probes.json
@@ -59,18 +59,18 @@ want sets && step sets "$PY" scripts/cancer_baseline_sets.py --medpix "$MEDPIX" 
 cp data/cancer_baseline/sets.json data/cancer_baseline/medpix_oncology.csv $O/
 
 # ---- 1. CPU parts first (a few minutes)
-# eval_cancer_sets.py writes into results/cancer_sets/; keep the saved files and move the new ones here
+# evaluation/eval_cancer_sets.py writes into results/cancer_sets/; keep the saved files and move the new ones here
 if want ranking; then
 keep=$(mktemp -d); cp -r results/cancer_sets "$keep/"
 notes_ok=1; for f in $NOTES; do [ -f "$f" ] || notes_ok=0; done
 if [ $notes_ok = 1 ]; then
-    step ranking_notes_dev "$PY" eval_cancer_sets.py notes $NOTES --half dev
+    step ranking_notes_dev "$PY" evaluation/eval_cancer_sets.py notes $NOTES --half dev
     mkdir -p $O/ranking; cp results/cancer_sets/notes_dev.md results/cancer_sets/notes_dev_cases.csv $O/ranking/ 2>/dev/null
 else
     echo "[base] notes not found ($NOTES): ranking on notes skipped (set NOTES=)"
 fi
 if [ -f "$TP53" ]; then
-    step ranking_tp53 "$PY" eval_cancer_sets.py tp53 "$TP53"
+    step ranking_tp53 "$PY" evaluation/eval_cancer_sets.py tp53 "$TP53"
     mkdir -p $O/ranking; cp results/cancer_sets/tp53.md results/cancer_sets/tp53_cases.csv $O/ranking/ 2>/dev/null
 else
     echo "[base] $TP53 not found: TP53 ranking skipped (set TP53=)"

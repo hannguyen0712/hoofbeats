@@ -37,16 +37,16 @@ Every sentence shown to the clinician cites numbered evidence and is checked bef
 ## Run it
 
 ```bash
-python demo_part4.py examples/marfan_note.json      # Stage 1 + ranking + Part 4; writes results/part4_demo.json
+python pipeline/demo_part4.py examples/marfan_note.json      # Stage 1 + ranking + Part 4; writes results/part4_demo.json
 streamlit run review_app.py                          # the review screen
 LLM_OFFLINE=1 streamlit run review_app.py            # replay saved model replies (laptop)
 COMMON_PROFILES=none streamlit run review_app.py      # without the common-disease list
-python walkthrough_part4.py examples/marfan_note.json   # one case, stage by stage (Enter for the next)
-python eval_part4.py 200                             # checks against planted errors (no model needed; --basic: old checks)
-python adversarial_part4.py 200                      # adversarial test set: build part4_adversarial.jsonl and score it
-python eval_common_part4.py 500 --profiles data/kb/common_profiles.json   # the same checks on common diseases
-python recheck_part4.py results/part4_llm_sentences_v3_test.jsonl   # saved model sentences, old vs new checks
-PROMPT_VERSION=v3 python llm_part4.py part4_cases_test.txt    # model explanations (needs the model server)
+python pipeline/walkthrough_part4.py examples/marfan_note.json   # one case, stage by stage (Enter for the next)
+python evaluation/eval_part4.py 200                             # checks against planted errors (no model needed; --basic: old checks)
+python evaluation/adversarial_part4.py 200                      # adversarial test set: build evaluation/part4_adversarial.jsonl and score it
+python evaluation/eval_common_part4.py 500 --profiles data/kb/common_profiles.json   # the same checks on common diseases
+python evaluation/recheck_part4.py results/part4_llm_sentences_v3_test.jsonl   # saved model sentences, old vs new checks
+PROMPT_VERSION=v3 python pipeline/llm_part4.py evaluation/part4_cases_test.txt    # model explanations (needs the model server)
 ```
 
 Common diseases load automatically when `data/kb/common_profiles.json` exists (`COMMON_PROFILES=none` turns them
@@ -56,8 +56,8 @@ the screen says the images could not be described.
 
 On Sol, `scripts/run_demo.sbatch` and `scripts/run_s6.sbatch` (submitted from the repository root) start the model server and run these; the replies are saved in
 `results/llm_cache/`, and `LLM_OFFLINE=1` replays them on a laptop. The held-out run is
-`sbatch --export=ALL,PROMPT_VERSION=v3,CASES=part4_cases_test.txt scripts/run_s6.sbatch` (the script's defaults are prompt v1
-and the dev cases). `llm_part4.py`, `demo_part4.py` and `walkthrough_part4.py` use the same reply limit
+`sbatch --export=ALL,PROMPT_VERSION=v3,CASES=evaluation/part4_cases_test.txt scripts/run_s6.sbatch` (the script's defaults are prompt v1
+and the dev cases). `pipeline/llm_part4.py`, `pipeline/demo_part4.py` and `pipeline/walkthrough_part4.py` use the same reply limit
 (`LLM_MAX_TOKENS`, default 1,500), because it is part of the reply cache key.
 
 ## Results
@@ -82,7 +82,7 @@ changes):
 
 The two missed wrong numbers change the subtype number inside a disease's name ("autosomal dominant, 1" to "14").
 
-**Adversarial test set** (`part4_adversarial.jsonl`, Dec 5 version: 1,218 sentences built from the evidence packs of
+**Adversarial test set** (`evaluation/part4_adversarial.jsonl`, Dec 5 version: 1,218 sentences built from the evidence packs of
 200 cases on the current ranking plus 6 hand-written paraphrases of the Marfan note; at most 60 per category; each
 judged against its cited evidence; scored again on Dec 7 after the family-history ranking change, same result):
 
@@ -132,7 +132,7 @@ as premise, sentence without citations as hypothesis, entailment >= 0.5) on the 
 **Common diseases (Dec 7).** The review screen also explains the top 3 common diseases, whose numbers come from
 the MIMIC-IV demo lab profiles (63 diseases; a frequency is the share of admissions with that diagnosis that had the
 lab result). The planted-error test above, run on the top 3 common diseases of 500 Phenopacket Store cases
-(`eval_common_part4.py`; 286 cases had a common disease in the top 400; 852 explanations in all): 2,896 of 2,896 correct
+(`evaluation/eval_common_part4.py`; 286 cases had a common disease in the top 400; 852 explanations in all): 2,896 of 2,896 correct
 template sentences kept and 11,918 of 11,918 planted errors caught (no citation, unknown ID, wrong number, wrong
 citation, negated finding). The first run found a bug: the evidence text was cut at the first " [" to drop the
 references, which also cut diagnosis-group names that contain a bracket ("Septicemia due to escherichia coli [E. coli];
@@ -189,7 +189,7 @@ broader-term wording to an item that has none (a side effect of the new prompt i
 disease name ("autosmal"), so its subtype number was read as an unsupported number.
 
 **Fresh held-out set (Nov 24).** Because the checks were refined after inspecting the run above (see Limitations),
-they were tested again on 30 new cases (`part4_cases_fresh.txt`), chosen and committed before the run, sharing no
+they were tested again on 30 new cases (`evaluation/part4_cases_fresh.txt`), chosen and committed before the run, sharing no
 disease or paper with the dev or test lists. Prompt v3 and the checks were frozen; Qwen2.5-7B-Instruct ran once on
 Sol and wrote 325 sentences. One team member labelled all of them by hand, blind to the checks' decisions
 (`results/labels/label_sheet_v3_fresh_A.csv`); 16 (4.9%) were unsupported.
@@ -216,13 +216,13 @@ than 3 present findings is flagged as insufficient evidence, and the explanation
 in-process or on localhost (otherwise the template is used).
 
 **Paper highlights (Nov 24).** For each knowledge item, the screen looks in the papers its HPO annotation cites
-(`literature_part4.py`): the PubMed abstract and, for open-access papers, the full text from PubMed Central
+(`pipeline/literature_part4.py`): the PubMed abstract and, for open-access papers, the full text from PubMed Central
 (results, case reports, tables, figure legends; not references). Only paper IDs are sent to NCBI; both are saved in
 `data/kb/`. It shows the sentences in which the Stage 1 reader finds the item's finding (or a narrower form of it,
 or the broader term by name) stated as present, with the words highlighted and a link that opens the paper with the
 same words highlighted. A sentence with a negation word before the finding is skipped, retracted papers are flagged
 and not used, and a case's own source paper is left out (leakage control). A highlight shows that a cited paper
-reports the finding for this disease, not that the diagnosis is right. `python lit_eval_part4.py` measures how many
+reports the finding for this disease, not that the diagnosis is right. `python evaluation/lit_eval_part4.py` measures how many
 evidence items get a highlight (abstracts only, and with full text) and writes 30 highlights to check by hand
 (`results/labels/lit_sheet_<set>.csv`).
 
@@ -244,7 +244,7 @@ a stretch with the same words and numbers and at most two letters different, tha
 name, now counts as the name. On the saved model sentences (re-checked on the code of Nov 28, the ranking they were
 written for), the only change is that the one wrongly removed sentence in each set is now kept: test set 293 -> 294
 kept (unsupported among them still 1), fresh set 308 -> 309 kept (still 0). The adversarial set, rebuilt with the
-current ranking (`python adversarial_part4.py 200`), scores the same before and after: 756 of 756 wrong sentences
+current ranking (`python evaluation/adversarial_part4.py 200`), scores the same before and after: 756 of 756 wrong sentences
 removed, 455 of 462 correct kept (98.5%).
 
 ## Limitations
@@ -257,7 +257,7 @@ removed, 455 of 462 correct kept (98.5%).
 - V6's word lists (certainty, causal, other diseases, other findings) are fixed lists: wording outside them passes,
   including diseases that are not in the knowledge base (e.g. "Turner syndrome").
 - The saved model sentences were written for the ranking of late November. The ranking has since changed (family
-  history, Dec 6), so `recheck_part4.py` now skips all 30 fresh cases as changed evidence; the reported model-sentence
+  history, Dec 6), so `evaluation/recheck_part4.py` now skips all 30 fresh cases as changed evidence; the reported model-sentence
   numbers belong to the code they were measured on, and a new model run is needed to measure them on the current
   ranking. The adversarial set was rebuilt on Dec 5 and scores the same on the Dec 6 ranking.
 - Asking the model to keep broader terms made it add broader-term wording where there is none (4 of 314 sentences).

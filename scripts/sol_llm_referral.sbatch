@@ -17,4 +17,4 @@ module load mamba/latest
 source activate hoofbeats
 nvidia-smi --query-gpu=name,memory.total --format=csv
 git log -1 --format='[sol] code at commit %h %s'
-SCRIPT=eval_llm_referral.py bash scripts/sol_run.sh ${ARGS:---half dev}
+SCRIPT=evaluation/eval_llm_referral.py bash scripts/sol_run.sh ${ARGS:---half dev}

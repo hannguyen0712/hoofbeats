@@ -70,6 +70,7 @@ to rule it out, its gene test, and exome or genome sequencing. `followup` re-sco
 ## Repository layout
 
 ```
+review_app.py               review screen (Streamlit): streamlit run review_app.py
 hoofbeats/                  the system as a Python package (python -m hoofbeats ...)
   __main__.py               command line: download, diagnose, evaluation commands
   data.py, intake.py        loaders (Phenopacket Store, MIMIC, MedPix, Orphanet), case files, the rules reader
@@ -91,31 +92,37 @@ hoofbeats/                  the system as a Python package (python -m hoofbeats 
   pmc.py, pmc_checks.py, evaluate.py, extract_eval.py, llm_eval.py, chooser_eval.py, report.py
                             evaluation helpers, hand-check sheets, figures and tables from saved runs
   resources/                hand-made tables: abbreviations, negation cues, lab ranges, tumour rules, test burden
-review_app.py               review screen (Streamlit): streamlit run review_app.py
-grounding.py                Stage 3: evidence packs, cited explanations and the six sentence checks (V1-V6)
-demo_part4.py               one case through the whole pipeline, as the review screen runs it
-demo_oncology.py            the oncology card on the published demo patients
-*_part4.py                  Stage 3 scripts: model explanations, adversarial set, re-checks, end-to-end check (PART4.md)
-eval_*.py                   evaluations behind the report: ranking, leakage, similarity, text, external baseline
-                            (LIRICAL), oncology, cancer test sets, tumour rules, predisposition features, referral
-                            baselines, expected-yield calibration, grounding (PART5.md)
-make_label_sheet.py, score_labels.py
+pipeline/                   what the review screen runs for one case
+  demo_part4.py             one case through the whole pipeline: reading, ranking, explanations, tests
+  grounding.py              Stage 3: evidence packs, cited explanations and the six sentence checks (V1-V6)
+  literature_part4.py       paper highlights for the evidence items
+  llm_part4.py              model-written explanations for a list of cases (run on Sol)
+  demo_oncology.py          the oncology card on the published demo patients
+  walkthrough_part4.py      one case printed stage by stage
+evaluation/                 the evaluations behind the report (commands in PART4.md and PART5.md)
+  eval_*.py                 ranking, leakage, similarity, text, external baseline (LIRICAL), oncology, cancer test
+                            sets, tumour rules, predisposition features, referral baselines, expected yield, grounding
+  e2e_part4.py              end-to-end check of the review screen's pipeline on the example cases
+  adversarial_part4.py, recheck_part4.py, lit_eval_part4.py
+                            grounding tests: adversarial set, re-checks of saved sentences, paper highlights
+  make_label_sheet.py, score_labels.py
                             blind labelling sheets for model sentences and their agreement scores
-part4_cases*.txt, part4_adversarial.jsonl
-                            Stage 3 case lists and the adversarial test set
-tests.py                    offline tests: python tests.py
+  part4_cases*.txt, part4_adversarial.jsonl
+                            grounding case lists and the adversarial test set
+tests/tests.py              offline tests: python tests/tests.py
 examples/                   synthetic and published demo cases (examples/heldout: notes never used for tuning)
 configs/                    frozen dev/test splits and the Stage 1 configuration
 data/kb/                    knowledge base files (HPO, annotations, test catalogues); the rest of data/ is downloaded
-results/                    saved runs behind every number in the report (README and PART5.md give the commands)
+results/                    saved runs behind every number in the report
 pmc_eval/                   PMC reading test set: manifest and hand-check sheets
-scripts/                    Sol job scripts (including the Part 4 model runs), figure fetching and the Part 5
-                            re-run script
+scripts/                    Sol job scripts (including the grounding model runs), figure fetching, Part 5 re-run
 docs/                       Sol guide, Stage 1 notes, test-suggestion notes and a local results viewer
 Dockerfile, docker-compose.yml, Caddyfile, .streamlit/
                             deployment of the review screen
 PART4.md, PART5.md          details and results for grounding and the review screen (4), data and evaluation (5)
 ```
+
+All commands run from the repository root, for example `python evaluation/eval_ranker.py`.
 
 ## Setup
 
@@ -171,18 +178,18 @@ no real patient data. Anywhere else, images only go to a model on the same compu
 
 ### Cancer predisposition test sets (TP53 database, PMC-Patients, MultiCaRe)
 
-`eval_cancer_sets.py` tests the oncology check on three outside sources; results go to `results/cancer_sets/`.
+`evaluation/eval_cancer_sets.py` tests the oncology check on three outside sources; results go to `results/cancer_sets/`.
 
 ```bash
-python eval_cancer_sets.py tp53 GermlineDownload_r21.csv
-python eval_cancer_sets.py filter pmc PMC-Patients-V2.json
-python eval_cancer_sets.py filter multicare multicare/
-python eval_cancer_sets.py family tune GermlineDownload_r21.csv
-python eval_cancer_sets.py family test GermlineDownload_r21.csv
-python eval_cancer_sets.py notes data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl --half dev
-python eval_cancer_sets.py notes data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl --half test
-python eval_cancer_sets.py pairs
-python eval_cancer_sets.py relabel      # saved note results under the current title labels (fetches PubMed titles once)
+python evaluation/eval_cancer_sets.py tp53 GermlineDownload_r21.csv
+python evaluation/eval_cancer_sets.py filter pmc PMC-Patients-V2.json
+python evaluation/eval_cancer_sets.py filter multicare multicare/
+python evaluation/eval_cancer_sets.py family tune GermlineDownload_r21.csv
+python evaluation/eval_cancer_sets.py family test GermlineDownload_r21.csv
+python evaluation/eval_cancer_sets.py notes data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl --half dev
+python evaluation/eval_cancer_sets.py notes data/cancer_sets/pmc_selected.jsonl data/cancer_sets/multicare_selected.jsonl --half test
+python evaluation/eval_cancer_sets.py pairs
+python evaluation/eval_cancer_sets.py relabel      # saved note results under the current title labels (fetches PubMed titles once)
 ```
 
 - `tp53`: every confirmed or obligatory TP53 carrier with a tumour. Their tumours, mapped to HPO, are the findings;
@@ -229,7 +236,7 @@ python eval_cancer_sets.py relabel      # saved note results under the current t
   still computed and shown beside it, but no longer decide the referral: its *germline review suggested* referred
   about three in four held-out Phenopacket Store tumour patients without a syndrome (tiers: one in twenty) and 4% of
   published patients without cancer (tiers: 0.2%), and on the dev notes it gained 12 points of sensitivity for 17
-  of specificity (`eval_oncology.py`, `eval_predisposition.py notes`).
+  of specificity (`evaluation/eval_oncology.py`, `evaluation/eval_predisposition.py notes`).
 - **Relatives** come from the family history table, or else from the note, with degree, side of the family, sex and age.
 - **Tumour and age evidence.** `resources/age_risk.tsv` (built by `scripts/build_age_risk.py`, which holds every cited
   input) gives how much more often carriers develop each cancer at each age than the population: Lynch syndrome by gene
@@ -244,37 +251,37 @@ python eval_cancer_sets.py relabel      # saved note results under the current t
   patients with cancer: 13.3% of unselected adults (INTERCEPT; odds x1.38 below 50) and 8.5% of children (Zhang et
   al. 2015), updated by the gene likelihood ratios weighted by each gene's share of carriers; PREMM5 or a tumour
   result's germline fraction is used when higher. It is shown as a ratio ("x2.2 that of unselected patients with
-  cancer") with the model's rate beside it: `python eval_yield_calibration.py` checks it against published yields by
+  cancer") with the model's rate beside it: `python evaluation/eval_yield_calibration.py` checks it against published yields by
   cancer type (INTERCEPT, Tempus, Zhang), relative to each cohort's overall rate, for a patient with one tumour and no
   family history. The order is mostly right (Spearman 0.69 over 16 groups, median 1.15-fold error), but ovarian
   cancer is overstated and cancers without carrier tables (melanoma, bladder, lung) stay at the starting rate, so the
   rate is not a calibrated risk.
 
 ```bash
-python eval_predisposition.py notes                  # dev half -> results/oncology/predisposition_dev.md
-python eval_predisposition.py notes --half fresh     # papers never used before (eval_cancer_sets.py filter --fresh), once
-python eval_predisposition.py notes --half fresh2    # the next new set (filter --fresh --tag fresh2), once
-python eval_predisposition.py tp53 GermlineDownload_r21.csv     # test families
+python evaluation/eval_predisposition.py notes                  # dev half -> results/oncology/predisposition_dev.md
+python evaluation/eval_predisposition.py notes --half fresh     # papers never used before (evaluation/eval_cancer_sets.py filter --fresh), once
+python evaluation/eval_predisposition.py notes --half fresh2    # the next new set (filter --fresh --tag fresh2), once
+python evaluation/eval_predisposition.py tp53 GermlineDownload_r21.csv     # test families
 ```
 
 `notes` reports the ranking with and without the carrier evidence, sensitivity and specificity of each referral
 signal and of the two tiers, the signals added one at a time (published guideline rules first, with 95% bootstrap
 intervals over syndromes for sensitivity and over papers for specificity), and AUCs. Family ranks count only the
 syndrome families (a random order would put the right one in the top 10 for about 5% of notes, as the report says).
-`eval_oncology.py` lists, for each group of Phenopacket Store patients, the diseases where the ranker and the
+`evaluation/eval_oncology.py` lists, for each group of Phenopacket Store patients, the diseases where the ranker and the
 combined ranking disagree at Top-1 and what the combined ranking puts first: for held-out patients with a tumour,
 ten metachondromatosis patients with the same two findings, ranked below a one-term bone dysplasia that is not a
 CPS, explain why the combined ranking trails the ranker there; `tp53` ranks Li-Fraumeni four ways (no evidence, tumour and age, pedigree, both). Each fresh set
 writes `results/oncology/predisposition_<half>_started.json`, and a second run needs `--again`. The note test half
-was read once by `eval_cancer_sets.py`, so it is not offered here.
+was read once by `evaluation/eval_cancer_sets.py`, so it is not offered here.
 
 Masking also removes syndrome abbreviations and eponyms ("TSC", "Birt-Hogg-Dube", "Gorlin-Goltz"). Each note records
 its cues (`cancer_sets.cues`): a leftover abbreviation, inheritance wording or a genetic test result, which tell a
 reader the diagnosis is already known. `notes` reports syndrome notes with and without a cue; the no-cue row is the
-better estimate for an undiagnosed patient. `python eval_predisposition.py cues fresh` adds the column to a run made
+better estimate for an undiagnosed patient. `python evaluation/eval_predisposition.py cues fresh` adds the column to a run made
 before cues were recorded, without scoring again.
 
-**Results.** Generated by `python eval_numbers.py --readme README.md` from the saved results
+**Results.** Generated by `python evaluation/eval_numbers.py --readme README.md` from the saved results
 (`results/oncology/numbers.md` lists every number with its file, and `numbers.tex` holds them as LaTeX macros for
 a paper). The dev column is the current system; each fresh column is the system as it was on the day of its run.
 
@@ -301,18 +308,18 @@ a paper). The dev column is the current system; each fresh column is the system 
 | published patients without cancer referred (control) | 0.2% (1 of 500) |
 <!-- /numbers -->
 
-**Language-model baseline.** `eval_llm_referral.py` asks a language model alone whether to refer, given the same
+**Language-model baseline.** `evaluation/eval_llm_referral.py` asks a language model alone whether to refer, given the same
 masked note (sentences that held a masked name are dropped), and compares it with the tiers on the same notes:
 
 ```bash
 sbatch scripts/sol_llm_referral.sbatch                        # Sol: vLLM with Qwen2.5-7B-Instruct, dev notes
 ARGS="--half fresh" sbatch scripts/sol_llm_referral.sbatch    # a fresh set; the model is not tuned on it
-LLM_ENDPOINT=http://127.0.0.1:11434/v1/chat/completions LLM_MODEL=qwen2.5:7b-instruct python eval_llm_referral.py
+LLM_ENDPOINT=http://127.0.0.1:11434/v1/chat/completions LLM_MODEL=qwen2.5:7b-instruct python evaluation/eval_llm_referral.py
 ```
 
 It writes `results/oncology/llm_referral/notes_<half>_<model>.csv` and `.md`: sensitivity and specificity for the
 model and for tiers 1 and 1 + 2, on all notes and on syndrome notes without a cue, and the AUC of the model's
-probability. Run `eval_predisposition.py notes` on the same set first so the tiers can be compared. In the oncology
+probability. Run `evaluation/eval_predisposition.py notes` on the same set first so the tiers can be compared. In the oncology
 repository, Qwen2.5-7B-Instruct referred 53.1% of fresh syndrome notes at 83.3% specificity, against 57.7% at 87.1%
 for the tiers. `scripts/sol_run.sh` runs such a script when `SCRIPT` is set.
 
@@ -342,7 +349,7 @@ notes, `data/pmc/figures/index.json` lists each case's figures and nothing froze
 python scripts/fetch_figures.py --dry-run                       # the published examples: figures cited
 python scripts/fetch_figures.py                                 # download and add them to the examples
 python scripts/fetch_figures.py my_case.json                    # any case file with source.pmcid or source_pmids
-python scripts/fetch_figures.py --manifest                      # the PMC text set (after python eval_text.py fetch)
+python scripts/fetch_figures.py --manifest                      # the PMC text set (after python evaluation/eval_text.py fetch)
 python scripts/fetch_figures.py data/cancer_sets/pmc_selected.jsonl   # case-report notes (id, pmid/pmcid, text)
 python scripts/fetch_figures.py --all                           # all of the above
 ```
@@ -399,22 +406,22 @@ python -m hoofbeats --common none workup-eval --sample 300 --out results/workup_
   because they learn the footprint of leakage control rather than anything about the patient.
 - `diagnose --combined` adds a second list: the ranker plus similar published patients and disease profiles
   (`hoofbeats/similar.py`). Its weights and ranker settings were chosen on dev and confirmed once on test2, a
-  held-out set of never-ranked patients (`python eval_ranker.py dev`, then `test2`; `alt-dev` compares other ranking systems; results in PART5.md).
-- With `--combined`, a case's reported genes' diseases come first (`eval_external.py`; results in PART5.md).
+  held-out set of never-ranked patients (`python evaluation/eval_ranker.py dev`, then `test2`; `alt-dev` compares other ranking systems; results in PART5.md).
+- With `--combined`, a case's reported genes' diseases come first (`evaluation/eval_external.py`; results in PART5.md).
 - The website orders its rare-disease list with the combined ranking and calibrated % (`CombinedRanker.CALIB`), shows
   each disease's most similar published patient, and always keeps the ranker's own first choice on the list.
   `RANKING=original` shows the ranker alone (results in PART5.md, "On the website").
-- `python eval_leakage.py dev|test` repeats the ranker and combined results with a stricter leakage rule: the case's
+- `python evaluation/eval_leakage.py dev|test` repeats the ranker and combined results with a stricter leakage rule: the case's
   own patients are also taken out of frequencies that other papers share (results in PART5.md).
 - `diagnose --oncology` adds a cancer predisposition check: the share of the ranker's probability on predisposition
   syndromes, a referral level (low, possible, germline review suggested, likely) from a small model fitted on
-  case-report notes (`eval_cancer_sets.py flag`), their HPO tumour annotations and germline genes to consider
-  (`hoofbeats/oncology.py`; `eval_oncology.py`, `demo_oncology.py`; results in PART5.md). The website's results page
+  case-report notes (`evaluation/eval_cancer_sets.py flag`), their HPO tumour annotations and germline genes to consider
+  (`hoofbeats/oncology.py`; `evaluation/eval_oncology.py`, `pipeline/demo_oncology.py`; results in PART5.md). The website's results page
   shows the same check as a card: the level, the leading syndromes with their rank in the full list and their tumour
   types, the genes to consider and, after a gene result, the new leaders. Tumours that guidelines say warrant germline
   testing on their own (medullary thyroid carcinoma, colorectal cancer before 50 and others, with sources in
   `hoofbeats/resources/germline_tumours.tsv`) raise the level to at least germline review suggested and add their
-  genes (`python eval_tumour_rules.py`). The Revised Bethesda criteria for Lynch are checked too (tumour MSI or
+  genes (`python evaluation/eval_tumour_rules.py`). The Revised Bethesda criteria for Lynch are checked too (tumour MSI or
   mismatch-repair testing first). It uses the rare-disease knowledge base and
   the combined ranking, with the published patients from `data/kb/patient_library.json.gz` (220 KB, committed, so the
   deployed site has them; rebuild with `python -m hoofbeats.similar data/phenopacket-store data/kb/patient_library.json.gz`
@@ -558,12 +565,12 @@ bash scripts/sol_run.sh --common none diagnose examples/marfan_note.json --out r
 ### Reproducing the report numbers
 
 ```bash
-bash scripts/run_part5.sh               # benchmark (500 and all cases), sequential (300), eval_part5.py, report
+bash scripts/run_part5.sh               # benchmark (500 and all cases), sequential (300), evaluation/eval_part5.py, report
 NOTE="final" bash scripts/run_part5.sh  # the same, with the runs labelled
-python eval_part5.py tables             # only the tables, from runs already saved
+python evaluation/eval_part5.py tables             # only the tables, from runs already saved
 ```
 
-This takes about five minutes on a laptop without a GPU. `eval_part5.py` adds what the commands do not print:
+This takes about five minutes on a laptop without a GPU. `evaluation/eval_part5.py` adds what the commands do not print:
 Top-5, a 95% interval on every metric, and the dataset counts. It writes `results/part5/`. [PART5.md](PART5.md)
 names the saved file behind every number.
 

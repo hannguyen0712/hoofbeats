@@ -19,7 +19,7 @@ ap.add_argument("examples", nargs="*", default=sorted(str(p) for p in Path("exam
 ap.add_argument("--write", action="store_true", help="write note_text into the example files")
 ap.add_argument("--keep-terms", action="store_true", help="keep the curated HPO terms beside the note")
 ap.add_argument("--no-mask", action="store_true", help="keep syndrome names and gene symbols in the text")
-ap.add_argument("--check", action="store_true", help="run demo_part4.py on each example and print the rank")
+ap.add_argument("--check", action="store_true", help="run pipeline/demo_part4.py on each example and print the rank")
 ap.add_argument("--paragraphs", action="append", default=[], metavar="FILE=I,J",
                 help="choose paragraphs by number from the review file, e.g. men2a.json=4,5")
 a = ap.parse_args()
@@ -87,7 +87,7 @@ print("review the text in results/case_notes_review.md" + ("" if a.write else ";
 if a.check:
     for path in map(Path, a.examples):
         out = Path("results") / f"_check_{path.stem}.json"
-        r = subprocess.run([sys.executable, "demo_part4.py", str(path), "--out", str(out)], capture_output=True, text=True,
+        r = subprocess.run([sys.executable, "pipeline/demo_part4.py", str(path), "--out", str(out)], capture_output=True, text=True,
                            env={**os.environ, "LLM_OFFLINE": "1"})
         if r.returncode:
             print(f"{path.name}: pipeline failed\n{r.stderr[-1500:]}")
